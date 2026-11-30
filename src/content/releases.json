@@ -1,16 +1,16 @@
 {
   "s3-turbo-list": {
     "repo": "hxddh/s3-turbo-list",
-    "version": "v1.6.1",
-    "published": "2026-11-28",
+    "version": "v1.7.1",
+    "published": "2026-11-29",
     "history": [
+      { "version": "v1.7.1", "published": "2026-11-29", "title": "v1.7.1" },
+      { "version": "v1.7.0", "published": "2026-11-29", "title": "v1.7.0" },
       { "version": "v1.6.1", "published": "2026-11-28", "title": "v1.6.1" },
       { "version": "v1.6.0", "published": "2026-11-19", "title": "v1.6.0" },
-      { "version": "v1.5.0", "published": "2026-11-18", "title": "v1.5.0" },
-      { "version": "v1.4.0", "published": "2026-11-17", "title": "v1.4.0" },
-      { "version": "v1.3.1", "published": "2026-11-17", "title": "v1.3.1" }
+      { "version": "v1.5.0", "published": "2026-11-18", "title": "v1.5.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v1.6.1" }
+    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v1.7.1" }
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
@@ -27,16 +27,16 @@
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v34.3.0",
-    "published": "2026-11-28",
+    "version": "v34.4.1",
+    "published": "2026-11-29",
     "history": [
+      { "version": "v34.4.1", "published": "2026-11-29", "title": "sonde 34.4.1" },
+      { "version": "v34.4.0", "published": "2026-11-29", "title": "sonde 34.4.0" },
       { "version": "v34.3.0", "published": "2026-11-28", "title": "sonde 34.3.0" },
       { "version": "v34.2.0", "published": "2026-11-28", "title": "sonde 34.2.0" },
-      { "version": "v34.1.2", "published": "2026-11-28", "title": "sonde 34.1.2" },
-      { "version": "v34.1.1", "published": "2026-11-27", "title": "sonde 34.1.1" },
-      { "version": "v34.1.0", "published": "2026-11-26", "title": "sonde 34.1.0" }
+      { "version": "v34.1.2", "published": "2026-11-28", "title": "sonde 34.1.2" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v34.3.0" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v34.4.1" }
   },
   "storageops": {
     "pypi": "storageops",
@@ -66,29 +66,29 @@
   "lenslet": {
     "repo": "hxddh/lenslet",
     "tagPrefix": "lenslet-",
-    "version": "v18.2.0",
-    "published": "2026-11-28",
+    "version": "v19.0.0",
+    "published": "2026-11-29",
     "history": [
+      { "version": "v19.0.0", "published": "2026-11-29", "title": "Lenslet 19.0.0" },
+      { "version": "v18.3.0", "published": "2026-11-29", "title": "Lenslet 18.3.0" },
       { "version": "v18.2.0", "published": "2026-11-28", "title": "Lenslet 18.2.0" },
       { "version": "v18.1.0", "published": "2026-11-28", "title": "Lenslet 18.1.0" },
-      { "version": "v18.0.0", "published": "2026-11-27", "title": "Lenslet 18.0.0" },
-      { "version": "v17.1.1", "published": "2026-11-26", "title": "Lenslet 17.1.1" },
-      { "version": "v17.1.0", "published": "2026-11-26", "title": "Lenslet 17.1.0" }
+      { "version": "v18.0.0", "published": "2026-11-27", "title": "Lenslet 18.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v18.2.0" }
+    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v19.0.0" }
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
-    "version": "v30.1.0",
-    "published": "2026-11-28",
+    "version": "v31.1.0",
+    "published": "2026-11-29",
     "history": [
+      { "version": "v31.1.0", "published": "2026-11-29", "title": "v31.1.0" },
+      { "version": "v31.0.0", "published": "2026-11-29", "title": "v31.0.0" },
       { "version": "v30.1.0", "published": "2026-11-28", "title": "v30.1.0" },
       { "version": "v30.0.0", "published": "2026-11-23", "title": "v30.0.0" },
-      { "version": "v29.0.0", "published": "2026-11-22", "title": "v29.0.0" },
-      { "version": "v28.0.0", "published": "2026-11-22", "title": "v28.0.0" },
-      { "version": "v27.0.0", "published": "2026-11-21", "title": "v27.0.0" }
+      { "version": "v29.0.0", "published": "2026-11-22", "title": "v29.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v30.1.0" }
+    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v31.1.0" }
   },
   "pulse": {
     "repo": "hxddh/Pulse",
@@ -118,16 +118,16 @@
   },
   "world-machine": {
     "repo": "hxddh/world-machine",
-    "version": "v1.0.0",
-    "published": "2026-11-14",
+    "version": "v1.1.0",
+    "published": "2026-11-29",
     "history": [
+      { "version": "v1.1.0", "published": "2026-11-29", "title": "World Machine v1.1.0" },
       { "version": "v1.0.0", "published": "2026-11-14", "title": "World Machine v1.0.0" },
       { "version": "v0.30.0", "published": "2026-10-16", "title": "World Machine v0.30.0" },
       { "version": "v0.29.0", "published": "2026-10-10", "title": "World Machine v0.29.0" },
-      { "version": "v0.28.0", "published": "2026-10-08", "title": "World Machine v0.28.0" },
-      { "version": "v0.27.0", "published": "2026-10-07", "title": "World Machine v0.27.0" }
+      { "version": "v0.28.0", "published": "2026-10-08", "title": "World Machine v0.28.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/world-machine/releases/tag/v1.0.0" }
+    "notes": { "url": "https://github.com/hxddh/world-machine/releases/tag/v1.1.0" }
   },
   "agent-radar": {
     "repo": "hxddh/agent-radar",
