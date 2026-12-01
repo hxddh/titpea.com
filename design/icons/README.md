@@ -22,6 +22,7 @@ store-style artwork with a transparent margin and drop shadow fills the tile lik
 | StorageOps                     | `storageops.svg`                                                                                                                 | site-designed: a stethoscope (diagnosis)                                             |
 | httpmon                        | `httpmon.svg`                                                                                                                    | site-designed: an opened envelope, its letter showing (a request looked into)        |
 | Agent Radar                    | `agent-radar.svg`                                                                                                                | site-designed: a radar dish sending out waves                                        |
+| pressrun                       | `pressrun.svg`                                                                                                                   | site-designed: a morning paper with a ticked checkbox (expand in place)              |
 
 To replace a site-designed icon with official artwork, add `<slug>-official.png`
 (square, at least 512 px), delete `<slug>.svg`, and run `npm run assets:icons`.

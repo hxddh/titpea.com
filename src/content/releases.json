@@ -142,6 +142,18 @@
     ],
     "notes": { "url": "https://github.com/hxddh/agent-radar/releases/tag/v0.26.3" }
   },
+  "pressrun": {
+    "repo": "hxddh/pressrun",
+    "version": "v0.4.3",
+    "published": "2026-11-28",
+    "history": [
+      { "version": "v0.4.3", "published": "2026-11-28", "title": "v0.4.3" },
+      { "version": "v0.4.2", "published": "2026-11-27", "title": "v0.4.2" },
+      { "version": "v0.4.1", "published": "2026-11-27", "title": "v0.4.1" },
+      { "version": "v0.4.0", "published": "2026-11-27", "title": "v0.4.0" }
+    ],
+    "notes": { "url": "https://github.com/hxddh/pressrun/releases/tag/v0.4.3" }
+  },
   "goban": {
     "repo": "hxddh/goban",
     "version": "v3.3.0",
