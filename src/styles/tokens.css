@@ -189,6 +189,8 @@
     --ink-pagewise: #5061d6;
     --tint-paper-sudoku: #d97a5e;
     --ink-paper-sudoku: #a8442f;
+    --tint-pressrun: #d8314f;
+    --ink-pressrun: #c42445;
     --tint-pulse: #34c759;
     --ink-pulse: #207936;
     --tint-readout: #6fa4ff;
@@ -263,6 +265,8 @@
     --ink-pagewise: #7582df;
     --tint-paper-sudoku: #d98a6e;
     --ink-paper-sudoku: #d98a6e;
+    --tint-pressrun: #f4607a;
+    --ink-pressrun: #f4607a;
     --tint-pulse: #34c759;
     --ink-pulse: #34c759;
     --tint-readout: #6fa4ff;
@@ -351,6 +355,8 @@
       --ink-pagewise: #7582df;
       --tint-paper-sudoku: #d98a6e;
       --ink-paper-sudoku: #d98a6e;
+      --tint-pressrun: #f4607a;
+      --ink-pressrun: #f4607a;
       --tint-pulse: #34c759;
       --ink-pulse: #34c759;
       --tint-readout: #6fa4ff;
@@ -459,6 +465,10 @@
   [data-product="paper-sudoku"] {
     --product-tint: var(--tint-paper-sudoku);
     --product-ink: var(--ink-paper-sudoku);
+  }
+  [data-product="pressrun"] {
+    --product-tint: var(--tint-pressrun);
+    --product-ink: var(--ink-pressrun);
   }
   [data-product="pulse"] {
     --product-tint: var(--tint-pulse);

@@ -13,6 +13,7 @@ import worldMachine from "./world-machine";
 import worldClock from "./world-clock";
 import doubanMovieRating from "./douban-movie-rating";
 import agentRadar from "./agent-radar";
+import pressrun from "./pressrun";
 import goban from "./goban";
 import gobanStudio from "./goban-studio";
 import chessboard from "./chessboard";
@@ -30,6 +31,7 @@ export const products: Product[] = [
   pulse,
   readout,
   agentRadar,
+  pressrun,
   pagewise,
   worldClock,
   doubanMovieRating,
