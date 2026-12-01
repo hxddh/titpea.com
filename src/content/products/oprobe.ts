@@ -2,10 +2,10 @@ import { defineProduct } from "../schema";
 
 // oprobe: a profiler for Apache OpenDAL operators. Facts: the repo's README.md,
 // README.zh-CN.md, CHANGELOG.md, docs/install.md, docs/app.md and docs/privacy.md
-// at v9.10.0 (copy, FAQ and cards). The pictures are the repository's
-// docs/images (app-workbench, app-slowest-op, app-requests), captured from the
-// app at 2.0.1 (its inspector names the version; the app has been redesigned
-// since), cropped only of the black margin around the 1360×880 window.
+// at v9.10.0 (copy, FAQ and cards). The hero and the demo's captured output are
+// the `oprobe demo` run printed in docs/getting-started.md at v9.10.0. The
+// repository's only app screenshots show 2.0.1, whose toolbar and commands are
+// gone, so the page shows none until there are captures of the current app.
 // The name is not translated; the Chinese README calls it an OpenDAL operator 的性能剖析器.
 export default defineProduct({
   slug: "oprobe",
@@ -56,38 +56,18 @@ export default defineProduct({
       ],
     },
     visual: {
-      kind: "screenshot",
+      kind: "terminalBrief",
       label: "oprobe",
-      frame: "wide",
-      image: {
-        src: "/assets/oprobe-overview.webp",
-        alt: "oprobe’s app on a run of its demo lab: the verdict, throttling-bound with 2.7% of requests rejected with 429/503 and 13% of operation time spent in retry backoff, then operations per second, MiB/s, p50 and p99, three findings, where operation time goes, and throughput and latency charts.",
-        width: 1360,
-        height: 880,
-      },
-      caption: "oprobe’s app on a demo-lab run, before its redesign.",
-      asOf: "v2.0.1",
+      kicker: "Output from the getting-started guide",
+      status: "Attention",
+      command: "oprobe demo",
+      filesLabel: "NEXT",
+      files: ["oprobe prove 20261130-102347-bb72 tail_stragglers"],
+      briefLabel: "The remedy it names",
+      brief:
+        "remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)",
+      footnotes: ["lab://demo · small-files · 8.0 s", "1001.7 ops/s · p50 9.71ms · p99 261ms"],
     },
-    showcases: [
-      {
-        src: "/assets/oprobe-waterfall.webp",
-        alt: "The Timeline tab in dark appearance: the slowest operations of a demo run as rows of requests on one time axis, coloured by stage, and an inspector with one write’s queue, backend and client time.",
-        width: 1360,
-        height: 880,
-        asOf: "v2.0.1",
-        title: "The slowest operations, request by request",
-        body: "Each operation’s requests sit on one time axis, coloured by stage; select one to read where its time went.",
-      },
-      {
-        src: "/assets/oprobe-requests.webp",
-        alt: "The Requests tab: every backend request of a demo run with its API, status, total, queue, send, time to first byte and body, and an inspector with one GetObject’s timing, connection and request ID.",
-        width: 1360,
-        height: 880,
-        asOf: "v2.0.1",
-        title: "Every backend request, with its stages",
-        body: "Sort and filter the requests by API, status or time; one request shows its stages, its connection and its request ID.",
-      },
-    ],
     commands: {
       title: "Get started",
       sub: "The script installs the app and the CLI. GitHub Releases also has a Windows .msi and PowerShell script, .deb and .rpm packages, and a CLI-only build for servers and CI.",
@@ -99,6 +79,9 @@ export default defineProduct({
         {
           comment: "Profile a misbehaving S3 lab on your laptop: no account needed",
           command: "oprobe demo",
+          capturedOutput:
+            "[Attention] 2.6% of GetObject, 2.4% of PutObject and 2.3% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261130-102347-bb72\n  ▲ 1 tail_stragglers (high confidence)\n      123 GetObject stragglers wait ~261ms for the first byte against ~9.57ms for a typical\n      GetObject; 59 PutObject stragglers wait ~261ms for the first byte against ~9.52ms for a\n      typical PutObject; 18 HeadObject stragglers wait ~260ms for the first byte against ~9.52ms for\n      a typical HeadObject; operation p50 9.71ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261130-102347-bb72 tail_stragglers\n  1001.7 ops/s · 56.4 MiB/s · p50 9.71ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261130-102347-bb72 --detail · terms: https://github.com/hxddh/oprobe/blob/v9.10.0/docs/concepts.md#glossary",
+          asOf: "v9.10.0",
         },
         {
           comment: "A/B-test the remedy of the top finding",
@@ -208,38 +191,18 @@ export default defineProduct({
       ],
     },
     visual: {
-      kind: "screenshot",
+      kind: "terminalBrief",
       label: "oprobe",
-      frame: "wide",
-      image: {
-        src: "/assets/oprobe-overview.webp",
-        alt: "oprobe 应用里一次演示实验室的运行（英文界面）：结论是受限流所限，2.7% 的请求被 429/503 拒绝，13% 的操作时间花在重试退避上；下面是每秒操作数、MiB/s、p50 和 p99，三条发现，操作时间的去向，以及吞吐和延迟图。",
-        width: 1360,
-        height: 880,
-      },
-      caption: "oprobe 应用的一次演示实验室运行（英文界面），截于改版之前。",
-      asOf: "v2.0.1",
+      kicker: "入门指南里的实际输出",
+      status: "Attention",
+      command: "oprobe demo",
+      filesLabel: "下一步",
+      files: ["oprobe prove 20261130-102347-bb72 tail_stragglers"],
+      briefLabel: "它给出的补救措施",
+      brief:
+        "remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)",
+      footnotes: ["lab://demo · small-files · 8.0 s", "1001.7 ops/s · p50 9.71ms · p99 261ms"],
     },
-    showcases: [
-      {
-        src: "/assets/oprobe-waterfall.webp",
-        alt: "深色外观下的 Timeline 页（英文界面）：一次演示运行里最慢的操作，每行是它的请求，排在同一条时间轴上并按阶段着色；右侧检查器显示一次写入的排队、后端和客户端时间。",
-        width: 1360,
-        height: 880,
-        asOf: "v2.0.1",
-        title: "最慢的操作，逐个请求展开",
-        body: "每个操作的请求排在同一条时间轴上，按阶段着色；选中一个，就能看到时间花在了哪里。",
-      },
-      {
-        src: "/assets/oprobe-requests.webp",
-        alt: "Requests 页（英文界面）：一次演示运行的每个后端请求，列出 API、状态、总耗时、排队、发送、首字节和传输；右侧检查器显示一个 GetObject 的耗时、连接和请求 ID。",
-        width: 1360,
-        height: 880,
-        asOf: "v2.0.1",
-        title: "每个后端请求和它的各个阶段",
-        body: "按 API、状态或耗时排序和筛选请求；单个请求会列出各阶段、所用连接和请求 ID。",
-      },
-    ],
     commands: {
       title: "开始使用",
       sub: "安装脚本会装上应用和命令行。GitHub Releases 页面还有 Windows 的 .msi 和 PowerShell 脚本、.deb 和 .rpm 软件包，以及给服务器和 CI 用的纯命令行版。",
@@ -251,6 +214,9 @@ export default defineProduct({
         {
           comment: "在本机剖析一个“行为不良”的 S3 实验室，无需任何账号",
           command: "oprobe demo",
+          capturedOutput:
+            "[Attention] 2.6% of GetObject, 2.4% of PutObject and 2.3% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261130-102347-bb72\n  ▲ 1 tail_stragglers (high confidence)\n      123 GetObject stragglers wait ~261ms for the first byte against ~9.57ms for a typical\n      GetObject; 59 PutObject stragglers wait ~261ms for the first byte against ~9.52ms for a\n      typical PutObject; 18 HeadObject stragglers wait ~260ms for the first byte against ~9.52ms for\n      a typical HeadObject; operation p50 9.71ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261130-102347-bb72 tail_stragglers\n  1001.7 ops/s · 56.4 MiB/s · p50 9.71ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261130-102347-bb72 --detail · terms: https://github.com/hxddh/oprobe/blob/v9.10.0/docs/concepts.md#glossary",
+          asOf: "v9.10.0",
         },
         {
           comment: "对首要发现的补救措施做 A/B 测试",
