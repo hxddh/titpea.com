@@ -31,11 +31,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v1.0.0",
+      version: "v1.1.0",
       items: [
-        "1.0 starts its own save format: Worlds from the v0.x previews no longer open, and every later release opens 1.0 saves.",
-        "A new harbour’s first sitting is six days, and works rise over several days while residents lend a hand.",
-        "Talking needs no AI: people answer from what they know, and Play freely in Settings lets the next day begin at once.",
+        "A damaged or hostile World file or World code can no longer crash the app.",
+        "Saves hold up on real disks: the day backup is stamped with when it was kept, and a removal that fails part way leaves the World where it was.",
+        "“Begin the day” takes the camera to what was looked after overnight, and Goodnight darkens the day’s own sky through a warm dusk into night.",
+        "Saves from 1.0 open, replay and play on as they are.",
       ],
     },
     privacy: {
@@ -155,11 +156,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v1.0.0",
+      version: "v1.1.0",
       items: [
-        "1.0 启用自己的存档格式：v0.x 预览版的世界不再能打开，之后的每个版本都能打开 1.0 的存档。",
-        "新港口的第一次到访有六天；工程要盖上好几天，居民也会来搭把手。",
-        "聊天不需要 AI：居民按自己知道的回答；在设置里打开“自由游玩”，第二天可以马上开始。",
+        "损坏或恶意的 World 文件、World 代码不会再让应用崩溃。",
+        "存档经得起真实磁盘：当天备份按保存时间标记；删除中途失败时，World 留在原处。",
+        "“开始这一天”会把镜头带到夜里照看过的地方；“晚安”让当天的天空经过暖色黄昏慢慢入夜。",
+        "1.0 的存档照常打开、回放、继续玩。",
       ],
     },
     privacy: {

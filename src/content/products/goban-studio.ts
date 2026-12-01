@@ -41,11 +41,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v18.0.0",
+      version: "v18.1.0",
       items: [
-        "The board is a pale kaya wood with cleaner stones, and in the dark theme it stays light, so stones, lines and coordinates read as well as by day.",
-        "Windows has an installer: it installs for your Windows user without an administrator, opens SGF files and keeps in-app updates; the zip stays as the portable download.",
-        "Whatever you answer at the start, your first stone is three clicks away; if you play and give a rank, your 19×19 game starts from that step.",
+        "The app opens in your system’s language, and you pick your level from five descriptions instead of a slider; it then adjusts from your games.",
+        "Teaching mode stops only for a move that changes the game; smaller slips are marked in the move list and wait for the review.",
+        "Opening a key moment in the review puts the better line on the board at once: its first five moves as numbered see-through stones.",
+        "Importing many SGF files at once reads every file picked, up to 256 at a time.",
       ],
     },
     privacy: {
@@ -153,11 +154,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v18.0.0",
+      version: "v18.1.0",
       items: [
-        "棋盘换成了浅色榧木，棋子也更干净；深色主题下棋盘仍是浅色，黑子、棋盘线和坐标跟白天一样清楚。",
-        "Windows 有了安装程序：不需要管理员权限，装在你自己的 Windows 用户下，SGF 文件用它打开，应用内更新照常可用；zip 仍作为免安装版提供。",
-        "不管开头怎么回答，三次点击就能落下第一颗子；会下棋并给出段位的话，直接从这一步开始一盘 19 路对局。",
+        "应用按系统语言打开；棋力从五句描述里选，不再拖滑块，之后会按你的对局自动调整。",
+        "教学模式只在改变局势的一手时打断，小失误在棋谱里标出，留到复盘再看。",
+        "在复盘里打开关键时刻，推荐变化立刻摆上棋盘：前五手是带编号的半透明棋子。",
+        "一次导入多个 SGF 时，选中的每个文件都会读取，每次最多 256 个。",
       ],
     },
     privacy: {

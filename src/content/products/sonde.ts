@@ -60,12 +60,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v31.0.0",
+      version: "v34.7.0",
       items: [
-        "Packing small reads into shards, or reading a crawl as one listing, now counts as a fix with its saving instead of “the workload shrank”.",
-        "Requests that need only an earlier one, such as uploads after a listing, are found as one after another, with the time sending them sooner saves.",
-        "A finding keeps one identity across runs, so `show --since` no longer lists it twice and `check` no longer flakes on it.",
-        "A trial, the demo and Record… count as work in progress like a program: Stop follows them, nothing else starts beside them, and quitting asks first.",
+        "A run now says how long the program itself ran and how long before its first request; `runs`, trials and `show` give the same figure.",
+        "New figures where they belong: time in failed attempts, bytes read more than once, LIST keys per request, the connections a run opened and the wait between an SDK call’s attempts.",
+        "In the app, History says which sonde.toml holds the program or offers `sonde check --init`, and Copy CI step gives the GitHub Action’s step.",
+        "A CompleteMultipartUpload answered 200 with an error, which the SDK retried into success, no longer counts as given up, so `max-errors` no longer fails on it.",
       ],
     },
     visual: {
@@ -206,12 +206,12 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v31.0.0",
+      version: "v34.7.0",
       items: [
-        "把小对象打包成分片读取、把逐个前缀的列举合成一次列举，现在都算作修复并计入节省，不再说成“工作量变小了”。",
-        "只依赖前一个请求的请求（比如列举之后的上传）会被识别为“逐个发出”，并给出提前发出能省下的时间。",
-        "每条发现在多次运行之间只有一个标识：`show --since` 不会再把它列两遍，`check` 也不会再因此时好时坏。",
-        "试运行、演示和“录制…”现在和程序一样算作进行中：“停止”跟着它们走，期间不会启动别的任务，有任务时退出会先询问。",
+        "运行会说明程序自身运行了多久、首个请求前花了多久；`runs`、试验与 `show` 用的是同一个数字。",
+        "新指标放在该在的地方：失败尝试耗时、重复读取的字节、每次 LIST 返回的键数、运行打开的连接数，以及 SDK 各次尝试之间的等待。",
+        "应用的历史页会说明哪个 sonde.toml 约束这个程序，没有时可复制 `sonde check --init`；“复制 CI 步骤”给出 GitHub Action 的步骤。",
+        "返回 200 `<Error>`、经 SDK 重试成功的 CompleteMultipartUpload 不再算作放弃，`max-errors` 也不再因此失败。",
       ],
     },
     visual: {

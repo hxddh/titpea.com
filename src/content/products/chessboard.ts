@@ -65,12 +65,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v25.3.0",
+      version: "v25.4.0",
       items: [
-        "The first time Guess the move or the Endgame camp loads, the top bar keeps the section you chose, and choosing Lessons while it loads is no longer undone when it finishes.",
-        "If that load fails, the lesson you bookmarked opens instead of a blank page.",
-        "Under a clock, when a Maia opponent gives up, Stockfish at the same level moves with only the time left, not a whole new allowance.",
-        "On macOS, closing the main window while About is open and then opening a .pgn from Finder brings the window back with the game.",
+        "After your first reviewed game, This week’s focus says how many mistakes from your own games were saved, and opens today’s review.",
+        "Choosing “I know how the pieces move” starts a game against a matching opponent at once, with no placement puzzles first.",
+        "A wrong move in a lesson or the Endgame camp says what it missed, without giving the answer away.",
+        "Reopening the app returns to the training section you were in, instead of Lessons.",
       ],
     },
     privacy: {
@@ -204,12 +204,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v25.3.0",
+      version: "v25.4.0",
       items: [
-        "名局猜着、残局营第一次打开要先载入；载入期间顶栏亮的就是你点的那一段，这时改点“课程”，载入完也不会把你拉走。",
-        "载入失败时打开书签上的那一课，不再是一片空白。",
-        "读秒时，Maia 档的对手放弃后由同一档的 Stockfish 出棋，只用剩下的时间，不再另给一整份。",
-        "macOS 上开着“关于”面板时关掉主窗口，再从访达打开 .pgn，主窗口照样回来并载入。",
+        "复盘完第 1 盘，“今天 · 本周重点”就写出从你的棋里收下了几道错题，点进去就是今天的复习。",
+        "选“会走子”直接上棋盘下一盘，对手按刚会走子的水平配好，不再先做 6 道定级题。",
+        "课程和残局营里走错时，会说清这一步漏看了什么，但不透露正解。",
+        "重新打开应用会回到上次停留的那一段，不再一律退回课程。",
       ],
     },
     privacy: {
