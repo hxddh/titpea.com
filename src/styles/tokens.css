@@ -185,6 +185,8 @@
     --ink-httpmon: #127499;
     --tint-lenslet: #4a8fd0;
     --ink-lenslet: #1f5f9e;
+    --tint-oprobe: #c8f04a;
+    --ink-oprobe: #4a6b00;
     --tint-pagewise: #5868d8;
     --ink-pagewise: #5061d6;
     --tint-paper-sudoku: #d97a5e;
@@ -261,6 +263,8 @@
     --ink-httpmon: #38b8e8;
     --tint-lenslet: #8cbcf0;
     --ink-lenslet: #8cbcf0;
+    --tint-oprobe: #c8f04a;
+    --ink-oprobe: #c8f04a;
     --tint-pagewise: #5868d8;
     --ink-pagewise: #7582df;
     --tint-paper-sudoku: #d98a6e;
@@ -351,6 +355,8 @@
       --ink-httpmon: #38b8e8;
       --tint-lenslet: #8cbcf0;
       --ink-lenslet: #8cbcf0;
+      --tint-oprobe: #c8f04a;
+      --ink-oprobe: #c8f04a;
       --tint-pagewise: #5868d8;
       --ink-pagewise: #7582df;
       --tint-paper-sudoku: #d98a6e;
@@ -457,6 +463,10 @@
   [data-product="lenslet"] {
     --product-tint: var(--tint-lenslet);
     --product-ink: var(--ink-lenslet);
+  }
+  [data-product="oprobe"] {
+    --product-tint: var(--tint-oprobe);
+    --product-ink: var(--ink-oprobe);
   }
   [data-product="pagewise"] {
     --product-tint: var(--tint-pagewise);
