@@ -185,10 +185,14 @@
     --ink-httpmon: #127499;
     --tint-lenslet: #4a8fd0;
     --ink-lenslet: #1f5f9e;
+    --tint-oprobe: #c8f04a;
+    --ink-oprobe: #4a6b00;
     --tint-pagewise: #5868d8;
     --ink-pagewise: #5061d6;
     --tint-paper-sudoku: #d97a5e;
     --ink-paper-sudoku: #a8442f;
+    --tint-pressrun: #d8314f;
+    --ink-pressrun: #c42445;
     --tint-pulse: #34c759;
     --ink-pulse: #207936;
     --tint-readout: #6fa4ff;
@@ -259,10 +263,14 @@
     --ink-httpmon: #38b8e8;
     --tint-lenslet: #8cbcf0;
     --ink-lenslet: #8cbcf0;
+    --tint-oprobe: #c8f04a;
+    --ink-oprobe: #c8f04a;
     --tint-pagewise: #5868d8;
     --ink-pagewise: #7582df;
     --tint-paper-sudoku: #d98a6e;
     --ink-paper-sudoku: #d98a6e;
+    --tint-pressrun: #f4607a;
+    --ink-pressrun: #f4607a;
     --tint-pulse: #34c759;
     --ink-pulse: #34c759;
     --tint-readout: #6fa4ff;
@@ -347,10 +355,14 @@
       --ink-httpmon: #38b8e8;
       --tint-lenslet: #8cbcf0;
       --ink-lenslet: #8cbcf0;
+      --tint-oprobe: #c8f04a;
+      --ink-oprobe: #c8f04a;
       --tint-pagewise: #5868d8;
       --ink-pagewise: #7582df;
       --tint-paper-sudoku: #d98a6e;
       --ink-paper-sudoku: #d98a6e;
+      --tint-pressrun: #f4607a;
+      --ink-pressrun: #f4607a;
       --tint-pulse: #34c759;
       --ink-pulse: #34c759;
       --tint-readout: #6fa4ff;
@@ -452,6 +464,10 @@
     --product-tint: var(--tint-lenslet);
     --product-ink: var(--ink-lenslet);
   }
+  [data-product="oprobe"] {
+    --product-tint: var(--tint-oprobe);
+    --product-ink: var(--ink-oprobe);
+  }
   [data-product="pagewise"] {
     --product-tint: var(--tint-pagewise);
     --product-ink: var(--ink-pagewise);
@@ -459,6 +475,10 @@
   [data-product="paper-sudoku"] {
     --product-tint: var(--tint-paper-sudoku);
     --product-ink: var(--ink-paper-sudoku);
+  }
+  [data-product="pressrun"] {
+    --product-tint: var(--tint-pressrun);
+    --product-ink: var(--ink-pressrun);
   }
   [data-product="pulse"] {
     --product-tint: var(--tint-pulse);

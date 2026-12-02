@@ -40,11 +40,12 @@ export default defineProduct({
         "Files, chats, marks and scan text on your machine; API keys in the system credential store or an owner-only local file; no telemetry.",
     },
     releaseHighlights: {
-      version: "v30.0.0",
+      version: "v32.0.0",
       items: [
-        "When the open PDF is rewritten on disk, for example by a LaTeX or Typst recompile, PageWise reloads it in place and keeps your page, scroll position and zoom; during an answer it waits until the answer finishes.",
-        "Resting the pointer on a link within the document shows a card with the target page before you jump, and Alt+← takes you back to the exact spot you left.",
-        "Numbers in a sentence or table row that cites several passages are now checked against all of those passages together, not one citation at a time.",
+        "A “PDF with evidence” export, opened again by you or a colleague, brings its highlights and boxes back as marks with their notes, clickable, searchable and read by the assistant.",
+        "One Keep saves an answer from the chat or the margin alike: its verified sentences as your findings, or else the whole answer on the pages it cites.",
+        "The assistant can no longer record a finding whose words are not on the page it cites, or revise a finding you wrote or confirmed.",
+        "Web search, the per-answer token-usage line and the Export report command are removed: answers come from the document.",
       ],
     },
     visual: {
@@ -158,11 +159,12 @@ export default defineProduct({
       stays: "文件、会话、批注和识别出的文字都在本机；API 密钥存在系统凭据库或只有本人可读的本地文件里；没有遥测。",
     },
     releaseHighlights: {
-      version: "v30.0.0",
+      version: "v32.0.0",
       items: [
-        "打开的 PDF 在磁盘上被改写后（比如 LaTeX 或 Typst 重新编译），PageWise 会就地重新载入，停在原来的页、滚动位置和缩放；正在生成回答时，会等回答结束再载入。",
-        "鼠标停在文档内部的链接上，会先弹出卡片显示目标页；跳过去之后按 Alt+← 能回到刚才的确切位置。",
-        "一句话或表格的一行引用了多段原文时，句中的数字会对照这几段原文一起核对，不再逐条引用分开核对。",
+        "“带证据的 PDF”导出后再打开（你自己或收到它的同事），里面的高亮和框会恢复成带批注的标记，可以点开、搜索，助手也能读到。",
+        "“留存”只有一个：在对话里和页边都一样，把回答中已核对的句子存为你的结论，否则把整条回答存到它引用的页面上。",
+        "助手不能再记下原文不在所引页面上的结论，也不能改动你写下或确认过的结论。",
+        "移除了网页搜索、每条回答的 token 用量和“导出报告”命令：回答只来自文档本身。",
       ],
     },
     visual: {

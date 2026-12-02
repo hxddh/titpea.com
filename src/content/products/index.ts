@@ -6,6 +6,7 @@ import sonde from "./sonde";
 import storageops from "./storageops";
 import httpmon from "./httpmon";
 import lenslet from "./lenslet";
+import oprobe from "./oprobe";
 import pagewise from "./pagewise";
 import pulse from "./pulse";
 import readout from "./readout";
@@ -13,6 +14,7 @@ import worldMachine from "./world-machine";
 import worldClock from "./world-clock";
 import doubanMovieRating from "./douban-movie-rating";
 import agentRadar from "./agent-radar";
+import pressrun from "./pressrun";
 import goban from "./goban";
 import gobanStudio from "./goban-studio";
 import chessboard from "./chessboard";
@@ -27,9 +29,11 @@ export const products: Product[] = [
   storageops,
   httpmon,
   lenslet,
+  oprobe,
   pulse,
   readout,
   agentRadar,
+  pressrun,
   pagewise,
   worldClock,
   doubanMovieRating,

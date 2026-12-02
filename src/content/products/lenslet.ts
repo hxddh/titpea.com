@@ -40,12 +40,12 @@ export default defineProduct({
         "The account lives in memory and is gone when you quit; an IAM policy or session export is saved only where you choose.",
     },
     releaseHighlights: {
-      version: "v16.0.1",
-      summary: "A bug-fix release.",
+      version: "v19.0.0",
       items: [
-        "On macOS Lenslet opens one window; on Linux and Windows, Ctrl+R, Ctrl+K, Ctrl+F, Ctrl+E and Ctrl+Shift+C reach your shell again, and Lenslet’s own commands moved to Ctrl+Shift.",
-        "Hiding and showing the terminal keeps what it showed, and a run ends when its shell does instead of staying open.",
-        "Rewinding, exporting, saving a policy and allowing a role from a context menu now finish, and the call list stays where you scrolled.",
+        "A failed run’s summary follows the chain from the call your code made down to the failure, and says what that failure means from what Lenslet recorded, never a guess.",
+        "Besides Allow for a role, Lenslet can raise a function’s timeout, bill a table per request or lengthen a queue’s visibility timeout, and a fix stays through Rewind and Run Again.",
+        "A Timeline beside the list draws each call from when it arrived to when it was answered, under what caused it.",
+        "CloudWatch metrics and alarms, DynamoDB Streams, Cognito user pools and Firehose are now served.",
       ],
     },
     visual: {
@@ -149,12 +149,12 @@ export default defineProduct({
       stays: "账户只在内存里，退出即清空；IAM 策略和会话导出只存到你选的位置。",
     },
     releaseHighlights: {
-      version: "v16.0.1",
-      summary: "修复问题的版本。",
+      version: "v19.0.0",
       items: [
-        "macOS 上启动只开一个窗口。Linux 和 Windows 上，Ctrl+R、Ctrl+K 等快捷键又能用在 shell 里了；Lenslet 自己的命令改用 Ctrl+Shift。",
-        "隐藏再显示终端，内容不再丢失；shell 退出时，正在进行的运行也随之结束，不会一直开着。",
-        "从右键菜单回退、导出、保存策略和允许角色，现在都能完成；调用列表也会停在你滚到的位置。",
+        "失败的运行在摘要里从你的代码发出的那次调用一路追到出错处，并按 Lenslet 记下的内容说明这次失败意味着什么，从不靠猜。",
+        "除了“允许角色”，Lenslet 还能调高函数超时、把表改为按请求计费、延长队列的可见性超时；修复在“回到这次运行之前”和“再运行一次”之后依然保留。",
+        "列表旁新增时间线：每次调用从到达到应答画成一条，排在引发它的调用下面。",
+        "新增支持 CloudWatch 指标与告警、DynamoDB Streams、Cognito 用户池和 Firehose。",
       ],
     },
     visual: {

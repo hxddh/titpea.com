@@ -38,6 +38,19 @@
     ],
     "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v34.5.1" }
   },
+  "oprobe": {
+    "repo": "hxddh/oprobe",
+    "version": "v9.10.0",
+    "published": "2026-12-01",
+    "history": [
+      { "version": "v9.10.0", "published": "2026-12-01", "title": "oprobe 9.10.0" },
+      { "version": "v9.9.0", "published": "2026-12-01", "title": "oprobe 9.9.0" },
+      { "version": "v9.8.0", "published": "2026-11-30", "title": "oprobe 9.8.0" },
+      { "version": "v9.7.0", "published": "2026-11-30", "title": "oprobe 9.7.0" },
+      { "version": "v9.6.0", "published": "2026-11-29", "title": "oprobe 9.6.0" }
+    ],
+    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v9.10.0" }
+  },
   "storageops": {
     "pypi": "storageops",
     "version": "v2.0.0",
@@ -141,6 +154,18 @@
       { "version": "v0.25.1", "published": "2026-09-30", "title": "Agent Radar v0.25.1" }
     ],
     "notes": { "url": "https://github.com/hxddh/agent-radar/releases/tag/v0.26.3" }
+  },
+  "pressrun": {
+    "repo": "hxddh/pressrun",
+    "version": "v0.4.3",
+    "published": "2026-11-28",
+    "history": [
+      { "version": "v0.4.3", "published": "2026-11-28", "title": "v0.4.3" },
+      { "version": "v0.4.2", "published": "2026-11-27", "title": "v0.4.2" },
+      { "version": "v0.4.1", "published": "2026-11-27", "title": "v0.4.1" },
+      { "version": "v0.4.0", "published": "2026-11-27", "title": "v0.4.0" }
+    ],
+    "notes": { "url": "https://github.com/hxddh/pressrun/releases/tag/v0.4.3" }
   },
   "goban": {
     "repo": "hxddh/goban",
