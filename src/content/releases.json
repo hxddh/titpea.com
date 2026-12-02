@@ -27,16 +27,16 @@
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v34.5.1",
-    "published": "2026-11-30",
+    "version": "v34.7.0",
+    "published": "2026-12-01",
     "history": [
+      { "version": "v34.7.0", "published": "2026-12-01", "title": "sonde 34.7.0" },
+      { "version": "v34.6.0", "published": "2026-12-01", "title": "sonde 34.6.0" },
       { "version": "v34.5.1", "published": "2026-11-30", "title": "sonde 34.5.1" },
       { "version": "v34.5.0", "published": "2026-11-30", "title": "sonde 34.5.0" },
-      { "version": "v34.4.1", "published": "2026-11-29", "title": "sonde 34.4.1" },
-      { "version": "v34.4.0", "published": "2026-11-29", "title": "sonde 34.4.0" },
-      { "version": "v34.3.0", "published": "2026-11-28", "title": "sonde 34.3.0" }
+      { "version": "v34.4.1", "published": "2026-11-29", "title": "sonde 34.4.1" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v34.5.1" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v34.7.0" }
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
@@ -45,7 +45,7 @@
     "history": [
       { "version": "v9.10.0", "published": "2026-12-01", "title": "oprobe 9.10.0" },
       { "version": "v9.9.0", "published": "2026-12-01", "title": "oprobe 9.9.0" },
-      { "version": "v9.8.0", "published": "2026-11-30", "title": "oprobe 9.8.0" },
+      { "version": "v9.8.0", "published": "2026-12-01", "title": "oprobe 9.8.0" },
       { "version": "v9.7.0", "published": "2026-11-30", "title": "oprobe 9.7.0" },
       { "version": "v9.6.0", "published": "2026-11-29", "title": "oprobe 9.6.0" }
     ],
@@ -79,42 +79,42 @@
   "lenslet": {
     "repo": "hxddh/lenslet",
     "tagPrefix": "lenslet-",
-    "version": "v19.0.0",
-    "published": "2026-11-29",
+    "version": "v20.0.0",
+    "published": "2026-12-02",
     "history": [
+      { "version": "v20.0.0", "published": "2026-12-02", "title": "Lenslet 20.0.0" },
       { "version": "v19.0.0", "published": "2026-11-29", "title": "Lenslet 19.0.0" },
       { "version": "v18.3.0", "published": "2026-11-29", "title": "Lenslet 18.3.0" },
       { "version": "v18.2.0", "published": "2026-11-28", "title": "Lenslet 18.2.0" },
-      { "version": "v18.1.0", "published": "2026-11-28", "title": "Lenslet 18.1.0" },
-      { "version": "v18.0.0", "published": "2026-11-27", "title": "Lenslet 18.0.0" }
+      { "version": "v18.1.0", "published": "2026-11-28", "title": "Lenslet 18.1.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v19.0.0" }
+    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v20.0.0" }
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
-    "version": "v31.4.0",
+    "version": "v33.0.0",
     "published": "2026-12-01",
     "history": [
+      { "version": "v33.0.0", "published": "2026-12-01", "title": "v33.0.0" },
+      { "version": "v32.0.0", "published": "2026-12-01", "title": "v32.0.0" },
+      { "version": "v31.5.0", "published": "2026-12-01", "title": "v31.5.0" },
       { "version": "v31.4.0", "published": "2026-12-01", "title": "v31.4.0" },
-      { "version": "v31.3.0", "published": "2026-11-30", "title": "v31.3.0" },
-      { "version": "v31.2.0", "published": "2026-11-30", "title": "v31.2.0" },
-      { "version": "v31.1.0", "published": "2026-11-29", "title": "v31.1.0" },
-      { "version": "v31.0.0", "published": "2026-11-29", "title": "v31.0.0" }
+      { "version": "v31.3.0", "published": "2026-11-30", "title": "v31.3.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v31.4.0" }
+    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v33.0.0" }
   },
   "pulse": {
     "repo": "hxddh/Pulse",
-    "version": "v40.1.0",
-    "published": "2026-11-28",
+    "version": "v40.2.0",
+    "published": "2026-12-02",
     "history": [
+      { "version": "v40.2.0", "published": "2026-12-02", "title": "Pulse 40.2.0" },
       { "version": "v40.1.0", "published": "2026-11-28", "title": "Pulse 40.1.0" },
       { "version": "v40.0.0", "published": "2026-11-21", "title": "Pulse 40.0.0" },
       { "version": "v39.0.0", "published": "2026-11-21", "title": "Pulse 39.0.0" },
-      { "version": "v38.0.0", "published": "2026-11-21", "title": "Pulse 38.0.0" },
-      { "version": "v37.0.0", "published": "2026-11-21", "title": "Pulse 37.0.0" }
+      { "version": "v38.0.0", "published": "2026-11-21", "title": "Pulse 38.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v40.1.0" }
+    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v40.2.0" }
   },
   "readout": {
     "repo": "hxddh/readout",
@@ -160,10 +160,10 @@
     "version": "v0.4.3",
     "published": "2026-11-28",
     "history": [
-      { "version": "v0.4.3", "published": "2026-11-28", "title": "v0.4.3" },
-      { "version": "v0.4.2", "published": "2026-11-27", "title": "v0.4.2" },
-      { "version": "v0.4.1", "published": "2026-11-27", "title": "v0.4.1" },
-      { "version": "v0.4.0", "published": "2026-11-27", "title": "v0.4.0" }
+      { "version": "v0.4.3", "published": "2026-11-28", "title": "pressrun v0.4.3" },
+      { "version": "v0.4.2", "published": "2026-11-27", "title": "pressrun v0.4.2" },
+      { "version": "v0.4.1", "published": "2026-11-27", "title": "pressrun v0.4.1" },
+      { "version": "v0.4.0", "published": "2026-11-27", "title": "pressrun v0.4.0" }
     ],
     "notes": { "url": "https://github.com/hxddh/pressrun/releases/tag/v0.4.3" }
   },
