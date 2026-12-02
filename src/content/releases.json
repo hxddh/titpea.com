@@ -40,16 +40,16 @@
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
-    "version": "v9.10.0",
-    "published": "2026-12-01",
+    "version": "v9.11.0",
+    "published": "2026-12-02",
     "history": [
+      { "version": "v9.11.0", "published": "2026-12-02", "title": "oprobe 9.11.0" },
       { "version": "v9.10.0", "published": "2026-12-01", "title": "oprobe 9.10.0" },
       { "version": "v9.9.0", "published": "2026-12-01", "title": "oprobe 9.9.0" },
       { "version": "v9.8.0", "published": "2026-12-01", "title": "oprobe 9.8.0" },
-      { "version": "v9.7.0", "published": "2026-11-30", "title": "oprobe 9.7.0" },
-      { "version": "v9.6.0", "published": "2026-11-29", "title": "oprobe 9.6.0" }
+      { "version": "v9.7.0", "published": "2026-11-30", "title": "oprobe 9.7.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v9.10.0" }
+    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v9.11.0" }
   },
   "storageops": {
     "pypi": "storageops",
@@ -65,16 +65,16 @@
   },
   "httpmon": {
     "repo": "hxddh/https-traffic-inspector",
-    "version": "v5.0.0",
-    "published": "2026-11-20",
+    "version": "v5.1.0",
+    "published": "2026-12-02",
     "history": [
+      { "version": "v5.1.0", "published": "2026-12-02", "title": "v5.1.0" },
+      { "version": "v5.0.2", "published": "2026-12-02", "title": "v5.0.2" },
+      { "version": "v5.0.1", "published": "2026-12-02", "title": "v5.0.1" },
       { "version": "v5.0.0", "published": "2026-11-20", "title": "v5.0.0" },
-      { "version": "v4.1.0", "published": "2026-11-14", "title": "v4.1.0" },
-      { "version": "v4.0.0", "published": "2026-11-14", "title": "v4.0.0" },
-      { "version": "v3.1.0", "published": "2026-11-14", "title": "v3.1.0" },
-      { "version": "v3.0.0", "published": "2026-11-14", "title": "v3.0.0" }
+      { "version": "v4.1.0", "published": "2026-11-14", "title": "v4.1.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/https-traffic-inspector/releases/tag/v5.0.0" }
+    "notes": { "url": "https://github.com/hxddh/https-traffic-inspector/releases/tag/v5.1.0" }
   },
   "lenslet": {
     "repo": "hxddh/lenslet",
@@ -92,29 +92,29 @@
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
-    "version": "v33.0.0",
-    "published": "2026-12-01",
+    "version": "v34.0.0",
+    "published": "2026-12-02",
     "history": [
+      { "version": "v34.0.0", "published": "2026-12-02", "title": "v34.0.0" },
       { "version": "v33.0.0", "published": "2026-12-01", "title": "v33.0.0" },
       { "version": "v32.0.0", "published": "2026-12-01", "title": "v32.0.0" },
       { "version": "v31.5.0", "published": "2026-12-01", "title": "v31.5.0" },
-      { "version": "v31.4.0", "published": "2026-12-01", "title": "v31.4.0" },
-      { "version": "v31.3.0", "published": "2026-11-30", "title": "v31.3.0" }
+      { "version": "v31.4.0", "published": "2026-12-01", "title": "v31.4.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v33.0.0" }
+    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v34.0.0" }
   },
   "pulse": {
     "repo": "hxddh/Pulse",
-    "version": "v40.2.0",
+    "version": "v40.3.0",
     "published": "2026-12-02",
     "history": [
+      { "version": "v40.3.0", "published": "2026-12-02", "title": "Pulse 40.3.0" },
       { "version": "v40.2.0", "published": "2026-12-02", "title": "Pulse 40.2.0" },
       { "version": "v40.1.0", "published": "2026-11-28", "title": "Pulse 40.1.0" },
       { "version": "v40.0.0", "published": "2026-11-21", "title": "Pulse 40.0.0" },
-      { "version": "v39.0.0", "published": "2026-11-21", "title": "Pulse 39.0.0" },
-      { "version": "v38.0.0", "published": "2026-11-21", "title": "Pulse 38.0.0" }
+      { "version": "v39.0.0", "published": "2026-11-21", "title": "Pulse 39.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v40.2.0" }
+    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v40.3.0" }
   },
   "readout": {
     "repo": "hxddh/readout",
@@ -182,16 +182,16 @@
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",
-    "version": "v18.1.0",
-    "published": "2026-11-28",
+    "version": "v18.3.0",
+    "published": "2026-12-02",
     "history": [
+      { "version": "v18.3.0", "published": "2026-12-02", "title": "Goban Studio v18.3.0" },
+      { "version": "v18.2.0", "published": "2026-12-02", "title": "Goban Studio v18.2.0" },
       { "version": "v18.1.0", "published": "2026-11-28", "title": "Goban Studio v18.1.0" },
       { "version": "v18.0.0", "published": "2026-11-22", "title": "Goban Studio v18.0.0" },
-      { "version": "v17.0.0", "published": "2026-11-19", "title": "Goban Studio v17.0.0" },
-      { "version": "v16.0.1", "published": "2026-11-16", "title": "Goban Studio v16.0.1" },
-      { "version": "v16.0.0", "published": "2026-11-14", "title": "Goban Studio v16.0.0" }
+      { "version": "v17.0.0", "published": "2026-11-19", "title": "Goban Studio v17.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v18.1.0" }
+    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v18.3.0" }
   },
   "chessboard": {
     "repo": "hxddh/chessboard",
