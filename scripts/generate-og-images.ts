@@ -59,6 +59,39 @@ async function roundedImage(file: string, width: number, height: number, radius:
     .toBuffer();
 }
 
+// The split card's copy column ends above the footer (titpea.com at y 578).
+const splitBodyBottom = 540;
+
+/**
+ * The headline and the summary whole, never cut: the headline at 62px when it
+ * fits in three lines with the summary under it, else one step smaller. The
+ * summary is left out only when it cannot fit even under the smallest step.
+ */
+function splitLayout(card: Card, eyebrowY: number) {
+  const titleTop = eyebrowY + 76;
+  const steps = [
+    { titleSize: 62, titleStep: 64, chars: 15 },
+    { titleSize: 54, titleStep: 56, chars: 17 },
+    { titleSize: 48, titleStep: 50, chars: 19 },
+  ];
+  const body = wrap(card.body, 30);
+  const fit = (step: (typeof steps)[number], bodyLines: string[]) => {
+    const titleLines = wrap(card.title, step.chars);
+    const bodyTop = titleTop + (titleLines.length - 1) * step.titleStep + 64;
+    const bottom = bodyLines.length ? bodyTop + (bodyLines.length - 1) * 36 : bodyTop - 64;
+    return titleLines.length <= 3 && bottom <= splitBodyBottom
+      ? { ...step, titleLines, bodyLines, titleTop, bodyTop }
+      : null;
+  };
+  for (const bodyLines of [body, []]) {
+    for (const step of steps) {
+      const layout = fit(step, bodyLines);
+      if (layout) return layout;
+    }
+  }
+  throw new Error(`${card.name}: the headline does not fit the share image in three lines; shorten it`);
+}
+
 /** Split card: copy on the left, the screenshot bleeding off the right edge. */
 async function splitCard(card: Card) {
   const meta = await sharp(`public${card.screenshot!}`).metadata();
@@ -69,16 +102,13 @@ async function splitCard(card: Card) {
   const visibleWidth = W - shotX;
   const visibleHeight = Math.min(shotHeight, H - shotY);
   const hasIcon = Boolean(card.icons?.length);
-  const titleLines = wrap(card.title, 15).slice(0, 3);
-  const bodyLines = wrap(card.body, 30).slice(0, 3);
   const eyebrowY = hasIcon ? 250 : 170;
-  const titleTop = eyebrowY + 76;
-  const bodyTop = titleTop + (titleLines.length - 1) * 64 + 64;
+  const { titleSize, titleStep, titleLines, bodyLines, titleTop, bodyTop } = splitLayout(card, eyebrowY);
   const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
   ${wash}
   <rect x="${shotX + 20}" y="${shotY + 34}" width="${shotWidth - 40}" height="${shotHeight}" rx="18" fill="#141e3c" fill-opacity=".30" filter="url(#shadow)"/>
   <text x="72" y="${eyebrowY}" fill="#6e6e73" font-family="${sans}" font-size="30" font-weight="600">${escape(card.eyebrow)}</text>
-  <text fill="#1d1d1f" font-family="${sans}" font-size="62" font-weight="700" letter-spacing="-1.6">${textLines(titleLines, 72, titleTop, 64, "start")}</text>
+  <text fill="#1d1d1f" font-family="${sans}" font-size="${titleSize}" font-weight="700" letter-spacing="-1.6">${textLines(titleLines, 72, titleTop, titleStep, "start")}</text>
   <text fill="#6e6e73" font-family="${sans}" font-size="26">${textLines(bodyLines, 72, bodyTop, 36, "start")}</text>
   <text x="72" y="578" fill="#1d1d1f" font-family="${sans}" font-size="22" font-weight="600">titpea.com</text>
   <rect x="72" y="592" width="64" height="5" rx="2.5" fill="#0071e3"/>
