@@ -611,4 +611,12 @@
       border-radius: 18px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .textlink::after,
+    .actions .textlink,
+    .g-paddle {
+      transition: none;
+    }
+  }
 }

@@ -402,6 +402,12 @@
     cursor: pointer;
   }
 
+  .zoom-close::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+
   .zoom-open {
     overflow: hidden;
   }

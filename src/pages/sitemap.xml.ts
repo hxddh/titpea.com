@@ -1,4 +1,5 @@
 import { allPages, newestReleaseDate } from "../lib/pages";
+import { privacyRoutes } from "../lib/pages/privacy-routes";
 import releases from "../content/releases.json";
 
 // lastmod is the day a page's content last changed on its own: a product page
@@ -14,56 +15,6 @@ const escapeXml = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 export function GET() {
-  const privacyRoutes = [
-    {
-      canonicalUrl: "https://titpea.com/easier-bookmarks/privacy/",
-      alternates: {
-        en: "https://titpea.com/easier-bookmarks/privacy/",
-        zh: "https://titpea.com/zh/easier-bookmarks/privacy/",
-        xDefault: "https://titpea.com/easier-bookmarks/privacy/",
-      },
-    },
-    {
-      canonicalUrl: "https://titpea.com/zh/easier-bookmarks/privacy/",
-      alternates: {
-        en: "https://titpea.com/easier-bookmarks/privacy/",
-        zh: "https://titpea.com/zh/easier-bookmarks/privacy/",
-        xDefault: "https://titpea.com/easier-bookmarks/privacy/",
-      },
-    },
-    {
-      canonicalUrl: "https://titpea.com/douban-movie-rating/privacy/",
-      alternates: {
-        en: "https://titpea.com/douban-movie-rating/privacy/",
-        zh: "https://titpea.com/zh/douban-movie-rating/privacy/",
-        xDefault: "https://titpea.com/douban-movie-rating/privacy/",
-      },
-    },
-    {
-      canonicalUrl: "https://titpea.com/zh/douban-movie-rating/privacy/",
-      alternates: {
-        en: "https://titpea.com/douban-movie-rating/privacy/",
-        zh: "https://titpea.com/zh/douban-movie-rating/privacy/",
-        xDefault: "https://titpea.com/douban-movie-rating/privacy/",
-      },
-    },
-    {
-      canonicalUrl: "https://titpea.com/paper-sudoku/privacy/",
-      alternates: {
-        en: "https://titpea.com/paper-sudoku/privacy/",
-        zh: "https://titpea.com/zh/paper-sudoku/privacy/",
-        xDefault: "https://titpea.com/paper-sudoku/privacy/",
-      },
-    },
-    {
-      canonicalUrl: "https://titpea.com/zh/paper-sudoku/privacy/",
-      alternates: {
-        en: "https://titpea.com/paper-sudoku/privacy/",
-        zh: "https://titpea.com/zh/paper-sudoku/privacy/",
-        xDefault: "https://titpea.com/paper-sudoku/privacy/",
-      },
-    },
-  ];
   const urls = [
     ...allPages.map((model) => ({ ...model.seo, lastmod: lastmodFor(model) })),
     ...privacyRoutes.map((route) => ({ ...route, lastmod: undefined })),

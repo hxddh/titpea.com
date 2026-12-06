@@ -70,4 +70,6 @@ const items = skipFirst ? commands.items.slice(1) : commands.items;
 </section>
 
 <script is:inline src="/scripts/copy.js" defer></script>
-<script is:inline src="/scripts/demo-replay.js" defer></script>
+{items.some((item) => item.capturedOutput && item.replay && item.command !== replayInHero) && (
+  <script is:inline src="/scripts/demo-replay.js" defer></script>
+)}

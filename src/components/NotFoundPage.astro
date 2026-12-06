@@ -53,7 +53,13 @@ const seo = buildSeo({
 });
 ---
 
-<SiteLayout seo={seo} locale={locale} language={languageLink(locale, copy.other)} pageClass="page-notfound">
+<SiteLayout
+  seo={seo}
+  current="404"
+  locale={locale}
+  language={languageLink(locale, copy.other)}
+  pageClass="page-notfound"
+>
   <article class="privacy-page shell">
     <header class="privacy-header">
       <p class="eyebrow">Titpea</p>

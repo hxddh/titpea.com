@@ -12,6 +12,7 @@
     if (dialog) return;
     dialog = document.createElement("dialog");
     dialog.className = "zoom-dialog";
+    dialog.setAttribute("aria-label", zh ? "放大查看截图" : "Enlarged screenshot");
     image = document.createElement("img");
     var close = document.createElement("button");
     close.type = "button";
@@ -19,11 +20,14 @@
     close.textContent = zh ? "关闭" : "Close";
     dialog.append(close, image);
     document.body.append(dialog);
-    dialog.addEventListener("click", function () {
+    var mobilePan = window.matchMedia("(max-width: 640px)");
+    dialog.addEventListener("click", function (event) {
+      if (mobilePan.matches && event.target === image) return;
       dialog.close();
     });
     dialog.addEventListener("close", function () {
       document.documentElement.classList.remove("zoom-open");
+      image.removeAttribute("src");
     });
   }
 

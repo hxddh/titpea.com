@@ -55,6 +55,18 @@
       "path": "/s3-turbo-list/",
       "viewport": "mobile",
       "state": "top"
+    },
+    {
+      "path": "/",
+      "viewport": "desktop",
+      "state": "top",
+      "colorScheme": "dark"
+    },
+    {
+      "path": "/world-machine/",
+      "viewport": "desktop",
+      "state": "showcase",
+      "colorScheme": "dark"
     }
   ]
 }
