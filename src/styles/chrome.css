@@ -252,7 +252,7 @@
    never shows: its phone menu needs a script, and the hero carries the action. */
   .product-section-index {
     position: sticky;
-    top: 0;
+    top: var(--section-index-sticky-top);
     z-index: 40;
     height: 0;
   }
@@ -316,6 +316,7 @@
   }
 
   .product-section-index-links a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 36px;
@@ -324,6 +325,12 @@
     color: var(--muted);
     font-size: var(--text-meta);
     white-space: nowrap;
+  }
+
+  .product-section-index-links a::before {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
   }
 
   .product-section-index-links a:hover {
@@ -403,9 +410,16 @@
   }
 
   .site-footer .foot a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 32px;
+  }
+
+  .site-footer .foot a::before {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
   }
 
   .site-footer .foot a:hover {

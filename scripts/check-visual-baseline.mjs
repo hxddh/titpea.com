@@ -30,7 +30,8 @@ if (approve) fs.mkdirSync(baselineDir, { recursive: true });
 function screenshotName(target) {
   const route = target.path.replaceAll("/", "_") || "_home";
   const state = target.state === "section" ? `section-${target.section}` : target.state;
-  return `${target.viewport}${route}_${state}.png`;
+  const scheme = target.colorScheme === "dark" ? "_dark" : "";
+  return `${target.viewport}${route}_${state}${scheme}.png`;
 }
 
 async function changedPixelRatio(actualPath, expectedPath) {
@@ -52,7 +53,11 @@ async function changedPixelRatio(actualPath, expectedPath) {
 const browser = await chromium.launch({ headless: true });
 for (const target of baseline.targets) {
   // Reduced motion: scroll reveal and smooth scrolling never race a capture.
-  const page = await browser.newPage({ viewport: viewports[target.viewport], reducedMotion: "reduce" });
+  const page = await browser.newPage({
+    viewport: viewports[target.viewport],
+    colorScheme: target.colorScheme ?? "light",
+    reducedMotion: "reduce",
+  });
   page.setDefaultTimeout(8_000);
   await page.goto(`${baseUrl}${target.path}`, { waitUntil: "networkidle", timeout: 12_000 });
   await page.locator("body").waitFor({ state: "visible", timeout: 8_000 });

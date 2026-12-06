@@ -731,7 +731,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .first-open summary::after,
-    .faq-item summary::after {
+    .faq-item summary::after,
+    .related-list a,
+    .family-section .tool-links :is(a, span.tool-link) {
       transition: none;
     }
   }

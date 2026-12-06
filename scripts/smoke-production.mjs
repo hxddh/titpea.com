@@ -1,5 +1,4 @@
-import { siteRoutes } from "../src/lib/pages.ts";
-import { privacyRoutes } from "./privacy-routes.mjs";
+import fs from "node:fs";
 
 const baseUrl = process.env.SMOKE_BASE_URL ?? "https://titpea.com";
 // A fresh deploy can take a little while to reach every CDN edge, so give the
@@ -8,16 +7,36 @@ const attempts = 6;
 const requestTimeoutMs = 8_000;
 const retryDelayMs = 5_000;
 
+async function loadChecks() {
+  if (process.env.SMOKE_ROUTES_FILE) {
+    return JSON.parse(fs.readFileSync(process.env.SMOKE_ROUTES_FILE, "utf8"));
+  }
+  const [{ siteRoutes }, { privacyRoutes }] = await Promise.all([
+    import("../src/lib/pages.ts"),
+    import("./privacy-routes.mjs"),
+  ]);
+  return [...siteRoutes, ...privacyRoutes].map((route) => ({
+    path: route.path,
+    title: route.title,
+    lang: route.locale === "zh" ? "zh-CN" : "en",
+  }));
+}
+
 // Verify every route the build produced: it must resolve, carry the page
 // landmarks, declare the right language, and render its own page-specific
 // <title>. Driving this from siteRoutes keeps the smoke test in sync with
 // content automatically instead of hardcoding strings that silently drift.
 // The privacy pages that store listings link to are checked the same way.
-const checks = [...siteRoutes, ...privacyRoutes].map((route) => ({
-  path: route.path,
-  title: route.title,
-  lang: route.locale === "zh" ? "zh-CN" : "en",
-}));
+const checks = await loadChecks();
+
+const writeIndex = process.argv.indexOf("--write-routes");
+if (writeIndex !== -1) {
+  const target = process.argv[writeIndex + 1];
+  if (!target) throw new Error("--write-routes requires a file path");
+  fs.writeFileSync(target, `${JSON.stringify(checks, null, 2)}\n`);
+  console.log(`Wrote ${checks.length} smoke routes to ${target}`);
+  process.exit(0);
+}
 
 function includesTitle(html, title) {
   const match = html.match(/<title>([\s\S]*?)<\/title>/i);

@@ -235,8 +235,9 @@
     setShift(0);
   });
 
-  // Wheel over the cities shifts by the hour, as in the popup; a page scroll
-  // that merely passes over it keeps scrolling the page.
+  // Wheel over the cities shifts by the hour once the reader engages the
+  // popup (focus, Shift-wheel, or already shifted), or on horizontal trackpad
+  // swipe; plain vertical page scrolling over the hero is never trapped.
   var popup = root.querySelector(".clock-popup");
   var lastScroll = 0;
   var acc = 0;
@@ -250,9 +251,14 @@
   popup.addEventListener(
     "wheel",
     function (e) {
-      if (Date.now() - lastScroll < 300 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      var horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!horizontal) {
+        var engaged = popup.contains(document.activeElement) || shift !== 0 || e.shiftKey;
+        if (!engaged || Date.now() - lastScroll < 300) return;
+      }
       e.preventDefault();
-      acc += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+      var raw = horizontal ? e.deltaX : e.deltaY;
+      acc += e.deltaMode === 1 ? raw * 40 : raw;
       if (Math.abs(acc) >= 50) {
         setShift(shift + Math.sign(acc));
         acc = 0;

@@ -1,6 +1,8 @@
 /about /about/ 301
 /omni /world-clock/ 301
 /omni/ /world-clock/ 301
+/zh/omni /zh/world-clock/ 301
+/zh/omni/ /zh/world-clock/ 301
 /world-clock /world-clock/ 301
 /douban-movie-rating /douban-movie-rating/ 301
 /s3-turbo-list /s3-turbo-list/ 301

@@ -1,0 +1,25 @@
+name: Clean up PR capture branch
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Delete captures/pr-${{ github.event.number }} if present
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ref="heads/captures/pr-${{ github.event.number }}"
+          if gh api "repos/${{ github.repository }}/git/ref/${ref}" >/dev/null 2>&1; then
+            gh api -X DELETE "repos/${{ github.repository }}/git/refs/${ref}"
+            echo "Deleted ${ref}"
+          else
+            echo "No ${ref} branch to delete."
+          fi

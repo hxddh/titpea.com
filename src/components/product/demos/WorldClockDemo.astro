@@ -40,7 +40,7 @@ const { fallback } = demo;
   </figure>
 
   <figure class="demo-figure demo-live" data-demo-live hidden={!hero}>
-    <div class="clock-popup" role="group" aria-label={demo.label}>
+    <div class="clock-popup" role="group" aria-label={demo.label} tabindex="-1">
       <div class="clock-popup-top">
         <p class="clock-popup-title">{demo.appTitle}</p>
         <span class="clock-popup-shift" data-shift-chip aria-hidden="true" hidden></span>
