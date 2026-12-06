@@ -185,7 +185,7 @@ export default defineProduct({
       "只读桌面应用、命令行与 MCP 服务：读取 Parquet、Apache Iceberg 与 Lance 的 Footer 和元数据，诊断乱序、小文件与孤儿文件，预估重写收益并生成维护脚本。",
     eyebrow: "列存与湖仓表物理诊断",
     headline: "看清列存表拖慢查询的原因，并生成修复方案",
-    lead: "只读 Parquet、Apache Iceberg 与 Lance 的 Footer 和元数据，在查询键上找出布局问题并预估重写收益。",
+    lead: "只读 Parquet、Apache Iceberg 与 Lance 的 Footer，在查询键上找出布局问题，并在重写前预估收益与脚本。",
     summary: "只读诊断 Parquet、Iceberg 与 Lance 数据布局，预估重写收益。",
     primaryCta: {
       label: "下载",
