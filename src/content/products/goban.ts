@@ -36,6 +36,14 @@ export default defineProduct({
         "No account; nothing goes online except “Check for Updates” on macOS, which contacts GitHub only when you click it.",
       stays: "Games, practice progress and settings in the app’s storage on this computer.",
     },
+    releaseHighlights: {
+      version: "v3.4.0",
+      items: [
+        "Drag along the review win-chance curve to scrub through moves directly; the practice board now shares hover previews, keyboard play and coordinate toggles with the main board.",
+        "Exporting games and backups no longer steals window focus; SGF exports register in recent documents with a Reveal action in the toast.",
+        "Fixed Renju overline-suppressing-four detection symmetrically on move and undo, and aligned all four board themes’ review marks to ≥ 3:1 contrast.",
+      ],
+    },
     visual: {
       kind: "screenshot",
       label: "Goban",
@@ -144,6 +152,14 @@ export default defineProduct({
       network: "onRequest",
       networkNote: "不要账号；只有 macOS 上的“检查更新”会联网，而且只在你点它时向 GitHub 查询。",
       stays: "对局、练习进度和设置都存在这台电脑上应用自己的存储里。",
+    },
+    releaseHighlights: {
+      version: "v3.4.0",
+      items: [
+        "复盘局势曲线支持直接拖拽定位手数；练习盘补齐与主棋盘一致的悬停预览、键盘落子和坐标开关。",
+        "导出棋谱和备份不再抢走窗口焦点；导出的 SGF 静默登记到最近文档，轻提示里提供“显示”按钮。",
+        "修正连珠黑棋长连压四在落子与悔棋时的对称判断，四套棋盘主题的复盘红标均满足 3:1 以上对比度。",
+      ],
     },
     visual: {
       kind: "screenshot",

@@ -65,12 +65,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v25.4.0",
+      version: "v27.0.0",
       items: [
-        "After your first reviewed game, This week’s focus says how many mistakes from your own games were saved, and opens today’s review.",
-        "Choosing “I know how the pieces move” starts a game against a matching opponent at once, with no placement puzzles first.",
-        "A wrong move in a lesson or the Endgame camp says what it missed, without giving the answer away.",
-        "Reopening the app returns to the training section you were in, instead of Lessons.",
+        "Games against the engine now run a quick background review as soon as they finish, feeding mistakes and daily focus automatically (can be turned off in Settings).",
+        "New games default to an opponent matched to your rating (~55% expected score) that steps up or down on streaks; evaluation speaks in win chance and missed mates rather than raw centipawns.",
+        "Lessons now let you try first before demonstrating the answer after two wrong attempts, and start moving pieces in Lesson 2 instead of Lesson 5.",
       ],
     },
     privacy: {
@@ -204,12 +203,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v25.4.0",
+      version: "v27.0.0",
       items: [
-        "复盘完第 1 盘，“今天 · 本周重点”就写出从你的棋里收下了几道错题，点进去就是今天的复习。",
-        "选“会走子”直接上棋盘下一盘，对手按刚会走子的水平配好，不再先做 6 道定级题。",
-        "课程和残局营里走错时，会说清这一步漏看了什么，但不透露正解。",
-        "重新打开应用会回到上次停留的那一段，不再一律退回课程。",
+        "和引擎下完后后台自动跑一遍快速复盘，错题与本周重点无需手动点复盘就会更新（可在设置中关闭）。",
+        "新对局默认按你的等级分自动匹配对手并随连胜连败调整档位；局面评价统一改用胜率与错过的杀棋，不再显示原始兵分。",
+        "课程改成先自己尝试，连错两次再演示答案，且从第 2 课就开始动手走子（原来是第 5 课）。",
       ],
     },
     privacy: {

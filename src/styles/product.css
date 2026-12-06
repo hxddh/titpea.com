@@ -198,17 +198,6 @@
     color: var(--link);
   }
 
-  /* A detail of a capture keeps its own pixels inside the tile. */
-  /* A detail keeps its own pixels, framed like a window inside the tile. */
-  .g-tile .crop {
-    border-radius: var(--radius-window);
-    box-shadow: var(--shadow-tile-shot);
-  }
-
-  .g-tile[data-fit="height"] .crop {
-    aspect-ratio: 16 / 10;
-  }
-
   /* A demo, mock or terminal on its tile: more air above and below than a
    window needs, so the object does not crowd the tile's edge. */
   .hero-object {
@@ -221,7 +210,7 @@
     margin-inline: auto;
   }
 
-  .hero-visual-frame > :not(.clock-scene, .hero-demo) {
+  .hero-visual-frame > :not(.hero-demo) {
     box-shadow: var(--shadow-shot);
   }
 
@@ -301,94 +290,6 @@
   /* Sections */
   .product-section {
     scroll-margin-top: var(--section-index-desktop-scroll-margin);
-  }
-
-  /* A detail of a capture at its own pixel size (Showcase.focus): the app's
-   text stays readable. For captures taken at 1x. */
-  .crop {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: var(--radius-media);
-    box-shadow: var(--icon-ring), var(--shadow-shot);
-  }
-
-  .crop img {
-    width: 100%;
-    height: 100%;
-    object-fit: none;
-  }
-
-  .crop[data-focus="top-left"] img {
-    object-position: 0% 0%;
-  }
-
-  .crop[data-focus="top"] img {
-    object-position: 50% 0%;
-  }
-
-  .crop[data-focus="top-right"] img {
-    object-position: 100% 10%;
-  }
-
-  .crop[data-focus="left"] img {
-    object-position: 0% 50%;
-  }
-
-  .crop[data-focus="center"] img {
-    object-position: 52% 38%;
-  }
-
-  .crop[data-focus="right"] img {
-    object-position: 100% 50%;
-  }
-
-  .crop[data-focus="bottom-left"] img {
-    object-position: 0% 100%;
-  }
-
-  .crop[data-focus="bottom"] img {
-    object-position: 52% 82%;
-  }
-
-  .crop[data-focus="bottom-right"] img {
-    object-position: 100% 100%;
-  }
-
-  /* The feature list (design v7): never a grid to fill. Tools read as a spec
-   list: the feature on the left, what it does on the right, rows on
-   hairlines. Apps and games: a few larger points, as many as the product has. */
-  .feature-spec {
-    margin-block: 0;
-  }
-
-  .feature-spec-row {
-    display: grid;
-    grid-template-columns: minmax(0, 12em) minmax(0, 1fr);
-    gap: 6px 24px;
-    padding: 16px 2px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .feature-spec-row:first-child {
-    border-top: 1px solid var(--line);
-  }
-
-  .feature-spec dt {
-    color: var(--ink);
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  .feature-spec dt {
-    font-size: var(--text-small);
-  }
-
-  .feature-spec dd {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: var(--text-small);
-    line-height: 1.55;
-    text-wrap: pretty;
   }
 
   /* Larger points span the shell, so their heading takes the shell's edge too. */
@@ -662,16 +563,6 @@
     .product-section {
       scroll-margin-top: var(--section-index-mobile-scroll-margin);
     }
-
-    /* A narrow column would show a sliver: the whole capture instead. */
-    .crop {
-      aspect-ratio: auto;
-    }
-
-    .crop img {
-      height: auto;
-      object-fit: contain;
-    }
   }
 
   @media (max-width: 640px) {
@@ -705,10 +596,6 @@
     .feature-points li {
       padding: 18px 18px 20px;
       border-radius: 18px;
-    }
-
-    .feature-spec-row {
-      grid-template-columns: minmax(0, 1fr);
     }
 
     /* The button under the command, never over it. */

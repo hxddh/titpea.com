@@ -33,6 +33,14 @@ export default defineProduct({
         "What you give Pi goes to the model you configure; install, doctor and --version check PyPI and npm for updates.",
       stays: "Pi sessions under ~/.storageops on this machine; no object storage access keys needed.",
     },
+    releaseHighlights: {
+      version: "v2.0.0",
+      items: [
+        "Rebuilt as one package directory (`extensions/storageops/index.ts`) for Pi 1.0+; `storageops install` cleans up the loose files left by 0.8.x.",
+        "Read-only diagnose mode launches Pi without `bash`, `edit` or `write`, replacing shell helpers with `run_analyzer` unless you pass your own tool flags.",
+        "Replaced transcript grep (`search_memory`) with `search_cases` over redacted case files, and unified all skills and `submit_diagnosis` on one root-cause vocabulary.",
+      ],
+    },
     stack: ["Python", "Pi", "S3-compatible"],
     commands: {
       title: "Get started",
@@ -152,6 +160,14 @@ export default defineProduct({
       network: "onRequest",
       networkNote: "你交给 Pi 的内容发往你配置的模型；install、doctor 和 --version 会向 PyPI 与 npm 查询新版本。",
       stays: "Pi 会话留在本机 ~/.storageops 下；不需要对象存储的访问密钥。",
+    },
+    releaseHighlights: {
+      version: "v2.0.0",
+      items: [
+        "重构为单个扩展包目录（`extensions/storageops/index.ts`），支持 Pi 1.0+；`storageops install` 会自动清理 0.8.x 留下的零散文件。",
+        "只读排查模式启动 Pi 时默认关闭 `bash`、`edit` 和 `write`，改用 `run_analyzer` 替代脚本调用（传入自定义工具参数时除外）。",
+        "用检索脱敏案例文件的 `search_cases` 取代 `search_memory`，并将所有技能与 `submit_diagnosis` 统一到同一套根因词表。",
+      ],
     },
     stack: ["Python", "Pi", "S3 兼容"],
     commands: {

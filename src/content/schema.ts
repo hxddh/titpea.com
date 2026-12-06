@@ -34,16 +34,13 @@ export type Card = {
 
 /**
  * What the product does: its real highlights, one to six, never padded to
- * fill a grid. The layout follows the product's line (DESIGN.md, "Feature
- * list"): tools read as a spec list on hairlines, apps and games as a few
- * larger points. `layout` overrides that when the content asks for it.
+ * fill a grid.
  */
 export type CardsSection = {
   kind: "cards";
   id: string;
   label: string;
   items: Card[];
-  layout?: "spec" | "points";
 };
 
 /**
@@ -174,20 +171,6 @@ export type Visual = VisualBase &
         caption?: string;
       } & AsOf)
     | {
-        kind: "clockScreenshots";
-        images: Array<Image & { className: string }>;
-      }
-    | {
-        kind: "s3Benchmark";
-        kicker: string;
-        title: string;
-        body: string;
-        /** `display` replaces the plotted number wherever it is printed (for example "~19s" for an approximate figure). */
-        points: Array<{ label: string; seconds: number; display?: string; state?: "reference" | "caution" }>;
-        chartLabel: string;
-        chartCaption: string;
-      }
-    | {
         kind: "skillMap";
         kicker: string;
         title: string;
@@ -294,16 +277,7 @@ export type Showcase = Image &
      * instead of `src` when the page is dark (system or the header toggle).
      */
     dark?: { src: string; width: number; height: number };
-    /**
-     * Show a detail of the capture at its own pixel size, anchored here, so the
-     * app's text stays readable (phones show the whole capture). Only for a
-     * capture taken at 1x; the whole window is one link away.
-     */
-    focus?: ShowcaseFocus;
   };
-
-export type ShowcaseFocus =
-  "top-left" | "top" | "top-right" | "left" | "center" | "right" | "bottom-left" | "bottom" | "bottom-right";
 
 /** Commands a reader can copy. Only commands that appear verbatim in the product's README. */
 export type Commands = {
@@ -312,11 +286,8 @@ export type Commands = {
   /**
    * `capturedOutput` is real, captured output of that exact command (never
    * written by hand); `asOf` names the release it was captured from.
-   * `replay` shows it as a terminal that types the command and prints the
-   * captured lines in order once scrolled into view (public/scripts/demo-replay.js);
-   * its label names the version the output came from.
    */
-  items: Array<{ comment: string; command: string; capturedOutput?: string; replay?: { label: string } } & AsOf>;
+  items: Array<{ comment: string; command: string; capturedOutput?: string } & AsOf>;
 };
 
 /**

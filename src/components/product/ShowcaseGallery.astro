@@ -8,7 +8,6 @@ interface Props {
   showcases: Showcase[];
   /** Per showcase: the release it was captured at, when it differs from the last one said. */
   labels: Array<string | undefined>;
-  wholeLabel: string;
   pauseLabel: string;
   playLabel: string;
   /** Names the row and its paddles for assistive tech. */
@@ -17,7 +16,7 @@ interface Props {
   nextLabel: string;
 }
 
-const { showcases, labels, wholeLabel, pauseLabel, playLabel, galleryLabel, previousLabel, nextLabel } = Astro.props;
+const { showcases, labels, pauseLabel, playLabel, galleryLabel, previousLabel, nextLabel } = Astro.props;
 // Design v8: the App Store's screenshot row. Each capture sits whole on a
 // soft tile washed in the product's colour, its name and one line under it.
 // The first card lines up with the shell; the row runs off the right edge to
@@ -36,15 +35,13 @@ const single = showcases.length === 1;
     <ul class="g-track">
       {showcases.map((showcase, index) => {
         const portrait = showcase.height > showcase.width;
-        const detail = Boolean(showcase.focus) && !showcase.video;
         return (
           <li class="g-card">
             <figure>
               <div
                 class="g-tile"
                 data-portrait={portrait ? "" : undefined}
-                data-detail={detail ? "" : undefined}
-                data-fit={detail ? tileFit(16, 10) : tileFit(showcase.width, showcase.height)}
+                data-fit={tileFit(showcase.width, showcase.height)}
               >
                 {showcase.video ? (
                   <div class="shot show-shot show-video">
@@ -72,28 +69,6 @@ const single = showcases.length === 1;
                     >
                       {pauseLabel}
                     </button>
-                  </div>
-                ) : detail ? (
-                  <div class="crop" data-focus={showcase.focus}>
-                    {/* No srcset: the detail is the capture at its own pixel size. */}
-                    <img
-                      src={showcase.src}
-                      alt={showcase.alt}
-                      width={showcase.width}
-                      height={showcase.height}
-                      loading="lazy"
-                      data-appearance={showcase.dark ? "light" : undefined}
-                    />
-                    {showcase.dark && (
-                      <img
-                        src={showcase.dark.src}
-                        alt={showcase.alt}
-                        width={showcase.dark.width}
-                        height={showcase.dark.height}
-                        loading="lazy"
-                        data-appearance="dark"
-                      />
-                    )}
                   </div>
                 ) : (
                   <div class="shot show-shot">
@@ -127,15 +102,10 @@ const single = showcases.length === 1;
                 <p>
                   <Prose text={showcase.body} />
                 </p>
-                {(labels[index] || showcase.caption || detail) && (
+                {(labels[index] || showcase.caption) && (
                   <p class="figure-note">
                     {showcase.caption && <span>{showcase.caption}</span>}
                     {labels[index] && <span class="fact">{labels[index]}</span>}
-                    {detail && (
-                      <a class="fact" href={showcase.src}>
-                        {wholeLabel} →
-                      </a>
-                    )}
                   </p>
                 )}
               </figcaption>

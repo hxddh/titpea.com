@@ -60,12 +60,10 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v34.7.0",
+      version: "v35.0.1",
       items: [
-        "A run now says how long the program itself ran and how long before its first request; `runs`, trials and `show` give the same figure.",
-        "New figures where they belong: time in failed attempts, bytes read more than once, LIST keys per request, the connections a run opened and the wait between an SDK call’s attempts.",
-        "In the app, History says which sonde.toml holds the program or offers `sonde check --init`, and Copy CI step gives the GitHub Action’s step.",
-        "A CompleteMultipartUpload answered 200 with an error, which the SDK retried into success, no longer counts as given up, so `max-errors` no longer fails on it.",
+        "Proxy `no-delete` hardening: `x-id` query markers can no longer classify requests across incompatible HTTP methods, and non-read requests with multiple S3 subresources or duplicate delete parameters are refused.",
+        "SigV2 admission rejects unsigned non-V2 subresources; invalid bucket host characters fall back to path-style, and chunked decoding caps trailers at 64 and rejects bare CR/LF.",
       ],
     },
     visual: {
@@ -206,12 +204,10 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v34.7.0",
+      version: "v35.0.1",
       items: [
-        "运行会说明程序自身运行了多久、首个请求前花了多久；`runs`、试验与 `show` 用的是同一个数字。",
-        "新指标放在该在的地方：失败尝试耗时、重复读取的字节、每次 LIST 返回的键数、运行打开的连接数，以及 SDK 各次尝试之间的等待。",
-        "应用的历史页会说明哪个 sonde.toml 约束这个程序，没有时可复制 `sonde check --init`；“复制 CI 步骤”给出 GitHub Action 的步骤。",
-        "返回 200 `<Error>`、经 SDK 重试成功的 CompleteMultipartUpload 不再算作放弃，`max-errors` 也不再因此失败。",
+        "代理 `no-delete` 加固：`x-id` 查询参数不再跨不兼容 HTTP 方法归类请求，带多个 S3 子资源或重复删除参数的非读请求会被拒绝。",
+        "SigV2 校验拒绝未签名的非 V2 子资源；非法桶主机字符回退到路径风格，分块解码将 trailer 上限设为 64 并拒绝裸回车或换行。",
       ],
     },
     visual: {

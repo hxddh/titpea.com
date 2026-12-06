@@ -36,12 +36,11 @@ export default defineProduct({
       stays: "The event log and its snapshot stay on this Mac, readable only by you.",
     },
     releaseHighlights: {
-      version: "v40.0.0",
+      version: "v40.3.0",
       items: [
-        "Waits that arrive while notifications are quieted get their banner when the quiet ends, if still unanswered; ones answered or ignored meanwhile are dropped.",
-        "The floating beacon can be dragged without jumping, shows Open tray and Ignore on hover, and Settings → General has Preview for 5s to place it.",
-        "When two active sessions edit the same file, the details page lists the other session with Go to jump to it, and the tray's marker no longer squeezes the title.",
-        "In the tray, ⇧Tab cycles waits backwards and ⌘K opens the filter; in details, ⌘C copies the blocked command or question when nothing is selected.",
+        "Pressing Return now focuses the exact pane in Ghostty 1.4+ (by tty) and Warp (via `WARP_FOCUS_URL`), and labels editor terminals honestly as “Open project window”.",
+        "Consolidated notification banner settings into one per-agent choice: off, when waiting, long turns (5+ minutes), or every turn.",
+        "Added a nightly end-to-end test driving real Claude Code and Pi sessions to verify the red and green lamps.",
       ],
     },
     visual: {
@@ -239,12 +238,11 @@ export default defineProduct({
       stays: "事件日志和它的快照只在本机，只有你能读。",
     },
     releaseHighlights: {
-      version: "v40.0.0",
+      version: "v40.3.0",
       items: [
-        "静音通知期间新来的等待，静音结束时如果还没解决，会补发横幅；期间已回答或已忽略的不再补发。",
-        "悬浮灯塔拖动时不会误触跳转，悬停时显示“展开托盘”和“忽略”，“设置 → 通用”里的“预览 5 秒”方便摆好位置。",
-        "两个活跃会话改同一个文件时，详情页列出对方会话，点“前往”直接跳过去；托盘里的标记不再挤占标题。",
-        "托盘里按 ⇧Tab 反向循环等待行，⌘K 打开筛选；详情页没有选中文字时，⌘C 复制阻塞的命令或问题。",
+        "按回车现在可以直接切到 Ghostty 1.4+（按 tty）和 Warp（按 `WARP_FOCUS_URL`）对应的分屏或窗格，编辑器里的终端如实标为“打开项目窗口”。",
+        "通知设置里的三项横幅开关合并为每个 Agent 一行单选：不发、需要你时、加长回合结束（5 分钟及以上）或每轮结束。",
+        "新增每晚端到端测试，在 macOS 上用真实的 Claude Code 与 Pi 会话验证红灯与绿灯状态。",
       ],
     },
     visual: {

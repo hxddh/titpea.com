@@ -172,14 +172,6 @@
     margin-top: 8px;
   }
 
-  .body-text {
-    max-width: var(--measure);
-    margin: 0 0 20px;
-    color: var(--ink-2);
-    line-height: 1.55;
-    text-wrap: pretty;
-  }
-
   /* A link that stands alone: underlined ink, the site colour on hover. */
   .textlink {
     display: inline-flex;
@@ -229,57 +221,9 @@
     padding: 0 24px;
   }
 
-  /* A panel holds a list: since design v4 it is the list on hairlines, a
-   rule above and below, with no surface of its own. */
-  .panel {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-
   .button-version {
     font-weight: 400;
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Rows on hairlines: data sentences, quoted release notes. */
-  .line-list {
-    margin-block: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .line-list > li {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-    color: var(--ink-2);
-    line-height: 1.55;
-  }
-
-  .line-list > li:first-child {
-    border-top: 1px solid var(--line);
-  }
-
-  .line-list + .textlink {
-    margin-top: 8px;
-  }
-
-  /* Where a picture stands (design v4.2): straight on the page, no block,
-   tint or padding around it. The window itself carries the edge: a hairline
-   and one soft shadow. */
-  .stage {
-    display: block;
-  }
-
-  /* The hero's picture only: a showcase's images sit in a frame (.shot), whose
-   own rules switch the light and dark captures. */
-  .stage > img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-media);
-    box-shadow:
-      0 0 0 1px var(--line),
-      var(--shadow-shot);
   }
 
   /* Under a figure: its number and the release it was captured at, then what

@@ -41,12 +41,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v18.1.0",
+      version: "v18.4.0",
       items: [
-        "The app opens in your system’s language, and you pick your level from five descriptions instead of a slider; it then adjusts from your games.",
-        "Teaching mode stops only for a move that changes the game; smaller slips are marked in the move list and wait for the review.",
-        "Opening a key moment in the review puts the better line on the board at once: its first five moves as numbered see-through stones.",
-        "Importing many SGF files at once reads every file picked, up to 256 at a time.",
+        "Added Settings → About → Problems and ideas to open the project’s issue page, and full Game, View, Go and Help menus under the Windows sidebar Menu button.",
+        "Opened SGF games now appear in recent items in the macOS Dock and File menu and in the Windows taskbar jump list.",
+        "Fixed Windows high-contrast mode so player stones, move-list stones and Settings switches render with system colours.",
       ],
     },
     privacy: {
@@ -154,12 +153,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v18.1.0",
+      version: "v18.4.0",
       items: [
-        "应用按系统语言打开；棋力从五句描述里选，不再拖滑块，之后会按你的对局自动调整。",
-        "教学模式只在改变局势的一手时打断，小失误在棋谱里标出，留到复盘再看。",
-        "在复盘里打开关键时刻，推荐变化立刻摆上棋盘：前五手是带编号的半透明棋子。",
-        "一次导入多个 SGF 时，选中的每个文件都会读取，每次最多 256 个。",
+        "新增“设置 → 关于 → 问题与建议”直达项目议题页；Windows 侧栏菜单按钮补齐与 macOS 菜单栏一致的对局、视图、围棋和帮助菜单。",
+        "打开过的 SGF 棋谱现在会出现在 macOS 程序坞与文件菜单的最近项目，以及 Windows 任务栏跳转列表中。",
+        "修复 Windows 高对比度模式下棋子和设置开关不显示的问题，全部改用系统高对比度配色。",
       ],
     },
     privacy: {

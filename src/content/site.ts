@@ -49,14 +49,14 @@ export const about: { person: Partial<Record<Locale, AboutPerson>> } = {
   person: {
     en: {
       paragraphs: [
-        "I’m hxddh, and I make all the software here on my own: tools for object storage and coding agents, a few browser extensions, three board games, a Sudoku notebook for Android, and a small harbour-town game for macOS.",
+        "I’m hxddh, and I make all the software here on my own: tools for object storage and coding agents, a desktop PDF reader, a few browser extensions, three board games, a Sudoku notebook for Android, and a small harbour-town game for macOS.",
         "I like reading, good food and digital gadgets. What I love most is making interesting things, and this site is where they live.",
         "Most of the code is on GitHub. The privacy page says plainly what each tool touches on your machine and on the network; they update often, and the releases page shows what shipped and when.",
       ],
     },
     zh: {
       paragraphs: [
-        "我是 hxddh，这里的软件都是我一个人做的：对象存储和编码 Agent 的工具，几个浏览器扩展，三款棋类游戏，一本 Android 上的数独本，还有一款 macOS 上的海港小镇游戏。",
+        "我是 hxddh，这里的软件都是我一个人做的：对象存储和编码 Agent 的工具，一款桌面 PDF 阅读器，几个浏览器扩展，三款棋类游戏，一本 Android 上的数独本，还有一款 macOS 上的海港小镇游戏。",
         "我喜欢读书，喜欢美食，也喜欢数码产品。最热爱的，是做出有趣的东西；这个网站就是它们待的地方。",
         "大部分代码放在 GitHub 上。隐私页写清楚了每个工具在你的电脑上、在网络上碰了什么。它们更新得很勤，发布页上能看到每次发布的版本和日期。",
       ],
@@ -94,8 +94,6 @@ type Ui = {
   /** The release a capture shows: "Captured at v15.0.0". Said once under the
    hero, and under a showcase only when its release differs. `{version}` is filled in. */
   capturedAt: string;
-  /** Link from a showcase that shows a detail to the whole capture. */
-  wholeCapture: string;
   pauseVideo: string;
   commandOutput: string;
   releaseNotes: string;
@@ -196,7 +194,6 @@ export const ui: Record<Locale, Ui> = {
     },
     gallery: { label: "Screenshots", previous: "Previous", next: "Next" },
     capturedAt: "Captured at {version}",
-    wholeCapture: "Whole window",
     pauseVideo: "Pause",
     commandOutput: "Show real output",
     releaseNotes: "Release notes",
@@ -319,7 +316,6 @@ export const ui: Record<Locale, Ui> = {
     },
     gallery: { label: "截图", previous: "上一张", next: "下一张" },
     capturedAt: "截自 {version}",
-    wholeCapture: "看整窗截图",
     pauseVideo: "暂停",
     commandOutput: "查看实际输出",
     releaseNotes: "发布说明",

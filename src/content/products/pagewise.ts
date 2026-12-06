@@ -40,12 +40,11 @@ export default defineProduct({
         "Files, chats, marks and scan text on your machine; API keys in the system credential store or an owner-only local file; no telemetry.",
     },
     releaseHighlights: {
-      version: "v32.0.0",
+      version: "v41.0.0",
       items: [
-        "A “PDF with evidence” export, opened again by you or a colleague, brings its highlights and boxes back as marks with their notes, clickable, searchable and read by the assistant.",
-        "One Keep saves an answer from the chat or the margin alike: its verified sentences as your findings, or else the whole answer on the pages it cites.",
-        "The assistant can no longer record a finding whose words are not on the page it cites, or revise a finding you wrote or confirmed.",
-        "Web search, the per-answer token-usage line and the Export report command are removed: answers come from the document.",
+        "Atomic writes with Windows lock retry across stores, API-key storage and annotated PDF exports, plus SSRF and redirect hardening on the model proxy.",
+        "Citation checks now flag ellipses that omit negations or exceptions, verify 4-character CJK quotes, carry table unit banners into number checks, and nudge once when a factual answer has no citations.",
+        "Native OCR now batches up to 4 queued pages in one pass with a DPI fallback ladder on oversized pages, and lazy-loading exports cuts the cold-boot JS bundle to 516 KiB.",
       ],
     },
     visual: {
@@ -159,12 +158,11 @@ export default defineProduct({
       stays: "文件、会话、批注和识别出的文字都在本机；API 密钥存在系统凭据库或只有本人可读的本地文件里；没有遥测。",
     },
     releaseHighlights: {
-      version: "v32.0.0",
+      version: "v41.0.0",
       items: [
-        "“带证据的 PDF”导出后再打开（你自己或收到它的同事），里面的高亮和框会恢复成带批注的标记，可以点开、搜索，助手也能读到。",
-        "“留存”只有一个：在对话里和页边都一样，把回答中已核对的句子存为你的结论，否则把整条回答存到它引用的页面上。",
-        "助手不能再记下原文不在所引页面上的结论，也不能改动你写下或确认过的结论。",
-        "移除了网页搜索、每条回答的 token 用量和“导出报告”命令：回答只来自文档本身。",
+        "数据存储、API 密钥库与批注 PDF 导出统一改用原子写入和 Windows 锁冲突重试，模型代理增加 SSRF 与重定向防护。",
+        "引用核验新增省略号漏掉否定词或例外条件的检测、支持 4 字中文短引文、把财务表格单位栏带入数值核对，并对无引用的事实回答给出一次补充提示。",
+        "原生 OCR 支持单次批量处理最多 4 页并对超大页面逐级降 DPI，导出模块按需加载后冷启动脚本体积降到 516 KiB。",
       ],
     },
     visual: {

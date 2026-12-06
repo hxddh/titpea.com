@@ -83,9 +83,7 @@ const failures = (
           return box.width > 0 && box.height > 0 && getComputedStyle(element).visibility !== "hidden";
         };
         const problems = [];
-        for (const element of document.querySelectorAll(
-          ".feature-points p, .feature-spec dd, .faq-answer, .index-text",
-        )) {
+        for (const element of document.querySelectorAll(".feature-points p, .faq-answer, .index-text")) {
           if (!visible(element)) continue;
           const [a, b] = [luminance(getComputedStyle(element).color), luminance(background(element))];
           const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);

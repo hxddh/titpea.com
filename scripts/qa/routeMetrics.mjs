@@ -146,7 +146,7 @@ async function appearancePairs(page) {
         document.documentElement.dataset.theme = theme;
         const shown = (element) => element.getClientRects().length > 0;
         const frames = new Set(
-          [...document.querySelectorAll("img[data-appearance]")].map((image) => image.closest(".shot, .crop")),
+          [...document.querySelectorAll("img[data-appearance]")].map((image) => image.closest(".shot")),
         );
         return [...frames].flatMap((frame) => {
           const images = [...frame.querySelectorAll("img[data-appearance]")].filter(shown);

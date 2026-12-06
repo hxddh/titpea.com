@@ -42,7 +42,7 @@ const wash = `<defs>
   <rect width="${W}" height="${H}" fill="url(#w2)"/>
   <rect width="${W}" height="${H}" fill="url(#w3)"/>`;
 
-const textLines = (lines: string[], x: number, top: number, step: number, anchor: string) =>
+const textLines = (lines: string[], x: number, top: number, step: number) =>
   lines.map((line, index) => `<tspan x="${x}" y="${top + index * step}">${escape(line)}</tspan>`).join("");
 
 async function roundedImage(file: string, width: number, height: number, radius: number) {
@@ -108,8 +108,8 @@ async function splitCard(card: Card) {
   ${wash}
   <rect x="${shotX + 20}" y="${shotY + 34}" width="${shotWidth - 40}" height="${shotHeight}" rx="18" fill="#141e3c" fill-opacity=".30" filter="url(#shadow)"/>
   <text x="72" y="${eyebrowY}" fill="#6e6e73" font-family="${sans}" font-size="30" font-weight="600">${escape(card.eyebrow)}</text>
-  <text fill="#1d1d1f" font-family="${sans}" font-size="${titleSize}" font-weight="700" letter-spacing="-1.6">${textLines(titleLines, 72, titleTop, titleStep, "start")}</text>
-  <text fill="#6e6e73" font-family="${sans}" font-size="26">${textLines(bodyLines, 72, bodyTop, 36, "start")}</text>
+  <text fill="#1d1d1f" font-family="${sans}" font-size="${titleSize}" font-weight="700" letter-spacing="-1.6">${textLines(titleLines, 72, titleTop, titleStep)}</text>
+  <text fill="#6e6e73" font-family="${sans}" font-size="26">${textLines(bodyLines, 72, bodyTop, 36)}</text>
   <text x="72" y="578" fill="#1d1d1f" font-family="${sans}" font-size="22" font-weight="600">titpea.com</text>
   <rect x="72" y="592" width="64" height="5" rx="2.5" fill="#0071e3"/>
 </svg>`;
@@ -142,8 +142,8 @@ async function centeredCard(card: Card) {
   <text x="600" y="82" text-anchor="middle" fill="#1d1d1f" font-family="${sans}" font-size="24" font-weight="600">titpea.com</text>`
   }
   <text x="600" y="${titleTop - 88}" text-anchor="middle" fill="#6e6e73" font-family="${sans}" font-size="30" font-weight="600">${escape(card.eyebrow)}</text>
-  <text text-anchor="middle" fill="#1d1d1f" font-family="${sans}" font-size="${titleSize}" font-weight="700" letter-spacing="-2">${textLines(titleLines, 600, titleTop, titleSize * 1.04, "middle")}</text>
-  <text text-anchor="middle" fill="#6e6e73" font-family="${sans}" font-size="30">${textLines(bodyLines, 600, bodyTop, 42, "middle")}</text>
+  <text text-anchor="middle" fill="#1d1d1f" font-family="${sans}" font-size="${titleSize}" font-weight="700" letter-spacing="-2">${textLines(titleLines, 600, titleTop, titleSize * 1.04)}</text>
+  <text text-anchor="middle" fill="#6e6e73" font-family="${sans}" font-size="30">${textLines(bodyLines, 600, bodyTop, 42)}</text>
   ${icons.length ? `<text x="600" y="586" text-anchor="middle" fill="#1d1d1f" font-family="${sans}" font-size="22" font-weight="600">titpea.com</text>` : `<rect x="540" y="560" width="120" height="6" rx="3" fill="#0071e3"/>`}
 </svg>`;
   const rowWidth = icons.length * iconSize + (icons.length - 1) * iconGap;

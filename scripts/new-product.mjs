@@ -147,11 +147,8 @@ export function insertTokens(tokensSource, slug) {
     tokensSource,
     /^(\s*)--tint-([\w-]+):/,
     slug,
-    (indent) => [
-      `${indent}--tint-${slug}: #8e8e93; /* ${MARKER}: sample the icon's colour */`,
-      `${indent}--ink-${slug}: #636366; /* ${MARKER}: readable variant, at least 4.8:1 on paper */`,
-    ],
-    2,
+    (indent) => [`${indent}--tint-${slug}: #8e8e93; /* ${MARKER}: sample the icon's colour */`],
+    1,
   );
   const rows = css.split("\n");
   // The rules sit inside @layer tokens, indented: match any indent and keep it.
@@ -166,7 +163,6 @@ export function insertTokens(tokensSource, slug) {
   const block = [
     `${indent}[data-product="${slug}"] {`,
     `${indent}  --product-tint: var(--tint-${slug});`,
-    `${indent}  --product-ink: var(--ink-${slug});`,
     `${indent}}`,
   ];
   const next = heads.find((row) => row.slug > slug);
