@@ -40,12 +40,11 @@ export default defineProduct({
         "The account lives in memory and is gone when you quit; an IAM policy or session export is saved only where you choose.",
     },
     releaseHighlights: {
-      version: "v19.0.0",
+      version: "v21.0.0",
       items: [
-        "A failed run’s summary follows the chain from the call your code made down to the failure, and says what that failure means from what Lenslet recorded, never a guess.",
-        "Besides Allow for a role, Lenslet can raise a function’s timeout, bill a table per request or lengthen a queue’s visibility timeout, and a fix stays through Rewind and Run Again.",
-        "A Timeline beside the list draws each call from when it arrived to when it was answered, under what caused it.",
-        "CloudWatch metrics and alarms, DynamoDB Streams, Cognito user pools and Firehose are now served.",
+        "Added API Gateway (REST v1 and HTTP/WebSocket v2) and SES (v1 and v2): local API requests appear in the call tree with downstream Lambda and DynamoDB calls, and verified identities show their sent emails.",
+        "Failed Lambda invocations (including ones triggered by notifications) now mark the call failed with the function’s error and show its logs; policy denials identify which policy blocked the call.",
+        "Rewind now tracks all emulator-minted IDs (KMS, SNS, event source mappings, Step Functions) and Run Again compares fixed, new and remaining failures against the previous run.",
       ],
     },
     visual: {
@@ -149,12 +148,11 @@ export default defineProduct({
       stays: "账户只在内存里，退出即清空；IAM 策略和会话导出只存到你选的位置。",
     },
     releaseHighlights: {
-      version: "v19.0.0",
+      version: "v21.0.0",
       items: [
-        "失败的运行在摘要里从你的代码发出的那次调用一路追到出错处，并按 Lenslet 记下的内容说明这次失败意味着什么，从不靠猜。",
-        "除了“允许角色”，Lenslet 还能调高函数超时、把表改为按请求计费、延长队列的可见性超时；修复在“回到这次运行之前”和“再运行一次”之后依然保留。",
-        "列表旁新增时间线：每次调用从到达到应答画成一条，排在引发它的调用下面。",
-        "新增支持 CloudWatch 指标与告警、DynamoDB Streams、Cognito 用户池和 Firehose。",
+        "新增 API Gateway（REST v1 与 HTTP/WebSocket v2）和 SES（v1 与 v2）。本机 API 请求与下游 Lambda、DynamoDB 调用并入同一调用树，已验证身份可直接查看发出的邮件。",
+        "报错的 Lambda 调用（含通知触发的函数）现在会标为失败并显示错误和日志；权限拒绝会说明具体是哪条策略拦下的。",
+        "回放现在会追踪模拟器生成的各类 ID（KMS、SNS、事件源映射、Step Functions），再次运行会对比上次，列出已修好、新增和仍失败的调用。",
       ],
     },
     visual: {

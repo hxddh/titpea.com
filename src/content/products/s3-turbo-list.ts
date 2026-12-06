@@ -33,6 +33,13 @@ export default defineProduct({
       networkNote: "Only the S3 endpoints you list, compare or write to; no update check, no telemetry.",
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
+    releaseHighlights: {
+      version: "v1.14.0",
+      items: [
+        "All S3 clients in a run now share one HTTP client with a 30 s round-robin multi-IP DNS cache and adaptive multi-shard HTTP/2 pooling (1–16 shards).",
+        "Listing and diff pages store object keys in one contiguous UTF-8 arena with `u32` offsets instead of per-key heap allocations, cutting per-page allocations from ~1,001 to 3.",
+      ],
+    },
     stack: ["Rust", "S3-compatible"],
     commands: {
       title: "Get started",
@@ -132,6 +139,13 @@ export default defineProduct({
       network: "onRequest",
       networkNote: "只访问你要列举、对比或写入的 S3 端点；不检查更新，没有遥测。",
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
+    },
+    releaseHighlights: {
+      version: "v1.14.0",
+      items: [
+        "同一次运行里的所有 S3 客户端现在共用一个 HTTP 客户端，带 30 秒多 IP 轮询 DNS 缓存和自适应多分片 HTTP/2 连接池（1–16 个分片）。",
+        "列举和对比页面改用连续 UTF-8 键区加 `u32` 偏移量，把每页堆分配从约 1,001 次降到 3 次。",
+      ],
     },
     stack: ["Rust", "S3 兼容"],
     commands: {

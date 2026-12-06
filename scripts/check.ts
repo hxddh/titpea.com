@@ -525,9 +525,9 @@ for (const product of products) {
 
 const tokens = read("src/styles/tokens.css");
 
-// Each product page wears its own color pair (DESIGN.md): --tint-<slug> and
-// --ink-<slug> in the light :root, in both dark blocks (the toggle and the OS
-// preference), and the [data-product] rule that maps them.
+// Each product page wears its own tint colour (DESIGN.md): --tint-<slug> in
+// the light :root, in both dark blocks (the toggle and the OS preference), and
+// the [data-product] rule that maps it to --product-tint.
 function cssBlock(css: string, selector: string): string | undefined {
   const start = css.indexOf(`${selector} {`);
   if (start === -1) return undefined;
@@ -548,16 +548,12 @@ for (const [name, block] of colorBlocks) if (!block) fail(`tokens.css: cannot fi
 for (const product of products) {
   for (const [name, block] of colorBlocks) {
     if (!block) continue;
-    for (const token of [`--tint-${product.slug}`, `--ink-${product.slug}`]) {
-      if (!new RegExp(`${token}:\\s*[^;]+;`).test(block)) fail(`tokens.css: ${token} is missing in the ${name} block`);
-    }
+    const token = `--tint-${product.slug}`;
+    if (!new RegExp(`${token}:\\s*[^;]+;`).test(block)) fail(`tokens.css: ${token} is missing in the ${name} block`);
   }
   const mapping = cssBlock(tokens, `[data-product="${product.slug}"]`);
-  if (
-    !mapping?.includes(`--product-tint: var(--tint-${product.slug})`) ||
-    !mapping.includes(`--product-ink: var(--ink-${product.slug})`)
-  ) {
-    fail(`tokens.css: [data-product="${product.slug}"] must map --product-tint/--product-ink to its pair`);
+  if (!mapping?.includes(`--product-tint: var(--tint-${product.slug})`)) {
+    fail(`tokens.css: [data-product="${product.slug}"] must map --product-tint to --tint-${product.slug}`);
   }
 }
 // The browser's toolbar colour (<meta name="theme-color">) is the page paper:

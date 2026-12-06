@@ -28,7 +28,6 @@ export type Card = {
 const heroScreenshot = (product: Product) => {
   const visual = product.en.visual;
   if (visual.kind === "screenshot") return visual.image.src;
-  if (visual.kind === "clockScreenshots") return visual.images[0]?.src;
   return (product.featured && featuredSrc(product.featured, "en")) ?? product.en.showcases?.[0]?.src;
 };
 

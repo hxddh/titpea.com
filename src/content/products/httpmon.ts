@@ -37,12 +37,10 @@ export default defineProduct({
         "Traffic shows in your terminal and is saved only to a session you start; a run’s temporary CA key never touches disk.",
     },
     releaseHighlights: {
-      version: "v5.0.0",
+      version: "v5.1.0",
       items: [
-        "Each upstream request records its DNS, TCP, TLS, send, wait and receive times and its connection and certificate details, shown by `query --id`, the TUI and HAR export.",
-        "SSE and NDJSON streams are decoded, with LLM text, tool calls and usage assembled; an error inside a `200` (SSE, GraphQL, JSON-RPC) shows on the summary line and counts for `--fail-on app_error`.",
-        "Redirect chains, retries, unreused connections and N+1 bursts are linked and flagged, and `query --diagnose` or MCP’s `diagnose_session` reports on a session in one call.",
-        "`go install` takes the `/v5` module path, and a project’s `.httpmon.toml` can no longer read files outside the project, use `mock_from` or set credential headers.",
+        "Records the upstream certificate chain (`cert_sans`, `cert_not_before`, `cert_not_after`, `cert_chain`) even when TLS verification fails, so missing intermediates, untrusted roots, SAN mismatches and expired certificates can be told apart.",
+        "`query --id` prints the SANs, validity window and presented chain, marking any issuer the server did not send.",
       ],
     },
     commands: {
@@ -164,12 +162,10 @@ export default defineProduct({
       stays: "流量显示在终端，只有你开了会话才保存；每次运行的临时 CA 私钥从不写入磁盘。",
     },
     releaseHighlights: {
-      version: "v5.0.0",
+      version: "v5.1.0",
       items: [
-        "每个发往上游的请求都会记下 DNS、TCP、TLS、发送、等待和接收各阶段的耗时，以及连接和证书信息，`query --id`、TUI 和 HAR 导出里都能看到。",
-        "SSE 和 NDJSON 流会被解码，LLM 的文本、工具调用和用量会拼合起来；`200` 响应里藏着的错误（SSE、GraphQL、JSON-RPC）直接显示在摘要行，`--fail-on app_error` 也能匹配。",
-        "重定向链、重试、没复用的连接和 N+1 串行请求会被自动关联并标出；`query --diagnose` 或 MCP 的 `diagnose_session` 一次调用就给出会话的诊断报告。",
-        "`go install` 改用 `/v5` 模块路径；项目里的 `.httpmon.toml` 不能再读取项目目录外的文件、使用 `mock_from` 或设置凭据请求头。",
+        "记录上游证书链（`cert_sans`、`cert_not_before`、`cert_not_after`、`cert_chain`），TLS 校验失败时也照常保留。可直接区分缺中间证书、根证书不受信任、SAN 不匹配或证书过期。",
+        "`query --id` 会列出 SAN、有效期和服务端发来的证书链，并标出服务端未发送的签发者。",
       ],
     },
     commands: {

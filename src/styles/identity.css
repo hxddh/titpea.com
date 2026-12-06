@@ -15,7 +15,6 @@
     .notfound-products img,
     .product-section-index-name img,
     .privacy-tool img,
-    .family-link img,
     .icon-plate
   ) {
     border-radius: var(--icon-radius);

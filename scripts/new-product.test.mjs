@@ -23,16 +23,12 @@ const order = siteOrder(
 
 const tokens = `:root {
   --tint-alpha: #111111;
-  --ink-alpha: #222222;
   --tint-world-clock: #333333;
-  --ink-world-clock: #444444;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --tint-alpha: #555555;
-    --ink-alpha: #666666;
     --tint-world-clock: #777777;
-    --ink-world-clock: #888888;
   }
 }
 [data-product="alpha"] {
@@ -71,18 +67,18 @@ test("an existing slug is refused", () => {
   assert.throws(() => insertIntoIndex(index, order, "gamma", "agents"), /already/);
 });
 
-test("tokens: pairs and mapping land in alphabetical order, in every block", () => {
+test("tokens: tints and mapping land in alphabetical order, in every block", () => {
   const css = insertTokens(tokens, "beta");
   assert.equal(css.split("--tint-beta:").length - 1, 2);
-  assert.match(css, /--ink-alpha: #222222;\n {2}--tint-beta: [^\n]*\n {2}--ink-beta: [^\n]*\n {2}--tint-world-clock/);
-  assert.match(css, /--ink-alpha: #666666;\n {4}--tint-beta: [^\n]*\n {4}--ink-beta: [^\n]*\n {4}--tint-world-clock/);
+  assert.match(css, /--tint-alpha: #111111;\n {2}--tint-beta: [^\n]*\n {2}--tint-world-clock/);
+  assert.match(css, /--tint-alpha: #555555;\n {4}--tint-beta: [^\n]*\n {4}--tint-world-clock/);
   assert.match(css, /\}\n\[data-product="beta"\] \{\n[\s\S]*?\n\}\n\[data-product="world-clock"\]/);
-  assert.equal(css.split(MARKER).length - 1, 4);
+  assert.equal(css.split(MARKER).length - 1, 2);
 });
 
 test("tokens: a slug that sorts last follows the last entry of each run", () => {
   const css = insertTokens(tokens, "zulu");
-  assert.match(css, /--ink-world-clock: #444444;\n {2}--tint-zulu: [^\n]*\n {2}--ink-zulu: [^\n]*\n\}/);
+  assert.match(css, /--tint-world-clock: #333333;\n {2}--tint-zulu: [^\n]*\n\}/);
   assert.match(css, /--tint-world-clock\);\n\}\n\[data-product="zulu"\] \{\n[\s\S]*?\n\}\n\nbody\[data-product\] \{/);
 });
 

@@ -17,26 +17,22 @@
     border: 1px solid var(--line);
   }
 
-  .benchmark-visual,
   .agent-manifest-visual {
     padding: 30px;
   }
 
-  .benchmark-head,
   .agent-manifest-head {
     display: grid;
     gap: 10px;
     margin-bottom: 22px;
   }
 
-  .benchmark-head h2,
   .agent-manifest-head h2 {
     margin: 0;
     font-size: clamp(1.5rem, 2.4vw, 1.75rem);
     line-height: 1.08;
   }
 
-  .benchmark-head p:not(.section-kicker),
   .agent-manifest-head p:not(.section-kicker) {
     max-width: 68ch;
     margin: 0;
@@ -48,7 +44,11 @@
   .agent-flow-line {
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
     color: var(--label);
     font-family: var(--mono);
     font-size: 12px;
@@ -78,6 +78,12 @@
     font-size: 12px;
   }
 
+  .agent-manifest-grid strong {
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.28;
+  }
+
   .agent-manifest-grid p {
     margin: 0;
     color: var(--muted);
@@ -85,134 +91,7 @@
     line-height: 1.5;
   }
 
-  /* Two measured runs as two bars from zero, on one scale; the figure ends each row. */
-  .benchmark-bars {
-    margin: 0;
-    padding: 18px 0 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .benchmark-bars figcaption,
-  .benchmark-bars > p {
-    margin: 0;
-    color: var(--label);
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.5;
-  }
-
-  .benchmark-bars dl {
-    display: grid;
-    gap: 18px;
-    margin: 20px 0 16px;
-  }
-
-  .benchmark-bar {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    align-items: center;
-    gap: 16px;
-  }
-
-  .benchmark-bar dt {
-    color: var(--label);
-    font-family: var(--mono);
-    font-size: 13px;
-  }
-
-  .benchmark-bar dd {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 4.5em;
-    align-items: center;
-    gap: 14px;
-    margin: 0;
-  }
-
-  .benchmark-bar svg {
-    display: block;
-    width: 100%;
-    height: 28px;
-  }
-
-  .benchmark-track {
-    fill: var(--line);
-  }
-
-  .benchmark-fill {
-    fill: var(--ink);
-  }
-
-  .benchmark-bar dd span {
-    color: var(--ink);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .benchmark-bar.is-reference .benchmark-fill {
-    fill: var(--data-ref);
-  }
-
-  .benchmark-bar.is-reference dd span {
-    color: var(--data-ref-ink);
-  }
-
-  .benchmark-bar.is-caution .benchmark-fill {
-    fill: var(--data-caution);
-  }
-
-  .benchmark-bar.is-caution dd span {
-    color: var(--data-caution-ink);
-  }
-
-  .agent-manifest-grid strong {
-    color: var(--ink);
-    font-size: 18px;
-    line-height: 1.28;
-  }
-
-  .agent-flow-line {
-    justify-content: space-between;
-    margin-top: 18px;
-    border-top: 1px solid var(--line);
-    padding-top: 16px;
-  }
-
-  .clock-scene {
-    display: grid;
-    place-items: center;
-  }
-
-  .clock-shot-stack {
-    position: relative;
-    width: min(100%, 560px);
-    min-height: 430px;
-  }
-
-  .clock-shot {
-    position: absolute;
-    width: min(82%, 360px);
-    height: auto;
-    border: 1px solid var(--line);
-    border-radius: 0;
-  }
-
-  .clock-shot.light {
-    top: 0;
-    left: 0;
-  }
-
-  .clock-shot.dark {
-    right: 0;
-    bottom: 0;
-  }
-
-  /* Storage Agent welcome mock: keep desktop proportions, stack on narrow screens. */
-
-  /* —— Agent Radar terminal visual —— */
-  .terminal-visual,
+  /* —— Agent Radar / httpmon / SkillMap visual frame —— */
   .diagnostic-visual,
   .httpmon-terminal-visual,
   .terminal-brief-visual {
@@ -477,32 +356,12 @@
   /* Narrow screens: product visuals keep their box but shed padding, and
    side-by-side mock grids stack. */
   @media (max-width: 900px) {
-    .benchmark-visual,
     .agent-manifest-visual {
       padding: 20px;
     }
 
     .agent-manifest-grid {
       grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 640px) {
-    /* The offset light/dark overlap reads as a glitch on a narrow screen;
-     show a single, centered screenshot instead. */
-    .clock-shot-stack {
-      display: grid;
-      place-items: center;
-      min-height: 0;
-    }
-
-    .clock-shot {
-      position: static;
-      width: min(100%, 340px);
-    }
-
-    .clock-shot.light {
-      display: none;
     }
   }
 

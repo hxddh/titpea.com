@@ -37,7 +37,6 @@
     /* Glass chrome */
     --glass: rgba(255, 255, 255, 0.66);
     --glass-strong: rgba(255, 255, 255, 0.82);
-    --menu-bg: rgba(255, 255, 255, 0.97);
     --glass-edge: rgba(255, 255, 255, 0.85);
     --glass-shade: rgba(0, 0, 0, 0.06);
     --glass-blur: saturate(180%) blur(24px);
@@ -55,7 +54,6 @@
     /* Per-card stagger for scroll reveal; public/scripts/reveal.js sets it inline. */
     --reveal-delay: 0ms;
     /* Hairline around app icons, so dark tiles keep their edge on a black canvas. */
-    --icon-ring: 0 0 0 1px rgba(0, 0, 0, 0.04);
     --icon-radius: 22.5%;
     /* Icon plate: every rendered app icon gets the same hairline edge and one
      soft shadow (no ring of its own), so official artwork and site-drawn
@@ -78,7 +76,6 @@
     --data-ref: #16805c;
     --data-ref-ink: #126547;
     --data-caution: #c27a17;
-    --data-caution-ink: #985b0a;
     --data-alert: #b42318;
 
     /* Demo board: Chessboard's classic squares and marks (src/web/js/board.js),
@@ -121,7 +118,6 @@
     /* Geometry */
     --radius-shot: 12px;
     /* Two radii: media 12 and the pill. */
-    --radius-media: 14px;
     --radius-window: 14px;
     --radius-pill: 999px;
     /* Omni's two rounded surfaces: a card (features, panels) and a tile (the
@@ -141,74 +137,42 @@
     /* A gallery's first card lines up with the shell's edge. */
     --gallery-inset: max(var(--gutter), calc((100vw - var(--shell)) / 2));
     --section-y: 128px;
-    /* A section heading sits closer to its content than to the section above. */
-
-    /* The two columns: twelve tracks with this gap; the margin column takes
-     four of them, the main column eight. */
-    --col-gap: 32px;
     /* A surface above the paper: panels that hold a list (the index, the spec
      sheet, the FAQ) and Home's picks. */
     --surface: #ffffff;
     --row-hover: rgba(0, 0, 0, 0.03);
-    /* Editorial surfaces (design v7): a sunk panel (terminal lines, the first-open
-     guide), and the hairline tag for platforms, kinds and
-     versions. Hairlines, not shadows, draw every edge. */
+    /* Editorial surface (design v7): a sunk panel for terminal lines and the
+     first-open guide. Hairlines, not shadows, draw every edge. */
     --surface-sunk: #f5f5f7;
-    --tag-bg: rgba(0, 0, 0, 0.03);
-    --tag-line: rgba(0, 0, 0, 0.12);
     /* Reading rhythm: body text at 1.7, a 66ch measure. */
     --leading-body: 1.7;
-    /* Games and creative apps sit on a warmer paper (body[data-line="games"]). */
-    --paper-warm: #fbfbfd;
     --selection: rgba(0, 113, 227, 0.16);
 
     /* Product colors, sampled from each product's icon (npm run assets:icons
      does not write these; re-sample by hand when an icon changes). tint is
-     decoration only (washes, rules, dots); ink is the readable variant,
-     at least 4.8:1 on both paper tones, for figures, step numbers and
-     kickers. A product page maps its pair to --product-tint/--product-ink. */
+     decoration only (washes, tiles, icon plates). A product page maps its
+     colour to --product-tint. */
     --tint-agent-radar: #28b868;
-    --ink-agent-radar: #1b7b46;
     --tint-bilingual: #e88828;
-    --ink-bilingual: #a05911;
     --tint-chessboard: #c87828;
-    --ink-chessboard: #9b5d1f;
     --tint-douban-movie-rating: #389858;
-    --ink-douban-movie-rating: #2d7a47;
     --tint-easier-bookmarks: #3858d8;
-    --ink-easier-bookmarks: #3858d8;
     --tint-goban: #d8a878;
-    --ink-goban: #945f2b;
     --tint-goban-studio: #e6b971;
-    --ink-goban-studio: #8a5a12;
     --tint-httpmon: #38b8e8;
-    --ink-httpmon: #127499;
     --tint-lenslet: #4a8fd0;
-    --ink-lenslet: #1f5f9e;
     --tint-oprobe: #c8f04a;
-    --ink-oprobe: #4a6b00;
     --tint-pagewise: #5868d8;
-    --ink-pagewise: #5061d6;
     --tint-paper-sudoku: #d97a5e;
-    --ink-paper-sudoku: #a8442f;
     --tint-pressrun: #d8314f;
-    --ink-pressrun: #c42445;
     --tint-pulse: #34c759;
-    --ink-pulse: #207936;
     --tint-readout: #6fa4ff;
-    --ink-readout: #2a64cc;
     --tint-s3-turbo-list: #f89848;
-    --ink-s3-turbo-list: #ad5207;
     --tint-sonde: #2357be;
-    --ink-sonde: #1e54b0;
     --tint-storage-agent-workbench: #5878e8;
-    --ink-storage-agent-workbench: #3b60e4;
     --tint-storageops: #189888;
-    --ink-storageops: #13796c;
     --tint-world-clock: #18a858;
-    --ink-world-clock: #127b41;
     --tint-world-machine: #e8a858;
-    --ink-world-machine: #9a5f15;
   }
 
   /* The page title's one size step, per language and screen: Chinese titles
@@ -246,47 +210,26 @@
     --paper: #000000;
     --paper-raised: #0d0d0f;
     --tint-agent-radar: #42d684;
-    --ink-agent-radar: #28b868;
     --tint-bilingual: #e98c30;
-    --ink-bilingual: #e88828;
     --tint-chessboard: #d98c40;
-    --ink-chessboard: #c87828;
     --tint-douban-movie-rating: #57c17b;
-    --ink-douban-movie-rating: #399a59;
     --tint-easier-bookmarks: #3f5ed9;
-    --ink-easier-bookmarks: #6b83e2;
     --tint-goban: #d8a878;
-    --ink-goban: #d8a878;
     --tint-goban-studio: #e6b971;
-    --ink-goban-studio: #e6b971;
     --tint-httpmon: #38b8e8;
-    --ink-httpmon: #38b8e8;
     --tint-lenslet: #8cbcf0;
-    --ink-lenslet: #8cbcf0;
     --tint-oprobe: #c8f04a;
-    --ink-oprobe: #c8f04a;
     --tint-pagewise: #5868d8;
-    --ink-pagewise: #7582df;
     --tint-paper-sudoku: #d98a6e;
-    --ink-paper-sudoku: #d98a6e;
     --tint-pressrun: #f4607a;
-    --ink-pressrun: #f4607a;
     --tint-pulse: #34c759;
-    --ink-pulse: #34c759;
     --tint-readout: #6fa4ff;
-    --ink-readout: #6fa4ff;
     --tint-s3-turbo-list: #f5984b;
-    --ink-s3-turbo-list: #f89848;
     --tint-sonde: #2357be;
-    --ink-sonde: #6f9cf2;
     --tint-storage-agent-workbench: #5878e8;
-    --ink-storage-agent-workbench: #6583ea;
     --tint-storageops: #39e0cb;
-    --ink-storageops: #189a8a;
     --tint-world-clock: #36e283;
-    --ink-world-clock: #18a858;
     --tint-world-machine: #e8a858;
-    --ink-world-machine: #e8a858;
     --ink: #f5f5f7;
     --muted: #a1a1a6;
     --ink-2: #c7c7cc;
@@ -304,32 +247,26 @@
     --link-underline: rgba(255, 255, 255, 0.36);
     --glass: rgba(30, 30, 32, 0.6);
     --glass-strong: rgba(28, 28, 30, 0.94);
-    --menu-bg: rgba(28, 28, 30, 0.98);
     --glass-edge: rgba(255, 255, 255, 0.14);
     --glass-shade: rgba(0, 0, 0, 0.4);
     --shadow-shot: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 12px 30px -12px rgba(0, 0, 0, 0.6);
     --shadow-tile-shot: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
     --tile-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
     --shadow-panel: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
-    --icon-ring: 0 0 0 1px rgba(255, 255, 255, 0.18);
     --plate-edge: rgba(255, 255, 255, 0.14);
     --plate-drop: rgba(0, 0, 0, 0.85);
     --zoom-backdrop: rgba(0, 0, 0, 0.82);
     --data-ref: #36b386;
     --data-ref-ink: #5fd0a6;
     --data-caution: #e3a44f;
-    --data-caution-ink: #edb472;
     --data-alert: #ff7b72;
     --surface: #1c1c1e;
     --row-hover: rgba(255, 255, 255, 0.04);
     --surface-sunk: #0d0d0f;
-    --paper-warm: #000000;
     --selection: rgba(10, 132, 255, 0.3);
     --wash-1: rgba(10, 132, 255, 0.16);
     --wash-2: rgba(255, 55, 95, 0.1);
     --wash-3: rgba(48, 209, 88, 0.08);
-    --tag-bg: rgba(255, 255, 255, 0.03);
-    --tag-line: rgba(255, 255, 255, 0.13);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -338,47 +275,26 @@
       --paper: #000000;
       --paper-raised: #0d0d0f;
       --tint-agent-radar: #42d684;
-      --ink-agent-radar: #28b868;
       --tint-bilingual: #e98c30;
-      --ink-bilingual: #e88828;
       --tint-chessboard: #d98c40;
-      --ink-chessboard: #c87828;
       --tint-douban-movie-rating: #57c17b;
-      --ink-douban-movie-rating: #399a59;
       --tint-easier-bookmarks: #3f5ed9;
-      --ink-easier-bookmarks: #6b83e2;
       --tint-goban: #d8a878;
-      --ink-goban: #d8a878;
       --tint-goban-studio: #e6b971;
-      --ink-goban-studio: #e6b971;
       --tint-httpmon: #38b8e8;
-      --ink-httpmon: #38b8e8;
       --tint-lenslet: #8cbcf0;
-      --ink-lenslet: #8cbcf0;
       --tint-oprobe: #c8f04a;
-      --ink-oprobe: #c8f04a;
       --tint-pagewise: #5868d8;
-      --ink-pagewise: #7582df;
       --tint-paper-sudoku: #d98a6e;
-      --ink-paper-sudoku: #d98a6e;
       --tint-pressrun: #f4607a;
-      --ink-pressrun: #f4607a;
       --tint-pulse: #34c759;
-      --ink-pulse: #34c759;
       --tint-readout: #6fa4ff;
-      --ink-readout: #6fa4ff;
       --tint-s3-turbo-list: #f5984b;
-      --ink-s3-turbo-list: #f89848;
       --tint-sonde: #2357be;
-      --ink-sonde: #6f9cf2;
       --tint-storage-agent-workbench: #5878e8;
-      --ink-storage-agent-workbench: #6583ea;
       --tint-storageops: #39e0cb;
-      --ink-storageops: #189a8a;
       --tint-world-clock: #36e283;
-      --ink-world-clock: #18a858;
       --tint-world-machine: #e8a858;
-      --ink-world-machine: #e8a858;
       --ink: #f5f5f7;
       --muted: #a1a1a6;
       --ink-2: #c7c7cc;
@@ -396,125 +312,96 @@
       --link-underline: rgba(255, 255, 255, 0.36);
       --glass: rgba(30, 30, 32, 0.6);
       --glass-strong: rgba(28, 28, 30, 0.94);
-      --menu-bg: rgba(28, 28, 30, 0.98);
       --glass-edge: rgba(255, 255, 255, 0.14);
       --glass-shade: rgba(0, 0, 0, 0.4);
       --shadow-shot: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 12px 30px -12px rgba(0, 0, 0, 0.6);
       --shadow-tile-shot: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
       --tile-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
       --shadow-panel: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
-      --icon-ring: 0 0 0 1px rgba(255, 255, 255, 0.18);
       --plate-edge: rgba(255, 255, 255, 0.14);
       --plate-drop: rgba(0, 0, 0, 0.85);
       --zoom-backdrop: rgba(0, 0, 0, 0.82);
       --data-ref: #36b386;
       --data-ref-ink: #5fd0a6;
       --data-caution: #e3a44f;
-      --data-caution-ink: #edb472;
       --data-alert: #ff7b72;
       --surface: #1c1c1e;
       --row-hover: rgba(255, 255, 255, 0.04);
       --surface-sunk: #0d0d0f;
-      --paper-warm: #000000;
       --selection: rgba(10, 132, 255, 0.3);
       --wash-1: rgba(10, 132, 255, 0.16);
       --wash-2: rgba(255, 55, 95, 0.1);
       --wash-3: rgba(48, 209, 88, 0.08);
-      --tag-bg: rgba(255, 255, 255, 0.03);
-      --tag-line: rgba(255, 255, 255, 0.13);
     }
   }
 
-  /* Each product page wears its own colour pair ([data-product], set on the body by
-   SiteLayout): the tint is the paper under its hero capture (.stage), the
-   ink is for figures in its mocks. Every control stays ink. */
+  /* Each product page wears its own tint ([data-product], set on the body by
+   SiteLayout), used for the hero wash, tile fill and icon plate. Every
+   control stays ink. */
   [data-product="agent-radar"] {
     --product-tint: var(--tint-agent-radar);
-    --product-ink: var(--ink-agent-radar);
   }
   [data-product="bilingual"] {
     --product-tint: var(--tint-bilingual);
-    --product-ink: var(--ink-bilingual);
   }
   [data-product="chessboard"] {
     --product-tint: var(--tint-chessboard);
-    --product-ink: var(--ink-chessboard);
   }
   [data-product="douban-movie-rating"] {
     --product-tint: var(--tint-douban-movie-rating);
-    --product-ink: var(--ink-douban-movie-rating);
   }
   [data-product="easier-bookmarks"] {
     --product-tint: var(--tint-easier-bookmarks);
-    --product-ink: var(--ink-easier-bookmarks);
   }
   [data-product="goban"] {
     --product-tint: var(--tint-goban);
-    --product-ink: var(--ink-goban);
   }
   [data-product="goban-studio"] {
     --product-tint: var(--tint-goban-studio);
-    --product-ink: var(--ink-goban-studio);
   }
   [data-product="httpmon"] {
     --product-tint: var(--tint-httpmon);
-    --product-ink: var(--ink-httpmon);
   }
   [data-product="lenslet"] {
     --product-tint: var(--tint-lenslet);
-    --product-ink: var(--ink-lenslet);
   }
   [data-product="oprobe"] {
     --product-tint: var(--tint-oprobe);
-    --product-ink: var(--ink-oprobe);
   }
   [data-product="pagewise"] {
     --product-tint: var(--tint-pagewise);
-    --product-ink: var(--ink-pagewise);
   }
   [data-product="paper-sudoku"] {
     --product-tint: var(--tint-paper-sudoku);
-    --product-ink: var(--ink-paper-sudoku);
   }
   [data-product="pressrun"] {
     --product-tint: var(--tint-pressrun);
-    --product-ink: var(--ink-pressrun);
   }
   [data-product="pulse"] {
     --product-tint: var(--tint-pulse);
-    --product-ink: var(--ink-pulse);
   }
   [data-product="readout"] {
     --product-tint: var(--tint-readout);
-    --product-ink: var(--ink-readout);
   }
   [data-product="s3-turbo-list"] {
     --product-tint: var(--tint-s3-turbo-list);
-    --product-ink: var(--ink-s3-turbo-list);
   }
   [data-product="sonde"] {
     --product-tint: var(--tint-sonde);
-    --product-ink: var(--ink-sonde);
   }
   [data-product="storage-agent-workbench"] {
     --product-tint: var(--tint-storage-agent-workbench);
-    --product-ink: var(--ink-storage-agent-workbench);
   }
   [data-product="storageops"] {
     --product-tint: var(--tint-storageops);
-    --product-ink: var(--ink-storageops);
   }
   [data-product="world-clock"] {
     --product-tint: var(--tint-world-clock);
-    --product-ink: var(--ink-world-clock);
   }
   [data-product="world-machine"] {
     --product-tint: var(--tint-world-machine);
-    --product-ink: var(--ink-world-machine);
   }
 
-  /* Games: the same skeleton on warmer paper, so a board reads as a table
-   rather than a terminal. */
   /* A product page's first light is its own colour. */
   body[data-product] {
     --wash-1: color-mix(in srgb, var(--product-tint) 22%, transparent);

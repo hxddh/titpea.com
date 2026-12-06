@@ -10,7 +10,6 @@ import { screenshotSizes, srcsetFor } from "../lib/images";
 import { pathFor } from "../lib/pages";
 import type { ProductPageModel } from "../lib/pages";
 import CardsSection from "./product/CardsSection.astro";
-import CommandReplay from "./product/CommandReplay.astro";
 import CommandsSection from "./product/CommandsSection.astro";
 import DemoSection from "./product/DemoSection.astro";
 import FaqSection from "./product/FaqSection.astro";
@@ -33,26 +32,11 @@ const showcases = copy.showcases ?? [];
 const demos = copy.sections.flatMap((section) => (section.kind === "demo" ? [section] : []));
 const product = products.find((entry) => entry.slug === model.slug)!;
 const template = templateOf(product.type);
-// One skeleton for every kind of product (DESIGN.md, "Product Pages"). The
-// template picks only what the hero carries: a tool's first command sits
-// under the lede, and a captured replay is its hero object.
-const heroReplay =
-  template === "tool"
-    ? copy.commands?.items.find((item): item is typeof item & { capturedOutput: string; replay: { label: string } } =>
-        Boolean(item.capturedOutput && item.replay),
-      )
-    : undefined;
-// Design v5: every command is under Get started; the hero keeps to the claim
-// and the actions, so the product starts within the first screen.
-const skipFirstCommand = false;
 const controls = { pause: copyUi.pauseVideo, play: copyUi.playVideo };
 const commandsProps = {
   copyLabel: copyUi.copy,
   copiedLabel: copyUi.copied,
   outputLabel: copyUi.commandOutput,
-  controls,
-  replayInHero: heroReplay?.command,
-  skipFirst: skipFirstCommand,
 };
 // The spec line: platforms, stack, licence, version and date, all from the
 // catalog and releases.json (lib/pages/facts.ts). Each is its own tag, so a
@@ -103,7 +87,7 @@ const statBand: Stat[] = [
 // A capture of the current release needs no note: the version is on the button and in Releases.
 const capturedAt = (asOf?: string) =>
   asOf && asOf !== facts.version ? copyUi.capturedAt.replace("{version}", asOf) : undefined;
-const screenshot = copy.visual.kind === "screenshot" && !heroReplay ? copy.visual : undefined;
+const screenshot = copy.visual.kind === "screenshot" ? copy.visual : undefined;
 const heroAsOf = screenshot?.asOf;
 const heroCaptured = capturedAt(heroAsOf);
 // Each showcase says its release only when it differs from the last one said,
@@ -208,11 +192,7 @@ const showcaseLabels = showcases.map((showcase) => {
       ) : (
         <div class="g-tile stage-hero hero-object">
           <div class="hero-visual-frame">
-            {heroReplay ? (
-              <CommandReplay item={heroReplay} controls={controls} />
-            ) : (
-              <Visual visual={copy.visual} controls={controls} />
-            )}
+            <Visual visual={copy.visual} controls={controls} />
           </div>
         </div>
       )}
@@ -237,17 +217,6 @@ const showcaseLabels = showcases.map((showcase) => {
     </ul>
   </section>
 
-  {/* A captured replay takes the hero; the product's own object follows it. */}
-  {heroReplay && (
-    <section class="shell page-section product-section hero-visual-section">
-      <div class="g-tile stage-hero hero-object">
-        <div class="hero-visual-frame">
-          <Visual visual={copy.visual} controls={controls} />
-        </div>
-      </div>
-    </section>
-  )}
-
   {demos.map((section) => (
     <DemoSection section={section} controls={controls} />
   ))}
@@ -256,7 +225,6 @@ const showcaseLabels = showcases.map((showcase) => {
     <ShowcaseGallery
       showcases={showcases}
       labels={showcaseLabels}
-      wholeLabel={copyUi.wholeCapture}
       pauseLabel={copyUi.pauseVideo}
       playLabel={copyUi.playVideo}
       galleryLabel={copyUi.gallery.label}
@@ -267,9 +235,7 @@ const showcaseLabels = showcases.map((showcase) => {
 
   {/* What it does; then Get started; then the FAQ. Release notes are on
       Releases, privacy facts on the Privacy index. */}
-  {copy.sections.map((section) =>
-    section.kind === "cards" ? <CardsSection section={section} line={model.line} /> : null,
-  )}
+  {copy.sections.map((section) => (section.kind === "cards" ? <CardsSection section={section} /> : null))}
 
   {copy.commands && <CommandsSection commands={copy.commands} {...commandsProps} />}
 
@@ -327,7 +293,7 @@ const showcaseLabels = showcases.map((showcase) => {
     </section>
   )}
   <Fragment slot="scripts">
-    {(screenshot || showcases.some((showcase) => !showcase.video && !showcase.focus)) && (
+    {(screenshot || showcases.some((showcase) => !showcase.video)) && (
       <script is:inline src="/scripts/zoom.js" defer></script>
     )}
     {showcases.some((showcase) => showcase.video) && <script is:inline src="/scripts/video.js" defer></script>}

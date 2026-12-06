@@ -253,28 +253,28 @@
    around it (zoom.js copies it), so the hidden twin leaves no second button in
    the tab order. No later layer sets display on these images: a templates rule
    that did showed both captures at once. */
-  :is(.shot, .crop) img {
+  .shot img {
     display: block;
   }
 
-  :is(.shot, .crop) [data-appearance="dark"] {
+  .shot [data-appearance="dark"] {
     display: none;
   }
 
-  :root[data-theme="dark"] :is(.shot, .crop) [data-appearance="light"] {
+  :root[data-theme="dark"] .shot [data-appearance="light"] {
     display: none;
   }
 
-  :root[data-theme="dark"] :is(.shot, .crop) [data-appearance="dark"] {
+  :root[data-theme="dark"] .shot [data-appearance="dark"] {
     display: block;
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) :is(.shot, .crop) [data-appearance="light"] {
+    :root:not([data-theme="light"]) .shot [data-appearance="light"] {
       display: none;
     }
 
-    :root:not([data-theme="light"]) :is(.shot, .crop) [data-appearance="dark"] {
+    :root:not([data-theme="light"]) .shot [data-appearance="dark"] {
       display: block;
     }
   }
