@@ -155,6 +155,7 @@
     --tint-agent-radar: #28b868;
     --tint-bilingual: #e88828;
     --tint-chessboard: #c87828;
+    --tint-corecut: #28c4ae;
     --tint-douban-movie-rating: #389858;
     --tint-easier-bookmarks: #3858d8;
     --tint-goban: #d8a878;
@@ -212,6 +213,7 @@
     --tint-agent-radar: #42d684;
     --tint-bilingual: #e98c30;
     --tint-chessboard: #d98c40;
+    --tint-corecut: #5eead4;
     --tint-douban-movie-rating: #57c17b;
     --tint-easier-bookmarks: #3f5ed9;
     --tint-goban: #d8a878;
@@ -277,6 +279,7 @@
       --tint-agent-radar: #42d684;
       --tint-bilingual: #e98c30;
       --tint-chessboard: #d98c40;
+      --tint-corecut: #5eead4;
       --tint-douban-movie-rating: #57c17b;
       --tint-easier-bookmarks: #3f5ed9;
       --tint-goban: #d8a878;
@@ -346,6 +349,9 @@
   }
   [data-product="chessboard"] {
     --product-tint: var(--tint-chessboard);
+  }
+  [data-product="corecut"] {
+    --product-tint: var(--tint-corecut);
   }
   [data-product="douban-movie-rating"] {
     --product-tint: var(--tint-douban-movie-rating);

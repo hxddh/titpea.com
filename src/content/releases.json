@@ -51,6 +51,19 @@
     ],
     "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v9.12.0" }
   },
+  "corecut": {
+    "repo": "hxddh/corecut",
+    "history": [
+      { "version": "v3.1.0", "published": "2026-12-06", "title": "Corecut 3.1.0" },
+      { "version": "v3.0.0", "published": "2026-12-05", "title": "Corecut 3.0.0" },
+      { "version": "v2.6.0", "published": "2026-12-05", "title": "Corecut 2.6.0" },
+      { "version": "v2.5.0", "published": "2026-12-04", "title": "Corecut 2.5.0" },
+      { "version": "v2.4.0", "published": "2026-12-04", "title": "Corecut 2.4.0" }
+    ],
+    "version": "v3.1.0",
+    "published": "2026-12-06",
+    "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v3.1.0" }
+  },
   "storageops": {
     "pypi": "storageops",
     "version": "v2.0.0",
