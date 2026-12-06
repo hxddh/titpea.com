@@ -92,6 +92,8 @@ test("the product template marks every field to write, in both locales", () => {
   assert.match(source, /category: "BrowserApplication"/);
   assert.match(source, /^ {2}en: \{/m);
   assert.match(source, /^ {2}zh: \{/m);
+  assert.equal(source.match(/kind: "cards"/g)?.length, 2);
+  assert.equal(source.match(/kind: "faq"/g)?.length, 2);
   assert.ok(source.split(MARKER).length - 1 >= 20);
   assert.equal(camelCase("beta-tool"), "betaTool");
 });

@@ -12,14 +12,14 @@ export default defineProduct({
     order: 3,
     image: {
       src: {
-        en: "/assets/readout-featured-en.webp",
-        zh: "/assets/readout-featured-zh.webp",
+        en: "/assets/readout-live-en.webp",
+        zh: "/assets/readout-live-zh.webp",
       },
-      width: 1932,
+      width: 2489,
       height: 1328,
       alt: {
         en: "A plan open in Readout, with the outline on the left and task progress under the title.",
-        zh: "Readout 中打开的计划：左侧是大纲，标题下方是任务进度。",
+        zh: "中文界面的中文计划，中英混排，包含提示、任务列表和表格。",
       },
     },
   },

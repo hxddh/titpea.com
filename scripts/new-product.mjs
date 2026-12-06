@@ -46,6 +46,12 @@ function copyBlock(locale, slug) {
     },
     sections: [
       {
+        kind: "cards",
+        id: "features",
+        label: ${t(locale === "zh" ? "主要功能" : "What it does")},
+        items: [{ title: ${t("one feature, ≤ 6 words")}, body: ${t("what it does, in a sentence or two")} }],
+      },
+      {
         kind: "faq",
         id: "faq",
         label: ${t(locale === "zh" ? "常见问题" : "FAQ")},

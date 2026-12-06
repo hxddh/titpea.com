@@ -30,14 +30,14 @@ export default defineProduct({
     order: 2,
     image: {
       src: {
-        en: "/assets/chessboard-featured-en.webp",
-        zh: "/assets/chessboard-featured-zh.webp",
+        en: "/assets/chessboard-game-board-en.webp",
+        zh: "/assets/chessboard-game-board-zh.webp",
       },
-      width: 1800,
-      height: 1200,
+      width: 2446,
+      height: 1536,
       alt: {
-        en: "Chessboard after a full-game Stockfish review: the final position, a one-line summary, the win-chance curve with marked mistakes, and the one thing to practise, with a link to its lesson",
-        zh: "Chessboard 用 Stockfish 复盘完整局：终局局面、一句总结、标出失着的胜率曲线，以及该练的一件事和它的课程链接",
+        en: "Chessboard in light appearance with the wood board: the rail with Today, Play, Train, Me and Settings, a finished game at move 17 of 33, the full move list from 1. e4 in the side panel, and Offer draw, Resign, Review and More below it",
+        zh: "Chessboard 浅色外观、木色棋盘：左侧是今天、下棋、训练、我的与设置，棋盘停在第 17 回合（共 33 回合），侧栏列出从 1. e4 起的全部着法，下方是提和、认输、复盘与更多",
       },
     },
   },

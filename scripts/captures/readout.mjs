@@ -18,9 +18,6 @@ const crops = [
   ["02-what-changed-en", "readout-changed-en", 135, 237, 2489, 1328],
   ["04-tabs-en", "readout-tabs-en", 136, 255, 2488, 1291],
   ["06-dark-diagram-en", "readout-dark-en", 137, 167, 2487, 1469],
-  // Home's card: the full window height from the left edge, at the card's 16:11.
-  ["01-live-reading-en", "readout-featured-en", 135, 237, 1932, 1328],
-  ["05-chinese-reader-zh", "readout-featured-zh", 135, 237, 1932, 1328],
 ];
 
 for (const [from, to, left, top, width, height] of crops) {

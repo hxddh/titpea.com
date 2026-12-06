@@ -49,7 +49,11 @@ const directoryId = `section-directory-${locale}`;
         {cta.label}
       </span>
     ) : (
-      <a class="button primary local-nav-cta" href={cta.href} rel="noreferrer">
+      <a
+        class="button primary local-nav-cta"
+        href={cta.href}
+        rel={/^https?:/.test(cta.href) ? "noreferrer" : undefined}
+      >
         {cta.label}
       </a>
     )}

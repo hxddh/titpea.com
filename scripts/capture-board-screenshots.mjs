@@ -1,7 +1,6 @@
 /**
  * Capture optimized product screenshots from local Goban / Chessboard web UIs.
  * Usage: node scripts/capture-board-screenshots.mjs
- *        node scripts/capture-board-screenshots.mjs --featured  (Home's Chessboard row only)
  *        node scripts/capture-board-screenshots.mjs --only goban  (or chessboard)
  */
 import fs from "node:fs/promises";
@@ -130,44 +129,9 @@ async function captureChessboard(browser, lang) {
   await server.close();
 }
 
-/**
- * Home's featured row: the finished Stockfish review on the final position,
- * in the page's language, at 1800x1200 so it stays sharp at full row width.
- */
-async function captureChessboardFeatured(browser, lang) {
-  const server = await serveDir(assertPinned("chessboard"));
-  const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 1.5 });
-  const page = await context.newPage();
-  await page.addInitScript(chessboardInit, { pgn: CHESS_PGN, langId: lang === "zh" ? "zh-CN" : "en" });
-  await page.goto(`${server.origin}/`, { waitUntil: "networkidle" });
-  await page.waitForSelector("#board");
-  await page.waitForTimeout(1000);
-  await openPanel(page);
-  await analyseChessboard(page);
-  await page.click("#rep-start");
-  await page.waitForTimeout(300);
-  await page.click("#rep-end");
-  // 22.0 puts the summary and key moments above the move list, and stepping
-  // scrolls the panel down to the list: bring the panel back to its top.
-  await page.evaluate(() => {
-    for (let el = document.getElementById("rv-summary"); el; el = el.parentElement) el.scrollTop = 0;
-  });
-  await page.mouse.move(0, 0);
-  await page.waitForTimeout(600);
-  await dismissToasts(page);
-  await writeWebp(page, `chessboard-featured-${lang}.webp`);
-  await context.close();
-  await server.close();
-}
-
 async function main() {
   await fs.mkdir(outDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
-  if (process.argv.includes("--featured")) {
-    for (const lang of ["en", "zh"]) await captureChessboardFeatured(browser, lang);
-    await browser.close();
-    return;
-  }
   // `--only goban` or `--only chessboard` captures one app.
   const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : undefined;
   for (const lang of ["en", "zh"]) {

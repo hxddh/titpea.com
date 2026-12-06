@@ -239,7 +239,6 @@
   .button-version {
     font-weight: 400;
     font-variant-numeric: tabular-nums;
-    opacity: 0.72;
   }
 
   /* Rows on hairlines: data sentences, quoted release notes. */
