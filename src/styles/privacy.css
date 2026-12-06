@@ -23,6 +23,10 @@
     border-top: 1px solid var(--line);
   }
 
+  .privacy-table tbody tr[id] {
+    scroll-margin-top: 84px;
+  }
+
   .privacy-panel {
     padding-top: 20px;
   }

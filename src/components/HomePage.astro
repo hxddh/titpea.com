@@ -2,7 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/home.css";
 import { headingText } from "../lib/heading";
-import { tileFit } from "../lib/images";
+import { galleryShotSizes, srcsetFor, tileFit } from "../lib/images";
 import type { HomePageModel } from "../lib/pages";
 
 interface Props {
@@ -47,10 +47,13 @@ const { model } = Astro.props;
                 <span class="shot">
                   <img
                     src={item.image.src}
+                    srcset={srcsetFor(item.image.src, item.image.width)}
+                    sizes={galleryShotSizes}
                     alt=""
                     width={item.image.width}
                     height={item.image.height}
                     loading={index === 0 ? "eager" : "lazy"}
+                    fetchpriority={index === 0 ? "high" : undefined}
                     decoding="async"
                   />
                 </span>

@@ -110,11 +110,6 @@
     text-wrap: pretty;
   }
 
-  ::selection {
-    color: var(--on-accent);
-    background: var(--accent-fill);
-  }
-
   /* Layout wrappers */
   .shell {
     width: 100%;

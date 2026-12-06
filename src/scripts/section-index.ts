@@ -6,7 +6,14 @@ type SectionLink = {
   section: HTMLElement;
 };
 
-const decodeHash = (hash: string) => decodeURIComponent(hash.replace(/^#/, ""));
+const decodeHash = (hash: string) => {
+  const raw = hash.replace(/^#/, "");
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+};
 
 function collectSections(index: HTMLElement): SectionLink[] {
   return Array.from(index.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
@@ -94,16 +101,10 @@ function mountSectionIndex(index: HTMLElement) {
       setActive(sections, item.id);
       setOpen(false);
 
-      const root = document.documentElement;
-      const previousScrollBehavior = root.style.scrollBehavior;
       const sectionTop = item.section.getBoundingClientRect().top + window.scrollY;
       const scrollMargin = Number.parseFloat(getComputedStyle(item.section).scrollMarginTop) || 0;
 
-      root.style.scrollBehavior = "auto";
-      window.scrollTo({ top: Math.max(0, sectionTop - scrollMargin), left: 0, behavior: "auto" });
-      window.requestAnimationFrame(() => {
-        root.style.scrollBehavior = previousScrollBehavior;
-      });
+      window.scrollTo({ top: Math.max(0, sectionTop - scrollMargin), left: 0, behavior: "instant" });
       history.pushState(null, "", `#${encodeURIComponent(item.id)}`);
       window.setTimeout(scheduleUpdate, sectionIndexPolicy.clickStabilizeDelayMs);
     });

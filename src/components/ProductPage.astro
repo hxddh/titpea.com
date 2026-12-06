@@ -105,6 +105,7 @@ const capturedAt = (asOf?: string) =>
   asOf && asOf !== facts.version ? copyUi.capturedAt.replace("{version}", asOf) : undefined;
 const screenshot = copy.visual.kind === "screenshot" && !heroReplay ? copy.visual : undefined;
 const heroAsOf = screenshot?.asOf;
+const heroCaptured = capturedAt(heroAsOf);
 // Each showcase says its release only when it differs from the last one said,
 // so a page whose hero is not a capture still says it once.
 let lastAsOf = heroAsOf;
@@ -147,12 +148,20 @@ const showcaseLabels = showcases.map((showcase) => {
             {copy.primaryCta.label}
           </span>
         ) : (
-          <a class="button primary large" href={copy.primaryCta.href} rel="noreferrer">
+          <a
+            class="button primary large"
+            href={copy.primaryCta.href}
+            rel={/^https?:/.test(copy.primaryCta.href) ? "noreferrer" : undefined}
+          >
             {copy.primaryCta.label}
             {model.downloadsRelease && <span class="button-version">{facts.version}</span>}
           </a>
         )}
-        <a class="button ghost large" href={copy.secondaryCta.href} rel="noreferrer">
+        <a
+          class="button ghost large"
+          href={copy.secondaryCta.href}
+          rel={/^https?:/.test(copy.secondaryCta.href) ? "noreferrer" : undefined}
+        >
           {copy.secondaryCta.label}
         </a>
       </div>
@@ -189,10 +198,10 @@ const showcaseLabels = showcases.map((showcase) => {
               />
             </div>
           </div>
-          {(screenshot.asOf || screenshot.caption) && (
+          {(heroCaptured || screenshot.caption) && (
             <figcaption class="figure-note">
               {screenshot.caption && <span>{screenshot.caption}</span>}
-              {screenshot.asOf && <span class="fact">{capturedAt(screenshot.asOf)}</span>}
+              {heroCaptured && <span class="fact">{heroCaptured}</span>}
             </figcaption>
           )}
         </figure>
