@@ -1,6 +1,6 @@
 {
-  "/assets/og-home.png": "7863ed7e343b5276116c2b649fde5642c1edb8343a8a6b8c58ef07cb823a2536",
-  "/assets/og-about.png": "ef055b34ba9a42f24528ffeed84764ad996f02f6e9c708330b87296c0e1d4a6f",
+  "/assets/og-home.png": "01252aeac7a7ab87e4897a4e4c7e8d763812022f6161434f01487227e2471d2f",
+  "/assets/og-about.png": "a7ccbb2bd3a439ef709c87d8bc6ad78898c3f1ad06519a062bade158bd0e8d7c",
   "/assets/og-s3-turbo-list.png": "9b3932fc10ebdc52c9a4fa3c3109e87cf9710e2429fa253ae0b0bf30c6ad9cb0",
   "/assets/og-storage-agent-workbench.png": "655fd91d3bbc22130094b09f3cce5501c43235a4bbce3a7a2b16158f328cbdbb",
   "/assets/og-sonde.png": "618de8af0e6c5401027be59a35ef4a6bc4eade956629acf1c4855fc60853332a",
@@ -8,6 +8,7 @@
   "/assets/og-httpmon.png": "079e0d357fbb72119810ff3a3868765f7641b1e4fbe854cc7e15cf0efa778de1",
   "/assets/og-lenslet.png": "fd0a577347043667d3d7792d1a97d8fc64b10bc3c107fd707ecc38ebdfddf62c",
   "/assets/og-oprobe.png": "ae8d6db490ee3b4af9f6f56f0804a932e3381219fd7d1b026e6c21573876ebef",
+  "/assets/og-corecut.png": "174f13e623234ecf368f3f532f2ca958fa2e8c4851c4bded2ef89a1e47edf11b",
   "/assets/og-pulse.png": "62659dff63cbbeb5e7292e9427a535b8fa2b7cc052334d509d8737b0fda8f5f3",
   "/assets/og-readout.png": "d0cbb51848b069e4887ad309e0b204883fdbe4005007e5501b15e076b0935d94",
   "/assets/og-agent-radar.png": "dc88e0104d809531543cd789ebb5240a864129c641d1d48534d13dd0e68affb9",

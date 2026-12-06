@@ -7,6 +7,7 @@ import storageops from "./storageops";
 import httpmon from "./httpmon";
 import lenslet from "./lenslet";
 import oprobe from "./oprobe";
+import corecut from "./corecut";
 import pagewise from "./pagewise";
 import pulse from "./pulse";
 import readout from "./readout";
@@ -30,6 +31,7 @@ export const products: Product[] = [
   httpmon,
   lenslet,
   oprobe,
+  corecut,
   pulse,
   readout,
   agentRadar,
