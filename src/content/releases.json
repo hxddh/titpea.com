@@ -1,16 +1,16 @@
 {
   "s3-turbo-list": {
     "repo": "hxddh/s3-turbo-list",
-    "version": "v2.1.0",
-    "published": "2026-12-06",
+    "version": "v3.2.0",
+    "published": "2026-12-08",
     "history": [
-      { "version": "v2.1.0", "published": "2026-12-06", "title": "v2.1.0" },
-      { "version": "v2.0.0", "published": "2026-12-06", "title": "v2.0.0" },
-      { "version": "v1.14.0", "published": "2026-12-06", "title": "v1.14.0" },
-      { "version": "v1.13.0", "published": "2026-12-05", "title": "v1.13.0" },
-      { "version": "v1.12.0", "published": "2026-12-05", "title": "v1.12.0" }
+      { "version": "v3.2.0", "published": "2026-12-08", "title": "v3.2.0" },
+      { "version": "v3.1.0", "published": "2026-12-07", "title": "v3.1.0" },
+      { "version": "v3.0.0", "published": "2026-12-07", "title": "v3.0.0" },
+      { "version": "v2.2.0", "published": "2026-12-07", "title": "v2.2.0" },
+      { "version": "v2.1.1", "published": "2026-12-07", "title": "v2.1.1" }
     ],
-    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v2.1.0" }
+    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v3.2.0" }
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
@@ -105,16 +105,16 @@
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
-    "version": "v41.0.0",
-    "published": "2026-12-06",
+    "version": "v42.0.0",
+    "published": "2026-12-07",
     "history": [
+      { "version": "v42.0.0", "published": "2026-12-07", "title": "v42.0.0" },
       { "version": "v41.0.0", "published": "2026-12-06", "title": "v41.0.0" },
       { "version": "v40.0.0", "published": "2026-12-05", "title": "v40.0.0" },
       { "version": "v39.0.0", "published": "2026-12-05", "title": "v39.0.0" },
-      { "version": "v38.0.0", "published": "2026-12-05", "title": "v38.0.0" },
-      { "version": "v37.0.0", "published": "2026-12-04", "title": "v37.0.0" }
+      { "version": "v38.0.0", "published": "2026-12-05", "title": "v38.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v41.0.0" }
+    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v42.0.0" }
   },
   "pulse": {
     "repo": "hxddh/Pulse",
