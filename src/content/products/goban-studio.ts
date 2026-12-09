@@ -42,6 +42,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v18.4.0",
+      written: "2026-12-09",
       items: [
         "Settings → About → Problems and ideas opens the project’s issue page, so you can report a problem from inside the app; on Windows, the sidebar’s Menu button now holds the full Game, View, Go and Help menus.",
         "An SGF game you open now appears among recent items in the macOS Dock and File menu, and in the Windows taskbar’s jump list.",

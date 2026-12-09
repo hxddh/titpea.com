@@ -32,6 +32,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v1.1.0",
+      written: "2026-12-02",
       items: [
         "A damaged or hostile World file or World code can no longer crash the app.",
         "Saves hold up on real disks: the day backup is stamped with when it was kept, and a removal that fails part way leaves the World where it was.",

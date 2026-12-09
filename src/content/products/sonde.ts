@@ -61,6 +61,7 @@ export default defineProduct({
     stack: ["S3-compatible"],
     releaseHighlights: {
       version: "v35.0.1",
+      written: "2026-12-09",
       items: [
         "A hardening release: how you run sonde and what it records are unchanged.",
         "Under `--policy no-delete`, which fault trials use, the proxy refuses more requests that are not plain reads, and a read can no longer make an existing object look like one the run created.",

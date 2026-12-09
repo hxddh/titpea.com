@@ -38,6 +38,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v5.1.0",
+      written: "2026-12-06",
       items: [
         "Records the upstream certificate chain (`cert_sans`, `cert_not_before`, `cert_not_after`, `cert_chain`) even when TLS verification fails, so missing intermediates, untrusted roots, SAN mismatches and expired certificates can be told apart.",
         "`query --id` prints the SANs, validity window and presented chain, marking any issuer the server did not send.",

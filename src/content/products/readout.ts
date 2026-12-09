@@ -52,6 +52,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v6.0.0",
+      written: "2026-11-12",
       summary:
         "Readout 6 does less: a file opens without waiting for anything, opening one never runs anything, and only what really changed is marked.",
       items: [

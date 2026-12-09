@@ -36,6 +36,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v3.2.0",
+      written: "2026-12-09",
       items: [
         "S3 transfers now recover from HTTP/2 GOAWAY, refused streams and connection resets, and retry only requests that are safe to repeat.",
         "The Parquet encoder is 18% faster on a one-million-row benchmark, with lower peak memory on the WAN and LAN runs.",

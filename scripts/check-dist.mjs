@@ -174,6 +174,11 @@ for (const { file } of pages) {
 const feed = fs.existsSync("dist/releases.xml") ? fs.readFileSync("dist/releases.xml", "utf8") : "";
 if (!feed.includes('<feed xmlns="http://www.w3.org/2005/Atom">')) fail("releases.xml: missing Atom feed");
 if ((feed.match(/<entry>/g) ?? []).length === 0) fail("releases.xml: no entries");
+// Copy reaches the feed as text: code spans become <code>, never raw backticks.
+if (feed.includes("`")) fail("releases.xml: raw backticks in an entry (render them as <code>)");
+for (const match of feed.matchAll(/<updated>([^<]+)<\/updated>/g)) {
+  if (Number.isNaN(Date.parse(match[1]))) fail(`releases.xml: <updated> is not a date: ${match[1]}`);
+}
 for (const page of pages.filter(({ file }) => !file.endsWith("404.html"))) {
   if (!page.html.includes('href="/releases.xml"')) fail(`${page.file}: missing releases feed link`);
 }
