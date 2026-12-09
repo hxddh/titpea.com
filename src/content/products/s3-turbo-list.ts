@@ -72,12 +72,12 @@ export default defineProduct({
     showcases: [
       {
         kind: "chart",
-        title: "32–64× faster on a 356,164-object prefix",
-        body: "Median of three runs on one 32-core instance against Baidu BOS, December 2026. The comparison used aws-cli 1.46.3, s5cmd 2.3.0, rclone 1.60.1 and boto3 1.34.46.",
-        caption: "Lower is better.",
+        title: "3.91 s for 2,763,919 objects",
+        body: "Median of five runs (3.74–4.01 s); the full bucket against 40 boto3 chains, with CPU, memory and receive bandwidth. The Parquet export took 3.75 s for 2,763,919 rows (41.24 MB).",
+        caption: "Time, lower is better.",
         asOf: "v3.2.0",
         chart: {
-          label: "Elapsed time",
+          label: "Elapsed time · 356,164 objects",
           rows: [
             { label: "s3tl -c 128", seconds: 0.821, display: "0.82 s", fast: true },
             { label: "s5cmd", seconds: 26.614, display: "26.6 s" },
@@ -85,6 +85,31 @@ export default defineProduct({
             { label: "boto3", seconds: 43.641, display: "43.6 s" },
             { label: "aws s3 ls", seconds: 52.207, display: "52.2 s" },
           ],
+          resources: {
+            title: "Full bucket · s3tl vs 40 boto3 chains",
+            rows: [
+              {
+                label: "s3tl -c 128",
+                fast: true,
+                values: [
+                  { value: "3.91 s", label: "time" },
+                  { value: "0.77 / 2.09", label: "CPU avg / peak" },
+                  { value: "267 MB", label: "peak memory" },
+                  { value: "1.65 Gbps", label: "receive avg" },
+                ],
+              },
+              {
+                label: "boto3 40 chains",
+                values: [
+                  { value: "224 s", label: "time" },
+                  { value: "1.10 / 32.11", label: "CPU avg / peak" },
+                  { value: "139 MB", label: "peak memory" },
+                  { value: "0.03 Gbps", label: "receive avg" },
+                ],
+              },
+            ],
+            note: "The single-chain tools used 1.0–1.3 CPU cores and 39–63 MB, but only 0.01–0.03 Gbps; s3tl trades more CPU and about 3–4× the memory for 32–64× the speed. boto3’s chains covered 2,763,916 objects; three loose files sit outside its prefixes.",
+          },
         },
       },
     ],
@@ -125,11 +150,7 @@ export default defineProduct({
         items: [
           {
             title: "Isn’t aws s3 ls enough?",
-            body: "For a quick look at a small bucket, often yes. On a large bucket, the measured comparison above is the answer.",
-            steps: [
-              "The full 2,763,919-object bucket took 3.91 s with `-c 128` (median of five runs); 40 parallel boto3 chains took 224 s.",
-              "Set `-c` explicitly on endpoints that throttle: the default hit 1,998 throttles and took 20.5 s here.",
-            ],
+            body: "For a quick look at a small bucket, often yes. On a large bucket, the measured comparison above is the answer. Set `-c` explicitly on endpoints that throttle; the default hit 1,998 throttles and took 20.5 s here.",
             asOf: "v3.2.0",
           },
           {
@@ -204,12 +225,12 @@ export default defineProduct({
     showcases: [
       {
         kind: "chart",
-        title: "356,164 个对象的前缀，快 32–64 倍",
-        body: "同一前缀 3 轮中位；一台 32 核实例访问百度 BOS，2026 年 12 月。对比用的是 aws-cli 1.46.3、s5cmd 2.3.0、rclone 1.60.1 和 boto3 1.34.46。",
-        caption: "越短越好。",
+        title: "2,763,919 个对象 3.91 秒",
+        body: "5 轮中位 3.74–4.01 秒；整桶对比 boto3 的 40 条并发链，附 CPU、内存和接收带宽。Parquet 导出用了 3.75 秒，写出 2,763,919 行、41.24 MB。",
+        caption: "耗时，越短越好。",
         asOf: "v3.2.0",
         chart: {
-          label: "耗时",
+          label: "耗时 · 356,164 个对象",
           rows: [
             { label: "s3tl -c 128", seconds: 0.821, display: "0.82 秒", fast: true },
             { label: "s5cmd", seconds: 26.614, display: "26.6 秒" },
@@ -217,6 +238,31 @@ export default defineProduct({
             { label: "boto3", seconds: 43.641, display: "43.6 秒" },
             { label: "aws s3 ls", seconds: 52.207, display: "52.2 秒" },
           ],
+          resources: {
+            title: "整桶 · s3tl 对比 boto3 40 条并发链",
+            rows: [
+              {
+                label: "s3tl -c 128",
+                fast: true,
+                values: [
+                  { value: "3.91 秒", label: "耗时" },
+                  { value: "0.77 / 2.09", label: "CPU 平均 / 峰值" },
+                  { value: "267 MB", label: "内存峰值" },
+                  { value: "1.65 Gbps", label: "接收平均" },
+                ],
+              },
+              {
+                label: "boto3 40 条链",
+                values: [
+                  { value: "224 秒", label: "耗时" },
+                  { value: "1.10 / 32.11", label: "CPU 平均 / 峰值" },
+                  { value: "139 MB", label: "内存峰值" },
+                  { value: "0.03 Gbps", label: "接收平均" },
+                ],
+              },
+            ],
+            note: "单链工具 CPU 峰值 1.0–1.3 核、内存 39–63 MB，但接收只有 0.01–0.03 Gbps；s3tl 用更高的 CPU 和约 3–4 倍内存换 32–64 倍速度。boto3 的并发链覆盖 2,763,916 个对象，3 个散文件不在它的顶层目录下。",
+          },
         },
       },
     ],
@@ -245,11 +291,7 @@ export default defineProduct({
         items: [
           {
             title: "aws s3 ls 不够用吗？",
-            body: "临时看一眼小桶时，通常够用。桶很大时，上面的实测对比就是答案。",
-            steps: [
-              "2,763,919 个对象的整桶，`-c 128` 中位 3.91 秒（5 轮）；boto3 的 40 条并发链用了 224 秒。",
-              "端点限流明显时要显式设 `-c`：同一次测试里，默认参数触发 1,998 次限流，用了 20.5 秒。",
-            ],
+            body: "临时看一眼小桶时，通常够用。桶很大时，上面的实测对比就是答案。端点限流明显时要显式设 `-c`：同一次测试里，默认参数触发 1,998 次限流，用了 20.5 秒。",
             asOf: "v3.2.0",
           },
           {
