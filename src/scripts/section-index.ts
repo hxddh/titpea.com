@@ -106,6 +106,10 @@ function mountSectionIndex(index: HTMLElement) {
 
       window.scrollTo({ top: Math.max(0, sectionTop - scrollMargin), left: 0, behavior: "instant" });
       history.pushState(null, "", `#${encodeURIComponent(item.id)}`);
+      // The jump replaces the link's own, so move focus as it would have:
+      // the next Tab continues inside the section, not back in the header.
+      if (!item.section.hasAttribute("tabindex")) item.section.setAttribute("tabindex", "-1");
+      item.section.focus({ preventScroll: true });
       window.setTimeout(scheduleUpdate, sectionIndexPolicy.clickStabilizeDelayMs);
     });
   });

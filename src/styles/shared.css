@@ -369,7 +369,9 @@
     border-radius: 0;
   }
 
-  .g-tile[data-fit="height"] .shot :is(img, video) {
+  /* zoom.js wraps a capture in a button; the button joins the height chain,
+   or the capture would fall back to the tile's width and overflow it. */
+  .g-tile[data-fit="height"] .shot :is(img, video, .zoom-trigger) {
     width: auto;
     height: 100%;
   }

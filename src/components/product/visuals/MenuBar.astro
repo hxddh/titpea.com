@@ -23,6 +23,7 @@ const stillLamp = visual.scenes?.[start]?.lamp ?? "waiting";
 
 <div
   class:list={["pulse-menubar-visual", visual.scenes && "is-animated"]}
+  role="group"
   aria-label={visual.label}
   data-demo-pulse={visual.scenes ? JSON.stringify(visual.scenes) : undefined}
   data-start={visual.scenes ? start : undefined}

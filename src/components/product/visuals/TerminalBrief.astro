@@ -8,7 +8,7 @@ interface Props {
 const { visual } = Astro.props;
 ---
 
-<div class="terminal-brief-visual" aria-label={visual.label}>
+<div class="terminal-brief-visual" role="group" aria-label={visual.label}>
   <div class="terminal-brief-bar">
     <span>{visual.kicker}</span>
     <span>{visual.status}</span>

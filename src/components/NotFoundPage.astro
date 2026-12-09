@@ -22,11 +22,16 @@ const copy = {
     description: "This address does not match a Titpea product or page.",
     heading: "Page not found.",
     // An unknown address outside /zh/ may be either reader's: one line each.
-    leads: ["Try the home page, or switch language below.", "回首页，或切换到另一语言。"],
+    // [text, lang]: the second line is for a Chinese reader, and says so.
+    leads: [
+      ["Try the home page, or switch language below.", undefined],
+      ["回首页，或切换到另一语言。", "zh-CN"],
+    ],
     homeLabel: "Home",
     otherLabel: "中文首页",
     otherLang: "zh-CN",
-    products: "Products · 产品",
+    products: "Products",
+    productsOther: "产品",
   },
   zh: {
     path: "/zh/404.html",
@@ -35,11 +40,12 @@ const copy = {
     title: "页面不存在 — Titpea",
     description: "这个地址不对应 Titpea 的任何作品或页面。",
     heading: "页面不存在",
-    leads: ["回首页，或从下面的作品里找。"],
+    leads: [["回首页，或从下面的作品里找。", undefined]],
     homeLabel: "首页",
     otherLabel: "English home",
     otherLang: "en",
     products: "作品",
+    productsOther: undefined,
   },
 }[locale];
 const seo = buildSeo({
@@ -64,20 +70,30 @@ const seo = buildSeo({
     <header class="privacy-header">
       <p class="eyebrow">Titpea</p>
       <h1>{copy.heading}</h1>
-      {copy.leads.map((lead) => (
-        <p class="lead">{lead}</p>
+      {copy.leads.map(([lead, lang]) => (
+        <p class="lead" lang={lang}>
+          {lead}
+        </p>
       ))}
       <div class="actions">
         <a class="button primary" href={copy.home}>
           {copy.homeLabel}
         </a>
-        <a class="textlink" href={copy.other} hreflang={copy.otherLang}>
+        <a class="textlink" href={copy.other} hreflang={copy.otherLang} lang={copy.otherLang}>
           {copy.otherLabel}
         </a>
       </div>
     </header>
     <nav class="notfound-products" aria-label={copy.products}>
-      <p class="section-kicker">{copy.products}</p>
+      <p class="section-kicker">
+        {copy.products}
+        {copy.productsOther && (
+          <>
+            {" · "}
+            <span lang="zh-CN">{copy.productsOther}</span>
+          </>
+        )}
+      </p>
       <ul>
         {products.map((product) => (
           <li>
