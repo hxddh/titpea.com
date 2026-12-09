@@ -37,6 +37,7 @@ export default defineProduct({
     stack: ["Python", "GitHub Actions"],
     releaseHighlights: {
       version: "v0.26.3",
+      written: "2026-11-12",
       items: [
         "If the AI Gateway rejects your key as invalid (HTTP 401), a run now stops at once instead of trying the fallback models: they use the same key, so they could not help.",
         "A 403 or 404, which means a model is not available to your account, still moves on to the next model.",

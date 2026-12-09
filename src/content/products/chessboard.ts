@@ -66,6 +66,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v27.0.0",
+      written: "2026-12-09",
       items: [
         "A game against the engine gets a quick review in the background as soon as it ends, so your mistakes, diagnosis and today’s plan update without pressing Review; you can turn this off in Settings.",
         "New games default to an opponent matched to your rating (~55% expected score) that steps up or down on streaks; evaluation speaks in win chance and missed mates rather than raw centipawns.",

@@ -37,6 +37,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v40.3.0",
+      written: "2026-12-09",
       items: [
         "Pressing Return now focuses the exact pane in Ghostty 1.4+ (by tty) and Warp (via `WARP_FOCUS_URL`), and labels editor terminals honestly as “Open project window”.",
         "Notification banners are now one choice per agent: off, when waiting, after long turns (5 minutes or more), or after every turn.",

@@ -41,6 +41,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v42.0.0",
+      written: "2026-12-09",
       items: [
         "Three built-in Playbooks (Contract Risk Review, Financial Key Figures and Academic Paper Critique), or your own Markdown checklist, fill the Record as a table you can filter, confirm in bulk and export as CSV or JSON.",
         "A struck-out figure or clause on a revised page can no longer confirm a claim, and a number taken from the wrong year’s column is caught.",

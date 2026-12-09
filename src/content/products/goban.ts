@@ -37,6 +37,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v3.4.0",
+      written: "2026-12-09",
       items: [
         "Drag along the review win-chance curve to scrub through moves directly; the practice board now shares hover previews, keyboard play and coordinate toggles with the main board.",
         "Exporting games and backups no longer steals window focus; SGF exports register in recent documents with a Reveal action in the toast.",

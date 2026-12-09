@@ -39,6 +39,7 @@ export default defineProduct({
     stack: ["S3-compatible"],
     releaseHighlights: {
       version: "v43.0.0",
+      written: "2026-11-24",
       items: [
         "The agent keeps a workspace across tasks, with notes, skills, datasets, scripts and a board pinned on Home, and you can open and edit it.",
         "Ask it to watch something and it runs on a schedule in a task of its own, telling you through a system notification and Home's inbox.",

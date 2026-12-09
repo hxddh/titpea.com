@@ -47,6 +47,7 @@ export default defineProduct({
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
       version: "v9.12.0",
+      written: "2026-12-09",
       items: [
         "Logging out or shutting down during a run or a prove now prompts “Stop and Quit” on Windows and Linux too (not only macOS), so the run prefix is cleaned up.",
         "Otherwise a maintenance release: no command, flag, finding or file format changed.",

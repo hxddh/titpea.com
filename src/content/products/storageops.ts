@@ -35,6 +35,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v2.0.0",
+      written: "2026-12-09",
       items: [
         "Works with Pi 1.0 and later as one package; `storageops install` removes the loose files that 0.8.x left behind.",
         "Read-only diagnose mode launches Pi without `bash`, `edit` or `write`, replacing shell helpers with `run_analyzer` unless you pass your own tool flags.",

@@ -38,6 +38,7 @@ export default defineProduct({
     stack: ["Rust", "MCP"],
     releaseHighlights: {
       version: "v0.4.3",
+      written: "2026-12-02",
       items: [
         "With `--watch`, an edit to `saved.md` saved right behind one to `today.md` is no longer missed: every change in the batch now counts.",
         "Links in `hn_skeptic_audit` and `hn_recent_radar` reports whose URLs contain spaces, parentheses or angle brackets are wrapped in `<…>`, as `today.md` already did, so they no longer break.",

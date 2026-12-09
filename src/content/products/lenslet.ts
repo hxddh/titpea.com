@@ -41,6 +41,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v21.0.0",
+      written: "2026-12-09",
       items: [
         "API Gateway (REST v1 and HTTP/WebSocket v2) and SES (v1 and v2) are now served: a local API request appears in the call tree with the Lambda and DynamoDB calls behind it, and verified identities show the emails they sent.",
         "Failed Lambda invocations (including ones triggered by notifications) now mark the call failed with the function’s error and show its logs; policy denials identify which policy blocked the call.",

@@ -158,7 +158,11 @@ export type FeedEntry = {
   published: string;
   pageUrl: string;
   notesUrl: string;
+  /** When the entry last changed: the release, or its highlights if written later. */
+  updated: string;
   summary: string;
+  /** The release's own summary (its highlights), when it has one. */
+  releaseSummary?: string;
   items: string[];
 };
 
@@ -168,15 +172,19 @@ export const feedEntries = (): FeedEntry[] =>
     .filter((product) => releaseTags[product.slug]?.published)
     .map((product) => {
       const release = releaseTags[product.slug];
+      const highlights = currentHighlights(product, "en");
+      const written = highlights?.written;
       return {
         slug: product.slug,
         name: product.en.title,
         version: release.version,
         published: release.published!,
+        updated: written && written > release.published! ? written : release.published!,
         pageUrl: absoluteUrl(pathFor("en", product.slug)),
         notesUrl: notesUrlOf(product.slug),
         summary: product.en.summary,
-        items: currentHighlights(product, "en")?.items ?? [],
+        releaseSummary: highlights?.summary,
+        items: highlights?.items ?? [],
       };
     })
     .sort((a, b) => b.published.localeCompare(a.published));

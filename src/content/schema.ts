@@ -360,7 +360,17 @@ export type Commands = {
  * only while that tag is the latest release; any other tag falls back to the
  * notes quoted from GitHub, so an override can never outlive its release.
  */
-export type ReleaseHighlights = { version: string; summary?: string; items: string[] };
+export type ReleaseHighlights = {
+  version: string;
+  summary?: string;
+  items: string[];
+  /**
+   * The day these highlights were written (YYYY-MM-DD). The feed dates an
+   * entry by the later of this and the release, so a reader sees the entry
+   * change when highlights arrive after the release. Set it in English.
+   */
+  written?: string;
+};
 
 /**
  * How a product touches the network, for the site's privacy index. Filled only

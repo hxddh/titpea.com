@@ -45,6 +45,7 @@ export default defineProduct({
     stack: ["Rust", "Parquet", "Apache Iceberg", "Lance"],
     releaseHighlights: {
       version: "v3.1.0",
+      written: "2026-12-09",
       items: [
         "`corecut rank <history-dir>`, and All datasets on the History page, rank every dataset you have scanned by reclaimable waste, surplus files or health score.",
         "Iceberg and Trino maintenance scripts leave out `remove_orphan_files` when the scan did not finish checking for orphans, and open with `SAFETY:` notes on what to check first.",

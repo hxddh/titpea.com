@@ -117,6 +117,11 @@ for (const product of products) {
   if (!product.version && !releaseTags[product.slug]) fail(`${product.slug}: has no version (releases.json or file)`);
   const highlights = product.en.releaseHighlights;
   const current = releaseTags[product.slug]?.version;
+  if (highlights?.written !== undefined) {
+    const today = new Date().toISOString().slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(highlights.written) || highlights.written > today)
+      fail(`${product.slug}: releaseHighlights.written "${highlights.written}" is not a past date (YYYY-MM-DD)`);
+  }
   if (highlights && current && highlights.version !== current)
     staleHighlights.push(`${product.slug}: highlights describe ${highlights.version}, the release is ${current}`);
   for (const locale of locales) {
