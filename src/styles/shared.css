@@ -443,6 +443,8 @@
     padding: 18px 6px 0;
   }
 
+  /* 600 where it is plain text (Home's picks, a <strong>); as a gallery
+   item's h2 on a product page it takes the headings' 700 (identity.css). */
   .g-title {
     margin: 0;
     font-family: var(--sans);

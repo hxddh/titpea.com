@@ -39,8 +39,8 @@
     box-shadow: var(--shadow-glass);
   }
 
-  /* The wordmark: "Titpea" in the sans, semibold and tight, beside the
-   three-tile mark (the mark is also the favicon, so it stays). */
+  /* The wordmark: "Titpea" in the sans, beside the three-tile mark (the mark
+   is also the favicon, so it stays). Weight and tracking: identity.css. */
   .brand {
     display: inline-flex;
     align-items: center;
@@ -48,8 +48,6 @@
     margin-right: auto;
     color: var(--ink);
     font-size: var(--text-body);
-    font-weight: 650;
-    letter-spacing: -0.025em;
   }
 
   .brand:hover {
