@@ -17,7 +17,7 @@ export default defineProduct({
   en: {
     title: "World Machine",
     description:
-      "A small harbour town that grows a day at a time: each day you sit down with it, a morning brings a letter, a choice and a find. A game for macOS, now at 1.0.",
+      "A small harbour town that grows a day at a time: each day you sit down with it, a morning brings a letter, a choice and a find.",
     eyebrow: "Harbour game for macOS",
     headline: "A harbour town that grows a day at a time.",
     lead: "A small harbour town on your Mac whose people work, marry and grow old. Each morning brings a letter, a choice and a find.",
@@ -54,7 +54,7 @@ export default defineProduct({
         width: 2560,
         height: 1430,
       },
-      caption: "Captured from the app on macOS.",
+      caption: "Day 21’s morning: a letter, today’s choice and a find.",
       asOf: "v0.30.0",
     },
     showcases: [
@@ -141,8 +141,7 @@ export default defineProduct({
   },
   zh: {
     title: "World Machine",
-    description:
-      "一座一天一天长大的海港小镇：每天陪它坐一会儿，早晨会带来一封信、一个选择和一件新发现。macOS 游戏，已到 1.0。",
+    description: "一座一天一天长大的海港小镇：每天陪它坐一会儿，早晨会带来一封信、一个选择和一件新发现。",
     eyebrow: "macOS 海港小镇游戏",
     headline: "一天天长大的海港小镇",
     lead: "Mac 上的一座海港小镇，居民工作、成家、变老。每天早晨，都有一封信、一个选择和一件新发现等着你。",
@@ -179,7 +178,7 @@ export default defineProduct({
         width: 2560,
         height: 1430,
       },
-      caption: "截自 macOS 应用；本页截图界面均为英文。",
+      caption: "第 21 天的早晨：一封信、今天的选择和一件新发现；界面为英文。",
       asOf: "v0.30.0",
     },
     showcases: [

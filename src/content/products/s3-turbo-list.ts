@@ -4,7 +4,7 @@ export default defineProduct({
   slug: "s3-turbo-list",
   line: "storage",
   type: "cli",
-  platforms: [],
+  platforms: [{ id: "macos" }, { id: "linux" }],
   license: "Apache-2.0",
   repo: "hxddh/s3-turbo-list",
   icon: "/assets/icons/s3-turbo-list.webp",
@@ -15,7 +15,8 @@ export default defineProduct({
   sectionIndex: true,
   en: {
     title: "s3-turbo-list",
-    description: "Automatic S3-compatible list / diff with analysis-ready Parquet output.",
+    description:
+      "Lists a large S3-compatible bucket, or compares two, in parallel into a Parquet dataset you can query.",
     eyebrow: "S3 inventory CLI",
     headline: "List or compare large S3 buckets into Parquet.",
     lead: "Lists a large S3 bucket, or compares two, in parallel, without a config file. The result is a Parquet dataset, ready to query in DuckDB.",
@@ -168,7 +169,7 @@ export default defineProduct({
   },
   zh: {
     title: "s3-turbo-list",
-    description: "自动分段的 S3 兼容 list / diff，输出可直接分析的 Parquet 结果。",
+    description: "并行列举一个大的 S3 兼容存储桶，或对比两个，结果写成可直接查询的 Parquet 数据集。",
     eyebrow: "S3 清单命令行工具",
     headline: "列举或对比大存储桶，结果写成 Parquet",
     lead: "并行列出一个大的 S3 存储桶，或对比两个桶，不需要配置文件。结果是 Parquet 数据集，可以直接用 DuckDB 查询。",

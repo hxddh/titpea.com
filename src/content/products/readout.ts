@@ -70,7 +70,7 @@ export default defineProduct({
         width: 2489,
         height: 1328,
       },
-      caption: "On macOS 26, from the repository’s screenshot gallery.",
+      caption: "A plan: its outline on the left, tasks done under the title.",
       asOf: "v6.0.0",
     },
     showcases: [
@@ -164,7 +164,7 @@ export default defineProduct({
     eyebrow: "macOS Markdown 阅读器",
     headline: "Agent 改到哪，你就读到哪",
     lead: "Mac 上的 Markdown 阅读器：标出改动，从不修改文件。",
-    summary: "边写边读 Agent 的 Markdown，改动处一目了然。",
+    summary: "边写边读 Agent 的 Markdown，改过的地方都标出来。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/readout/releases/latest",
@@ -197,7 +197,7 @@ export default defineProduct({
         width: 2489,
         height: 1328,
       },
-      caption: "macOS 26，取自仓库的截图集；本页截图界面均为英文。",
+      caption: "一份计划：左边是大纲，标题下是任务完成了多少；下面两张界面为英文。",
       asOf: "v6.0.0",
     },
     showcases: [

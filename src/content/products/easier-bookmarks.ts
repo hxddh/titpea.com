@@ -30,7 +30,8 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote: "Nothing is sent: no servers, no analytics, no ads. Chrome Sync, if on, syncs bookmarks.",
-      stays: "Open folders, recent opens and the last-picked folder in the extension’s local storage.",
+      stays:
+        "Open folders, recent opens, the last-picked folder and a copy of the rows last on screen, so the panel opens at once, in the extension’s local storage.",
       policy: {
         label: "Privacy policy",
         href: "/easier-bookmarks/privacy/",
@@ -74,7 +75,7 @@ export default defineProduct({
           },
           {
             title: "Titles, links and folders",
-            body: "Search matches despite accents or one typo, and by full pinyin.",
+            body: "Search matches despite accents or one typo, by full pinyin, and across simplified and traditional Chinese.",
           },
           {
             title: "Save in one click",
@@ -136,7 +137,8 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote: "不发送任何数据：没有服务器，没有分析服务，也没有广告；开启 Chrome 同步时书签照常同步。",
-      stays: "展开的文件夹、最近打开的书签和上次选的文件夹存在扩展的本地存储里。",
+      stays:
+        "展开的文件夹、最近打开的书签、上次选的文件夹，以及上次显示的那部分书签列表（让面板一打开就有内容），都存在扩展的本地存储里。",
       policy: {
         label: "隐私政策",
         href: "/zh/easier-bookmarks/privacy/",
@@ -175,7 +177,7 @@ export default defineProduct({
         label: "查找、收藏和整理",
         items: [
           { title: "在地址栏里搜", body: "输入 `b` 加空格再打几个字，回车打开最匹配的书签。" },
-          { title: "标题、网址、文件夹都能搜", body: "认简繁，错一个字也找得到。" },
+          { title: "标题、网址、文件夹都能搜", body: "认简繁，也认全拼；字母带重音、错一个字也找得到。" },
           {
             title: "一键收藏",
             body: "存进同一网站书签所在的文件夹，或你上次选的文件夹。星标已是实心时，点它是编辑原书签，不会重复添加。",

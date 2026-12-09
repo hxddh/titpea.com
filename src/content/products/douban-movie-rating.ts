@@ -31,7 +31,7 @@ export default defineProduct({
     privacy: {
       network: "automatic",
       networkNote:
-        "On Douban film pages, the title, year and IMDb ID go only to OMDb. No server, no analytics, no tracking.",
+        "On movie.douban.com, a film’s title, year and IMDb ID go only to OMDb; for a link you hover, it first fetches that film’s Douban page to read them. No server, no analytics, no tracking.",
       stays: "Settings and your optional key in Chrome sync storage; ratings cached locally for up to 7 days.",
       policy: {
         label: "Privacy policy",
@@ -113,7 +113,8 @@ export default defineProduct({
     },
     privacy: {
       network: "automatic",
-      networkNote: "在豆瓣影片页，片名、年份和 IMDb 编号只发送给 OMDb。没有服务器，没有分析服务，也没有追踪代码。",
+      networkNote:
+        "在豆瓣电影（movie.douban.com）上，影片的片名、年份和 IMDb 编号只发送给 OMDb；悬停的链接会先获取该片的豆瓣页面来读出这些信息。没有服务器，没有分析服务，也没有追踪代码。",
       stays: "设置和你填写的密钥在 Chrome 同步存储；评分在本机缓存，最长 7 天。",
       policy: {
         label: "隐私政策",

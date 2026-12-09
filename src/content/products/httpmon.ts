@@ -65,7 +65,7 @@ export default defineProduct({
     visual: {
       kind: "httpTerminal",
       label: "httpmon",
-      kicker: "httpmon v4.1.0 · captured output",
+      kicker: "Captured output",
       status: "captured",
       requestLabel: "REQUEST #1",
       requestMeta: "Host: proxy.golang.org · Accept: */* · User-Agent: curl/8.7.1",
@@ -190,7 +190,7 @@ export default defineProduct({
     visual: {
       kind: "httpTerminal",
       label: "httpmon",
-      kicker: "httpmon v4.1.0 · 实际输出",
+      kicker: "实际输出",
       status: "已捕获",
       requestLabel: "REQUEST #1",
       requestMeta: "Host: proxy.golang.org · Accept: */* · User-Agent: curl/8.7.1",

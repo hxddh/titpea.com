@@ -37,12 +37,12 @@ export default defineProduct({
       networkNote:
         "The AWS account is emulated inside the app; only commands you run in its terminal reach further, and the terminal leaves out your real AWS credentials.",
       stays:
-        "The account lives in memory and is gone when you quit; an IAM policy or session export is saved only where you choose.",
+        "The account is saved as it changes, one file per project folder that only you can read, and offered back at the next launch, never opened unasked; an IAM policy or session export is saved only where you choose.",
     },
     releaseHighlights: {
       version: "v21.0.0",
       items: [
-        "Added API Gateway (REST v1 and HTTP/WebSocket v2) and SES (v1 and v2): local API requests appear in the call tree with downstream Lambda and DynamoDB calls, and verified identities show their sent emails.",
+        "API Gateway (REST v1 and HTTP/WebSocket v2) and SES (v1 and v2) are now served: a local API request appears in the call tree with the Lambda and DynamoDB calls behind it, and verified identities show the emails they sent.",
         "Failed Lambda invocations (including ones triggered by notifications) now mark the call failed with the function’s error and show its logs; policy denials identify which policy blocked the call.",
         "Rewind now tracks all emulator-minted IDs (KMS, SNS, event source mappings, Step Functions) and Run Again compares fixed, new and remaining failures against the previous run.",
       ],
@@ -57,7 +57,7 @@ export default defineProduct({
         width: 1260,
         height: 780,
       },
-      caption: "A run in Lenslet’s window, from its repository.",
+      caption: "An S3 upload, the Lambda it set off and that Lambda’s DynamoDB write.",
       asOf: "v16.0.0",
     },
     commands: {
@@ -111,13 +111,24 @@ export default defineProduct({
         items: [
           {
             title: "Is it a real AWS account?",
-            body: "No. It is AWS Emulator running inside Lenslet: account `000000000000` in `us-east-1`, kept in memory. Quitting or starting a new empty account throws it away, and request signatures are not checked, so any credentials work.",
-            asOf: "v16.0.0",
+            body: "No. It is AWS Emulator running inside Lenslet, account `000000000000`. Request signatures are not checked, so any credentials work.",
+            steps: [
+              "It starts in `us-east-1` and follows any other region your code calls.",
+              "The account is kept on disk as it changes. Starting a new empty account throws it away, unless you save it first with File → Save Account.",
+            ],
+            asOf: "v21.0.0",
           },
           {
             title: "Which AWS services are there?",
-            body: "S3, DynamoDB, SQS, SNS, STS, IAM, KMS, Lambda, Secrets Manager, SSM Parameter Store, EventBridge, CloudWatch Logs, Step Functions and Kinesis. A call the emulator does not support is marked “not emulated”, so a gap in the emulator does not look like a bug in your code.",
-            asOf: "v16.0.0",
+            body: "Twenty, below. A call the emulator does not support is marked “not emulated”, so a gap in the emulator does not look like a bug in your code.",
+            steps: [
+              "Storage and streams: S3, DynamoDB and DynamoDB Streams, Kinesis, Firehose.",
+              "Messages and events: SQS, SNS, EventBridge, SES, Step Functions.",
+              "Code and APIs: Lambda, API Gateway.",
+              "Identity and secrets: IAM, STS, KMS, Cognito user pools, Secrets Manager, SSM Parameter Store.",
+              "Monitoring: CloudWatch metrics and alarms, CloudWatch Logs.",
+            ],
+            asOf: "v21.0.0",
           },
           {
             title: "Does my code need changes?",
@@ -145,14 +156,15 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote: "AWS 账户在应用内部模拟；只有你在它的终端里运行的命令会连到别处，终端里也不带你真实的 AWS 凭证。",
-      stays: "账户只在内存里，退出即清空；IAM 策略和会话导出只存到你选的位置。",
+      stays:
+        "账户随改动存成文件，每个项目文件夹一份，只有你能读；下次启动时会问你是否打开，从不自动打开。IAM 策略和会话导出只存到你选的位置。",
     },
     releaseHighlights: {
       version: "v21.0.0",
       items: [
-        "新增 API Gateway（REST v1 与 HTTP/WebSocket v2）和 SES（v1 与 v2）。本机 API 请求与下游 Lambda、DynamoDB 调用并入同一调用树，已验证身份可直接查看发出的邮件。",
+        "现在支持 API Gateway（REST v1 与 HTTP/WebSocket v2）和 SES（v1 与 v2）。本机 API 请求会和它背后的 Lambda、DynamoDB 调用出现在同一调用树里；已验证身份能看到自己发出的邮件。",
         "报错的 Lambda 调用（含通知触发的函数）现在会标为失败并显示错误和日志；权限拒绝会说明具体是哪条策略拦下的。",
-        "回放现在会追踪模拟器生成的各类 ID（KMS、SNS、事件源映射、Step Functions），再次运行会对比上次，列出已修好、新增和仍失败的调用。",
+        "“回到这次运行之前”现在会追踪模拟器生成的各类 ID（KMS、SNS、事件源映射、Step Functions）；“再运行一次”会对比上次，列出已修好、新增和仍失败的调用。",
       ],
     },
     visual: {
@@ -165,7 +177,7 @@ export default defineProduct({
         width: 1260,
         height: 780,
       },
-      caption: "Lenslet 窗口里的一次运行，取自它的仓库；界面为英文。",
+      caption: "一次 S3 上传、它触发的 Lambda，以及该函数写入 DynamoDB；界面为英文。",
       asOf: "v16.0.0",
     },
     commands: {
@@ -219,13 +231,24 @@ export default defineProduct({
         items: [
           {
             title: "这是真的 AWS 账户吗？",
-            body: "不是。它是在 Lenslet 内部运行的 AWS Emulator：账户 `000000000000`，区域 `us-east-1`，只存在内存里。退出应用或新建空账户，它就没了；请求签名不做校验，任何凭证都能用。",
-            asOf: "v16.0.0",
+            body: "不是。它是在 Lenslet 内部运行的 AWS Emulator，账户 `000000000000`。请求签名不做校验，任何凭证都能用。",
+            steps: [
+              "默认区域是 `us-east-1`，代码调用别的区域时会自动跟上。",
+              "账户随改动存在磁盘上。新建空账户会丢掉它，除非先用 File → Save Account 存下来。",
+            ],
+            asOf: "v21.0.0",
           },
           {
             title: "有哪些 AWS 服务？",
-            body: "S3、DynamoDB、SQS、SNS、STS、IAM、KMS 和 Lambda。另外还有 Secrets Manager、SSM Parameter Store、EventBridge、CloudWatch Logs、Step Functions 和 Kinesis。模拟器不支持的调用会标成“未模拟”，免得把模拟器的空缺当成你代码的问题。",
-            asOf: "v16.0.0",
+            body: "共二十个，见下。模拟器不支持的调用会标成“未模拟”，免得把模拟器的空缺当成你代码的问题。",
+            steps: [
+              "存储与数据流：S3、DynamoDB 和 DynamoDB Streams、Kinesis、Firehose。",
+              "消息与事件：SQS、SNS、EventBridge、SES、Step Functions。",
+              "代码与 API：Lambda、API Gateway。",
+              "身份与密钥：IAM、STS、KMS、Cognito 用户池、Secrets Manager、SSM Parameter Store。",
+              "监控：CloudWatch 指标与告警、CloudWatch Logs。",
+            ],
+            asOf: "v21.0.0",
           },
           {
             title: "代码要改吗？",

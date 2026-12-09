@@ -14,7 +14,7 @@ export default defineProduct({
   slug: "goban-studio",
   line: "games",
   type: "game",
-  platforms: [{ id: "macos" }, { id: "windows" }],
+  platforms: [{ id: "macos", min: "13" }, { id: "windows" }],
   license: "MIT",
   firstOpen: { macos: "once", macosFrom: "15", windows: true },
   repo: "hxddh/goban-studio",
@@ -27,7 +27,7 @@ export default defineProduct({
   en: {
     title: "Goban Studio",
     description:
-      "An offline Go app for macOS and Windows: lessons and problems, a KataGo opponent at your level, and a review of every game.",
+      "An offline Go app: lessons and problems, a KataGo opponent at your level, and a review of every game.",
     eyebrow: "Desktop Go game",
     headline: "Learn Go, play KataGo, and review every game.",
     lead: "Lessons start from the first stone, and the KataGo engine plays at the rank you choose, all on your computer.",
@@ -43,9 +43,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v18.4.0",
       items: [
-        "Added Settings → About → Problems and ideas to open the project’s issue page, and full Game, View, Go and Help menus under the Windows sidebar Menu button.",
-        "Opened SGF games now appear in recent items in the macOS Dock and File menu and in the Windows taskbar jump list.",
-        "Fixed Windows high-contrast mode so player stones, move-list stones and Settings switches render with system colours.",
+        "Settings → About → Problems and ideas opens the project’s issue page, so you can report a problem from inside the app; on Windows, the sidebar’s Menu button now holds the full Game, View, Go and Help menus.",
+        "An SGF game you open now appears among recent items in the macOS Dock and File menu, and in the Windows taskbar’s jump list.",
+        "In Windows high-contrast mode, the stones beside the players’ names and in the move list, and the switches in Settings, show again: they now use the system’s own colours.",
       ],
     },
     privacy: {
@@ -64,7 +64,7 @@ export default defineProduct({
         width: 2880,
         height: 1800,
       },
-      caption: "The games and progress shown are samples.",
+      caption: "Today: a suggested game, the day’s practice and your progress, as samples.",
       asOf: "v17.0.0",
     },
     showcases: [
@@ -139,7 +139,7 @@ export default defineProduct({
   },
   zh: {
     title: "Goban Studio",
-    description: "面向 macOS 与 Windows 的离线围棋应用：课程和题目，按你的水平对弈的 KataGo，以及每一局的复盘。",
+    description: "离线围棋应用：课程和题目，按你的水平对弈的 KataGo，以及每一局的复盘。",
     eyebrow: "桌面围棋",
     headline: "学围棋，和 KataGo 下，每局都复盘",
     lead: "课程从第一颗子教起；KataGo 围棋引擎按你选的段位陪你下，全在你的电脑上。",
@@ -155,9 +155,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v18.4.0",
       items: [
-        "新增“设置 → 关于 → 问题与建议”直达项目议题页；Windows 侧栏菜单按钮补齐与 macOS 菜单栏一致的对局、视图、围棋和帮助菜单。",
-        "打开过的 SGF 棋谱现在会出现在 macOS 程序坞与文件菜单的最近项目，以及 Windows 任务栏跳转列表中。",
-        "修复 Windows 高对比度模式下棋子和设置开关不显示的问题，全部改用系统高对比度配色。",
+        "“设置 → 关于 → 问题与建议”会打开项目的问题页，在应用里就能反馈问题；Windows 侧栏的“菜单”按钮里现在有完整的“对局”“显示”“前往”“帮助”菜单。",
+        "打开过的 SGF 棋谱现在会出现在 macOS 程序坞和文件菜单的最近项目里，也会出现在 Windows 任务栏的跳转列表里。",
+        "Windows 高对比度模式下，对局者名字旁和棋谱里的棋子、设置里的开关重新显示出来：它们改用系统自己的配色。",
       ],
     },
     privacy: {
@@ -175,7 +175,7 @@ export default defineProduct({
         width: 2880,
         height: 1800,
       },
-      caption: "图中的对局和进度为示例。",
+      caption: "“今天”页：一盘围绕本周重点的推荐对局、今天的练习和四周的进度；对局和进度为示例。",
       asOf: "v17.0.0",
     },
     showcases: [

@@ -42,14 +42,14 @@ export default defineProduct({
       networkNote:
         "No telemetry or update checks: it talks to the storage you point it at (and that cloud’s credential services when needed) only for a run or a prove you start; the demo lab stays on this computer.",
       stays:
-        "Runs, with their object keys and request IDs but never credentials, in oprobe’s data folder on this computer; a run deletes the test data it wrote.",
+        "Runs, with their object keys and request IDs but never credentials, in oprobe’s data folder on this computer; a run deletes the test data it wrote when it ends, though a run killed hard can leave it behind.",
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
       version: "v9.12.0",
       items: [
         "Logging out or shutting down during a run or a prove now prompts “Stop and Quit” on Windows and Linux too (not only macOS), so the run prefix is cleaned up.",
-        "Updated dependencies including `nsh` 0.8 and `rustls` 0.23.47, where a TLS 1.2 write past the cipher suite’s limit now returns an error instead of being dropped.",
+        "Otherwise a maintenance release: no command, flag, finding or file format changed.",
       ],
     },
     visual: {
@@ -99,7 +99,7 @@ export default defineProduct({
           },
           {
             title: "One remedy per finding",
-            body: "A finding names its cause and one OpenDAL remedy as an `op.toml` path, such as `layers.tail_cut`. A single run gives no numbers.",
+            body: "A finding names its cause and one OpenDAL remedy as an `op.toml` path, such as `layers.tail_cut`. It does not guess how much the change will gain: `prove` measures that.",
           },
           {
             title: "Proved before you ship",
@@ -174,14 +174,14 @@ export default defineProduct({
       networkNote:
         "没有遥测，也不检查更新：只有在你启动运行或 prove 时，它才访问你指定的存储（需要时还有该云的凭证服务）；演示实验室只在这台电脑上运行。",
       stays:
-        "运行记录（含对象键和请求 ID，但从不含凭证）存在这台电脑上 oprobe 的数据目录里；每次运行结束都会删掉它写入的测试数据。",
+        "运行记录（含对象键和请求 ID，但从不含凭证）存在这台电脑上 oprobe 的数据目录里；运行结束时会删掉它写入的测试数据，但被强行终止的运行可能留下它。",
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
       version: "v9.12.0",
       items: [
         "在运行或验证中途注销或关机时，Windows 和 Linux 现在也和 macOS 一样弹出“停止并退出”确认，以便清理测试前缀。",
-        "更新 `nsh` 0.8 与 `rustls` 0.23.47 等依赖：TLS 1.2 写入超出密码套件上限时现在会报错，不再静默丢弃。",
+        "除此之外是维护版本：命令、参数、发现和文件格式都没有变化。",
       ],
     },
     visual: {
@@ -231,7 +231,7 @@ export default defineProduct({
           },
           {
             title: "每条发现只给一个补救",
-            body: "发现写明原因和一个 OpenDAL 补救措施，用 `op.toml` 路径表示，比如 `layers.tail_cut`。单次运行不给数字。",
+            body: "发现写明原因和一个 OpenDAL 补救措施，用 `op.toml` 路径表示，比如 `layers.tail_cut`。它不估算改动能带来多少收益，那要由 `prove` 实测。",
           },
           {
             title: "上线之前先证明",

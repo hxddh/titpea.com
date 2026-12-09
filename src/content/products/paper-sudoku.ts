@@ -60,7 +60,7 @@ export default defineProduct({
         width: 1080,
         height: 1920,
       },
-      caption: "Drawn by the app’s screenshot test at phone size",
+      caption: "A practice page: printed digits in black, yours in oxblood.",
       asOf: "v14.0",
     },
     showcases: [
@@ -165,7 +165,7 @@ export default defineProduct({
         width: 1080,
         height: 1920,
       },
-      caption: "由应用的截图测试按手机尺寸绘制，界面为英文",
+      caption: "一页练习：印好的数字是黑色，你写的是深红色；界面为英文。",
       asOf: "v14.0",
     },
     showcases: [
