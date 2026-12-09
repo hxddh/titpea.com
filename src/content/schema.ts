@@ -44,6 +44,30 @@ export type CardsSection = {
 };
 
 /**
+ * One measured row in a comparison chart: a label, the value written out, and
+ * the raw seconds that set the bar's length. `fast` marks the product's row.
+ */
+export type BenchmarkRow = {
+  label: string;
+  seconds: number;
+  /** The value as shown beside the bar ("0.82 s"). */
+  display: string;
+  fast?: true;
+};
+
+/**
+ * A small measured comparison. The bars share one linear scale from zero, so
+ * a much faster tool really is a much shorter bar; the exact values sit beside
+ * them. The gallery's title, line and caption carry the takeaway and the test
+ * conditions, so the chart itself only names its axis and rows.
+ */
+export type BenchmarkChart = {
+  /** The axis label, e.g. "Elapsed time". */
+  label: string;
+  rows: BenchmarkRow[];
+};
+
+/**
  * One adoption question. `body` is the answer's first sentence or two;
  * `steps` holds what would otherwise be a wall of text: one short line per
  * step, condition or fact, rendered as a list. `asOf` names the release the
@@ -256,12 +280,13 @@ export type MenuBarRow = {
 export type VisualKind = Visual["kind"];
 
 /**
- * The one photograph after the hero (a product page carries at most one, and
- * none beside a demo section): a compact head over the full captured frame.
- * `asOf` names the release it shows.
+ * A capture after the hero: a compact head over the full frame, on a tile of
+ * the product's colour. `asOf` names the release it shows.
  */
-export type Showcase = Image &
+export type ImageShowcase = Image &
   AsOf & {
+    /** Omitted for a capture; `chart` is the other showcase kind. */
+    kind?: "image";
     title: string;
     body: string;
     /**
@@ -278,6 +303,22 @@ export type Showcase = Image &
      */
     dark?: { src: string; width: number; height: number };
   };
+
+/**
+ * A measured comparison after the hero, on the same product-colour tile. The
+ * title, line and caption sit under it like any other showcase; the chart
+ * carries the bars and values.
+ */
+export type ChartShowcase = AsOf & {
+  kind: "chart";
+  title: string;
+  body: string;
+  /** Shown under the chart: test conditions and tool versions. */
+  caption?: string;
+  chart: BenchmarkChart;
+};
+
+export type Showcase = ImageShowcase | ChartShowcase;
 
 /** Commands a reader can copy. Only commands that appear verbatim in the product's README. */
 export type Commands = {
