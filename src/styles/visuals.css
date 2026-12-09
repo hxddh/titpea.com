@@ -27,10 +27,22 @@
     margin-bottom: 22px;
   }
 
-  .agent-manifest-head h2 {
+  /* The mock's own title, set like a section heading but not one: it sits in
+   the hero, before the page's first real section. */
+  .agent-manifest-title {
     margin: 0;
+    color: var(--ink);
+    font-family: var(--display-face);
     font-size: clamp(1.5rem, 2.4vw, 1.75rem);
+    font-weight: 700;
     line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  html:lang(zh) .agent-manifest-title {
+    font-synthesis: none;
+    letter-spacing: 0;
   }
 
   .agent-manifest-head p:not(.section-kicker) {

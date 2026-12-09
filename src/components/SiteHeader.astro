@@ -18,6 +18,10 @@ const copy = ui[locale];
 const groups = navGroups(locale);
 const pages = sitePages(locale);
 const onProduct = groups.some((group) => group.items.some((item) => item.current === current));
+// "page" only for the link to this very address; a link to the product or
+// section the page belongs to (a product's privacy policy) is "true".
+const here = Astro.url.pathname;
+const currentOf = (href: string, owner?: string) => (href === here ? "page" : owner === current ? "true" : undefined);
 ---
 
 {/* One header for every width: a Products menu (names only, by line), then
@@ -32,7 +36,7 @@ const onProduct = groups.some((group) => group.items.some((item) => item.current
 
     <nav class="nav" aria-label={copy.primaryLabel}>
       <details class="nav-dropdown products-menu">
-        <summary aria-current={onProduct ? "page" : undefined}>{copy.products}</summary>
+        <summary data-current={onProduct ? "" : undefined}>{copy.products}</summary>
         <div class="nav-dropdown-panel products-panel">
           <div class="products-grid">
             {groups.map((group) => (
@@ -43,7 +47,7 @@ const onProduct = groups.some((group) => group.items.some((item) => item.current
                 <ul aria-labelledby={`menu-${group.line}`}>
                   {group.items.map((item) => (
                     <li>
-                      <a href={item.href} aria-current={item.current === current ? "page" : undefined}>
+                      <a href={item.href} aria-current={currentOf(item.href, item.current)}>
                         <img class="icon-plate" src={item.icon} alt="" width="20" height="20" loading="lazy" />
                         <span>{item.label}</span>
                       </a>
@@ -59,7 +63,7 @@ const onProduct = groups.some((group) => group.items.some((item) => item.current
                 <a
                   href={page.href}
                   rel={page.external ? "noreferrer" : undefined}
-                  aria-current={page.current === current ? "page" : undefined}
+                  aria-current={currentOf(page.href, page.current)}
                 >
                   {page.label}
                 </a>
@@ -73,14 +77,19 @@ const onProduct = groups.some((group) => group.items.some((item) => item.current
           class="nav-page"
           href={page.href}
           rel={page.external ? "noreferrer" : undefined}
-          aria-current={page.current === current ? "page" : undefined}
+          aria-current={currentOf(page.href, page.current)}
         >
           {page.label}
         </a>
       ))}
     </nav>
 
-    <a class="language-switch" href={alternateHref} hreflang={alternateLocale === "zh" ? "zh-CN" : "en"}>
+    <a
+      class="language-switch"
+      href={alternateHref}
+      hreflang={alternateLocale === "zh" ? "zh-CN" : "en"}
+      lang={alternateLocale === "zh" ? "zh-CN" : "en"}
+    >
       {alternateLabel}
     </a>
 

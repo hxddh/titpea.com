@@ -96,7 +96,7 @@
   }
 
   .bilingual-toggle[aria-pressed="true"] {
-    color: var(--on-ink);
+    color: var(--on-accent);
     background: var(--accent-fill);
   }
 

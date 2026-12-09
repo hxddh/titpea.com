@@ -90,10 +90,10 @@
     text-underline-offset: 0.15em;
   }
 
+  /* Its weight is the section headings' 700, from identity.css (main h2). */
   .privacy-content h2 {
     margin: 0 0 12px;
     font-size: var(--text-body);
-    font-weight: 600;
     line-height: 1.25;
   }
 

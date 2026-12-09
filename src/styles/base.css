@@ -77,6 +77,12 @@
     border-radius: 6px;
   }
 
+  /* A section the local nav moved focus to (section-index.ts): its heading
+   already shows where you are, so no ring around the whole section. */
+  .page-section[tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+
   h1,
   h2,
   h3,
