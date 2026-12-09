@@ -23,9 +23,9 @@ export default defineProduct({
     title: "Corecut",
     description:
       "Read-only desktop app, CLI and MCP server for Parquet, Apache Iceberg and Lance: inspect zone maps, encodings and orphans, and simulate rewrites.",
-    eyebrow: "Parquet, Iceberg & Lance inspector",
+    eyebrow: "Parquet, Iceberg and Lance inspector",
     headline: "See what slows Parquet, Iceberg and Lance tables.",
-    lead: "Corecut reads only footers and table metadata, pinpoints layout problems on your query keys, and simulates a rewrite with its maintenance script before you run it.",
+    lead: "Corecut reads only a table’s footers and metadata, shows why queries on your filter columns read more than they need, and works out what a rewrite would save.",
     summary: "Read-only layout inspector and rewrite planner for Parquet, Iceberg and Lance.",
     primaryCta: {
       label: "Download",
@@ -46,9 +46,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v3.1.0",
       items: [
-        "Added `corecut rank <history-dir>` and an All datasets toggle on the History page to rank every dataset by reclaimable waste, surplus files or health score.",
-        "Iceberg and Trino maintenance scripts now omit `remove_orphan_files` when orphan analysis was disabled or incomplete, and emit `SAFETY:` pre-flight comments.",
-        "Isolated non-main Iceberg branches and tags in Forensics (`ref_pinned_bytes`) and hardened the MCP server, read-only SQL sandbox and credential redaction.",
+        "`corecut rank <history-dir>`, and All datasets on the History page, rank every dataset you have scanned by reclaimable waste, surplus files or health score.",
+        "Iceberg and Trino maintenance scripts leave out `remove_orphan_files` when the scan did not finish checking for orphans, and open with `SAFETY:` notes on what to check first.",
+        "Forensics counts the bytes that Iceberg branches and tags other than main keep alive.",
       ],
     },
     visual: {
@@ -61,7 +61,7 @@ export default defineProduct({
         width: 2640,
         height: 1720,
       },
-      caption: "Captured on Linux on a sample four-partition Parquet table.",
+      caption: "A sample Parquet table: score 51, three findings, two partitions to rewrite.",
       asOf: "v3.1.0",
     },
     showcases: [
@@ -115,27 +115,27 @@ export default defineProduct({
         items: [
           {
             title: "Footers only, never writes",
-            body: "Reads Parquet footers, Iceberg manifests and Lance metadata with suffix Range requests. Large Iceberg tables model from manifests plus a 200-file footer sample.",
+            body: "It reads only the tail of each file, Iceberg manifests and Lance metadata, so a large table is inspected without reading its data. Nothing is ever written to storage.",
           },
           {
-            title: "Order judged on query keys",
-            body: "Measures zone-map overlap only on columns queries filter on—declared with `--key` or read from table metadata—and reports overlap inside each partition.",
+            title: "Order judged on your query keys",
+            body: "A table sorted by one column makes the others look out of order, so Corecut judges order only on the columns your queries filter on.",
           },
           {
-            title: "Nine rules backed by SQL",
-            body: "Flags small files, out-of-order data, PLAIN fallbacks, uncompressed columns, index gaps, deletes, dead columns, snapshot retention and orphans, each linked to read-only SQL.",
+            title: "Nine rules, each with its SQL",
+            body: "Small files, out-of-order data, PLAIN fallbacks, uncompressed columns, missing indexes, deletes, dead columns, old snapshots and orphans; each links to read-only SQL.",
           },
           {
-            title: "Scopes and forensics",
-            body: "Slice to dirty files, one partition, one writer or recent writes in memory. Inspect writer cohorts, commit timelines, pinned refs and Lance fragment indexes.",
+            title: "Narrow it down",
+            body: "Re-check one slice in memory: a finding’s files, one partition, one writer or recent writes, and see which writer made which files.",
           },
           {
-            title: "Surgical rewrites and check",
-            body: "Rank dirty partitions by return, simulate ORDER BY, Z-order, Hilbert or codecs through four pruning stages, emit SQL, and compare against the post-rewrite scan.",
+            title: "Rewrite only what pays",
+            body: "Partitions are ranked by what a rewrite would save; simulate ORDER BY, Z-order, Hilbert or a new codec, then copy the script.",
           },
           {
-            title: "History, CI gates and MCP",
-            body: "Keep snapshots over time and rank every dataset with `corecut rank`, fail CI with `--fail-on` and GitHub annotations, or serve read-only tools over `corecut mcp`.",
+            title: "In CI and for agents",
+            body: "`corecut rank` ranks every dataset you keep history for, `--fail-on` fails a CI job with GitHub annotations, and `corecut mcp` gives a coding agent the same read-only tools.",
           },
         ],
       },
@@ -184,8 +184,8 @@ export default defineProduct({
     description:
       "只读桌面应用、命令行与 MCP 服务：读取 Parquet、Apache Iceberg 与 Lance 的 Footer 和元数据，诊断乱序、小文件与孤儿文件，预估重写收益并生成维护脚本。",
     eyebrow: "列存与湖仓表物理诊断",
-    headline: "看清列存表拖慢查询的原因，并生成修复方案",
-    lead: "只读 Parquet、Apache Iceberg 与 Lance 的 Footer，在查询键上找出布局问题，并在重写前预估收益与脚本。",
+    headline: "看清是什么拖慢了列存表",
+    lead: "Corecut 只读表的文件尾和元数据，说明按过滤列查询时为什么读了多余的数据，并在你运行重写脚本之前，先算出重写能省下多少。",
     summary: "只读诊断 Parquet、Iceberg 与 Lance 数据布局，预估重写收益。",
     primaryCta: {
       label: "下载",
@@ -206,9 +206,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v3.1.0",
       items: [
-        "新增 `corecut rank <history-dir>` 与桌面端“历史”页的“所有数据集”切换，按可回收浪费、多余文件或健康分对多张表统一排序。",
-        "未启用或未完成孤儿分析时，Iceberg 与 Trino 维护脚本不再输出 `remove_orphan_files`，并附带 `SAFETY:` 预检注释。",
-        "在“写入方与历史”中单独核算非主分支/标签锁住的 Iceberg 字节（`ref_pinned_bytes`），并加固 MCP 路径限制、只读 SQL 沙箱与凭证脱敏。",
+        "`corecut rank <history-dir>` 和“历史”页的“所有数据集”，按可回收的浪费、多余文件数或健康分，给扫描过的所有数据集排序。",
+        "孤儿文件分析没做完时，Iceberg 和 Trino 维护脚本不再包含 `remove_orphan_files`，并在开头用 `SAFETY:` 注释写明先要检查什么。",
+        "溯源页会算出 main 以外的 Iceberg 分支和标签让多少字节留着。",
       ],
     },
     visual: {
@@ -221,7 +221,7 @@ export default defineProduct({
         width: 2640,
         height: 1720,
       },
-      caption: "在 Linux 上使用示例四分区 Parquet 表截取。",
+      caption: "示例 Parquet 表：51 分、三条发现、两个该先重写的分区。",
       asOf: "v3.1.0",
     },
     showcases: [
@@ -231,7 +231,7 @@ export default defineProduct({
         width: 2640,
         height: 1720,
         asOf: "v3.1.0",
-        title: "Zone Map 重叠一目了然",
+        title: "Zone Map 重叠按比例画出",
         body: "每个行组的上下界按值域排布，下方绘出重叠深度，右侧直接列出覆盖最宽的行组文件。",
       },
       {
@@ -271,31 +271,31 @@ export default defineProduct({
         kind: "cards",
         id: "features",
         nav: "功能",
-        label: "从 Footer 到修复计划",
+        label: "从文件尾到修复计划",
         items: [
           {
-            title: "只读 Footer，绝不写存储",
-            body: "仅用尾部 Range 请求读取 Parquet Footer、Iceberg Manifest 和 Lance 元数据。超大 Iceberg 表基于 Manifest 加 200 文件抽样建模。",
+            title: "只读文件尾，从不写入",
+            body: "只读每个文件的尾部、Iceberg Manifest 和 Lance 元数据，表再大也不用读数据本身；从不向存储写入。",
           },
           {
-            title: "只在查询键上判顺序",
-            body: "只在查询过滤列（`--key` 声明或表元数据自带）上计算 Zone Map 重叠度，并按分区单独评估，避免被无关列误报。",
+            title: "按查询键判断顺序",
+            body: "表按一列排序，其他列看起来就都是乱的。Corecut 只在查询会过滤的列上判断顺序（用 `--key` 声明，或取自表的元数据），并在每个分区内单独判断。",
           },
           {
-            title: "九条规则，每条附只读 SQL",
-            body: "覆盖小文件、乱序重叠、字典退化、未压缩大列、索引缺失、删除堆积、死列、快照滞留与孤儿文件，每条数字都可点开只读 SQL 核对。",
+            title: "九条规则，各附 SQL",
+            body: "小文件、乱序、字典退化为 PLAIN、未压缩列、缺索引、删除堆积、死列、旧快照和孤儿文件。每条发现都链接到能复核它的只读 SQL。",
           },
           {
-            title: "范围切片与写入方溯源",
-            body: "在内存里切换到脏文件、单个分区、某个写入方或近期文件；查看写入方分组、提交时间线、锁住旧快照的分支标签及 Lance 片段索引。",
+            title: "缩小范围再看",
+            body: "在内存里单独评估一部分：某条发现涉及的文件、一个分区、一个写入方或最近写入的文件，并看清哪个写入方写了哪些文件。",
           },
           {
-            title: "只重写脏分区并复检效果",
-            body: "按收益排定脏分区，模拟排序、Z-order、Hilbert 与编码改动在四级裁剪上的效果，生成脚本，并在重写后与新快照并排核验。",
+            title: "只重写值得的",
+            body: "按重写能省多少给分区排序。模拟 ORDER BY、Z-order、Hilbert 或换编码，看一次查询在每一级裁剪里读多少，再复制脚本，重写后扫描一次对比。",
           },
           {
-            title: "历史排序、CI 关卡与 MCP",
-            body: "保存历次扫描并用 `corecut rank` 跨表排序；用 `--fail-on` 与 GitHub 注解接入 CI；或用 `corecut mcp` 供编码 Agent 只读调用。",
+            title: "接入 CI 和编码 Agent",
+            body: "`corecut rank` 给保留了历史的所有数据集排序，`--fail-on` 让 CI 任务失败并附 GitHub 注解，`corecut mcp` 把同样的只读工具交给编码 Agent。",
           },
         ],
       },

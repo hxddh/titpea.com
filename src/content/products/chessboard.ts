@@ -24,7 +24,7 @@ export default defineProduct({
   line: "games",
   type: "game",
   platforms: [{ id: "macos" }, { id: "windows" }],
-  license: "GPLv3",
+  license: "GPL-3.0-or-later",
   firstOpen: { macos: "once" },
   featured: {
     order: 2,
@@ -51,11 +51,11 @@ export default defineProduct({
   en: {
     title: "Chessboard",
     description:
-      "A desktop chess app for macOS and Windows, with Stockfish 19 and Maia opponents, lessons, 40,000 puzzles, and a searchable game library.",
+      "A desktop chess app with Stockfish 19 and Maia opponents, lessons, 40,000 puzzles, and a searchable game library.",
     eyebrow: "Desktop chess",
     headline: "Play chess, and Stockfish marks your mistakes.",
-    lead: "The Stockfish engine reviews your games on your computer. Lessons and 40,000 puzzles help you practise.",
-    summary: "Lessons and puzzles, then games against the computer or a friend on the same board.",
+    lead: "The Stockfish engine reviews each game on your computer, and the moves you got wrong come back to practise. Lessons and 40,000 puzzles cover the rest.",
+    summary: "Play the computer or a friend, get a Stockfish review of each game, and practise your mistakes.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/chessboard/releases/latest",
@@ -67,7 +67,7 @@ export default defineProduct({
     releaseHighlights: {
       version: "v27.0.0",
       items: [
-        "Games against the engine now run a quick background review as soon as they finish, feeding mistakes and daily focus automatically (can be turned off in Settings).",
+        "A game against the engine gets a quick review in the background as soon as it ends, so your mistakes, diagnosis and today’s plan update without pressing Review; you can turn this off in Settings.",
         "New games default to an opponent matched to your rating (~55% expected score) that steps up or down on streaks; evaluation speaks in win chance and missed mates rather than raw centipawns.",
         "Lessons now let you try first before demonstrating the answer after two wrong attempts, and start moving pieces in Lesson 2 instead of Lesson 5.",
       ],
@@ -189,11 +189,11 @@ export default defineProduct({
   },
   zh: {
     title: "Chessboard",
-    description: "面向 macOS 与 Windows 的桌面国际象棋：Stockfish 19 与 Maia 对手、课程、四万道谜题与可搜索的棋谱库。",
+    description: "桌面国际象棋：Stockfish 19 与 Maia 对手、课程、四万道谜题与可搜索的棋谱库。",
     eyebrow: "桌面国际象棋",
     headline: "下完一局，Stockfish 标出你的失着",
-    lead: "在电脑上下国际象棋，由 Stockfish 引擎为你复盘；还有课程和四万道谜题供你练习。",
-    summary: "先学棋、解谜题，再和电脑或同屏的朋友下一局。",
+    lead: "Stockfish 引擎在你的电脑上复盘每一盘，走错的棋会回来让你再练。另有课程和四万道谜题。",
+    summary: "和电脑或同屏的朋友下棋，每盘由 Stockfish 复盘，再把失着练回来。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/chessboard/releases/latest",
@@ -205,7 +205,7 @@ export default defineProduct({
     releaseHighlights: {
       version: "v27.0.0",
       items: [
-        "和引擎下完后后台自动跑一遍快速复盘，错题与本周重点无需手动点复盘就会更新（可在设置中关闭）。",
+        "和引擎下完，后台自动跑一遍快速复盘，错题、诊断和今天的计划不用再等你点“复盘”就会更新；可以在设置里关掉。",
         "新对局默认按你的等级分自动匹配对手并随连胜连败调整档位；局面评价统一改用胜率与错过的杀棋，不再显示原始兵分。",
         "课程改成先自己尝试，连错两次再演示答案，且从第 2 课就开始动手走子（原来是第 5 课）。",
       ],

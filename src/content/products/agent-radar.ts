@@ -60,7 +60,7 @@ export default defineProduct({
     visual: {
       kind: "terminalBrief",
       label: "Agent Radar",
-      kicker: "Output captured from agent-radar 0.25.0",
+      kicker: "Captured output",
       status: "created",
       command: "python scripts/agent_radar.py init",
       filesLabel: "CREATED",
@@ -82,7 +82,10 @@ export default defineProduct({
             title: "Field notes",
             body: "Real user workflows, complaints, tricks and failures, plus a playbook of reusable patterns.",
           },
-          { title: "Storage implications", body: "What agents mean for workspaces, sandboxes, logs, and replay." },
+          {
+            title: "The storage angle",
+            body: "`storage-angle.md` collects what agents ask of storage: workspaces, sandboxes, snapshots, checkpoints, artifacts, logs and replay.",
+          },
         ],
       },
       {
@@ -158,7 +161,7 @@ export default defineProduct({
     visual: {
       kind: "terminalBrief",
       label: "Agent Radar",
-      kicker: "agent-radar 0.25.0 的实际输出",
+      kicker: "实际输出",
       status: "created",
       command: "python scripts/agent_radar.py init",
       filesLabel: "已创建",
@@ -177,7 +180,10 @@ export default defineProduct({
           { title: "当前论点", body: "`radar.md` 写当前判断、判断怎么变了，以及待解的问题。" },
           { title: "观察名单", body: "主流与新兴 Agent，每个来源按强度从 Strong 到 None 分级。" },
           { title: "现场笔记", body: "真实用户的工作流、抱怨、技巧和失败，以及可复用的做法。" },
-          { title: "存储影响", body: "Agent 对工作区、沙箱、日志与回放意味着什么。" },
+          {
+            title: "存储视角",
+            body: "`storage-angle.md` 汇总 Agent 对存储的需求：工作区、沙箱、快照、检查点、产物、日志和回放。",
+          },
         ],
       },
       {

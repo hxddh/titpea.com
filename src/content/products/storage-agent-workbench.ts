@@ -56,7 +56,7 @@ export default defineProduct({
         width: 2360,
         height: 1410,
       },
-      caption: "Storage Agent 42 on a test S3 server, answered by a demo model.",
+      caption: "On a test S3 server, answered by a demo model.",
       asOf: "v42.0.0",
     },
     sections: [
@@ -67,7 +67,7 @@ export default defineProduct({
         items: [
           {
             title: "Reads the whole account",
-            body: "S3, IAM, KMS, CloudTrail, Config and more.",
+            body: "Read-only calls to 16 AWS services, S3, IAM, KMS, CloudTrail, Config, Security Hub and GuardDuty among them: the storage and the account around it.",
           },
           { title: "Open any call", body: "Each step in a task expands to show exactly what the agent received." },
           {
@@ -80,7 +80,7 @@ export default defineProduct({
           },
           {
             title: "Knows where to look",
-            body: "Markdown skills cover public access, encryption, cost and more, and you can add your own.",
+            body: "Markdown skills on public and cross-account access, encryption, keys, change history, cost and lifecycle tell it what to read; you can add your own.",
           },
         ],
       },
@@ -160,7 +160,7 @@ export default defineProduct({
         width: 2360,
         height: 1410,
       },
-      caption: "Storage Agent 42，连接测试用 S3 服务，由演示模型作答；界面为英文。",
+      caption: "连接测试用 S3 服务，由演示模型作答；界面为英文。",
       asOf: "v42.0.0",
     },
     sections: [
@@ -169,11 +169,17 @@ export default defineProduct({
         id: "features",
         label: "Agent 能做的事",
         items: [
-          { title: "读遍整个账号", body: "S3、IAM、KMS、CloudTrail、Config 等服务都能查。" },
+          {
+            title: "读遍整个账号",
+            body: "只读调用 16 个 AWS 服务，包括 S3、IAM、KMS、CloudTrail、Config、Security Hub 和 GuardDuty，覆盖存储和它所在的账号。",
+          },
           { title: "每次调用都能展开", body: "任务里的每一步都可以展开，看 Agent 实际收到了什么。" },
           { title: "多对象问题用脚本", body: "Agent 写一段不能联网的沙箱脚本，去列举、统计和读取对象内容。" },
           { title: "日志和清单变成表", body: "访问日志、CSV、JSON、Parquet 导入本地 SQLite，每一列都保留。" },
-          { title: "知道从哪查起", body: "Markdown 技能覆盖公开访问、加密、成本等问题，你也可以自己添加。" },
+          {
+            title: "知道从哪查起",
+            body: "Markdown 技能涵盖公开访问与跨账号访问、加密、密钥、变更历史、成本和生命周期，告诉它该读什么；你也可以自己添加。",
+          },
         ],
       },
       {

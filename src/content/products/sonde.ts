@@ -62,8 +62,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v35.0.1",
       items: [
-        "Proxy `no-delete` hardening: `x-id` query markers can no longer classify requests across incompatible HTTP methods, and non-read requests with multiple S3 subresources or duplicate delete parameters are refused.",
-        "SigV2 admission rejects unsigned non-V2 subresources; invalid bucket host characters fall back to path-style, and chunked decoding caps trailers at 64 and rejects bare CR/LF.",
+        "A hardening release: how you run sonde and what it records are unchanged.",
+        "Under `--policy no-delete`, which fault trials use, the proxy refuses more requests that are not plain reads, and a read can no longer make an existing object look like one the run created.",
+        "More secrets are masked: passwords in URLs inside transport errors, presigned query parameters in copied curl commands, and tokens assigned inside shell commands.",
       ],
     },
     visual: {
@@ -76,7 +77,7 @@ export default defineProduct({
         width: 1270,
         height: 810,
       },
-      caption: "sonde’s desktop app on a built-in demo run, from its repository.",
+      caption: "A demo run: its time split into the program and S3 round trips.",
       asOf: "v31.0.0",
     },
     showcases: [
@@ -206,8 +207,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v35.0.1",
       items: [
-        "代理 `no-delete` 加固：`x-id` 查询参数不再跨不兼容 HTTP 方法归类请求，带多个 S3 子资源或重复删除参数的非读请求会被拒绝。",
-        "SigV2 校验拒绝未签名的非 V2 子资源；非法桶主机字符回退到路径风格，分块解码将 trailer 上限设为 64 并拒绝裸回车或换行。",
+        "这是一个加固版本：sonde 的用法和它记录的内容都没有变。",
+        "在 `--policy no-delete`（故障试运行默认用它）下，代理会拒绝更多不是单纯读取的请求；读取也不会再让一个原有对象看起来像是这次运行创建的。",
+        "更多机密会被遮住：传输错误里 URL 带的密码、复制出的 curl 命令里的预签名参数，以及 shell 命令里赋值的令牌。",
       ],
     },
     visual: {
@@ -220,7 +222,7 @@ export default defineProduct({
         width: 1270,
         height: 810,
       },
-      caption: "sonde 桌面应用的内置演示运行，取自它的仓库；下面两张界面为英文。",
+      caption: "一次演示运行：耗时拆成程序自身和 S3 往返；界面为英文。",
       asOf: "v31.0.0",
     },
     showcases: [
@@ -278,7 +280,7 @@ export default defineProduct({
             body: "超出预算或基线时，`sonde check` 让任务失败；GitHub Action 只保留一条 PR 评论。",
           },
           {
-            title: "给编程智能体用",
+            title: "给编码 Agent 用",
             body: "`show -f json` 以 JSON 给出计划，每项改动都附文件和行号；再运行一次就知道改好没有。",
           },
           {

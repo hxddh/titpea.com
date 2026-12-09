@@ -36,9 +36,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v2.0.0",
       items: [
-        "Rebuilt as one package directory (`extensions/storageops/index.ts`) for Pi 1.0+; `storageops install` cleans up the loose files left by 0.8.x.",
+        "Works with Pi 1.0 and later as one package; `storageops install` removes the loose files that 0.8.x left behind.",
         "Read-only diagnose mode launches Pi without `bash`, `edit` or `write`, replacing shell helpers with `run_analyzer` unless you pass your own tool flags.",
-        "Replaced transcript grep (`search_memory`) with `search_cases` over redacted case files, and unified all skills and `submit_diagnosis` on one root-cause vocabulary.",
+        "`search_cases` replaces `search_memory`: it searches earlier diagnoses kept as redacted case files, and every skill and `submit_diagnosis` now use one set of root-cause names.",
       ],
     },
     stack: ["Python", "Pi", "S3-compatible"],
@@ -107,7 +107,7 @@ export default defineProduct({
           },
           {
             title: "Past sessions, searchable",
-            body: "`search_memory` finds matching passages in earlier Pi sessions, ranked and redacted.",
+            body: "`search_cases` searches earlier diagnoses, kept as redacted case records rather than transcripts.",
           },
           {
             title: "Leaves your storage alone",
@@ -147,7 +147,7 @@ export default defineProduct({
     eyebrow: "Pi 存储排障扩展",
     headline: "不离开 Pi 就能排查对象存储问题",
     lead: "在开源编码 Agent Pi 里，用你提供的日志和 trace 排查对象存储问题，不需要云账号。",
-    summary: "用聊天里已有的日志和 trace，在 Pi 里做存储排查。",
+    summary: "在编码 Agent Pi 里，用你手头已有的日志和 trace 排查 S3 问题。",
     primaryCta: {
       label: "查看 GitHub",
       href: "https://github.com/hxddh/storageops",
@@ -164,9 +164,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v2.0.0",
       items: [
-        "重构为单个扩展包目录（`extensions/storageops/index.ts`），支持 Pi 1.0+；`storageops install` 会自动清理 0.8.x 留下的零散文件。",
+        "作为一个扩展包支持 Pi 1.0 及以上版本；`storageops install` 会清掉 0.8.x 留下的零散文件。",
         "只读排查模式启动 Pi 时默认关闭 `bash`、`edit` 和 `write`，改用 `run_analyzer` 替代脚本调用（传入自定义工具参数时除外）。",
-        "用检索脱敏案例文件的 `search_cases` 取代 `search_memory`，并将所有技能与 `submit_diagnosis` 统一到同一套根因词表。",
+        "`search_cases` 取代了 `search_memory`：它检索存成脱敏案例文件的以往诊断；所有技能和 `submit_diagnosis` 现在用同一套根因名称。",
       ],
     },
     stack: ["Python", "Pi", "S3 兼容"],
@@ -230,7 +230,7 @@ export default defineProduct({
             title: "覆盖的故障",
             body: "AccessDenied、SignatureDoesNotMatch、SlowDown、校验和不匹配，以及读到过期数据。",
           },
-          { title: "旧会话可检索", body: "`search_memory` 在以往的 Pi 会话里找出相关片段，按相关度排序并脱敏。" },
+          { title: "以往的诊断可检索", body: "`search_cases` 检索以往的诊断；存的是脱敏后的案例记录，不是对话原文。" },
           { title: "不动你的存储", body: "它最多 trace 一条你给的命令，任何改动都由你自己来做。" },
         ],
       },

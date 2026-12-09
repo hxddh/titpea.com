@@ -16,8 +16,7 @@ export default defineProduct({
   sectionIndex: false,
   en: {
     title: "Goban",
-    description:
-      "A desktop Gomoku board for macOS and Windows: freestyle, swap2, or Renju, with review and practice puzzles.",
+    description: "A desktop Gomoku board: freestyle, swap2, or Renju, with review and practice puzzles.",
     eyebrow: "Desktop Gomoku game",
     headline: "Play Gomoku, then review your mistakes.",
     lead: "Five in a row on a 15×15 board, against the computer or a friend. Games stay on your computer.",
@@ -41,7 +40,7 @@ export default defineProduct({
       items: [
         "Drag along the review win-chance curve to scrub through moves directly; the practice board now shares hover previews, keyboard play and coordinate toggles with the main board.",
         "Exporting games and backups no longer steals window focus; SGF exports register in recent documents with a Reveal action in the toast.",
-        "Fixed Renju overline-suppressing-four detection symmetrically on move and undo, and aligned all four board themes’ review marks to ≥ 3:1 contrast.",
+        "Under Renju, the computer no longer counts a Black four whose only completion is an overline, which Renju forbids; and the review’s red marks stand out on all four board themes.",
       ],
     },
     visual: {
@@ -135,7 +134,7 @@ export default defineProduct({
   },
   zh: {
     title: "Goban",
-    description: "面向 macOS 与 Windows 的桌面五子棋：自由式、swap2 或连珠，需要时再复盘与做题。",
+    description: "桌面五子棋：自由式、swap2 或连珠，需要时再复盘与做题。",
     eyebrow: "桌面五子棋",
     headline: "下完五子棋，复盘你的失着",
     lead: "在 15×15 的棋盘上连五，对手可以是电脑，也可以是朋友。对局都存在你自己的电脑上。",
@@ -158,7 +157,7 @@ export default defineProduct({
       items: [
         "复盘局势曲线支持直接拖拽定位手数；练习盘补齐与主棋盘一致的悬停预览、键盘落子和坐标开关。",
         "导出棋谱和备份不再抢走窗口焦点；导出的 SGF 静默登记到最近文档，轻提示里提供“显示”按钮。",
-        "修正连珠黑棋长连压四在落子与悔棋时的对称判断，四套棋盘主题的复盘红标均满足 3:1 以上对比度。",
+        "连珠规则下，黑棋的四如果只能补成长连（连珠禁手），电脑不再把它算作四；复盘的红色标记在四套棋盘主题上都看得清。",
       ],
     },
     visual: {

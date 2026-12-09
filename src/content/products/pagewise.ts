@@ -23,7 +23,7 @@ export default defineProduct({
       "Read and annotate PDFs on your desktop, ask questions, and check each citation and its numbers on the page, scanned pages included.",
     eyebrow: "PDF questions, with pages",
     headline: "Ask a PDF, then check each answer on its page.",
-    lead: "Each citation is marked “verified”, “check the page” or “not found”. Scans are read on your computer.",
+    lead: "Each citation in an answer is marked “verified”, “check the page” or “not found”, so you know which to open. Scanned pages work too, read on your computer.",
     summary: "Ask a PDF a question and follow each citation to its page.",
     primaryCta: {
       label: "Download",
@@ -40,11 +40,12 @@ export default defineProduct({
         "Files, chats, marks and scan text on your machine; API keys in the system credential store or an owner-only local file; no telemetry.",
     },
     releaseHighlights: {
-      version: "v41.0.0",
+      version: "v42.0.0",
       items: [
-        "Atomic writes with Windows lock retry across stores, API-key storage and annotated PDF exports, plus SSRF and redirect hardening on the model proxy.",
-        "Citation checks now flag ellipses that omit negations or exceptions, verify 4-character CJK quotes, carry table unit banners into number checks, and nudge once when a factual answer has no citations.",
-        "Native OCR now batches up to 4 queued pages in one pass with a DPI fallback ladder on oversized pages, and lazy-loading exports cuts the cold-boot JS bundle to 516 KiB.",
+        "Three built-in Playbooks (Contract Risk Review, Financial Key Figures and Academic Paper Critique), or your own Markdown checklist, fill the Record as a table you can filter, confirm in bulk and export as CSV or JSON.",
+        "A struck-out figure or clause on a revised page can no longer confirm a claim, and a number taken from the wrong year’s column is caught.",
+        "A citation that does not match its page opens the claim and the passage side by side, with Jump to page and Ask AI to reconcile.",
+        "An unchanged PDF opens again from a local cache, and on macOS scanned pages are read with Core ML, falling back to the CPU.",
       ],
     },
     visual: {
@@ -57,7 +58,7 @@ export default defineProduct({
         width: 2560,
         height: 1600,
       },
-      caption: "Illustration: the UI harness; a sample document and a scripted answer in the margin.",
+      caption: "Illustration: answers in the margin beside page 1, each marked verified.",
       asOf: "v25.0.0",
     },
     showcases: [
@@ -68,7 +69,7 @@ export default defineProduct({
         alt: "PageWise searching a PDF for “byte miss ratio”: “This document, 4 matches”, each snippet labelled with its page, p. 1, p. 1 and p. 2, over the dimmed page",
         title: "Search the whole document.",
         body: "Every match names its page; search runs on your computer, with no model.",
-        caption: "PageWise 24 on a sample PDF; the paper is fictional.",
+        caption: "A sample PDF; the paper is fictional.",
         asOf: "v24.0.0",
       },
     ],
@@ -142,7 +143,7 @@ export default defineProduct({
     description: "在桌面阅读和批注 PDF，围绕文档提问，逐条对照原页核对引用和其中的数字，扫描页也不例外。",
     eyebrow: "PDF 问答，附页码",
     headline: "向 PDF 提问，再到原页核对回答",
-    lead: "每条引用都标为“已核对”、“请看原页”或“未找到”。扫描件在本机识别。",
+    lead: "回答里的每条引用都标为“已核对”、“请看原页”或“未找到”，你知道该点开哪几条。扫描页也能用，在本机识别。",
     summary: "向 PDF 提问，顺着每条引用回到原页。",
     primaryCta: {
       label: "下载",
@@ -158,11 +159,12 @@ export default defineProduct({
       stays: "文件、会话、批注和识别出的文字都在本机；API 密钥存在系统凭据库或只有本人可读的本地文件里；没有遥测。",
     },
     releaseHighlights: {
-      version: "v41.0.0",
+      version: "v42.0.0",
       items: [
-        "数据存储、API 密钥库与批注 PDF 导出统一改用原子写入和 Windows 锁冲突重试，模型代理增加 SSRF 与重定向防护。",
-        "引用核验新增省略号漏掉否定词或例外条件的检测、支持 4 字中文短引文、把财务表格单位栏带入数值核对，并对无引用的事实回答给出一次补充提示。",
-        "原生 OCR 支持单次批量处理最多 4 页并对超大页面逐级降 DPI，导出模块按需加载后冷启动脚本体积降到 516 KiB。",
+        "三份内置核查清单（合同风险审阅、财报核心指标提取、学术论文精读评估）或你自己写的 Markdown 清单，会把“记录”填成一张表，可以筛选、批量确认，并导出为 CSV 或 JSON。",
+        "修订过的页面上，被划掉的数字或条款不能再用来证实一条说法；从错误年份那一列取来的数字也会被发现。",
+        "与原页对不上的引用，会把说法和原文段落并排列出，并可跳到该页或让 AI 核对。",
+        "没改过的 PDF 再打开时直接用本机缓存；在 macOS 上，扫描页用 Core ML 识别，不行时退回 CPU。",
       ],
     },
     visual: {
@@ -171,11 +173,11 @@ export default defineProduct({
       frame: "wide",
       image: {
         src: "/assets/pagewise-analysis.webp",
-        alt: "PageWise 收起助手面板后：在页面底部的小输入条里提问，三张回答卡片显示在第 1 页旁的页边，均标为已核实（界面为英文）。",
+        alt: "PageWise 收起助手面板后：在页面底部的小输入条里提问，三张回答卡片显示在第 1 页旁的页边，均标为已核对（界面为英文）。",
         width: 2560,
         height: 1600,
       },
-      caption: "示意图：应用界面测试工具中的示例文档与脚本回答，回答显示在页边（界面为英文）。",
+      caption: "示意图：第 1 页旁页边的回答卡片，都标为已核对；界面为英文。",
       asOf: "v25.0.0",
     },
     showcases: [
@@ -186,7 +188,7 @@ export default defineProduct({
         alt: "PageWise 在 PDF 中搜索“违约金”：显示“本文档 9 处匹配”，每段摘录都标明页码（第 2 页、第 3 页），背后是调暗的页面",
         title: "整份文档都能搜",
         body: "每处匹配都标明页码；搜索在本机进行，不需要模型。",
-        caption: "PageWise 24，示例 PDF；内容为虚构。",
+        caption: "示例 PDF，内容为虚构。",
         asOf: "v24.0.0",
       },
     ],

@@ -39,8 +39,8 @@ export default defineProduct({
       version: "v40.3.0",
       items: [
         "Pressing Return now focuses the exact pane in Ghostty 1.4+ (by tty) and Warp (via `WARP_FOCUS_URL`), and labels editor terminals honestly as “Open project window”.",
-        "Consolidated notification banner settings into one per-agent choice: off, when waiting, long turns (5+ minutes), or every turn.",
-        "Added a nightly end-to-end test driving real Claude Code and Pi sessions to verify the red and green lamps.",
+        "Notification banners are now one choice per agent: off, when waiting, after long turns (5 minutes or more), or after every turn.",
+        "The red and green lamps are now checked every night against real Claude Code and Pi sessions.",
       ],
     },
     visual: {
@@ -160,9 +160,9 @@ export default defineProduct({
         label: "One lamp for every agent",
         items: [
           { title: "One banner per wait", body: "Names the request, like `Bash: npm run build`; gone once answered." },
-          { title: "Only lamps", body: "It never answers prompts, dispatches work, or shows tokens or cost." },
+          { title: "It only shows", body: "It never answers prompts, dispatches work, or shows tokens or cost." },
           {
-            title: "This turn, in details",
+            title: "What this turn did",
             body: "The › button on a row lists this turn's tools, changed files, plan and subagents.",
           },
           {
@@ -242,7 +242,7 @@ export default defineProduct({
       items: [
         "按回车现在可以直接切到 Ghostty 1.4+（按 tty）和 Warp（按 `WARP_FOCUS_URL`）对应的分屏或窗格，编辑器里的终端如实标为“打开项目窗口”。",
         "通知设置里的三项横幅开关合并为每个 Agent 一行单选：不发、需要你时、加长回合结束（5 分钟及以上）或每轮结束。",
-        "新增每晚端到端测试，在 macOS 上用真实的 Claude Code 与 Pi 会话验证红灯与绿灯状态。",
+        "红灯和绿灯现在每晚都会用真实的 Claude Code 与 Pi 会话在 macOS 上核对一遍。",
       ],
     },
     visual: {
