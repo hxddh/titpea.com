@@ -34,11 +34,14 @@ export type ProductFacts = {
   released?: string;
 };
 
+/** The SPDX name as a figure: "GPL-3.0-or-later" reads "GPL-3.0+", "-only" is dropped. */
+const licenseLabel = (spdx?: string) => spdx?.replace(/-or-later$/, "+").replace(/-only$/, "");
+
 export const productFacts = (product: Product, locale: Locale): ProductFacts => ({
   kind: kindLabel(product, locale),
   platforms: platformLabels(product, locale),
   stack: product[locale].stack ?? [],
-  license: product.license,
+  license: licenseLabel(product.license),
   version: versionOf(product.slug),
   released: releasedOf(product.slug, locale),
 });

@@ -97,6 +97,14 @@ for (const [slug, entry] of Object.entries(releaseTags)) {
 // One source per version: a synced release, or the product's own `version`
 // when nothing is synced; never both, never a version written into copy.
 const staleHighlights: string[] = [];
+// Release highlights say what a reader notices, not what the commit log says
+// (DESIGN.md, Voice): an item that opens like a changelog line, or that lists
+// dependency bumps, is reported so it can be rewritten.
+const changelogHighlights: string[] = [];
+const changelogOpening =
+  /^(Added|Fixed|Updated|Bumped|Refactored|Rebuilt|Replaced|Removed|Consolidated|Isolated|Hardened)\b/;
+const dependencyBump =
+  /\b(updated?|upgraded?|bump(ed)?)\b[^.;]{0,20}\bdependenc(y|ies)\b|\bdependenc(y|ies)\b[^.;]{0,15}\b(updated|upgraded|bumped)\b|等依赖|依赖(升级|更新)|(升级|更新)了?依赖/i;
 for (const product of products) {
   if (JSON.stringify(product).includes("{version}"))
     fail(`${product.slug}: copy writes {version}; the version is a fact the page adds itself`);
@@ -112,6 +120,10 @@ for (const product of products) {
   if (highlights && current && highlights.version !== current)
     staleHighlights.push(`${product.slug}: highlights describe ${highlights.version}, the release is ${current}`);
   for (const locale of locales) {
+    for (const item of product[locale].releaseHighlights?.items ?? []) {
+      if (changelogOpening.test(item) || dependencyBump.test(item))
+        changelogHighlights.push(`${product.slug}.${locale}: "${item.slice(0, 90)}${item.length > 90 ? "…" : ""}"`);
+    }
     for (const value of product[locale].stack ?? []) {
       if (value.length > 24) fail(`${product.slug}.${locale}.stack: "${value}" is a feature, not a fact`);
     }
@@ -664,6 +676,12 @@ if (tokenPx("--section-index-mobile-scroll-margin") !== sectionIndexPolicy.mobil
 
 /* ---------- Report ---------- */
 
+if (changelogHighlights.length > 0) {
+  console.warn(
+    `Warning: ${changelogHighlights.length} release highlight(s) read like a changelog; say what the reader notices:`,
+  );
+  for (const line of changelogHighlights) console.warn(`- ${line}`);
+}
 if (staleHighlights.length > 0) {
   console.warn(
     `Warning: ${staleHighlights.length} product(s) show no "what changed" on Releases until their highlights name the current tag:`,
