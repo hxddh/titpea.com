@@ -33,4 +33,25 @@ const rows = chart.rows.map((row) => ({
       </div>
     ))}
   </dl>
+  {chart.resources && (
+    <div class="benchmark-resources">
+      <p class="benchmark-resources-title">{chart.resources.title}</p>
+      <dl class="benchmark-resource-list">
+        {chart.resources.rows.map((row) => (
+          <div class="benchmark-resource" data-fast={row.fast ? "" : undefined}>
+            <dt>{row.label}</dt>
+            <dd>
+              {row.values.map((value) => (
+                <span>
+                  <strong>{value.value}</strong>
+                  <small>{value.label}</small>
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {chart.resources.note && <p class="benchmark-note">{chart.resources.note}</p>}
+    </div>
+  )}
 </div>

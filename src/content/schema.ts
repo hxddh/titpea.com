@@ -56,6 +56,28 @@ export type BenchmarkRow = {
 };
 
 /**
+ * One value in a resource row: the figure and what it measures. The label is
+ * repeated per value, so the row works as a grid on desktop and two columns
+ * on a phone without a table header.
+ */
+export type BenchmarkResourceValue = { value: string; label: string };
+
+/** One tool's resource use: time, CPU, memory and receive bandwidth. */
+export type BenchmarkResourceRow = {
+  label: string;
+  values: BenchmarkResourceValue[];
+  fast?: true;
+};
+
+/** The resource half of a measured showcase, below the time bars. */
+export type BenchmarkResources = {
+  title: string;
+  rows: BenchmarkResourceRow[];
+  /** The trade-off in plain words; one or two short sentences. */
+  note?: string;
+};
+
+/**
  * A small measured comparison. The bars share one linear scale from zero, so
  * a much faster tool really is a much shorter bar; the exact values sit beside
  * them. The gallery's title, line and caption carry the takeaway and the test
@@ -65,6 +87,8 @@ export type BenchmarkChart = {
   /** The axis label, e.g. "Elapsed time". */
   label: string;
   rows: BenchmarkRow[];
+  /** CPU, memory and bandwidth for the whole-bucket run, when measured. */
+  resources?: BenchmarkResources;
 };
 
 /**
