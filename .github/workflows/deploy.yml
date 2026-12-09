@@ -54,6 +54,11 @@ jobs:
         run: |
           echo "A release tag changed, but some repositories could not be read; not deploying."
           exit 1
+      # Nothing changed, so nothing deploys, but an unreadable repository is
+      # still worth seeing before the next push trips over it.
+      - name: Warn on an unreadable repository
+        if: steps.sync.outputs.changed != 'true' && steps.fetch.outcome == 'failure'
+        run: echo "::warning::Some release repositories could not be read; see the Sync release tags step."
       # validate builds from this exact sync instead of asking GitHub again.
       - uses: actions/upload-artifact@v7.0.2
         if: steps.sync.outputs.changed == 'true'
@@ -68,11 +73,15 @@ jobs:
     # Every push and pull request; on the schedule, only when a tag changed.
     if: always() && (github.event_name != 'schedule' || (needs.releases.result == 'success' && needs.releases.outputs.changed == 'true'))
     runs-on: ubuntu-24.04
-    # Write only for the captures branch below; a fork's pull request still gets a read-only token.
+    # Read-only: this job runs npm install scripts, the build and a pull
+    # request's own scripts, so its token must not be able to push. The
+    # captures job below pushes screenshots without running any of that code.
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: 22
@@ -145,6 +154,9 @@ jobs:
         # QA and a11y run on a pool of pages sized to the runner's cores; 16
         # products take about 2 minutes locally on 4 cores. Room to grow.
         timeout-minutes: 8
+        env:
+          # A fixed folder here, for the artifact below; locally each run gets its own.
+          VISUAL_BASELINE_OUT_DIR: /tmp/titpea-visual-baseline
         run: |
           npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/titpea-preview.log 2>&1 &
           echo $! > /tmp/titpea-preview.pid
@@ -192,15 +204,28 @@ jobs:
           name: visual-baseline-${{ github.sha }}
           path: /tmp/titpea-visual-baseline
           if-no-files-found: warn
-      # The same screenshots on a captures/pr-<number> branch, so a baseline can be
-      # refreshed with git alone (AGENTS.md: replace only the failed files).
+
+  # The failed run's screenshots on a captures/pr-<number> branch, so a
+  # baseline can be refreshed with git alone (AGENTS.md: replace only the
+  # failed files). Its own job: it holds the write token but runs no code from
+  # the repository or its dependencies, only the artifact validate uploaded.
+  captures:
+    needs: validate
+    if: failure() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        # None when validate failed before the screenshots were taken.
+        continue-on-error: true
+        with:
+          name: visual-baseline-${{ github.sha }}
+          path: shots
       - name: Push screenshots to captures/pr-${{ github.event.number }}
-        if: failure() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
-          [ -d /tmp/titpea-visual-baseline ] || exit 0
-          dir=$(mktemp -d)
-          cp /tmp/titpea-visual-baseline/*.png "$dir"/
-          cd "$dir"
+          ls shots/*.png > /dev/null 2>&1 || exit 0
+          cd shots
           git init -q -b captures
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -215,25 +240,53 @@ jobs:
     permissions:
       contents: read
       deployments: write
+    outputs:
+      deployed: ${{ steps.fresh.outputs.deploy }}
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # Never ship an older build over a newer one: a re-run of an earlier
+      # commit's run would otherwise replace what main has since deployed.
+      # main may have moved on only by the commit-back of releases.json below.
+      - name: Is this still main?
+        id: fresh
+        run: |
+          git fetch -q --depth=100 origin main
+          if git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD \
+            && git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- . ':!src/content/releases.json'; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main has moved past $GITHUB_SHA; its own run deploys it, so this one does not."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v7.1.0
+        if: steps.fresh.outputs.deploy == 'true'
         with:
           node-version: 22
+      # The deploy tool from its own lockfile (.github/deploy), so the step that
+      # holds the Cloudflare token runs exactly the packages reviewed in a PR.
+      - name: Install the deploy tool
+        if: steps.fresh.outputs.deploy == 'true'
+        run: npm ci --prefix .github/deploy
       - uses: actions/download-artifact@v8.0.2
+        if: steps.fresh.outputs.deploy == 'true'
         with:
           name: site-${{ github.sha }}
           path: dist
       - uses: actions/download-artifact@v8.0.2
+        if: steps.fresh.outputs.deploy == 'true'
         with:
           name: smoke-routes-${{ github.sha }}
           path: /tmp/smoke-routes
       - name: Deploy
-        run: npx --yes wrangler@4.69.0 pages deploy dist --project-name=titpea --branch=main
+        if: steps.fresh.outputs.deploy == 'true'
+        run: .github/deploy/node_modules/.bin/wrangler pages deploy dist --project-name=titpea --branch=main
         env:
           CLOUDFLARE_ACCOUNT_ID: 21324681fd1a0a66906e582c7894e9e5
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Production smoke test
+        if: steps.fresh.outputs.deploy == 'true'
         run: node scripts/smoke-production.mjs
         env:
           SMOKE_ROUTES_FILE: /tmp/smoke-routes/smoke-routes.json
@@ -244,7 +297,7 @@ jobs:
   # starts no new run.
   commit-releases:
     needs: deploy
-    if: always() && needs.deploy.result == 'success'
+    if: always() && needs.deploy.result == 'success' && needs.deploy.outputs.deployed == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -258,6 +311,14 @@ jobs:
           path: src/content
       - name: Commit synced release tags
         run: |
+          # If releases.json on main changed after this run started (a new
+          # product, a hand fix), leave it: writing this run's copy would undo
+          # that, and the next deploy commits the tags anyway.
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          if ! git diff --quiet "$GITHUB_SHA" HEAD -- src/content/releases.json; then
+            echo "::notice::releases.json changed on main since $GITHUB_SHA; not committing over it."
+            exit 0
+          fi
           if git diff --quiet -- src/content/releases.json; then
             echo "releases.json already current."
             exit 0

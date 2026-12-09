@@ -1,3 +1,4 @@
+import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
 
@@ -9,7 +10,9 @@ export const baseUrl = (
   process.env.QA_ORIGIN ??
   `http://127.0.0.1:${process.env.QA_PORT ?? 4321}`
 ).replace(/\/$/, "");
-export const outDir = process.env.QA_OUT_DIR ?? "/tmp/titpea-page-qa";
+// Each run writes to its own folder, so two worktrees running QA at once never
+// delete or overwrite each other's screenshots. QA_OUT_DIR names a fixed one.
+export const outDir = process.env.QA_OUT_DIR ?? fs.mkdtempSync(path.join(os.tmpdir(), "titpea-page-qa-"));
 
 // Pages checked at once. Each Chromium page renders on its own core, so the
 // pool follows the machine (4 on a GitHub runner); QA_WORKERS overrides it.

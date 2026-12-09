@@ -10,6 +10,14 @@ updates:
       npm-minor-and-patch:
         update-types: [minor, patch]
     # Major versions (Astro 7, for one) still arrive, one pull request each.
+  # The deploy job's wrangler, locked on its own (.github/deploy).
+  - package-ecosystem: npm
+    directory: /.github/deploy
+    schedule:
+      interval: weekly
+    groups:
+      deploy-tool:
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

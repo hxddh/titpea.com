@@ -38,7 +38,7 @@ const isVersion = (tag, prefix = "") =>
 
 /** The repository's last published releases, newest first; drafts and prereleases left out. */
 async function historyOf(repo, prefix = "") {
-  const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=20`, { headers });
+  const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers });
   if (!response.ok) throw new Error(`HTTP ${response.status} listing releases`);
   return (await response.json())
     .filter((release) => !release.draft && !release.prerelease && isVersion(release.tag_name, prefix))
@@ -50,6 +50,32 @@ async function historyOf(repo, prefix = "") {
       published: release.published_at.slice(0, 10),
       title: (release.name ?? "").trim(),
     }));
+}
+
+/**
+ * The latest release of one product. A repository's own "latest" can belong to
+ * another product it ships (a different tag prefix), so a prefixed product
+ * takes the newest published, non-prerelease release with its own prefix.
+ */
+async function latestRelease(repo, prefix = "") {
+  if (!prefix) {
+    const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+  for (let page = 1; page <= 3; page += 1) {
+    const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${page}`, {
+      headers,
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status} listing releases`);
+    const releases = await response.json();
+    const own = releases
+      .filter((release) => !release.draft && !release.prerelease && isVersion(release.tag_name, prefix))
+      .sort((a, b) => (b.published_at ?? "").localeCompare(a.published_at ?? ""));
+    if (own.length > 0) return own[0];
+    if (releases.length < 100) break;
+  }
+  throw new Error(`no release tagged ${prefix}…`);
 }
 
 /**
@@ -93,9 +119,13 @@ for (const [slug, entry] of Object.entries(releases)) {
     continue;
   }
   try {
-    const response = await fetch(`https://api.github.com/repos/${entry.repo}/releases/latest`, { headers });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { tag_name: fullTag, published_at: publishedAt, name, body, html_url: url } = await response.json();
+    const {
+      tag_name: fullTag,
+      published_at: publishedAt,
+      name,
+      body,
+      html_url: url,
+    } = await latestRelease(entry.repo, entry.tagPrefix);
     if (!isVersion(fullTag, entry.tagPrefix)) throw new Error(`unexpected tag ${JSON.stringify(fullTag)}`);
     const tag = bare(fullTag, entry.tagPrefix);
     const published = /^\d{4}-\d{2}-\d{2}/.test(publishedAt ?? "") ? publishedAt.slice(0, 10) : entry.published;
