@@ -1,5 +1,6 @@
 ---
 import { headingText } from "../../lib/heading";
+import BenchmarkChart from "./BenchmarkChart.astro";
 import Prose from "./Prose.astro";
 import type { Showcase } from "../../content/schema";
 import { galleryShotSizes, srcsetFor, tileFit } from "../../lib/images";
@@ -34,6 +35,31 @@ const single = showcases.length === 1;
   >
     <ul class="g-track">
       {showcases.map((showcase, index) => {
+        if (showcase.kind === "chart") {
+          return (
+            <li class="g-card" data-chart>
+              <figure>
+                <div class="g-tile" data-chart>
+                  <div class="benchmark-panel">
+                    <BenchmarkChart chart={showcase.chart} />
+                  </div>
+                </div>
+                <figcaption class="g-caption">
+                  <h2 class="g-title">{headingText(showcase.title)}</h2>
+                  <p>
+                    <Prose text={showcase.body} />
+                  </p>
+                  {(labels[index] || showcase.caption) && (
+                    <p class="figure-note">
+                      {showcase.caption && <span>{showcase.caption}</span>}
+                      {labels[index] && <span class="fact">{labels[index]}</span>}
+                    </p>
+                  )}
+                </figcaption>
+              </figure>
+            </li>
+          );
+        }
         const portrait = showcase.height > showcase.width;
         return (
           <li class="g-card">

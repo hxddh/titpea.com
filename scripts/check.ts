@@ -300,7 +300,7 @@ const shape = (copy: ProductCopy) =>
         ? []
         : [[section.demo.kind, section.demo.fen, ...section.demo.line.map((move) => move.from + move.to)]],
     ),
-    showcases: copy.showcases?.length ?? 0,
+    showcases: copy.showcases?.map((showcase) => ("kind" in showcase ? showcase.kind : "image")) ?? [],
     commands: copy.commands?.items.map((item) => item.command) ?? [],
     visual: copy.visual.kind,
   });

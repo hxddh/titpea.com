@@ -18,7 +18,7 @@ export default defineProduct({
     description: "Automatic S3-compatible list / diff with analysis-ready Parquet output.",
     eyebrow: "S3 inventory CLI",
     headline: "List or compare large S3 buckets into Parquet.",
-    lead: "Lists a large S3 bucket, or compares two, in parallel with no tuning. The result is a Parquet dataset, ready to query in DuckDB.",
+    lead: "Lists a large S3 bucket, or compares two, in parallel, without a config file. The result is a Parquet dataset, ready to query in DuckDB.",
     summary: "Lists a large S3 bucket, or compares two, into a Parquet file you can query.",
     primaryCta: {
       label: "View on GitHub",
@@ -34,10 +34,12 @@ export default defineProduct({
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
     releaseHighlights: {
-      version: "v1.14.0",
+      version: "v3.2.0",
       items: [
-        "All S3 clients in a run now share one HTTP client with a 30 s round-robin multi-IP DNS cache and adaptive multi-shard HTTP/2 pooling (1–16 shards).",
-        "Listing and diff pages store object keys in one contiguous UTF-8 arena with `u32` offsets instead of per-key heap allocations, cutting per-page allocations from ~1,001 to 3.",
+        "S3 transfers now recover from HTTP/2 GOAWAY, refused streams and connection resets, and retry only requests that are safe to repeat.",
+        "The Parquet encoder is 18% faster on a one-million-row benchmark, with lower peak memory on the WAN and LAN runs.",
+        "`s3tl check` names the listing error that explains an endpoint, and an HTTP 400 now exits 3 instead of retrying.",
+        "Ctrl-C during output to S3 no longer stalls while aborting, and multipart cleanup no longer races.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -58,7 +60,7 @@ export default defineProduct({
     visual: {
       kind: "terminalBrief",
       label: "s3tl",
-      kicker: "s3tl 1.1 · README example",
+      kicker: "s3tl · README example",
       status: "success",
       command: "s3tl list s3://my-bucket/logs/ -o out/",
       filesLabel: "WRITTEN",
@@ -67,6 +69,25 @@ export default defineProduct({
       brief: '{"schema": "s3tl.result/1", "command": "list", "ok": true, "exit_code": 0, …}',
       footnotes: ["one result per run", "query out/part-*.parquet in DuckDB"],
     },
+    showcases: [
+      {
+        kind: "chart",
+        title: "32–64× faster on a 356,164-object prefix",
+        body: "Median of three runs on one 32-core instance against Baidu BOS, December 2026. The comparison used aws-cli 1.46.3, s5cmd 2.3.0, rclone 1.60.1 and boto3 1.34.46.",
+        caption: "Lower is better.",
+        asOf: "v3.2.0",
+        chart: {
+          label: "Elapsed time",
+          rows: [
+            { label: "s3tl -c 128", seconds: 0.821, display: "0.82 s", fast: true },
+            { label: "s5cmd", seconds: 26.614, display: "26.6 s" },
+            { label: "rclone", seconds: 30.229, display: "30.2 s" },
+            { label: "boto3", seconds: 43.641, display: "43.6 s" },
+            { label: "aws s3 ls", seconds: 52.207, display: "52.2 s" },
+          ],
+        },
+      },
+    ],
     sections: [
       {
         kind: "cards",
@@ -104,17 +125,21 @@ export default defineProduct({
         items: [
           {
             title: "Isn’t aws s3 ls enough?",
-            body: "For a quick look at a small bucket, often yes. On a large bucket s3tl is several times to an order of magnitude faster than a sequential `aws s3 ls`.",
-            asOf: "v1.1.0",
+            body: "For a quick look at a small bucket, often yes. On a large bucket, the measured comparison above is the answer.",
+            steps: [
+              "The full 2,763,919-object bucket took 3.91 s with `-c 128` (median of five runs); 40 parallel boto3 chains took 224 s.",
+              "Set `-c` explicitly on endpoints that throttle: the default hit 1,998 throttles and took 20.5 s here.",
+            ],
+            asOf: "v3.2.0",
           },
           {
             title: "Can an interrupted run pick up where it stopped?",
-            body: "Yes, for `list -o DIR`. `diff` and output to S3 do not checkpoint.",
+            body: "Yes, for local `list -o DIR` and `diff -o DIR` runs. Output to S3 does not checkpoint.",
             steps: [
-              "Ctrl-C or SIGTERM commits the parts written so far and saves the remaining key ranges in a checkpoint.",
+              "Ctrl-C, SIGTERM or a hard kill leaves the parts already written and a `_checkpoint.wal` with the remaining key ranges.",
               "Run the same command again with `--resume`, and the directory ends up holding every key once.",
             ],
-            asOf: "v1.1.0",
+            asOf: "v3.2.0",
           },
         ],
       },
@@ -125,7 +150,7 @@ export default defineProduct({
     description: "自动分段的 S3 兼容 list / diff，输出可直接分析的 Parquet 结果。",
     eyebrow: "S3 清单命令行工具",
     headline: "列举或对比大存储桶，结果写成 Parquet",
-    lead: "并行列出一个大的 S3 存储桶，或对比两个桶，无需调参。结果是 Parquet 数据集，可以直接用 DuckDB 查询。",
+    lead: "并行列出一个大的 S3 存储桶，或对比两个桶，不需要配置文件。结果是 Parquet 数据集，可以直接用 DuckDB 查询。",
     summary: "并行列举和对比 S3 对象，输出可继续分析的 Parquet。",
     primaryCta: {
       label: "查看 GitHub",
@@ -141,10 +166,12 @@ export default defineProduct({
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
     },
     releaseHighlights: {
-      version: "v1.14.0",
+      version: "v3.2.0",
       items: [
-        "同一次运行里的所有 S3 客户端现在共用一个 HTTP 客户端，带 30 秒多 IP 轮询 DNS 缓存和自适应多分片 HTTP/2 连接池（1–16 个分片）。",
-        "列举和对比页面改用连续 UTF-8 键区加 `u32` 偏移量，把每页堆分配从约 1,001 次降到 3 次。",
+        "S3 传输现在能从 HTTP/2 GOAWAY、被拒绝的流和连接重置中恢复，并且只重试可以安全重复的请求。",
+        "Parquet 编码器在 100 万行的基准上快了 18%，WAN 和 LAN 运行的峰值内存也更低。",
+        "`s3tl check` 会报出真正解释端点问题的列举错误；HTTP 400 现在以退出码 3 结束，不再重试。",
+        "向 S3 写结果时按 Ctrl-C 不再卡在 `abort` 阶段，multipart 清理的竞争问题也修掉了。",
       ],
     },
     stack: ["Rust", "S3 兼容"],
@@ -165,7 +192,7 @@ export default defineProduct({
     visual: {
       kind: "terminalBrief",
       label: "s3tl",
-      kicker: "s3tl 1.1 · README 示例",
+      kicker: "s3tl · README 示例",
       status: "success",
       command: "s3tl list s3://my-bucket/logs/ -o out/",
       filesLabel: "写出",
@@ -174,6 +201,25 @@ export default defineProduct({
       brief: '{"schema": "s3tl.result/1", "command": "list", "ok": true, "exit_code": 0, …}',
       footnotes: ["每次运行一份结果", "用 DuckDB 查询 out/part-*.parquet"],
     },
+    showcases: [
+      {
+        kind: "chart",
+        title: "356,164 个对象的前缀，快 32–64 倍",
+        body: "同一前缀 3 轮中位；一台 32 核实例访问百度 BOS，2026 年 12 月。对比用的是 aws-cli 1.46.3、s5cmd 2.3.0、rclone 1.60.1 和 boto3 1.34.46。",
+        caption: "越短越好。",
+        asOf: "v3.2.0",
+        chart: {
+          label: "耗时",
+          rows: [
+            { label: "s3tl -c 128", seconds: 0.821, display: "0.82 秒", fast: true },
+            { label: "s5cmd", seconds: 26.614, display: "26.6 秒" },
+            { label: "rclone", seconds: 30.229, display: "30.2 秒" },
+            { label: "boto3", seconds: 43.641, display: "43.6 秒" },
+            { label: "aws s3 ls", seconds: 52.207, display: "52.2 秒" },
+          ],
+        },
+      },
+    ],
     sections: [
       {
         kind: "cards",
@@ -199,17 +245,21 @@ export default defineProduct({
         items: [
           {
             title: "aws s3 ls 不够用吗？",
-            body: "临时看一眼小桶时，通常够用。桶很大时，s3tl 比逐页顺序执行的 `aws s3 ls` 快几倍到一个数量级。",
-            asOf: "v1.1.0",
+            body: "临时看一眼小桶时，通常够用。桶很大时，上面的实测对比就是答案。",
+            steps: [
+              "2,763,919 个对象的整桶，`-c 128` 中位 3.91 秒（5 轮）；boto3 的 40 条并发链用了 224 秒。",
+              "端点限流明显时要显式设 `-c`：同一次测试里，默认参数触发 1,998 次限流，用了 20.5 秒。",
+            ],
+            asOf: "v3.2.0",
           },
           {
             title: "中断的任务能接着跑吗？",
-            body: "`list -o DIR` 可以。`diff` 和写到 S3 的输出不保存 checkpoint。",
+            body: "本地的 `list -o DIR` 和 `diff -o DIR` 都可以。写到 S3 的输出不保存 checkpoint。",
             steps: [
-              "按 Ctrl-C 或收到 SIGTERM 时，已写好的部分会提交，剩下的 key 范围存进 checkpoint。",
-              "加上 `--resume` 再跑同一条命令，目录里最终是完整的清单，每个 key 只出现一次。",
+              "按 Ctrl-C、收到 SIGTERM，甚至进程被强杀时，已经写好的部分会保留，剩下的 key 范围记在 `_checkpoint.wal` 里。",
+              "加上 `--resume` 再跑同一条命令，目录里最终是完整的结果，每个 key 只出现一次。",
             ],
-            asOf: "v1.1.0",
+            asOf: "v3.2.0",
           },
         ],
       },

@@ -7,7 +7,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import { products } from "../src/content/products/index.ts";
 import { site, ui } from "../src/content/site.ts";
-import { featuredSrc, type Product } from "../src/content/schema.ts";
+import { featuredSrc, type ImageShowcase, type Product } from "../src/content/schema.ts";
 
 /** Bump when the drawing in generate-og-images.ts changes, so every card is redrawn. */
 export const OG_GENERATOR_VERSION = 1;
@@ -28,7 +28,10 @@ export type Card = {
 const heroScreenshot = (product: Product) => {
   const visual = product.en.visual;
   if (visual.kind === "screenshot") return visual.image.src;
-  return (product.featured && featuredSrc(product.featured, "en")) ?? product.en.showcases?.[0]?.src;
+  return (
+    (product.featured && featuredSrc(product.featured, "en")) ??
+    product.en.showcases?.find((showcase): showcase is ImageShowcase => showcase.kind !== "chart")?.src
+  );
 };
 
 export const cards: Card[] = [

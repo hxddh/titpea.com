@@ -6,6 +6,7 @@ import "../styles/product.css";
 import { ui } from "../content/site";
 import { products } from "../content/products";
 import { templateOf } from "../content/schema";
+import type { ImageShowcase } from "../content/schema";
 import { screenshotSizes, srcsetFor } from "../lib/images";
 import { pathFor } from "../lib/pages";
 import type { ProductPageModel } from "../lib/pages";
@@ -29,6 +30,7 @@ const copyUi = ui[model.locale];
 // After the hero the product is shown up to three more times (DESIGN.md,
 // "Product Pages"): at most one live demo, then showcase photographs.
 const showcases = copy.showcases ?? [];
+const imageShowcases = showcases.filter((showcase): showcase is ImageShowcase => showcase.kind !== "chart");
 const demos = copy.sections.flatMap((section) => (section.kind === "demo" ? [section] : []));
 const product = products.find((entry) => entry.slug === model.slug)!;
 const template = templateOf(product.type);
@@ -293,10 +295,10 @@ const showcaseLabels = showcases.map((showcase) => {
     </section>
   )}
   <Fragment slot="scripts">
-    {(screenshot || showcases.some((showcase) => !showcase.video)) && (
+    {(screenshot || imageShowcases.some((showcase) => !showcase.video)) && (
       <script is:inline src="/scripts/zoom.js" defer></script>
     )}
-    {showcases.some((showcase) => showcase.video) && <script is:inline src="/scripts/video.js" defer></script>}
+    {imageShowcases.some((showcase) => showcase.video) && <script is:inline src="/scripts/video.js" defer></script>}
     {showcases.length > 1 && <script is:inline src="/scripts/gallery.js" defer></script>}
   </Fragment>
 </SiteLayout>

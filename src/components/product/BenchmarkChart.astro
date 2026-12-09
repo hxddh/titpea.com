@@ -1,0 +1,36 @@
+---
+import type { BenchmarkChart } from "../../content/schema";
+
+interface Props {
+  chart: BenchmarkChart;
+}
+
+// One linear scale from zero: each bar is only its own value, so the shorter
+// bar really is the faster tool. The exact value sits beside every bar; a fast
+// result keeps a 1.5% minimum so it never disappears, without pretending to
+// be longer than it is.
+const { chart } = Astro.props;
+const max = Math.max(...chart.rows.map((row) => row.seconds));
+const rows = chart.rows.map((row) => ({
+  ...row,
+  share: Math.max((row.seconds / max) * 100, 1.5).toFixed(2),
+}));
+---
+
+<div class="benchmark-chart" role="group" aria-label={chart.label}>
+  <p class="benchmark-label">{chart.label}</p>
+  <dl>
+    {rows.map((row) => (
+      <div class="benchmark-row" data-fast={row.fast ? "" : undefined}>
+        <dt>{row.label}</dt>
+        <dd>
+          <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="benchmark-track" x="0" y="0" width="100" height="10" />
+            <rect class="benchmark-fill" x="0" y="0" width={row.share} height="10" />
+          </svg>
+          <span>{row.display}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>
