@@ -1,11 +1,12 @@
 import fs from "node:fs";
 
 const baseUrl = process.env.SMOKE_BASE_URL ?? "https://titpea.com";
-// A fresh deploy can take a little while to reach every CDN edge, so give the
-// checks a generous settle window and bypass any stale edge cache per attempt.
-const attempts = 6;
+// A fresh deploy takes a while to reach every CDN edge, and a page that did not
+// exist before can answer 404 there for a minute or more. Each attempt bypasses
+// the edge cache and rechecks only what failed, waiting longer each time:
+// about three minutes in all before a failure counts.
+const retryDelaysMs = [5_000, 10_000, 15_000, 20_000, 30_000, 45_000, 60_000];
 const requestTimeoutMs = 8_000;
-const retryDelayMs = 5_000;
 
 async function loadChecks() {
   if (process.env.SMOKE_ROUTES_FILE) {
@@ -130,15 +131,21 @@ async function checkHeaders({ path, headers }) {
   return null;
 }
 
-const failures = [];
-for (let attempt = 0; attempt < attempts; attempt += 1) {
-  failures.length = 0;
-  const results = await Promise.all(checks.map(checkRoute));
-  failures.push(...results.filter(Boolean));
-  failures.push(...(await Promise.all(headerChecks.map(checkHeaders))).filter(Boolean));
-  failures.push(...(await Promise.all(missingPaths.map(checkMissingPath))).filter(Boolean));
-  if (failures.length === 0) break;
-  if (attempt < attempts - 1) await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+let pending = [
+  ...checks.map((check) => () => checkRoute(check)),
+  ...headerChecks.map((check) => () => checkHeaders(check)),
+  ...missingPaths.map((check) => () => checkMissingPath(check)),
+];
+let failures = [];
+for (let attempt = 0; ; attempt += 1) {
+  const results = await Promise.all(pending.map((run) => run()));
+  failures = results.filter(Boolean);
+  pending = pending.filter((_, index) => results[index]);
+  if (pending.length === 0 || attempt >= retryDelaysMs.length) break;
+  console.log(
+    `Attempt ${attempt + 1}: ${pending.length} check(s) failed; retrying in ${retryDelaysMs[attempt] / 1000} s`,
+  );
+  await new Promise((resolve) => setTimeout(resolve, retryDelaysMs[attempt]));
 }
 
 if (failures.length > 0) {

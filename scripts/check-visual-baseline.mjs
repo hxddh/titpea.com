@@ -1,3 +1,4 @@
+import os from "node:os";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -6,7 +7,9 @@ import baseline from "./visual-targets.json" with { type: "json" };
 import { assertServesThisBuild, baseUrl } from "./qa/config.mjs";
 
 await assertServesThisBuild();
-const outDir = process.env.VISUAL_BASELINE_OUT_DIR ?? "/tmp/titpea-visual-baseline";
+// Its own folder per run (CI names a fixed one for the artifact), so a parallel
+// run in another worktree can never hand visual:approve the wrong screenshot.
+const outDir = process.env.VISUAL_BASELINE_OUT_DIR ?? fs.mkdtempSync(path.join(os.tmpdir(), "titpea-visual-baseline-"));
 const baselinePlatform = process.env.VISUAL_BASELINE_PLATFORM ?? process.platform;
 const baselineDir = path.join("tests/visual-baselines", baselinePlatform);
 const approve = process.env.VISUAL_APPROVE === "1";
@@ -168,6 +171,7 @@ for (const target of baseline.targets) {
 
   const name = screenshotName(target);
   const actualPath = path.join(outDir, name);
+  const failuresBefore = failures.length;
   const expectedPath = path.join(baselineDir, name);
   // Blocks filled from live data at build time (the Home "Just shipped"
   // strip quotes the latest release notes) are taken out of the layout, so
@@ -212,8 +216,11 @@ for (const target of baseline.targets) {
     failures.push(`${target.path} ${target.viewport}: FAQ top is ${metrics.faqTop}`);
   if (screenshotSize < 10_000) failures.push(`${target.path} ${target.viewport}: screenshot too small`);
 
-  if (approve) fs.copyFileSync(actualPath, expectedPath);
-  else if (!fs.existsSync(expectedPath)) failures.push(`${name}: missing committed visual baseline`);
+  // A screenshot whose own checks failed (overflow, wrapping, a menu that did
+  // not open) is never approved as a baseline.
+  if (approve) {
+    if (failures.length === failuresBefore) fs.copyFileSync(actualPath, expectedPath);
+  } else if (!fs.existsSync(expectedPath)) failures.push(`${name}: missing committed visual baseline`);
   else {
     const ratio = await changedPixelRatio(actualPath, expectedPath);
     const limit = target.state === "faq" ? faqChangedPixelLimit : changedPixelLimit;
@@ -225,7 +232,7 @@ for (const target of baseline.targets) {
 await browser.close();
 
 if (failures.length > 0) {
-  console.error("Visual baseline check failed:");
+  console.error(`Visual baseline check failed (screenshots in ${outDir}):`);
   failures.forEach((failure) => console.error(`- ${failure}`));
   process.exit(1);
 }

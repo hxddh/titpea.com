@@ -3,7 +3,7 @@
 //   npm run preview -- --port 4401 & QA_PORT=4401 npm run qa:pages
 // Visits run in parallel on a small pool of pages (QA_WORKERS, default: the
 // machine's cores, at most six). QA_VERBOSE=1 logs every visit and the table.
-import { assertServesThisBuild, inPool, viewports, workers } from "./qa/config.mjs";
+import { assertServesThisBuild, inPool, outDir, viewports, workers } from "./qa/config.mjs";
 import { checkOgAssets } from "./qa/assetChecks.mjs";
 import { loadChromium, prepareOutputDir } from "./qa/browser.mjs";
 import { checkMobileMenu } from "./qa/navigationChecks.mjs";
@@ -70,6 +70,6 @@ const results = (
 await browser.close();
 results.push(...(await checkOgAssets(routes)));
 console.log(
-  `QA visited ${tasks.length} pages with ${workers} workers in ${((Date.now() - started) / 1000).toFixed(1)}s`,
+  `QA visited ${tasks.length} pages with ${workers} workers in ${((Date.now() - started) / 1000).toFixed(1)}s; screenshots in ${outDir}`,
 );
 printQaReport(results);

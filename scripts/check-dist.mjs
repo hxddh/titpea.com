@@ -100,7 +100,11 @@ for (const { file, html } of pages) {
     if (!/\bwidth="\d+"/.test(image[0]) || !/\bheight="\d+"/.test(image[0]))
       fail(`${file}: image without intrinsic size`);
   }
-  if (/target="_blank"/.test(html) && !/rel="[^"]*noopener/.test(html)) fail(`${file}: target=_blank lacks noopener`);
+  // Each link that opens a new tab carries noopener itself; one elsewhere on the page does not count.
+  for (const link of html.matchAll(/<a\b[^>]*\btarget="_blank"[^>]*>/g)) {
+    if (!/\brel="[^"]*\bnoopener\b/.test(link[0]))
+      fail(`${file}: target=_blank lacks noopener: ${link[0].slice(0, 80)}`);
+  }
 
   // Every local file a page loads exists in the build (a missing one ships as a broken image).
   for (const match of html.matchAll(/\b(?:src|href|poster|srcset|content)="([^"]+)"/g)) {
