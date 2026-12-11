@@ -3,6 +3,10 @@
   "private": true,
   "description": "The deploy job's only tool, locked so the step that holds the Cloudflare token runs exactly these packages.",
   "devDependencies": {
-    "wrangler": "4.172.1"
+    "wrangler": "4.173.1"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "workerd": false
   }
 }
