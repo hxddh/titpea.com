@@ -40,16 +40,16 @@
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
-    "version": "v10.0.0",
+    "version": "v10.1.0",
     "published": "2026-12-10",
     "history": [
+      { "version": "v10.1.0", "published": "2026-12-10", "title": "oprobe 10.1.0" },
       { "version": "v10.0.0", "published": "2026-12-10", "title": "oprobe 10.0.0" },
       { "version": "v9.12.0", "published": "2026-12-03", "title": "oprobe 9.12.0" },
       { "version": "v9.11.0", "published": "2026-12-02", "title": "oprobe 9.11.0" },
-      { "version": "v9.10.0", "published": "2026-12-01", "title": "oprobe 9.10.0" },
-      { "version": "v9.9.0", "published": "2026-12-01", "title": "oprobe 9.9.0" }
+      { "version": "v9.10.0", "published": "2026-12-01", "title": "oprobe 9.10.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v10.0.0" }
+    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v10.1.0" }
   },
   "corecut": {
     "repo": "hxddh/corecut",
