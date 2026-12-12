@@ -1,16 +1,16 @@
 {
   "s3-turbo-list": {
     "repo": "hxddh/s3-turbo-list",
-    "version": "v3.2.0",
-    "published": "2026-12-08",
+    "version": "v3.3.0",
+    "published": "2026-12-12",
     "history": [
+      { "version": "v3.3.0", "published": "2026-12-12", "title": "v3.3.0" },
       { "version": "v3.2.0", "published": "2026-12-08", "title": "v3.2.0" },
       { "version": "v3.1.0", "published": "2026-12-07", "title": "v3.1.0" },
       { "version": "v3.0.0", "published": "2026-12-07", "title": "v3.0.0" },
-      { "version": "v2.2.0", "published": "2026-12-07", "title": "v2.2.0" },
-      { "version": "v2.1.1", "published": "2026-12-07", "title": "v2.1.1" }
+      { "version": "v2.2.0", "published": "2026-12-07", "title": "v2.2.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v3.2.0" }
+    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v3.3.0" }
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
@@ -27,16 +27,16 @@
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v35.1.0",
-    "published": "2026-12-09",
+    "version": "v36.0.0",
+    "published": "2026-12-11",
     "history": [
+      { "version": "v36.0.0", "published": "2026-12-11", "title": "sonde 36.0.0" },
       { "version": "v35.1.0", "published": "2026-12-09", "title": "sonde 35.1.0" },
       { "version": "v35.0.1", "published": "2026-12-06", "title": "sonde 35.0.1" },
       { "version": "v35.0.0", "published": "2026-12-05", "title": "sonde 35.0.0" },
-      { "version": "v34.9.0", "published": "2026-12-04", "title": "sonde 34.9.0" },
-      { "version": "v34.8.0", "published": "2026-12-03", "title": "sonde 34.8.0" }
+      { "version": "v34.9.0", "published": "2026-12-04", "title": "sonde 34.9.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v35.1.0" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v36.0.0" }
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
@@ -105,16 +105,16 @@
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
-    "version": "v44.0.1",
+    "version": "v45.0.0",
     "published": "2026-12-11",
     "history": [
+      { "version": "v45.0.0", "published": "2026-12-11", "title": "v45.0.0" },
       { "version": "v44.0.1", "published": "2026-12-11", "title": "v44.0.1" },
       { "version": "v44.0.0", "published": "2026-12-11", "title": "v44.0.0" },
       { "version": "v43.1.0", "published": "2026-12-11", "title": "v43.1.0" },
-      { "version": "v43.0.0", "published": "2026-12-10", "title": "v43.0.0" },
-      { "version": "v42.0.0", "published": "2026-12-07", "title": "v42.0.0" }
+      { "version": "v43.0.0", "published": "2026-12-10", "title": "v43.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v44.0.1" }
+    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v45.0.0" }
   },
   "pulse": {
     "repo": "hxddh/Pulse",
