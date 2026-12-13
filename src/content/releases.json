@@ -1,16 +1,16 @@
 {
   "s3-turbo-list": {
     "repo": "hxddh/s3-turbo-list",
-    "version": "v3.3.0",
-    "published": "2026-12-12",
+    "version": "v3.3.1",
+    "published": "2026-12-13",
     "history": [
+      { "version": "v3.3.1", "published": "2026-12-13", "title": "v3.3.1" },
       { "version": "v3.3.0", "published": "2026-12-12", "title": "v3.3.0" },
       { "version": "v3.2.0", "published": "2026-12-08", "title": "v3.2.0" },
       { "version": "v3.1.0", "published": "2026-12-07", "title": "v3.1.0" },
-      { "version": "v3.0.0", "published": "2026-12-07", "title": "v3.0.0" },
-      { "version": "v2.2.0", "published": "2026-12-07", "title": "v2.2.0" }
+      { "version": "v3.0.0", "published": "2026-12-07", "title": "v3.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v3.3.0" }
+    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v3.3.1" }
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
@@ -27,16 +27,16 @@
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v36.0.0",
-    "published": "2026-12-11",
+    "version": "v37.0.0",
+    "published": "2026-12-13",
     "history": [
+      { "version": "v37.0.0", "published": "2026-12-13", "title": "sonde 37.0.0" },
       { "version": "v36.0.0", "published": "2026-12-11", "title": "sonde 36.0.0" },
       { "version": "v35.1.0", "published": "2026-12-09", "title": "sonde 35.1.0" },
       { "version": "v35.0.1", "published": "2026-12-06", "title": "sonde 35.0.1" },
-      { "version": "v35.0.0", "published": "2026-12-05", "title": "sonde 35.0.0" },
-      { "version": "v34.9.0", "published": "2026-12-04", "title": "sonde 34.9.0" }
+      { "version": "v35.0.0", "published": "2026-12-05", "title": "sonde 35.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v36.0.0" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v37.0.0" }
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
@@ -54,15 +54,15 @@
   "corecut": {
     "repo": "hxddh/corecut",
     "history": [
+      { "version": "v4.0.0", "published": "2026-12-13", "title": "Corecut 4.0.0" },
       { "version": "v3.2.0", "published": "2026-12-09", "title": "Corecut 3.2.0" },
       { "version": "v3.1.0", "published": "2026-12-06", "title": "Corecut 3.1.0" },
       { "version": "v3.0.0", "published": "2026-12-05", "title": "Corecut 3.0.0" },
-      { "version": "v2.6.0", "published": "2026-12-05", "title": "Corecut 2.6.0" },
-      { "version": "v2.5.0", "published": "2026-12-04", "title": "Corecut 2.5.0" }
+      { "version": "v2.6.0", "published": "2026-12-05", "title": "Corecut 2.6.0" }
     ],
-    "version": "v3.2.0",
-    "published": "2026-12-09",
-    "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v3.2.0" }
+    "version": "v4.0.0",
+    "published": "2026-12-13",
+    "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v4.0.0" }
   },
   "storageops": {
     "pypi": "storageops",
@@ -195,16 +195,16 @@
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",
-    "version": "v18.4.0",
-    "published": "2026-12-03",
+    "version": "v18.5.0",
+    "published": "2026-12-13",
     "history": [
+      { "version": "v18.5.0", "published": "2026-12-13", "title": "Goban Studio v18.5.0" },
       { "version": "v18.4.0", "published": "2026-12-03", "title": "Goban Studio v18.4.0" },
       { "version": "v18.3.0", "published": "2026-12-02", "title": "Goban Studio v18.3.0" },
       { "version": "v18.2.0", "published": "2026-12-02", "title": "Goban Studio v18.2.0" },
-      { "version": "v18.1.0", "published": "2026-11-28", "title": "Goban Studio v18.1.0" },
-      { "version": "v18.0.0", "published": "2026-11-22", "title": "Goban Studio v18.0.0" }
+      { "version": "v18.1.0", "published": "2026-11-28", "title": "Goban Studio v18.1.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v18.4.0" }
+    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v18.5.0" }
   },
   "chessboard": {
     "repo": "hxddh/chessboard",
