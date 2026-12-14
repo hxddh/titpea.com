@@ -5,53 +5,62 @@ interface Props {
   chart: BenchmarkChart;
 }
 
-// One linear scale from zero: each bar is only its own value, so the shorter
-// bar really is the faster tool. The exact value sits beside every bar; a fast
-// result keeps a 1.5% minimum so it never disappears, without pretending to
-// be longer than it is.
+// Each group has its own linear scale from zero: the full bucket and the
+// prefix stay readable side by side, and the exact value sits beside every bar.
+// A fast result keeps a 1.5% minimum so it never disappears, without
+// pretending to be longer than it is.
 const { chart } = Astro.props;
-const max = Math.max(...chart.rows.map((row) => row.seconds));
-const rows = chart.rows.map((row) => ({
-  ...row,
-  share: Math.max((row.seconds / max) * 100, 1.5).toFixed(2),
-}));
+const groups = chart.groups.map((group) => {
+  const max = Math.max(...group.rows.map((row) => row.seconds));
+  return {
+    ...group,
+    rows: group.rows.map((row) => ({
+      ...row,
+      share: Math.max((row.seconds / max) * 100, 1.5).toFixed(2),
+    })),
+  };
+});
 ---
 
-<div class="benchmark-chart" role="group" aria-label={chart.label}>
-  <p class="benchmark-label">{chart.label}</p>
-  <dl>
-    {rows.map((row) => (
-      <div class="benchmark-row" data-fast={row.fast ? "" : undefined}>
-        <dt>{row.label}</dt>
-        <dd>
-          <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
-            <rect class="benchmark-track" x="0" y="0" width="100" height="10" />
-            <rect class="benchmark-fill" x="0" y="0" width={row.share} height="10" />
-          </svg>
-          <span>{row.display}</span>
-        </dd>
-      </div>
-    ))}
-  </dl>
-  {chart.resources && (
-    <div class="benchmark-resources">
-      <p class="benchmark-resources-title">{chart.resources.title}</p>
-      <dl class="benchmark-resource-list">
-        {chart.resources.rows.map((row) => (
-          <div class="benchmark-resource" data-fast={row.fast ? "" : undefined}>
+<div class="benchmark-chart">
+  {groups.map((group) => (
+    <div class="benchmark-group" role="group" aria-label={group.label}>
+      <p class="benchmark-label">{group.label}</p>
+      <dl>
+        {group.rows.map((row) => (
+          <div class="benchmark-row" data-fast={row.fast ? "" : undefined}>
             <dt>{row.label}</dt>
             <dd>
-              {row.values.map((value) => (
-                <span>
-                  <strong>{value.value}</strong>
-                  <small>{value.label}</small>
-                </span>
-              ))}
+              <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+                <rect class="benchmark-track" x="0" y="0" width="100" height="10" />
+                <rect class="benchmark-fill" x="0" y="0" width={row.share} height="10" />
+              </svg>
+              <span>{row.display}</span>
             </dd>
           </div>
         ))}
       </dl>
-      {chart.resources.note && <p class="benchmark-note">{chart.resources.note}</p>}
+      {group.resources && (
+        <div class="benchmark-resources">
+          <p class="benchmark-resources-title">{group.resources.title}</p>
+          <dl class="benchmark-resource-list">
+            {group.resources.rows.map((row) => (
+              <div class="benchmark-resource" data-fast={row.fast ? "" : undefined}>
+                <dt>{row.label}</dt>
+                <dd>
+                  {row.values.map((value) => (
+                    <span>
+                      <strong>{value.value}</strong>
+                      <small>{value.label}</small>
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {group.resources.note && <p class="benchmark-note">{group.resources.note}</p>}
+        </div>
+      )}
     </div>
-  )}
+  ))}
 </div>

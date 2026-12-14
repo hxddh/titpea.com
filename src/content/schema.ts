@@ -78,17 +78,26 @@ export type BenchmarkResources = {
 };
 
 /**
- * A small measured comparison. The bars share one linear scale from zero, so
- * a much faster tool really is a much shorter bar; the exact values sit beside
- * them. The gallery's title, line and caption carry the takeaway and the test
- * conditions, so the chart itself only names its axis and rows.
+ * One measured group: bars on their own linear scale, with optional resource
+ * values for the same group. A full-bucket group and a prefix group each get
+ * their own scale, so neither comparison is flattened by the other.
  */
-export type BenchmarkChart = {
-  /** The axis label, e.g. "Elapsed time". */
+export type BenchmarkGroup = {
+  /** The group's axis label, e.g. "Elapsed time · 2,763,919 objects". */
   label: string;
   rows: BenchmarkRow[];
-  /** CPU, memory and bandwidth for the whole-bucket run, when measured. */
+  /** CPU, memory and bandwidth for this group, when measured. */
   resources?: BenchmarkResources;
+};
+
+/**
+ * A small measured comparison. The bars share one linear scale from zero
+ * within each group, so a much faster tool really is a much shorter bar; the
+ * exact values sit beside them. The gallery's title, line and caption carry
+ * the takeaway and the test conditions.
+ */
+export type BenchmarkChart = {
+  groups: BenchmarkGroup[];
 };
 
 /**
