@@ -60,12 +60,13 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v35.0.1",
-      written: "2026-12-09",
+      version: "v37.0.0",
+      written: "2026-12-14",
       items: [
-        "A hardening release: how you run sonde and what it records are unchanged.",
-        "Under `--policy no-delete`, which fault trials use, the proxy refuses more requests that are not plain reads, and a read can no longer make an existing object look like one the run created.",
-        "More secrets are masked: passwords in URLs inside transport errors, presigned query parameters in copied curl commands, and tokens assigned inside shell commands.",
+        "Verdicts hold still: timing noise, a run from another checkout or an interpreter’s cold start no longer makes a run read better or worse.",
+        "`sonde check` holds CI to a limit out of the box: `check --init` writes request and error limits, and with nothing to check it fails instead of passing in silence.",
+        "The Time pane opens with where the run’s time went, a chart shows what each fix saves, and Compare draws both runs’ parts on one scale.",
+        "The app’s menus are its commands, with a new Run menu, a Help menu and Close Window (⌘W, Ctrl+W).",
       ],
     },
     visual: {
@@ -170,7 +171,7 @@ export default defineProduct({
             steps: [
               "Among them: AWS, Cloudflare R2, MinIO, Ceph RGW, Aliyun OSS, Tigris, Backblaze B2, Wasabi and Google Cloud Storage’s XML API.",
               "A replay ends with what the program relies on, such as checksums, conditional writes and ranges, and how that store answers each.",
-              "`sonde endpoints test --probes` runs all 52 compatibility probes on an endpoint.",
+              "`sonde endpoints test --probes` runs the compatibility probes on an endpoint and sets each verdict beside AWS’s.",
             ],
             asOf: "v31.0.0",
           },
@@ -206,11 +207,12 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v35.0.1",
+      version: "v37.0.0",
       items: [
-        "这是一个加固版本：sonde 的用法和它记录的内容都没有变。",
-        "在 `--policy no-delete`（故障试运行默认用它）下，代理会拒绝更多不是单纯读取的请求；读取也不会再让一个原有对象看起来像是这次运行创建的。",
-        "更多机密会被遮住：传输错误里 URL 带的密码、复制出的 curl 命令里的预签名参数，以及 shell 命令里赋值的令牌。",
+        "判定不再摇摆：计时波动、另一个检出目录里的运行或解释器的冷启动，都不会再让一次运行显得变好或变差。",
+        "`sonde check` 开箱就能给 CI 设限：`check --init` 会写入请求数和错误数的上限；没有可检查的内容时，它会失败，而不是静默通过。",
+        "“时间”面板开头先说明运行的时间花在了哪里，另有一张图列出每项修复能省多少，对比时两次运行的各部分画在同一刻度上。",
+        "应用的菜单就是它的命令：新增“运行”菜单、“帮助”菜单，以及“关闭窗口”（⌘W、Ctrl+W）。",
       ],
     },
     visual: {
@@ -312,7 +314,7 @@ export default defineProduct({
             steps: [
               "例如 AWS、Cloudflare R2、MinIO、Ceph RGW、阿里云 OSS 和 Tigris；Backblaze B2、Wasabi 和 Google Cloud Storage 的 XML API 也在其中。",
               "重放结束时会列出程序依赖的功能（比如校验和、条件写入和范围读取），以及那个存储对每项的应答。",
-              "`sonde endpoints test --probes` 会在一个端点上跑完全部 52 项兼容性探测。",
+              "`sonde endpoints test --probes` 会在一个端点上运行兼容性探测，并把每项结果和 AWS 的并列。",
             ],
             asOf: "v31.0.0",
           },

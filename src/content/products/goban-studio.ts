@@ -41,12 +41,13 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v18.4.0",
-      written: "2026-12-09",
+      version: "v18.5.0",
+      written: "2026-12-14",
       items: [
-        "Settings → About → Problems and ideas opens the project’s issue page, so you can report a problem from inside the app; on Windows, the sidebar’s Menu button now holds the full Game, View, Go and Help menus.",
-        "An SGF game you open now appears among recent items in the macOS Dock and File menu, and in the Windows taskbar’s jump list.",
-        "In Windows high-contrast mode, the stones beside the players’ names and in the move list, and the switches in Settings, show again: they now use the system’s own colours.",
+        "In a review with Live analysis on, hovering over a candidate plays out its continuation on the board, up to six moves, with its win rate, score difference and visits.",
+        "Try a move on the board in a review and turn on “AI reply”: KataGo answers each move of your variation. “Play from here” now opens the game setup, so you pick the opponent, colour, strength, style and clock for that branch.",
+        "The opponent ladder gains rungs at about 1 dan and about 5 dan; with the Human-style opponent network installed, New game → More options → Style switches between Modern and Classical play.",
+        "Byo-yomi scales its main time to the board, chimes as it starts and ticks through the last five seconds, and “Pause clock” stops it at any time; counting marks a border still left open, so you can close it before accepting the score.",
       ],
     },
     privacy: {
@@ -128,11 +129,11 @@ export default defineProduct({
             title: "How strong is the computer?",
             body: "From about 30 kyu to about 7 dan; the app picks the KataGo setting closest to your rank.",
             steps: [
-              "Without the optional neural networks it stops at about 4 dan.",
+              "Without the optional neural networks it stops at about 5 dan.",
               "The ranks are approximate: they are calibrated against a model, not against people.",
               "Settings → Engines shows which KataGo build runs and how fast.",
             ],
-            asOf: "v18.0.0",
+            asOf: "v18.5.0",
           },
         ],
       },
@@ -154,11 +155,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v18.4.0",
+      version: "v18.5.0",
       items: [
-        "“设置 → 关于 → 问题与建议”会打开项目的问题页，在应用里就能反馈问题；Windows 侧栏的“菜单”按钮里现在有完整的“对局”“显示”“前往”“帮助”菜单。",
-        "打开过的 SGF 棋谱现在会出现在 macOS 程序坞和文件菜单的最近项目里，也会出现在 Windows 任务栏的跳转列表里。",
-        "Windows 高对比度模式下，对局者名字旁和棋谱里的棋子、设置里的开关重新显示出来：它们改用系统自己的配色。",
+        "复盘时打开“实时分析”，把鼠标移到候选点上，棋盘上会摆出它的后续变化（最多六手），并显示胜率、目差和访问次数。",
+        "复盘时在棋盘上试下，打开“AI 应手”，KataGo 会应你变化里的每一手；“从这里继续下”现在会先打开对局设置，为这条分支选对手、执色、棋力、棋风和用时。",
+        "对手阶梯补上约 1 段和约 5 段两档；装了“拟人对手”网络后，在“新对局 → 更多选项 → 棋风”里可以在“现代”和“古谱”之间切换。",
+        "读秒的基本用时随棋盘大小调整，进入读秒有提示音，最后五秒轻声倒数，随时可以“暂停计时”；数子时还有没封好的边界，会在棋盘上标出来，补完再确认结果。",
       ],
     },
     privacy: {
@@ -230,11 +232,11 @@ export default defineProduct({
             title: "电脑有多强？",
             body: "约 30 级到约 7 段；应用会选最接近你所选段位的 KataGo 设置。",
             steps: [
-              "不装可选的神经网络（权重）时，最高约 4 段。",
+              "不装可选的神经网络（权重）时，最高约 5 段。",
               "段位是近似值：对照模型校准，而不是对照真人。",
               "“设置 → 引擎”会显示正在用哪个 KataGo 版本、速度多快。",
             ],
-            asOf: "v18.0.0",
+            asOf: "v18.5.0",
           },
         ],
       },

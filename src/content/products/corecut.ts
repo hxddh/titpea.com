@@ -44,12 +44,13 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Lance"],
     releaseHighlights: {
-      version: "v3.1.0",
-      written: "2026-12-09",
+      version: "v4.0.0",
+      written: "2026-12-14",
       items: [
-        "`corecut rank <history-dir>`, and All datasets on the History page, rank every dataset you have scanned by reclaimable waste, surplus files or health score.",
-        "Iceberg and Trino maintenance scripts leave out `remove_orphan_files` when the scan did not finish checking for orphans, and open with `SAFETY:` notes on what to check first.",
-        "Forensics counts the bytes that Iceberg branches and tags other than main keep alive.",
+        "Every chart is redrawn: health as a gauge, columns as tiles sized by their bytes, a new distribution of file sizes, and partitions as a treemap shaded by what needs a rewrite.",
+        "The app does no work while idle and draws long lists only as far as the screen shows; ⌘W now closes the window, and closing the dataset moves to ⇧⌘W.",
+        "An Iceberg REST catalog that vends short-lived S3 keys now works: Corecut reads the table with them unless you name a profile, anonymous access or your own endpoint.",
+        "Iceberg position deletes are matched by sequence number, a v3 table still holding old position delete files beside deletion vectors says so, and every Lance fragment shows its file format version.",
       ],
     },
     visual: {
@@ -151,7 +152,7 @@ export default defineProduct({
             body: "Corecut inspects plain and Hive-partitioned Parquet, Apache Iceberg v1–v3 and Lance, on local disk, S3-compatible storage and Iceberg REST catalogs.",
             steps: [
               "Pass an Iceberg REST catalog table URL with a bearer token in `CORECUT_CATALOG_TOKEN` (sent only to the catalog, never stored).",
-              "Catalogs that vend credentials, OAuth2 flows and SigV4-signed catalogs such as Glue or S3 Tables are not supported.",
+              "When the catalog vends short-lived S3 keys for the table, Corecut reads with them; OAuth2 flows and SigV4-signed catalogs such as Glue or S3 Tables are not supported.",
               "`--no-orphans` lists only metadata directories on Iceberg and Lance tables with millions of objects.",
             ],
             asOf: "v3.1.0",
@@ -205,11 +206,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Lance"],
     releaseHighlights: {
-      version: "v3.1.0",
+      version: "v4.0.0",
       items: [
-        "`corecut rank <history-dir>` 和“历史”页的“所有数据集”，按可回收的浪费、多余文件数或健康分，给扫描过的所有数据集排序。",
-        "孤儿文件分析没做完时，Iceberg 和 Trino 维护脚本不再包含 `remove_orphan_files`，并在开头用 `SAFETY:` 注释写明先要检查什么。",
-        "溯源页会算出 main 以外的 Iceberg 分支和标签让多少字节留着。",
+        "所有图表都重画了：健康分是仪表盘，各列是按字节数定大小的方块，新增文件大小分布图，分区画成矩形树图，按需要重写的比例着色。",
+        "应用空闲时不再做任何工作，长列表只画屏幕上看得到的部分；⌘W 改为关闭窗口，关闭数据集改用 ⇧⌘W。",
+        "会签发临时 S3 密钥的 Iceberg REST catalog 现在可以用了：Corecut 用这些密钥读表，除非扫描时指定了 profile、匿名访问或自己的服务地址。",
+        "Iceberg 的位置删除按序列号匹配数据文件；v3 表在删除向量之外还留着旧的位置删除文件时会提示；每个 Lance 片段都显示其文件格式版本。",
       ],
     },
     visual: {
@@ -311,7 +313,7 @@ export default defineProduct({
             body: "支持普通与 Hive 分区 Parquet、Apache Iceberg v1–v3 与 Lance，可读取本地磁盘、S3 兼容存储以及 Iceberg REST catalog。",
             steps: [
               "传入 Iceberg REST catalog 的表地址，并将令牌放在 `CORECUT_CATALOG_TOKEN` 环境变量里（仅发给 catalog，从不落盘）。",
-              "暂不支持签发临时凭证的 catalog、OAuth2 流程以及 Glue、S3 Tables 等 SigV4 签名 catalog。",
+              "catalog 为这张表签发临时 S3 密钥时，Corecut 就用它们读取；暂不支持 OAuth2 流程以及 Glue、S3 Tables 等 SigV4 签名 catalog。",
               "百万级对象表可加 `--no-orphans`，仅列举元数据目录而不扫描 `data/`。",
             ],
             asOf: "v3.1.0",
