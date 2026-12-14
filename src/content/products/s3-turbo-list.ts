@@ -75,7 +75,7 @@ export default defineProduct({
       {
         kind: "chart",
         title: "2.85 s for 2,763,919 objects",
-        body: "Median of five runs (2.71–3.08 s) on one 32-core instance against Baidu BOS, December 2026; 69× faster than 40 boto3 chains. Export: 3.01 s for 2,763,919 rows.",
+        body: "Median of five runs (2.71–3.08 s) on one 32-core instance against a production S3-compatible store, December 2026; 69× faster than 40 boto3 chains. Export: 3.01 s for 2,763,919 rows.",
         caption: "Time, lower is better.",
         asOf: "v3.3.5",
         chart: {
@@ -153,7 +153,7 @@ export default defineProduct({
           },
           {
             title: "Other S3-compatible stores",
-            body: "Works with any S3-compatible endpoint. Validated on AWS S3, MinIO and Baidu BOS; the README has R2, B2 and OSS examples. Run `s3tl check` first on anything else.",
+            body: "Works with any S3-compatible endpoint; tested on AWS S3 and MinIO. The README has R2, B2 and OSS examples, and `s3tl check` probes anything else.",
           },
         ],
       },
@@ -241,7 +241,7 @@ export default defineProduct({
       {
         kind: "chart",
         title: "2,763,919 个对象 2.85 秒",
-        body: "5 轮中位 2.71–3.08 秒（一台 32 核实例，百度 BOS，2026 年 12 月）；比 boto3 的 40 条并发链快 69 倍。导出 2,763,919 行用了 3.01 秒。",
+        body: "5 轮中位 2.71–3.08 秒（一台 32 核实例，S3 兼容存储，2026 年 12 月）；比 boto3 的 40 条并发链快 69 倍。导出 2,763,919 行用了 3.01 秒。",
         caption: "耗时，越短越好。",
         asOf: "v3.3.5",
         chart: {
@@ -307,7 +307,7 @@ export default defineProduct({
           },
           {
             title: "其他 S3 兼容存储",
-            body: "支持任何 S3 兼容端点。已在 AWS S3、MinIO 和百度 BOS 上验证；README 里有 R2、B2 和 OSS 示例。其他服务先运行 `s3tl check`。",
+            body: "支持任何 S3 兼容端点，已在 AWS S3 和 MinIO 上验证。README 里有 R2、B2 和 OSS 示例；其他服务先运行 `s3tl check`。",
           },
         ],
       },
