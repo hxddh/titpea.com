@@ -19,7 +19,7 @@ export default defineProduct({
       "Lists a large S3-compatible bucket, or compares two, in parallel into a Parquet dataset you can query.",
     eyebrow: "S3 inventory CLI",
     headline: "List or compare large S3 buckets into Parquet.",
-    lead: "Lists a large S3 bucket, or compares two, in parallel, without a config file. The result is a Parquet dataset, ready to query in DuckDB.",
+    lead: "Run it against one bucket or two, with no config file; query the Parquet output in DuckDB.",
     summary: "Lists a large S3 bucket, or compares two, into a Parquet file you can query.",
     primaryCta: {
       label: "View on GitHub",
@@ -47,7 +47,7 @@ export default defineProduct({
     stack: ["Rust", "S3-compatible"],
     commands: {
       title: "Get started",
-      sub: "Download the binary for your platform from the project’s GitHub Releases page, check it against the `SHA256SUMS` file there, and put it on your `PATH` as `s3tl`.",
+      sub: "Download the binary for your platform from GitHub Releases, verify it with `SHA256SUMS`, then put `s3tl` on your `PATH`.",
       items: [
         {
           comment: "Show settings, then probe with a few requests",
@@ -75,7 +75,7 @@ export default defineProduct({
       {
         kind: "chart",
         title: "2.85 s for 2,763,919 objects",
-        body: "Median of five runs (2.71–3.08 s) on one 32-core instance against Baidu BOS, December 2026; 969k objects/s; 69× faster than 40 boto3 chains. The chart shows both bucket sizes and the full bucket's CPU, memory and receive bandwidth; the Parquet export took 3.01 s for 2,763,919 rows (41.25 MB). The comparison used aws-cli v2.43.7, s5cmd 2.3.0, rclone 1.60.1 and boto3 1.34.46.",
+        body: "Median of five runs (2.71–3.08 s) on one 32-core instance against Baidu BOS, December 2026; 69× faster than 40 boto3 chains. Export: 3.01 s for 2,763,919 rows.",
         caption: "Time, lower is better.",
         asOf: "v3.3.5",
         chart: {
@@ -107,7 +107,7 @@ export default defineProduct({
                     ],
                   },
                 ],
-                note: "For the 356,164-object prefix below, the single-chain tools used 0.5–0.8 CPU cores on average (1.0–1.2 at peak) and 39–87 MB, but only 0.01–0.04 Gbps; s3tl used 2.39 cores at peak and 183 MB, about 2–5× the memory, for 36–109× the speed. boto3’s chains covered 2,763,916 objects; three loose files sit outside its prefixes.",
+                note: "On the 356,164-object prefix, the single-chain tools used 0.5–0.8 cores (1.0–1.2 at peak) and 39–87 MB; s3tl used 2.39 cores at peak and 183 MB for 36–109× the speed.",
               },
             },
             {
@@ -186,7 +186,7 @@ export default defineProduct({
     description: "并行列举一个大的 S3 兼容存储桶，或对比两个，结果写成可直接查询的 Parquet 数据集。",
     eyebrow: "S3 清单命令行工具",
     headline: "列举或对比大存储桶，结果写成 Parquet",
-    lead: "并行列出一个大的 S3 存储桶，或对比两个桶，不需要配置文件。结果是 Parquet 数据集，可以直接用 DuckDB 查询。",
+    lead: "一个或两个大桶都能并行处理，不需要配置文件；输出 Parquet，可直接用 DuckDB 查询。",
     summary: "并行列举和对比 S3 对象，输出可继续分析的 Parquet。",
     primaryCta: {
       label: "查看 GitHub",
@@ -213,7 +213,7 @@ export default defineProduct({
     stack: ["Rust", "S3 兼容"],
     commands: {
       title: "开始使用",
-      sub: "到项目的 GitHub Releases 页面下载对应平台的二进制文件，用那里的 `SHA256SUMS` 校验，再以 `s3tl` 为名放进 `PATH`。",
+      sub: "到 GitHub Releases 下载对应平台的二进制文件，用 `SHA256SUMS` 校验，再以 `s3tl` 放进 `PATH`。",
       items: [
         {
           comment: "查看配置，再用几个请求探测端点",
@@ -241,7 +241,7 @@ export default defineProduct({
       {
         kind: "chart",
         title: "2,763,919 个对象 2.85 秒",
-        body: "5 轮中位 2.71–3.08 秒（一台 32 核实例，百度 BOS，2026 年 12 月），每秒 96.9 万个对象；比 boto3 的 40 条并发链快 69 倍。图中同时给出整桶和前缀耗时，以及整桶的 CPU、内存和接收带宽；Parquet 导出用了 3.01 秒，写出 2,763,919 行、41.25 MB。对比工具为 aws-cli v2.43.7、s5cmd 2.3.0、rclone 1.60.1、boto3 1.34.46。",
+        body: "5 轮中位 2.71–3.08 秒（一台 32 核实例，百度 BOS，2026 年 12 月）；比 boto3 的 40 条并发链快 69 倍。导出 2,763,919 行用了 3.01 秒。",
         caption: "耗时，越短越好。",
         asOf: "v3.3.5",
         chart: {
@@ -273,7 +273,7 @@ export default defineProduct({
                     ],
                   },
                 ],
-                note: "下面 356,164 个对象的前缀里，单链工具 CPU 平均 0.5–0.8 核（峰值 1.0–1.2 核）、内存 39–87 MB，但接收只有 0.01–0.04 Gbps；s3tl 峰值 2.39 核、183 MB，约 2–5 倍内存，换 36–109 倍速度。boto3 的并发链覆盖 2,763,916 个对象，3 个散文件不在它的顶层目录下。",
+                note: "在 356,164 个对象的前缀上，单链工具平均 0.5–0.8 核（峰值 1.0–1.2）、39–87 MB；s3tl 峰值 2.39 核、183 MB，换来 36–109 倍速度。",
               },
             },
             {
