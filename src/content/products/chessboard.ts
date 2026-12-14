@@ -65,12 +65,13 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v27.0.0",
-      written: "2026-12-09",
+      version: "v28.0.0",
+      written: "2026-12-14",
       items: [
-        "A game against the engine gets a quick review in the background as soon as it ends, so your mistakes, diagnosis and today’s plan update without pressing Review; you can turn this off in Settings.",
-        "New games default to an opponent matched to your rating (~55% expected score) that steps up or down on streaks; evaluation speaks in win chance and missed mates rather than raw centipawns.",
-        "Lessons now let you try first before demonstrating the answer after two wrong attempts, and start moving pieces in Lesson 2 instead of Lesson 5.",
+        "A move that drops your win chance by 20 points or more now always warns you, including one that allows mate; in an untimed game the board also draws the opponent’s reply as a red arrow without giving away your best move, and Z takes back only your move.",
+        "Press H once and a green circle marks the piece to move, with a reason that leaves the move to you, such as a mate in one, a fork or castling; press it again for the arrow and the move. Endgame camp hints work the same way.",
+        "A first wrong move in a lesson gets a hint instead of the answer square, a wrong puzzle move shows how the opponent refutes it, and Practise after a lesson now covers 59 lessons instead of 7.",
+        "Maia opponents rated 1374–1879 vary their openings, and a new Solid play style joins the custom opponents; after a better move in Try again, “Play on from here” finishes the game against the engine, unrated.",
       ],
     },
     privacy: {
@@ -204,11 +205,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v27.0.0",
+      version: "v28.0.0",
       items: [
-        "和引擎下完，后台自动跑一遍快速复盘，错题、诊断和今天的计划不用再等你点“复盘”就会更新；可以在设置里关掉。",
-        "新对局默认按你的等级分自动匹配对手并随连胜连败调整档位；局面评价统一改用胜率与错过的杀棋，不再显示原始兵分。",
-        "课程改成先自己尝试，连错两次再演示答案，且从第 2 课就开始动手走子（原来是第 5 课）。",
+        "走出让胜率掉 20 个百分点以上的棋，现在一定会提醒，送杀也不再漏掉；不计时对局里，棋盘还会用红箭头画出对方的反击，但不剧透你的最佳着，按 Z 只收回你这一步。",
+        "按一下 H，绿圈标出要动的子，并说明方向（如一步杀、捉双、易位），不说具体着法；再按一下才画箭头、给出着法。残局训练营的提示也改成这样。",
+        "课程里第一次走错只给提示，不再直接亮出答案格；谜题走错会指出对方怎么反驳；课后“接着练”从 7 课扩到 59 课。",
+        "1374–1879 分的 Maia 对手开局不再局局一样，自定义对手新增“稳健派”风格；复盘“再试一次”找到更好的一步后，可以点“从这步接着下”和引擎下完这盘，不计等级分。",
       ],
     },
     privacy: {

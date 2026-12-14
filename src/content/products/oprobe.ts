@@ -2,8 +2,9 @@ import { defineProduct } from "../schema";
 
 // oprobe: a profiler for Apache OpenDAL operators. Facts: the repo's README.md,
 // README.zh-CN.md, CHANGELOG.md, docs/install.md, docs/app.md and docs/privacy.md
-// at v9.10.0 (copy, FAQ and cards). The hero and the demo's captured output are
-// the `oprobe demo` run printed in docs/getting-started.md at v9.10.0. The
+// at v9.10.0 (copy and cards), rechecked with docs/cli.md at v11.0.0 (FAQ). The
+// hero and the demo's captured output are the `oprobe demo` run printed in
+// docs/getting-started.md at v11.0.0. The
 // repository's only app screenshots show 2.0.1, whose toolbar and commands are
 // gone, so the page shows none until there are captures of the current app.
 // The name is not translated; the Chinese README calls it an OpenDAL operator 的性能剖析器.
@@ -46,11 +47,13 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v9.12.0",
-      written: "2026-12-09",
+      version: "v11.0.0",
+      written: "2026-12-14",
       items: [
-        "Logging out or shutting down during a run or a prove now prompts “Stop and Quit” on Windows and Linux too (not only macOS), so the run prefix is cleaned up.",
-        "Otherwise a maintenance release: no command, flag, finding or file format changed.",
+        "A prove’s result is a forest plot: each metric is a row with its change and 95% interval, the objective first, and the terminal prints the same rows.",
+        "Each finding draws what it was found from, such as time to first byte at each in-flight level for queueing, or new connections per second for cold connections.",
+        "The app opens a run about three times faster, shows its profile at once from the report, and holds about half the memory for a big run on Linux.",
+        "Runs, proves and traces from 10.x still open; `--set` refuses a setting that has its own flag, such as `concurrency`, and names the flag.",
       ],
     },
     visual: {
@@ -78,8 +81,8 @@ export default defineProduct({
           comment: "Profile a misbehaving S3 lab on your laptop: no account needed",
           command: "oprobe demo",
           capturedOutput:
-            "[Attention] 2.6% of GetObject, 2.4% of PutObject and 2.3% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261130-102347-bb72\n  ▲ 1 tail_stragglers (high confidence)\n      123 GetObject stragglers wait ~261ms for the first byte against ~9.57ms for a typical\n      GetObject; 59 PutObject stragglers wait ~261ms for the first byte against ~9.52ms for a\n      typical PutObject; 18 HeadObject stragglers wait ~260ms for the first byte against ~9.52ms for\n      a typical HeadObject; operation p50 9.71ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261130-102347-bb72 tail_stragglers\n  1001.7 ops/s · 56.4 MiB/s · p50 9.71ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261130-102347-bb72 --detail · terms: https://github.com/hxddh/oprobe/blob/v9.10.0/docs/concepts.md#glossary",
-          asOf: "v9.10.0",
+            "[Attention] 2.6% of GetObject, 2.4% of PutObject and 2.3% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261130-102347-bb72\n  ▲ 1 tail_stragglers (high confidence)\n      123 GetObject stragglers wait ~261ms for the first byte against ~9.57ms for a typical\n      GetObject; 59 PutObject stragglers wait ~261ms for the first byte against ~9.52ms for a\n      typical PutObject; 18 HeadObject stragglers wait ~260ms for the first byte against ~9.52ms for\n      a typical HeadObject; operation p50 9.71ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261130-102347-bb72 tail_stragglers\n  1001.7 ops/s · 56.4 MiB/s · p50 9.71ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261130-102347-bb72 --detail · terms: https://github.com/hxddh/oprobe/blob/v11.0.0/docs/concepts.md#glossary",
+          asOf: "v11.0.0",
         },
         {
           comment: "A/B-test the remedy of the top finding",
@@ -129,17 +132,17 @@ export default defineProduct({
           {
             title: "Which storage services does it work with?",
             body: "The common ones are built in: S3, GCS, Azure Blob, OSS, COS, OBS, B2 and WebDAV, plus the local file system, memory and the lab. A build from source with `--features all-services` adds the rest.",
-            asOf: "v9.10.0",
+            asOf: "v11.0.0",
           },
           {
             title: "Is it safe to point at real storage?",
             body: "A run writes only under a fresh `oprobe-run-<id>/` prefix and deletes it at the end; a run killed hard can leave it behind.",
             steps: [
-              "`--dry-run` prints the plan and sends nothing.",
+              "`--dry-run` prints the plan and checks access by listing one key and writing and deleting a 1-byte probe; it stores nothing.",
               "`--read-only` refuses every write.",
-              "`--max-requests`, `--max-bytes` and `--max-duration` are hard budgets.",
+              "`--max-requests`, `--max-bytes` and `--max-duration` are hard budgets; a first run on real storage gets a time budget unless you set one.",
             ],
-            asOf: "v9.10.0",
+            asOf: "v11.0.0",
           },
           {
             title: "Can I use it as a CI gate?",
@@ -148,7 +151,7 @@ export default defineProduct({
               "`-o json` prints one JSON document, and the exit codes are stable.",
               "`oprobe prove` exits with code 3 when a change makes the operator worse.",
             ],
-            asOf: "v9.10.0",
+            asOf: "v11.0.0",
           },
         ],
       },
@@ -179,10 +182,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v9.12.0",
+      version: "v11.0.0",
       items: [
-        "在运行或验证中途注销或关机时，Windows 和 Linux 现在也和 macOS 一样弹出“停止并退出”确认，以便清理测试前缀。",
-        "除此之外是维护版本：命令、参数、发现和文件格式都没有变化。",
+        "“证明”的结果改成森林图：每项指标一行，标出变化和 95% 区间，目标指标在最前；终端里打印同样的行。",
+        "每条发现都画出它是从哪些数据得出的，比如排队时各在途数下的首字节时间，或冷连接时每秒新建的连接数。",
+        "应用打开运行快了约三倍，先按报告立即显示 Profile；在 Linux 上，打开大型运行占用的内存约减半。",
+        "10.x 的运行、证明结果和 trace 仍能打开；`--set` 不再接受有专门参数的设置（如 `concurrency`），并提示该用哪个参数。",
       ],
     },
     visual: {
@@ -210,8 +215,8 @@ export default defineProduct({
           comment: "在本机剖析一个“行为不良”的 S3 实验室，无需任何账号",
           command: "oprobe demo",
           capturedOutput:
-            "[Attention] 2.6% of GetObject, 2.4% of PutObject and 2.3% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261130-102347-bb72\n  ▲ 1 tail_stragglers (high confidence)\n      123 GetObject stragglers wait ~261ms for the first byte against ~9.57ms for a typical\n      GetObject; 59 PutObject stragglers wait ~261ms for the first byte against ~9.52ms for a\n      typical PutObject; 18 HeadObject stragglers wait ~260ms for the first byte against ~9.52ms for\n      a typical HeadObject; operation p50 9.71ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261130-102347-bb72 tail_stragglers\n  1001.7 ops/s · 56.4 MiB/s · p50 9.71ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261130-102347-bb72 --detail · terms: https://github.com/hxddh/oprobe/blob/v9.10.0/docs/concepts.md#glossary",
-          asOf: "v9.10.0",
+            "[Attention] 2.6% of GetObject, 2.4% of PutObject and 2.3% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261130-102347-bb72\n  ▲ 1 tail_stragglers (high confidence)\n      123 GetObject stragglers wait ~261ms for the first byte against ~9.57ms for a typical\n      GetObject; 59 PutObject stragglers wait ~261ms for the first byte against ~9.52ms for a\n      typical PutObject; 18 HeadObject stragglers wait ~260ms for the first byte against ~9.52ms for\n      a typical HeadObject; operation p50 9.71ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261130-102347-bb72 tail_stragglers\n  1001.7 ops/s · 56.4 MiB/s · p50 9.71ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261130-102347-bb72 --detail · terms: https://github.com/hxddh/oprobe/blob/v11.0.0/docs/concepts.md#glossary",
+          asOf: "v11.0.0",
         },
         {
           comment: "对首要发现的补救措施做 A/B 测试",
@@ -261,17 +266,17 @@ export default defineProduct({
           {
             title: "支持哪些存储服务？",
             body: "常见的都已内置：S3、GCS、Azure Blob、OSS、COS、OBS、B2 和 WebDAV，还有本地文件系统、内存和实验室。从源码构建时加 `--features all-services` 就包含其余的服务。",
-            asOf: "v9.10.0",
+            asOf: "v11.0.0",
           },
           {
             title: "可以直接对真实存储运行吗？",
             body: "一次运行只写在新的 `oprobe-run-<id>/` 前缀下，结束时删除；被强行终止的运行可能留下它。",
             steps: [
-              "`--dry-run` 只打印计划，不发出任何请求。",
+              "`--dry-run` 打印计划，并检查访问权限：列出一个键，写入再删除一个 1 字节的探测文件，什么也不保存。",
               "`--read-only` 拒绝一切写入。",
-              "`--max-requests`、`--max-bytes` 和 `--max-duration` 是硬性预算。",
+              "`--max-requests`、`--max-bytes` 和 `--max-duration` 是硬性预算；第一次对真实存储运行时，如果你没设预算，它会自动加一个时间上限。",
             ],
-            asOf: "v9.10.0",
+            asOf: "v11.0.0",
           },
           {
             title: "能把它当作 CI 关卡吗？",
@@ -280,7 +285,7 @@ export default defineProduct({
               "`-o json` 输出一份 JSON 文档，退出码是稳定的。",
               "改动让 operator 变差时，`oprobe prove` 以退出码 3 结束。",
             ],
-            asOf: "v9.10.0",
+            asOf: "v11.0.0",
           },
         ],
       },
