@@ -35,13 +35,13 @@ export default defineProduct({
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
     releaseHighlights: {
-      version: "v3.3.5",
-      written: "2026-12-14",
+      version: "v3.3.6",
+      written: "2026-12-15",
       items: [
-        "S3 XML parsing now does bounded streaming work, so long CDATA, comments and entities no longer rescan the buffer.",
-        "A large run with expired credentials shares one provider refresh, and HTTP/2 sends recover from refused streams and GOAWAY on cold connections.",
-        "Endpoint redaction follows RFC 3986, and AWS link-local metadata endpoints bypass proxies in both `check` and at runtime.",
-        "`list -o -` exits 5 when its result line cannot be written, and `--trace /dev/null` is accepted.",
+        "Data-lake prefix splitting handles UUIDv7 and date partitions with fewer probes; diff tails now share one bounded split budget.",
+        "XML byte accounting is exact across chunk splits, and `s3://` credentials are redacted from CLI errors.",
+        "Prefix stats are L1-resident and 1.45–1.92× faster; Parquet encoding scales to 16 cores with bounded memory.",
+        "Core modules are split for cohesion, and the deterministic split/resume and redaction Oracles are expanded.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -74,17 +74,17 @@ export default defineProduct({
     showcases: [
       {
         kind: "chart",
-        title: "2.85 s for 2,763,919 objects",
-        body: "Median of five runs (2.71–3.08 s) on one 32-core instance against a production S3-compatible store, December 2026; 69× faster than 40 boto3 chains. Export: 3.01 s for 2,763,919 rows.",
+        title: "2.73 s for 2,763,919 objects",
+        body: "Median of five runs (2.59–2.95 s) on one 32-core spot instance against a production S3-compatible store, December 2026; 73× faster than 40 boto3 chains. Export: 3.16 s for 2,763,919 rows.",
         caption: "Time, lower is better.",
-        asOf: "v3.3.5",
+        asOf: "v3.3.6",
         chart: {
           groups: [
             {
               label: "Elapsed time · 2,763,919 objects",
               rows: [
-                { label: "s3tl -c 128", seconds: 2.851, display: "2.85 s", fast: true },
-                { label: "boto3 40 chains", seconds: 197.2, display: "197.2 s" },
+                { label: "s3tl -c 128", seconds: 2.727, display: "2.73 s", fast: true },
+                { label: "boto3 40 chains", seconds: 198.3, display: "198.3 s" },
               ],
               resources: {
                 title: "Resources",
@@ -93,31 +93,31 @@ export default defineProduct({
                     label: "s3tl -c 128",
                     fast: true,
                     values: [
-                      { value: "0.88 / 1.79", label: "CPU avg / peak" },
-                      { value: "297 MB", label: "peak memory" },
-                      { value: "2.29 Gbps", label: "receive avg" },
+                      { value: "0.94 / 1.89", label: "CPU avg / peak" },
+                      { value: "308 MB", label: "peak memory" },
+                      { value: "2.39 Gbps", label: "receive avg" },
                     ],
                   },
                   {
                     label: "boto3 40 chains",
                     values: [
                       { value: "1.10 / 32.1", label: "CPU avg / peak" },
-                      { value: "136 MB", label: "peak memory" },
+                      { value: "138 MB", label: "peak memory" },
                       { value: "0.03 Gbps", label: "receive avg" },
                     ],
                   },
                 ],
-                note: "On the 356,164-object prefix, the single-chain tools used 0.5–0.8 cores (1.0–1.2 at peak) and 39–87 MB; s3tl used 2.39 cores at peak and 183 MB for 36–109× the speed.",
+                note: "On the 356,164-object prefix, the single-chain tools used 0.5–0.8 cores (0.9–1.3 at peak) and 39–87 MB; s3tl used 1.59 cores at peak and 186 MB for 33–109× the speed.",
               },
             },
             {
               label: "Elapsed time · 356,164 objects",
               rows: [
-                { label: "s3tl -c 128", seconds: 0.741, display: "0.74 s", fast: true },
-                { label: "s5cmd", seconds: 26.785, display: "26.8 s" },
+                { label: "s3tl -c 128", seconds: 0.755, display: "0.76 s", fast: true },
+                { label: "s5cmd", seconds: 25.285, display: "25.3 s" },
                 { label: "rclone", seconds: 28.293, display: "28.3 s" },
-                { label: "boto3", seconds: 42.248, display: "42.2 s" },
-                { label: "aws s3 ls", seconds: 80.935, display: "80.9 s" },
+                { label: "boto3", seconds: 42.694, display: "42.7 s" },
+                { label: "aws s3 ls", seconds: 82.639, display: "82.6 s" },
               ],
             },
           ],
@@ -165,8 +165,8 @@ export default defineProduct({
         items: [
           {
             title: "Isn’t aws s3 ls enough?",
-            body: "For a quick look at a small bucket, often yes. On a large bucket, the measured comparison above is the answer. Set `-c` explicitly on endpoints that throttle; the default hit 2,789 throttles and took 19.74 s here.",
-            asOf: "v3.3.5",
+            body: "For a quick look at a small bucket, often yes. On a large bucket, the measured comparison above is the answer. Set `-c` explicitly on endpoints that throttle; the default hit 1,563 throttles and took 20.04 s here.",
+            asOf: "v3.3.6",
           },
           {
             title: "Can an interrupted run pick up where it stopped?",
@@ -175,7 +175,7 @@ export default defineProduct({
               "Ctrl-C, SIGTERM or a hard kill leaves the parts already written and a `_checkpoint.wal` with the remaining key ranges.",
               "Run the same command again with `--resume`, and the directory ends up holding every key once.",
             ],
-            asOf: "v3.3.5",
+            asOf: "v3.3.6",
           },
         ],
       },
@@ -202,12 +202,12 @@ export default defineProduct({
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
     },
     releaseHighlights: {
-      version: "v3.3.5",
+      version: "v3.3.6",
       items: [
-        "S3 XML 解析改为有界的流式处理：长 CDATA、注释和实体不再反复扫描缓冲区。",
-        "大任务遇到凭据过期时，所有 worker 共用一次凭据刷新；冷连接的 HTTP/2 发送也能从 REFUSED_STREAM 和 GOAWAY 恢复。",
-        "端点脱敏遵循 RFC 3986；AWS 链路本地元数据端点现在在 `check` 和运行时都绕过代理。",
-        "`list -o -` 写不出结果行时以退出码 5 结束，`--trace /dev/null` 也可用。",
+        "数据湖前缀切分更好地处理 UUIDv7 和日期分区，探测更少；diff 尾部分段共用一个有界预算。",
+        "XML 字节统计在任意 chunk 拆分下都精确，CLI 错误里的 `s3://` 凭据会被脱敏。",
+        "前缀统计改为 L1 常驻，前缀风暴下快 1.45–1.92 倍；Parquet 编码扩到 16 核，内存有界。",
+        "数据映射、核心和 S3 连接池拆成更聚焦的子模块，确定性的切分/续跑和脱敏 Oracle 也扩充了。",
       ],
     },
     stack: ["Rust", "S3 兼容"],
@@ -240,17 +240,17 @@ export default defineProduct({
     showcases: [
       {
         kind: "chart",
-        title: "2,763,919 个对象 2.85 秒",
-        body: "5 轮中位 2.71–3.08 秒（一台 32 核实例，S3 兼容存储，2026 年 12 月）；比 boto3 的 40 条并发链快 69 倍。导出 2,763,919 行用了 3.01 秒。",
+        title: "2,763,919 个对象 2.73 秒",
+        body: "5 轮中位 2.59–2.95 秒（一台 32 核抢占实例，S3 兼容存储，2026 年 12 月）；比 boto3 的 40 条并发链快 73 倍。导出 2,763,919 行用了 3.16 秒。",
         caption: "耗时，越短越好。",
-        asOf: "v3.3.5",
+        asOf: "v3.3.6",
         chart: {
           groups: [
             {
               label: "耗时 · 2,763,919 个对象",
               rows: [
-                { label: "s3tl -c 128", seconds: 2.851, display: "2.85 秒", fast: true },
-                { label: "boto3 40 条链", seconds: 197.2, display: "197.2 秒" },
+                { label: "s3tl -c 128", seconds: 2.727, display: "2.73 秒", fast: true },
+                { label: "boto3 40 条链", seconds: 198.3, display: "198.3 秒" },
               ],
               resources: {
                 title: "资源",
@@ -259,31 +259,31 @@ export default defineProduct({
                     label: "s3tl -c 128",
                     fast: true,
                     values: [
-                      { value: "0.88 / 1.79", label: "CPU 平均 / 峰值" },
-                      { value: "297 MB", label: "内存峰值" },
-                      { value: "2.29 Gbps", label: "接收平均" },
+                      { value: "0.94 / 1.89", label: "CPU 平均 / 峰值" },
+                      { value: "308 MB", label: "内存峰值" },
+                      { value: "2.39 Gbps", label: "接收平均" },
                     ],
                   },
                   {
                     label: "boto3 40 条链",
                     values: [
                       { value: "1.10 / 32.1", label: "CPU 平均 / 峰值" },
-                      { value: "136 MB", label: "内存峰值" },
+                      { value: "138 MB", label: "内存峰值" },
                       { value: "0.03 Gbps", label: "接收平均" },
                     ],
                   },
                 ],
-                note: "在 356,164 个对象的前缀上，单链工具平均 0.5–0.8 核（峰值 1.0–1.2）、39–87 MB；s3tl 峰值 2.39 核、183 MB，换来 36–109 倍速度。",
+                note: "在 356,164 个对象的前缀上，单链工具平均 0.5–0.8 核（峰值 0.9–1.3）、39–87 MB；s3tl 峰值 1.59 核、186 MB，换来 33–109 倍速度。",
               },
             },
             {
               label: "耗时 · 356,164 个对象",
               rows: [
-                { label: "s3tl -c 128", seconds: 0.741, display: "0.74 秒", fast: true },
-                { label: "s5cmd", seconds: 26.785, display: "26.8 秒" },
+                { label: "s3tl -c 128", seconds: 0.755, display: "0.76 秒", fast: true },
+                { label: "s5cmd", seconds: 25.285, display: "25.3 秒" },
                 { label: "rclone", seconds: 28.293, display: "28.3 秒" },
-                { label: "boto3", seconds: 42.248, display: "42.2 秒" },
-                { label: "aws s3 ls", seconds: 80.935, display: "80.9 秒" },
+                { label: "boto3", seconds: 42.694, display: "42.7 秒" },
+                { label: "aws s3 ls", seconds: 82.639, display: "82.6 秒" },
               ],
             },
           ],
@@ -319,8 +319,8 @@ export default defineProduct({
         items: [
           {
             title: "aws s3 ls 不够用吗？",
-            body: "临时看一眼小桶时，通常够用。桶很大时，上面的实测对比就是答案。端点限流明显时要显式设 `-c`：同一次测试里，默认参数触发 2,789 次限流，用了 19.74 秒。",
-            asOf: "v3.3.5",
+            body: "临时看一眼小桶时，通常够用。桶很大时，上面的实测对比就是答案。端点限流明显时要显式设 `-c`：同一次测试里，默认参数触发 1,563 次限流，用了 20.04 秒。",
+            asOf: "v3.3.6",
           },
           {
             title: "中断的任务能接着跑吗？",
@@ -329,7 +329,7 @@ export default defineProduct({
               "按 Ctrl-C、收到 SIGTERM，甚至进程被强杀时，已经写好的部分会保留，剩下的 key 范围记在 `_checkpoint.wal` 里。",
               "加上 `--resume` 再跑同一条命令，目录里最终是完整的结果，每个 key 只出现一次。",
             ],
-            asOf: "v3.3.5",
+            asOf: "v3.3.6",
           },
         ],
       },
