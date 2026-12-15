@@ -40,8 +40,7 @@ export default defineProduct({
       items: [
         "Data-lake prefix splitting handles UUIDv7 and date partitions with fewer probes; diff tails now share one bounded split budget.",
         "XML byte accounting is exact across chunk splits, and `s3://` credentials are redacted from CLI errors.",
-        "Prefix stats are L1-resident and 1.45–1.92× faster; Parquet encoding scales to 16 cores with bounded memory.",
-        "Core modules are split for cohesion, and the deterministic split/resume and redaction Oracles are expanded.",
+        "Prefix stats stay L1-resident (1.45–1.92× faster), and Parquet encoding scales to 16 cores with bounded memory.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -207,7 +206,6 @@ export default defineProduct({
         "数据湖前缀切分更好地处理 UUIDv7 和日期分区，探测更少；diff 尾部分段共用一个有界预算。",
         "XML 字节统计在任意 chunk 拆分下都精确，CLI 错误里的 `s3://` 凭据会被脱敏。",
         "前缀统计改为 L1 常驻，前缀风暴下快 1.45–1.92 倍；Parquet 编码扩到 16 核，内存有界。",
-        "数据映射、核心和 S3 连接池拆成更聚焦的子模块，确定性的切分/续跑和脱敏 Oracle 也扩充了。",
       ],
     },
     stack: ["Rust", "S3 兼容"],

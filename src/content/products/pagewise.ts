@@ -20,10 +20,10 @@ export default defineProduct({
   en: {
     title: "PageWise",
     description:
-      "Read and annotate PDFs on your desktop, ask questions, and check each citation and its numbers on the page, scanned pages included.",
+      "Read and annotate PDFs on your desktop, ask questions, and check each citation, figure and contradiction on the original page, scanned pages included.",
     eyebrow: "PDF questions, with pages",
     headline: "Ask a PDF, then check each answer on its page.",
-    lead: "Each citation in an answer is marked “verified”, “check the page” or “not found”, so you know which to open. Scanned pages work too, read on your computer.",
+    lead: "Each citation is checked against the page and marked “verified”, “check the page” or “not found”. Scanned pages are recognised on your computer, and large PDFs open by byte range.",
     summary: "Ask a PDF a question and follow each citation to its page.",
     primaryCta: {
       label: "Download",
@@ -37,16 +37,15 @@ export default defineProduct({
       network: "onRequest",
       networkNote: "When you ask a question, extracted text goes to the model you configure, or Ollama.",
       stays:
-        "Files, chats, marks and scan text on your machine; API keys in the system credential store or an owner-only local file; no telemetry.",
+        "Files, chats, marks and scan text on your machine; API keys in the system credential store or session memory when refused; no telemetry.",
     },
     releaseHighlights: {
-      version: "v45.0.0",
-      written: "2026-12-14",
+      version: "v46.0.0",
+      written: "2026-12-15",
       items: [
-        "A document’s first page and its selectable text appear sooner, and switching documents shows the new one’s first page at once instead of waiting until it has been read.",
-        "It behaves more like a desktop app: the system font and accent colour, system alerts for confirmations, no web-page menu on right-click, and on macOS Find under Edit and a Help menu that searches every command.",
-        "Appearance is now Light, Dark or System, with the page tone (White, Warm or Dim) a separate setting under Reading; each answer has a single row beneath it, with the model and token counts in its “…” menu.",
-        "The assistant can zoom, open the outline or thumbnails, leave violet marks of its own that one button clears, run your saved checklists when you ask, and read what you write in About you (Settings → Models) before every answer.",
+        "PDFs of 24 MB or more now load in byte ranges as you read instead of all at once—a 200 MB scan opens its first page in about 0.55 s in 16 MB of memory (down from ~1 s and 215 MB)—and long chats draw the newest 24 turns first.",
+        "Checklists run from the Record panel now track progress as resumable tasks (`5/8 items`) so Continue sends only what is still open; the assistant can also open a save dialog to export a report or highlighted PDF without writing files itself.",
+        "Every settled answer now has a single row underneath (with the citation tally opening the quote stepper), Settings moves into a centred window of its own, and macOS gains File → Open Recent.",
       ],
     },
     visual: {
@@ -79,24 +78,27 @@ export default defineProduct({
         kind: "cards",
         id: "features",
         nav: "Features",
-        label: "Reading, asking and exporting",
+        label: "Verified citations, large files and exports",
         items: [
           {
-            title: "Ask or select",
-            body: "Type a question, or select text or drag a box and ask about that; PageWise reads the relevant pages.",
-          },
-          { title: "Follow a citation", body: "Click a citation and its quoted words light up on the page." },
-          {
-            title: "Selectable scanned pages",
-            body: "Recognised text lies over each scan, so you can select, mark and ask.",
+            title: "Citations checked against the page",
+            body: "Checks quoted wording, figures, units, dates and reversed prohibitions on the page—giving the model one extra pass to re-read and fix a broken quote.",
           },
           {
-            title: "Cited tables",
-            body: "Each cell has a checked citation; export the table as CSV with its sources.",
+            title: "200 MB PDFs without waiting",
+            body: "Files of 24 MB+ read by byte range (0.55 s and 16 MB in the 200 MB probe); switching documents paints page one immediately.",
           },
           {
-            title: "A highlighted PDF copy",
-            body: "Export a copy with findings and your marks written in as highlights.",
+            title: "Resumable review checklists",
+            body: "Run a built-in playbook or your own saved checklist from the Record panel. PageWise tracks covered items (`5/8 items`) and pages read, and Continue re-runs only what is still open.",
+          },
+          {
+            title: "Scanned pages, searchable locally",
+            body: "Recognised text is laid over each scan on your machine so you can select, highlight and search across accents or hyphenated words without calling a model.",
+          },
+          {
+            title: "Cited tables and controlled exports",
+            body: "Export cited tables to CSV, or ask the assistant to save a Markdown report or highlighted PDF—it opens your save dialog and never writes files itself.",
           },
         ],
       },
@@ -108,32 +110,32 @@ export default defineProduct({
         items: [
           {
             title: "Do I need an API key?",
-            body: "Not to read. Questions need a model.",
+            body: "Not to read, annotate or search. Questions need a model.",
             steps: [
-              "Use a key for OpenAI, DeepSeek, OpenRouter, or another OpenAI-compatible service.",
+              "Connect OpenAI, DeepSeek, OpenRouter or any OpenAI-compatible service on one setup screen; PageWise tests the answer and vision roles before saving.",
               "Or use Ollama on your machine.",
-              "A question typed before you connect a model is kept and sent once you do.",
+              "Keys are bound to each connection’s origin and stored in the OS credential store (or kept in session memory only if the store refuses).",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
           {
             title: "Can it miss something?",
             body: "Yes. Each answer reads within a token and step budget, so a search miss does not mean the document contains no relevant information.",
             steps: [
-              "In the background, PageWise reads at most 50 pages that have no text.",
-              "The rest are read when needed, or all at once with “Read pages with no text”.",
+              "In the background, PageWise reads at most 50 pages that have no text; the rest are read when needed, or all at once with “Read pages with no text”.",
+              "A single question recognises up to 10 scanned pages by default, and a sentence stating something is absent ends with a “not in the document” mark.",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
           {
             title: "Can a found citation still be wrong?",
-            body: "Yes. PageWise checks that the quoted words are on the page and not struck out, that the sentence’s figures, units and dates are in the passage, and a few reversed meanings, such as “may” against “shall not”; other mistakes are not checked.",
+            body: "Yes. PageWise checks that the quoted words are on the page and not struck out, that figures, units and dates match, and catches unconditional reversals such as “shall not” vs “may”; subtler mistakes are not checked.",
             steps: [
-              "When a quote does not hold, the assistant gets one more step in the same answer to read the page and correct the sentence.",
-              "A prohibition with an exception, such as “without consent”, is not judged, so a claim that leaves the exception out can pass.",
+              "When a quote does not hold, the assistant gets one extra step in the same answer to re-read the page and correct the sentence.",
+              "A prohibition with an exception, such as “without consent”, is intentionally left unjudged to avoid false alarms, so leaving out a condition can still pass.",
               "Text read from a scan can be misread, so a citation on a scanned page may say “check the page”.",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
         ],
       },
@@ -141,10 +143,10 @@ export default defineProduct({
   },
   zh: {
     title: "PageWise",
-    description: "在桌面阅读和批注 PDF，围绕文档提问，逐条对照原页核对引用和其中的数字，扫描页也不例外。",
+    description: "在桌面阅读和批注 PDF，围绕文档提问，逐条对照原页核对引用、数字与矛盾陈述，扫描页和大文档也不例外。",
     eyebrow: "PDF 问答，附页码",
     headline: "向 PDF 提问，再到原页核对回答",
-    lead: "回答里的每条引用都标为“已核对”、“请看原页”或“未找到”，你知道该点开哪几条。扫描页也能用，在本机识别。",
+    lead: "每条引用都会对照原页标为“已核对”、“请看原页”或“未找到”，扫描页在本机识别，大文档按需分块加载。",
     summary: "向 PDF 提问，顺着每条引用回到原页。",
     primaryCta: {
       label: "下载",
@@ -157,15 +159,15 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote: "提问时，提取的文本发给你配置的模型或本机 Ollama。",
-      stays: "文件、会话、批注和识别出的文字都在本机；API 密钥存在系统凭据库或只有本人可读的本地文件里；没有遥测。",
+      stays:
+        "文件、会话、批注和识别出的文字都在本机；API 密钥存在系统凭据库（被拒时仅留当前会话内存，不落盘）；没有遥测。",
     },
     releaseHighlights: {
-      version: "v45.0.0",
+      version: "v46.0.0",
       items: [
-        "文档的第一页和可选中的文字出现得更快；切换文档时，新文档的第一页立刻显示，不用等它整份读完。",
-        "用起来更像桌面应用：系统字体和系统强调色，确认改用系统弹窗，右键不再弹出网页菜单；macOS 上 Find 归到 Edit 菜单下，新的 Help 菜单能搜索所有命令。",
-        "“外观”改为浅色、深色或跟随系统，页面色调（白、米、暗）在“阅读”里单独设置；每条回答下只留一行操作，模型和 token 用量收进“…”菜单。",
-        "助手能缩放页面、打开大纲或缩略图，在页面上留下自己的紫色标记（一键清除），按你的要求运行存过的核查清单，并在每次回答前读你在“设置 › 模型 › 关于你”里写的话。",
+        "24 MB 以上的 PDF 改为按需分块读取：200 MB 扫描件首屏从约 1 秒降到 0.55 秒，内存从 215 MB 降到 16 MB；长对话优先绘制最新 24 轮。",
+        "记录面板里的核查清单升级为可续跑任务（显示“5/8 项”与已读页码），点继续只补跑未完成项；助手也可应你要求弹出保存框导出报告或高亮 PDF，绝不自行写文件。",
+        "每条已完成的回答下只留一行操作（点引用计数可逐条核对原句），设置改为独立居中窗口，macOS 菜单新增“最近打开”。",
       ],
     },
     visual: {
@@ -198,13 +200,28 @@ export default defineProduct({
         kind: "cards",
         id: "features",
         nav: "功能",
-        label: "阅读、提问和导出",
+        label: "核对引用、大文档与导出",
         items: [
-          { title: "提问或选中", body: "输入问题，或选中文字、框选一块区域再问；PageWise 会读取相关页面。" },
-          { title: "顺着引用看", body: "点开引用，原页上被引用的原文会高亮。" },
-          { title: "扫描页也能选中", body: "识别出的文字铺在扫描页上，可以选中、批注和提问。" },
-          { title: "带引用的表格", body: "每格都有引用，可连同来源导出 CSV。" },
-          { title: "带高亮的 PDF 副本", body: "从“导出…”生成一份副本，结论和你的批注都写成高亮。" },
+          {
+            title: "引用与矛盾逐条核对原页",
+            body: "核对引文是否真的在原页且未被划掉，比对数字、单位和年份，并揪出“不得/可以”反转或买卖方对调；引文对不上时自动给模型一次重读改写机会。",
+          },
+          {
+            title: "200 MB 大文档不必干等",
+            body: "24 MB 以上的 PDF 边翻页边按字节范围读取（实测 200 MB 扫描件首屏约 0.55 秒、仅占 16 MB 内存）；切换文档时立刻画出第一页，不等全文读完。",
+          },
+          {
+            title: "核查清单支持断点续跑",
+            body: "在记录面板运行内置剧本或你保存的核查清单，实时显示已完成项（如“5/8 项”）与读过的页码，暂停或漏项后点继续只补跑未完成项。",
+          },
+          {
+            title: "扫描页本机识别、离线搜索",
+            body: "识别出的文字铺在扫描页上，可直接选中、批注和全文检索；全文搜索不依赖模型，在本地就能跑完。",
+          },
+          {
+            title: "带来源的表格与受控导出",
+            body: "核对过的表格可连同页码导出 CSV；让助手保存报告或带高亮批注的 PDF 副本时，它只弹出系统保存框由你决定路径，绝不自行写文件。",
+          },
         ],
       },
       {
@@ -215,29 +232,32 @@ export default defineProduct({
         items: [
           {
             title: "需要 API 密钥吗？",
-            body: "阅读不需要。提问需要模型。",
+            body: "阅读、批注和搜索不需要。提问需要模型。",
             steps: [
-              "OpenAI、DeepSeek、OpenRouter 或其他兼容 OpenAI 的服务，需要密钥。",
-              "也可以用本机的 Ollama。",
-              "连接模型之前输入的问题会保留，连接后自动发出。",
+              "在一个引导页里接入 OpenAI、DeepSeek、OpenRouter 或兼容服务，应用会先测通问答与识图模型再保存。",
+              "也可以直接使用本机的 Ollama。",
+              "密钥与服务地址绑定并存在系统凭据库里；若系统拒存，仅留在本次会话内存，绝不明文落盘。",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
           {
             title: "会漏掉内容吗？",
-            body: "可能。每次回答的读取受 token 和步数预算限制，搜索未命中不等于文档没有相关内容。",
-            steps: ["后台最多读取 50 个没有文字的页。", "其余的按需读取，也可以用“读取没有文字的页”一次读完。"],
-            asOf: "v45.0.0",
+            body: "会。每次回答都在 token 和步骤预算内阅读，因此搜不到不代表文档里没有相关内容。",
+            steps: [
+              "后台最多自动识别 50 页没有文字层的扫描页，其余按需识别，也可手动触发“识别无文字页面”。",
+              "单次提问默认最多识别 10 页扫描页；文档里确实没写的内容会带“文档未提及”标记。",
+            ],
+            asOf: "v46.0.0",
           },
           {
             title: "找到原文的引用还会错吗？",
-            body: "会。PageWise 核对引文原话是否在页面上、是否被删除线划掉，句中的数字、单位和日期是否在原文段落里，以及少数意思相反的说法（比如“不得”和“可以”）；其他错误不检查。",
+            body: "会。PageWise 核对引文是否在原页且未被划掉、数字单位与年份是否一致，以及无条件“不得/可以”反转；更隐蔽的语义偏差不做判断。",
             steps: [
-              "引文对不上时，助手会在同一个回答里多走一步，重读该页并改正那句话。",
-              "带例外或条件的禁止条款（比如“未经同意不得转让”）不做判断，漏掉例外的说法可能照样过关。",
-              "扫描页识别出的文字可能有误，所以扫描页上的引用可能显示“请看原页”。",
+              "引文对不上时，助手会在同一条回答里多走一步，重读那一页后改写这句话。",
+              "带例外条件的禁令（如“未经同意不得转让”）为避免误报暂不自动判矛盾，漏掉前提条件时仍可能放过。",
+              "扫描页识别出来的文字可能有误读，这类引用会标为“请看原页”。",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
         ],
       },

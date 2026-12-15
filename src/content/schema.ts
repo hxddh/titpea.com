@@ -303,11 +303,15 @@ export type Visual = VisualBase &
 
 export type MenuBarRow = {
   title: string;
-  /** Second line: only waiting, stalled and running rows have one in the tray (Pulse 29). */
+  /** Second line: command or last step; waiting cards set it on a sunk block (Pulse 41.4). */
   meta?: string;
   state: "waiting" | "running" | "stalled" | "recent" | "process";
-  /** Trailing time or tag: wait length, turn length, or "Your turn". */
+  /** Trailing time or tag: wait length, turn length, or "Done". */
   chip?: string;
+  /** Destructive-command warning on a waiting card (red border, Return disabled). */
+  danger?: string;
+  /** Inline action labels on a waiting card, e.g. ["Allow ↩", "Deny ⌫", "Terminal ⌘↩"]. */
+  actions?: string[];
 };
 
 export type VisualKind = Visual["kind"];
