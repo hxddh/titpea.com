@@ -29,6 +29,8 @@
       title: li.querySelector("[data-title]"),
       meta: li.querySelector("[data-meta]"),
       chip: li.querySelector("[data-chip]"),
+      danger: li.querySelector("[data-danger]"),
+      actions: li.querySelector("[data-actions]"),
     };
   });
   var STATES = ["waiting", "running", "stalled", "recent", "process"];
@@ -39,7 +41,7 @@
   }
   // Each scene's time on screen, in milliseconds: a wait stays a little longer.
   var hold = function (scene) {
-    return scene.lamp === "waiting" ? 3200 : 2600;
+    return scene.lamp === "waiting" ? 3600 : 2600;
   };
 
   function show(i) {
@@ -54,11 +56,31 @@
     scene.rows.forEach(function (row, r) {
       var el = rows[r];
       if (!el) return;
+      var hasActions = Array.isArray(row.actions) && row.actions.length > 0;
+      var hasDanger = Boolean(row.danger);
       setState(el.li, "pulse-row-", row.state);
       setState(el.lamp, "pulse-lamp-", row.state);
+      el.li.classList.toggle("is-approval", hasActions);
+      el.li.classList.toggle("is-danger", hasDanger);
       el.title.textContent = row.title;
       if (el.meta) el.meta.textContent = row.meta || "";
       if (el.chip) el.chip.textContent = row.chip || "";
+      if (el.danger) {
+        el.danger.textContent = row.danger || "";
+        el.danger.hidden = !hasDanger;
+      }
+      if (el.actions) {
+        el.actions.hidden = !hasActions;
+        if (hasActions) {
+          el.actions.textContent = "";
+          row.actions.forEach(function (label, idx) {
+            var span = document.createElement("span");
+            span.className = "pulse-action-chip" + (idx === 0 && !hasDanger ? " is-primary" : "");
+            span.textContent = label;
+            el.actions.appendChild(span);
+          });
+        }
+      }
     });
     // A new wait: the lamp dims once.
     if (scene.lamp === "waiting" && before.lamp !== "waiting" && !reduce.matches) {

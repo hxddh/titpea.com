@@ -51,16 +51,43 @@ const stillLamp = visual.scenes?.[start]?.lamp ?? "waiting";
       <section class="pulse-menubar-section">
         {section.title ? <p class="pulse-menubar-title">{section.title}</p> : null}
         <ul>
-          {section.rows.map((row) => (
-            <li class={`pulse-row pulse-row-${row.state}`} data-row>
-              <span class={`pulse-lamp pulse-lamp-${row.state}`} aria-hidden="true" data-lamp />
-              <div>
-                <strong data-title>{row.title}</strong>
-                {row.meta && <p data-meta>{row.meta}</p>}
-              </div>
-              {row.chip ? <em data-chip>{row.chip}</em> : null}
-            </li>
-          ))}
+          {section.rows.map((row, rowIndex) => {
+            const hasApprovalSlot =
+              rowIndex === 0 &&
+              (Boolean(row.actions?.length) || Boolean(visual.scenes?.some((scene) => scene.rows[0]?.actions?.length)));
+            return (
+              <li
+                class:list={[
+                  "pulse-row",
+                  `pulse-row-${row.state}`,
+                  row.actions?.length && "is-approval",
+                  row.danger && "is-danger",
+                ]}
+                data-row
+              >
+                <span class={`pulse-lamp pulse-lamp-${row.state}`} aria-hidden="true" data-lamp />
+                <div class="pulse-row-body">
+                  <strong data-title>{row.title}</strong>
+                  {row.meta && <p data-meta>{row.meta}</p>}
+                  {hasApprovalSlot && (
+                    <>
+                      <span class="pulse-row-danger" data-danger hidden={!row.danger}>
+                        {row.danger ?? ""}
+                      </span>
+                      <span class="pulse-row-actions" data-actions hidden={!row.actions?.length}>
+                        {(row.actions ?? []).map((label, i) => (
+                          <span class:list={["pulse-action-chip", i === 0 && !row.danger && "is-primary"]}>
+                            {label}
+                          </span>
+                        ))}
+                      </span>
+                    </>
+                  )}
+                </div>
+                {row.chip ? <em data-chip>{row.chip}</em> : null}
+              </li>
+            );
+          })}
         </ul>
       </section>
     ))}

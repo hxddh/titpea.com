@@ -16,10 +16,10 @@ export default defineProduct({
   en: {
     title: "Storage Agent",
     description:
-      "A local desktop agent for S3 storage and the AWS account around it: ask in plain words; it reads, and changes a bucket setting only when you approve.",
+      "A local desktop agent for S3 storage and the AWS account around it: ask in plain words; it reads, and changes a setting only after you approve the diff.",
     eyebrow: "Object storage agent",
     headline: "Find S3 problems; nothing changes until you approve.",
-    lead: "Ask about your S3 storage in plain words. The agent reads what the services return; it changes a bucket setting only when you approve, and other fixes are yours to run.",
+    lead: "Ask about your S3 storage in plain words. The agent reads across 16 AWS services, shows every raw response, and runs a write only after you approve the before-and-after diff.",
     summary: "An agent for S3 and the account around it; it reads, and a change runs only when you approve it.",
     primaryCta: {
       label: "Download",
@@ -32,19 +32,18 @@ export default defineProduct({
     privacy: {
       network: "automatic",
       networkNote:
-        "Requests go to the model and storage endpoints you configure, and to a public host the agent probes; packaged builds check GitHub Releases for updates.",
+        "Requests go to the model, MCP and storage endpoints you configure, and to a public host the agent probes; packaged builds check GitHub Releases for updates.",
       stays:
-        "Keys sealed in the system keychain, or an encrypted local file; tasks in SQLite and the agent's workspace of notes, datasets and scripts in a folder on this machine; no telemetry.",
+        "Keys sealed in the system keychain or an encrypted local file; tasks in SQLite and the agent’s workspace of notes, datasets and scripts in a folder on this machine; no telemetry.",
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v43.0.0",
-      written: "2026-11-24",
+      version: "v45.0.0",
+      written: "2026-12-15",
       items: [
-        "The agent keeps a workspace across tasks, with notes, skills, datasets, scripts and a board pinned on Home, and you can open and edit it.",
-        "Ask it to watch something and it runs on a schedule in a task of its own, telling you through a system notification and Home's inbox.",
-        "On an account where you allow changes, it can propose one reversible bucket-configuration write that runs only when you approve, and can be rolled back.",
-        "Tasks and accounts now survive upgrades, and the memory and skills from the previous release move into the workspace on first launch.",
+        "Change proposals are no longer limited to a fixed list of bucket settings: any write with a matching read can be snapshotted and proposed for your approval, with registered pairs keeping one-click rollback.",
+        "Follows v44’s native-agent overhaul: connect external MCP servers in Settings, run a sandboxed `shell` command with the named account’s credentials, discover tools on demand, and delegate work in the background.",
+        "Removed fixed caps on view sizes, kept datasets, sandbox memory and the 16,384-token window floor—models down to 4,096 tokens now adapt compaction and chunk size to their window.",
       ],
     },
     visual: {
@@ -67,21 +66,24 @@ export default defineProduct({
         label: "Account-wide, changes on approval",
         items: [
           {
-            title: "Reads the whole account",
-            body: "Read-only calls to 16 AWS services, S3, IAM, KMS, CloudTrail, Config, Security Hub and GuardDuty among them: the storage and the account around it.",
-          },
-          { title: "Open any call", body: "Each step in a task expands to show exactly what the agent received." },
-          {
-            title: "Questions over many objects",
-            body: "The agent writes a sandboxed script, with no network, that lists, counts and reads object bodies.",
+            title: "Sixteen AWS services, raw traces",
+            body: "Read-only calls across S3, IAM, KMS, CloudTrail, Config, CloudFront, Security Hub and GuardDuty. Every step opens to the raw payload, and credential-handout reads are refused.",
           },
           {
-            title: "Logs and inventories as tables",
-            body: "Access logs, CSV, JSON or Parquet become local SQLite tables, every column kept.",
+            title: "Diff cards with rollback",
+            body: "On accounts allowing changes, `change` snapshots current state first and shows a before-and-after card. Nothing runs until you click Approve; registered bucket changes roll back.",
           },
           {
-            title: "Knows where to look",
-            body: "Markdown skills on public and cross-account access, encryption, keys, change history, cost and lifecycle tell it what to read; you can add your own.",
+            title: "Bulk checks in QuickJS and SQLite",
+            body: "Runs a network-free QuickJS script across thousands of objects, or loads access logs, S3 Inventory, CSV, JSON and Parquet into local SQLite with every column kept.",
+          },
+          {
+            title: "External MCP and sandboxed shell",
+            body: "Attach external MCP servers under the same audit and redaction layer, run a scoped `shell` command, or expose Storage Agent itself over `storage-agent --mcp`.",
+          },
+          {
+            title: "Workspace, schedules and delegation",
+            body: "Keeps notes, Markdown skills, datasets, scripts and Home boards in a folder you can edit. Schedule prompts with a token cap, or delegate sub-investigations in parallel.",
           },
         ],
       },
@@ -97,23 +99,22 @@ export default defineProduct({
               "OpenAI, Anthropic or any OpenAI-compatible endpoint works.",
               "Models already running in Ollama or LM Studio are one click away.",
             ],
-            asOf: "v43.0.0",
+            asOf: "v45.0.0",
           },
           {
             title: "Will a small local model work?",
-            body: "It runs if its window holds at least 16,384 tokens, but how well it investigates depends on the model.",
+            body: "Yes, from a 4,096-token window upward, though investigation depth still depends on the model.",
             steps: [
-              "A local model gets the context window its server reports: 4,096 tokens unless loaded with more.",
-              "A window under 16,384 tokens is refused, with how to load the model with more.",
-              "Results arrive in smaller pieces to fit that window.",
-              "The release notes carry a smoke test, not a quality score.",
+              "On smaller windows, deferred tools stay behind `tool_search` and compaction, reply ceilings and result chunks scale to the reported window.",
+              "A local server defaults to whatever context length it advertises; raise it in Ollama or LM Studio for broader multi-bucket runs.",
+              "The release notes carry a fake-model harness smoke test, not an answer-quality benchmark.",
             ],
-            asOf: "v43.0.0",
+            asOf: "v45.0.0",
           },
           {
             title: "Does it watch my account?",
-            body: "Only when you ask it to. A watch you ask for is a schedule that runs in its own task, and a run nobody is watching stops at its token budget; otherwise it reads only while you ask.",
-            asOf: "v43.0.0",
+            body: "Only when you ask it to. A watch you set runs as a schedule in its own task and stops at its token budget when nobody is watching; otherwise it reads only while you ask.",
+            asOf: "v45.0.0",
           },
         ],
       },
@@ -122,10 +123,10 @@ export default defineProduct({
   zh: {
     title: "Storage Agent",
     description:
-      "面向 S3 兼容存储及其所在 AWS 账号的本地桌面 Agent：用平常的话提问，它读取各服务返回的内容；只有你批准，它才会改动存储桶设置。",
+      "面向 S3 兼容存储与所在 AWS 账号的本地桌面 Agent：用平常的话提问，它只读调查并展示原始返回，任何改动都等你批准差异后再执行。",
     eyebrow: "对象存储 Agent",
     headline: "排查 S3 问题，任何改动都等你批准",
-    lead: "用平常的话问你的 S3 存储。它读取各服务返回的内容，自己从不改动存储；存储桶设置要经你批准才改，其他修复由你来执行。",
+    lead: "用平常的话问你的 S3 存储。它只读 16 个 AWS 服务并展开每次原始返回，任何写入都先亮出前后差异，等你批准才执行。",
     summary: "S3 排查 Agent，覆盖存储所在的整个账号；它负责读取，改动要你批准才执行。",
     primaryCta: {
       label: "下载",
@@ -137,18 +138,18 @@ export default defineProduct({
     },
     privacy: {
       network: "automatic",
-      networkNote: "请求发往你配置的模型和存储端点，以及 Agent 探测的公网地址；安装版会向 GitHub Releases 检查更新。",
+      networkNote:
+        "请求发往你配置的模型、MCP 与存储服务地址，以及 Agent 探测的公网主机；安装版会向 GitHub Releases 检查更新。",
       stays:
         "密钥封存在系统钥匙串或本机加密文件里；任务存在本机的 SQLite 中，Agent 的笔记、数据集和脚本放在本机的工作区文件夹里；不收集遥测。",
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v43.0.0",
+      version: "v45.0.0",
       items: [
-        "Agent 有了跨任务的工作区，存放笔记、技能、数据集、脚本和固定在首页的看板，你可以打开、修改。",
-        "让它盯着什么，它就按计划定时运行，每个计划有自己的任务，有情况会发系统通知，也会进首页收件箱。",
-        "在你允许改动的账号上，它可以提议一次可回滚的存储桶配置写入，你批准后才执行，执行后也能回滚。",
-        "任务和账号从此能跨版本升级保留；上一版的记忆和技能会在首次启动时移进工作区。",
+        "变更审批不再局限于固定存储桶白名单：凡是有同名只读接口的写入操作，都会先拍快照再请你审批，已注册配对保留一键回滚。",
+        "承接 v44 重构：可在设置里接入外部 MCP 服务器、在任务沙箱运行带指定账号凭证的 `shell` 命令、按需搜索工具，并支持后台委派子 Agent。",
+        "取消视图大小、保留数据集数量、沙箱内存与 16,384 token 的固定上限——低至 4,096 token 的模型也能按窗口自适应压缩与分片。",
       ],
     },
     visual: {
@@ -168,18 +169,27 @@ export default defineProduct({
       {
         kind: "cards",
         id: "features",
-        label: "Agent 能做的事",
+        label: "只读调查，差异审批",
         items: [
           {
-            title: "读遍整个账号",
-            body: "只读调用 16 个 AWS 服务，包括 S3、IAM、KMS、CloudTrail、Config、Security Hub 和 GuardDuty，覆盖存储和它所在的账号。",
+            title: "覆盖 16 个 AWS 服务与原始返回",
+            body: "只读调用 S3、IAM、KMS、CloudTrail、Config、CloudFront、Security Hub 和 GuardDuty 等服务。每一步都能展开查看完整返回，会吐出凭证的读取会被自动拦截。",
           },
-          { title: "每次调用都能展开", body: "任务里的每一步都可以展开，看 Agent 实际收到了什么。" },
-          { title: "多对象问题用脚本", body: "Agent 写一段不能联网的沙箱脚本，去列举、统计和读取对象内容。" },
-          { title: "日志和清单变成表", body: "访问日志、CSV、JSON、Parquet 导入本地 SQLite，每一列都保留。" },
           {
-            title: "知道从哪查起",
-            body: "Markdown 技能涵盖公开访问与跨账号访问、加密、密钥、变更历史、成本和生命周期，告诉它该读什么；你也可以自己添加。",
+            title: "先拍快照，再审差异，可回滚",
+            body: "在允许改动的账号上，`change` 会先读取现状并在对话里给出前后对比卡。点批准前绝不执行，已注册的存储桶配置改动支持一键回滚。",
+          },
+          {
+            title: "多对象排查用 QuickJS 与 SQLite",
+            body: "可用不能联网的 QuickJS 脚本排查大批对象，或将访问日志、S3 清单、CSV、JSON 与 Parquet 导入本地 SQLite 查询。",
+          },
+          {
+            title: "接外部 MCP，也能服务其他 Agent",
+            body: "可在设置里接入自定义 MCP 服务器并共用同一套审计与脱敏层，在沙箱里跑单条 `shell` 命令，也能用 `storage-agent --mcp` 把只读能力提供给其他 Agent。",
+          },
+          {
+            title: "工作区、定时巡检与并行委派",
+            body: "笔记、Markdown 技能、数据集、脚本和首页看板都存在你可直接编辑的本地文件夹里。支持带 token 预算的定时任务，也能并行委派子 Agent 分头排查。",
           },
         ],
       },
@@ -192,26 +202,25 @@ export default defineProduct({
             title: "需要模型吗？",
             body: "需要。所有读取都经由 Agent，没有模型时窗口会提示你先配置一个。",
             steps: [
-              "OpenAI、Anthropic 或任何兼容 OpenAI 的端点都可以。",
+              "OpenAI、Anthropic 或任何兼容 OpenAI 的服务都可以。",
               "已在 Ollama 或 LM Studio 里运行的模型一键可选。",
             ],
-            asOf: "v43.0.0",
+            asOf: "v45.0.0",
           },
           {
             title: "小的本地模型够用吗？",
-            body: "窗口不少于 16,384 个 token 就能运行，但排查得好不好取决于模型。",
+            body: "上下文窗口达到 4,096 个 token 即可运行，但排查深度依然取决于模型能力。",
             steps: [
-              "本地模型使用其服务报告的上下文窗口；没有加载更大的窗口时是 4,096 个 token。",
-              "窗口不足 16,384 个 token 会被拒绝，并提示如何加载更大的窗口。",
-              "结果会切成更小的片段，以便放进这个窗口。",
-              "发布说明只附冒烟测试结果，不代表模型质量。",
+              "在小窗口下，非核心工具会收在 `tool_search` 后按需加载，压缩阈值、回复上限和结果分片都会按窗口自动适配。",
+              "本地服务默认按上报的上下文长度运行，跨多桶排查时可在 Ollama 或 LM Studio 里调大窗口。",
+              "发布说明只附假模型冒烟测试，不代表回答质量评分。",
             ],
-            asOf: "v43.0.0",
+            asOf: "v45.0.0",
           },
           {
             title: "它会在后台巡检吗？",
             body: "会，但只在你要求时。你让它盯着的事会变成一个计划，在自己的任务里运行；没人看着的运行用完 token 预算就停。除此之外，它只在你提问时读取。",
-            asOf: "v43.0.0",
+            asOf: "v45.0.0",
           },
         ],
       },
