@@ -93,10 +93,13 @@ export default defineProduct({
             title: "Four computer levels",
             body: "Beginner to Extreme. On Hard and Extreme you alternate colours each game by default, and “Play again” keeps your settings.",
           },
-          { title: "Practice puzzles", body: "176 come built in, and more are made from your own mistakes." },
           {
-            title: "Finished games are kept",
-            body: "They are listed under a line with your record, ready to open again.",
+            title: "Practice puzzles",
+            body: "176 built-in puzzles—including multi-move VCF wins, Fork and 20 Renju Forbidden puzzles—plus new ones made from your own mistakes.",
+          },
+          {
+            title: "Try lines and keep games",
+            body: "Test variations on the board during review with a live position reading, export your trial line into SGF, and revisit any finished game.",
           },
         ],
       },
@@ -207,8 +210,14 @@ export default defineProduct({
             body: "自由式；平衡开局的 swap2；或黑棋有禁手的连珠。在“新局”卡片里选，按“开始”时生效。",
           },
           { title: "四档电脑", body: "从入门到极限。困难与极限默认每局轮流执黑白，“再来一局”沿用你的设置。" },
-          { title: "做题练习", body: "内置 176 道，另有从你自己的失着生成的题。" },
-          { title: "下完的对局都留着", body: "列表最上面一行是你的战绩；任意一局都能再点开。" },
+          {
+            title: "做题练习",
+            body: "内置 176 道题——含连杀走完的 VCF、做杀与 20 道连珠禁手题——还会把你下错的棋生成新题。",
+          },
+          {
+            title: "盘上试下与对局库",
+            body: "复盘时可直接在盘上试下并看即时判读，导出 SGF 时保留试下变着；所有下完的对局都连同战绩留档。",
+          },
         ],
       },
       {

@@ -23,8 +23,8 @@ export const site = {
  * Each member's page ends on its family.
  */
 export const familyMembers: Record<FamilyId, string[]> = {
-  s3: ["s3-turbo-list", "storage-agent-workbench", "sonde", "storageops", "httpmon", "lenslet"],
-  agents: ["pulse", "readout", "agent-radar"],
+  s3: ["s3-turbo-list", "storage-agent-workbench", "sonde", "oprobe", "corecut", "storageops", "httpmon", "lenslet"],
+  agents: ["pulse", "readout", "agent-radar", "pressrun"],
 };
 
 export const familyOf = (slug: string) =>
@@ -214,7 +214,7 @@ export const ui: Record<Locale, Ui> = {
     homeMetaTitle: "Titpea — Small software by hxddh",
     homeTitle: "Small software, made with care.",
     homeDescription: "Small software by one developer, hxddh: object storage, coding agents, Chrome extensions, games.",
-    homeLead: "Object storage, coding agents, Chrome extensions, games.",
+    homeLead: "No accounts, no subscriptions, no telemetry. Each tool is built for one clear job.",
     featuredTitle: "Selected work",
     moreToolsTitle: "Everything",
     families: {
@@ -224,6 +224,8 @@ export const ui: Record<Locale, Ui> = {
           "s3-turbo-list": "List the bucket",
           "storage-agent-workbench": "Find what needs attention",
           sonde: "See what a program does to S3",
+          oprobe: "Profile and prove OpenDAL fixes",
+          corecut: "Inspect Parquet, Iceberg and Lance",
           storageops: "Diagnose in Pi",
           httpmon: "See the real requests",
           lenslet: "Try AWS calls locally",
@@ -235,6 +237,7 @@ export const ui: Record<Locale, Ui> = {
           pulse: "Which one needs you",
           readout: "Read what it writes",
           "agent-radar": "Scheduled research",
+          pressrun: "HN briefings and MCP reports",
         },
       },
     },
@@ -336,7 +339,7 @@ export const ui: Record<Locale, Ui> = {
     homeMetaTitle: "Titpea — hxddh 的小软件",
     homeTitle: "认真做的小软件",
     homeDescription: "hxddh 一个人开发的小软件：对象存储、编码 Agent、Chrome 扩展、游戏。",
-    homeLead: "对象存储、编码 Agent、Chrome 扩展、游戏。",
+    homeLead: "不建账号，不做订阅，不埋遥测。每款软件只专心做好一件事。",
     featuredTitle: "主要作品",
     moreToolsTitle: "全部作品",
     families: {
@@ -346,6 +349,8 @@ export const ui: Record<Locale, Ui> = {
           "s3-turbo-list": "列清单",
           "storage-agent-workbench": "找问题",
           sonde: "看程序对 S3 做了什么",
+          oprobe: "剖析并证明 OpenDAL 修复",
+          corecut: "查 Parquet、Iceberg 与 Lance",
           storageops: "在 Pi 里排查",
           httpmon: "看实际请求",
           lenslet: "在本机试 AWS 调用",
@@ -357,6 +362,7 @@ export const ui: Record<Locale, Ui> = {
           pulse: "谁需要你",
           readout: "读它写的",
           "agent-radar": "定时调研",
+          pressrun: "HN 晨报与 Agent 实录",
         },
       },
     },

@@ -92,11 +92,11 @@ export default defineProduct({
           },
           {
             title: "Fix it, run it again",
-            body: "Allow for role gives a denied function’s role what it needed; Rewind puts the account back as it was before a run; Run Again repeats the command.",
+            body: "Allow for role names the blocking policy and grants what was missing; Rewind restores the account and minted IDs; Run Again diffs fixed, new and remaining failures.",
           },
           {
-            title: "Every resource, opened",
-            body: "Buckets, tables, queues, topics, functions, log groups, secrets and parameters: what each holds and every call that touched it.",
+            title: "Twenty AWS services, opened",
+            body: "Inspect buckets, tables, queues, functions, API Gateway routes, SES emails, Step Functions and KMS keys—every call the emulator lacks is marked “not emulated”.",
           },
           {
             title: "Every call, in full",
@@ -212,11 +212,11 @@ export default defineProduct({
           },
           {
             title: "改好再跑一次",
-            body: "“允许角色”给被拒的函数角色补上它需要的权限；“回到这次运行之前”把账户恢复原样；“再运行一次”重跑命令。",
+            body: "被拒时标出拦下策略并一键补权；“回到之前”把账户与生成的 ID 一并回滚；“再跑一次”列出已修好与新增失败。",
           },
           {
-            title: "每个资源都能打开",
-            body: "存储桶、表、队列、主题、函数、日志组、密钥和参数：各自装着什么，以及碰过它的每次调用。",
+            title: "二十个服务，随时打开",
+            body: "覆盖存储桶、表、队列、Lambda、API Gateway 与 SES 等二十个服务；未实现的调用会标为“未模拟”。",
           },
           {
             title: "每次调用的全貌",
