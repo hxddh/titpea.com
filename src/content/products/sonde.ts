@@ -3,8 +3,8 @@ import { defineProduct } from "../schema";
 // sonde: records a program's S3 traffic and reads it as operations. Facts:
 // the repo's README.md, CHANGELOG.md, docs/security.md, docs/recording.md,
 // docs/configuration.md, docs/cli.md, docs/ci.md, docs/trials.md, docs/agents.md and
-// docs/credentials.md at v31.0.0 (FAQ and cards); the screenshots are the repository's docs/images at v31.0.0
-// (run-view, run-view-zh, run, fix).
+// docs/credentials.md at v31.0.0 (cards) and v37.0.0 (FAQ); the screenshots are
+// the repository's docs/images at v31.0.0 (run-view, run-view-zh, run, fix).
 // The name is not translated (the app says "sonde" in both languages; its
 // Chinese tagline is 对象存储诊断). Pictures: the app's own shots test
 // (app/tests/shots.test.tsx), 1x, Nov 2026.
@@ -163,7 +163,7 @@ export default defineProduct({
               "sonde sets up Spark, Flink, rclone, the DuckDB CLI and `docker run` commands itself.",
               "When nothing reaches it, it says how to point that program’s client at it.",
             ],
-            asOf: "v31.0.0",
+            asOf: "v37.0.0",
           },
           {
             title: "Which stores does it work with?",
@@ -173,12 +173,12 @@ export default defineProduct({
               "A replay ends with what the program relies on, such as checksums, conditional writes and ranges, and how that store answers each.",
               "`sonde endpoints test --probes` runs the compatibility probes on an endpoint and sets each verdict beside AWS’s.",
             ],
-            asOf: "v31.0.0",
+            asOf: "v37.0.0",
           },
           {
             title: "Can it read production traffic?",
-            body: "Yes, without running it through sonde: `sonde import` reads S3 access logs, CloudTrail and HAR files as operations, with the same findings (CloudTrail has no timings). That is how to read a job on Kubernetes or serverless.",
-            asOf: "v31.0.0",
+            body: "Yes, without running it through sonde: `sonde import` reads S3 access logs, CloudTrail, HAR files and OpenTelemetry traces as operations, with the same findings (CloudTrail has no timings). That is how to read a job on Kubernetes or serverless.",
+            asOf: "v37.0.0",
           },
         ],
       },
@@ -306,7 +306,7 @@ export default defineProduct({
               "Spark、Flink、rclone、DuckDB 命令行和 `docker run` 的命令由 sonde 自己配好。",
               "如果没有请求到达，它会说明怎样让这个程序的客户端指向它。",
             ],
-            asOf: "v31.0.0",
+            asOf: "v37.0.0",
           },
           {
             title: "支持哪些存储？",
@@ -316,12 +316,12 @@ export default defineProduct({
               "重放结束时会列出程序依赖的功能（比如校验和、条件写入和范围读取），以及那个存储对每项的应答。",
               "`sonde endpoints test --probes` 会在一个端点上运行兼容性探测，并把每项结果和 AWS 的并列。",
             ],
-            asOf: "v31.0.0",
+            asOf: "v37.0.0",
           },
           {
             title: "能看生产环境的流量吗？",
-            body: "能，而且不用让它经过 sonde：`sonde import` 把 S3 访问日志、CloudTrail 和 HAR 文件读成操作，给出同样的发现（CloudTrail 没有耗时）。跑在 Kubernetes 或无服务器平台上的任务就这样看。",
-            asOf: "v31.0.0",
+            body: "能，而且不用让它经过 sonde。`sonde import` 把 S3 访问日志、CloudTrail、HAR 文件和 OpenTelemetry 链路读成操作，给出同样的发现（CloudTrail 没有耗时）。跑在 Kubernetes 或无服务器平台上的任务就这样看。",
+            asOf: "v37.0.0",
           },
         ],
       },
