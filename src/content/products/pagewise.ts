@@ -23,7 +23,7 @@ export default defineProduct({
       "Read and annotate PDFs on your desktop, ask questions, and check each citation, figure and contradiction on the original page, scanned pages included.",
     eyebrow: "PDF questions, with pages",
     headline: "Ask a PDF, then check each answer on its page.",
-    lead: "Each citation is checked against the page and marked “verified”, “check the page” or “not found”. Scanned pages are recognised on your computer, and large PDFs open by byte range.",
+    lead: "Every citation is marked “verified”, “check the page” or “not found”. Scanned pages are recognised locally, and large PDFs open by range.",
     summary: "Ask a PDF a question and follow each citation to its page.",
     primaryCta: {
       label: "Download",
