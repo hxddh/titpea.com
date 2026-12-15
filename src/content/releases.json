@@ -14,16 +14,16 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v43.0.0",
-    "published": "2026-11-22",
+    "version": "v45.0.0",
+    "published": "2026-12-14",
     "history": [
+      { "version": "v45.0.0", "published": "2026-12-14", "title": "v45.0.0" },
+      { "version": "v44.0.0", "published": "2026-12-14", "title": "v44.0.0" },
       { "version": "v43.0.0", "published": "2026-11-22", "title": "v43.0.0" },
       { "version": "v42.0.0", "published": "2026-11-14", "title": "v42.0.0" },
-      { "version": "v41.0.0", "published": "2026-11-14", "title": "v41.0.0" },
-      { "version": "v40.0.0", "published": "2026-10-30", "title": "v40.0.0" },
-      { "version": "v39.0.0", "published": "2026-10-29", "title": "v39.0.0" }
+      { "version": "v41.0.0", "published": "2026-11-14", "title": "v41.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v43.0.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v45.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
@@ -105,29 +105,29 @@
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
-    "version": "v45.0.0",
-    "published": "2026-12-11",
+    "version": "v46.0.0",
+    "published": "2026-12-14",
     "history": [
+      { "version": "v46.0.0", "published": "2026-12-14", "title": "v46.0.0" },
       { "version": "v45.0.0", "published": "2026-12-11", "title": "v45.0.0" },
       { "version": "v44.0.1", "published": "2026-12-11", "title": "v44.0.1" },
       { "version": "v44.0.0", "published": "2026-12-11", "title": "v44.0.0" },
-      { "version": "v43.1.0", "published": "2026-12-11", "title": "v43.1.0" },
-      { "version": "v43.0.0", "published": "2026-12-10", "title": "v43.0.0" }
+      { "version": "v43.1.0", "published": "2026-12-11", "title": "v43.1.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v45.0.0" }
+    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v46.0.0" }
   },
   "pulse": {
     "repo": "hxddh/Pulse",
-    "version": "v40.3.0",
-    "published": "2026-12-02",
+    "version": "v41.1.0",
+    "published": "2026-12-15",
     "history": [
+      { "version": "v41.1.0", "published": "2026-12-15", "title": "Pulse 41.1.0" },
+      { "version": "v41.0.0", "published": "2026-12-14", "title": "Pulse 41.0.0" },
       { "version": "v40.3.0", "published": "2026-12-02", "title": "Pulse 40.3.0" },
       { "version": "v40.2.0", "published": "2026-12-02", "title": "Pulse 40.2.0" },
-      { "version": "v40.1.0", "published": "2026-11-28", "title": "Pulse 40.1.0" },
-      { "version": "v40.0.0", "published": "2026-11-21", "title": "Pulse 40.0.0" },
-      { "version": "v39.0.0", "published": "2026-11-21", "title": "Pulse 39.0.0" }
+      { "version": "v40.1.0", "published": "2026-11-28", "title": "Pulse 40.1.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v40.3.0" }
+    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v41.1.0" }
   },
   "readout": {
     "repo": "hxddh/readout",
