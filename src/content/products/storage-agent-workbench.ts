@@ -43,7 +43,7 @@ export default defineProduct({
       items: [
         "Change proposals are no longer limited to a fixed list of bucket settings: any write with a matching read can be snapshotted and proposed for your approval, with registered pairs keeping one-click rollback.",
         "Follows v44’s native-agent overhaul: connect external MCP servers in Settings, run a sandboxed `shell` command with the named account’s credentials, discover tools on demand, and delegate work in the background.",
-        "Removed fixed caps on view sizes, kept datasets, sandbox memory and the 16,384-token window floor—models down to 4,096 tokens now adapt compaction and chunk size to their window.",
+        "View sizes, kept datasets and sandbox memory no longer hit fixed caps, and the 16,384-token window floor is gone—models down to 4,096 tokens now adapt compaction and chunk size to their window.",
       ],
     },
     visual: {

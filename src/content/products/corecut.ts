@@ -14,6 +14,21 @@ export default defineProduct({
   license: "Apache-2.0",
   firstOpen: { macos: "once", windows: true },
   repo: "hxddh/corecut",
+  featured: {
+    order: 4,
+    image: {
+      src: {
+        en: "/assets/corecut-overview-en.webp",
+        zh: "/assets/corecut-overview-zh.webp",
+      },
+      width: 2640,
+      height: 1720,
+      alt: {
+        en: "Corecut’s Summary view on a 28-file partitioned Parquet table: health score 51/100, three findings, two dirty partition hotspots and six columns by size.",
+        zh: "Corecut 在 28 个文件的分区 Parquet 表上的“概要”视图：健康分 51/100、三条发现、两个问题集中的分区以及按大小排列的六列。",
+      },
+    },
+  },
   icon: "/assets/icons/corecut.webp",
   og: "/assets/og-corecut.png",
   schema: {

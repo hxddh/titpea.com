@@ -39,9 +39,9 @@ for (const product of products) {
   }
 }
 const featuredCount = products.filter((product) => product.featured).length;
-if (featuredCount < 2 || featuredCount > 3) fail("two or three products lead Home as featured");
+if (featuredCount < 2 || featuredCount > 5) fail("two to five products lead Home as featured");
 const featuredOrder = products.flatMap((product) => (product.featured ? [product.featured.order] : [])).sort();
-if (featuredOrder.some((order, index) => order !== index + 1)) fail("featured rows are ordered 1, 2, 3 without gaps");
+if (featuredOrder.some((order, index) => order !== index + 1)) fail("featured rows are ordered 1..N without gaps");
 
 /* ---------- Families ---------- */
 
