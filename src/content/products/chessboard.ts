@@ -160,7 +160,7 @@ export default defineProduct({
           {
             title: "Can I play online?",
             body: "No. There is no online matchmaking: you play the engine or a friend on the same screen. Optional sync, off until you allow the network in Settings › Data, imports your Lichess or Chess.com games into the library.",
-            asOf: "v25.0.0",
+            asOf: "v28.0.0",
           },
           {
             title: "What can I do with a PGN game file?",
@@ -172,7 +172,7 @@ export default defineProduct({
               "The library holds 10,000 games and asks before an import would push older ones out.",
               "Chess.com has no single-game link to fetch, so copy the PGN from its “Share” menu.",
             ],
-            asOf: "v25.0.0",
+            asOf: "v28.0.0",
           },
           {
             title: "Does it track my progress?",
@@ -183,7 +183,7 @@ export default defineProduct({
               "Today shows your streak and one number, “Your level”.",
               "The Me page has both ratings with their curves, a practice calendar, and your strengths and weaknesses.",
             ],
-            asOf: "v25.0.0",
+            asOf: "v28.0.0",
           },
         ],
       },
@@ -285,7 +285,7 @@ export default defineProduct({
           {
             title: "能在线对战吗？",
             body: "不能，没有在线匹配，对手是引擎或同屏的朋友。可选的同步要先在“设置 › 数据”里允许联网，能把你在 Lichess 或 Chess.com 的对局导入棋谱库。",
-            asOf: "v25.0.0",
+            asOf: "v28.0.0",
           },
           {
             title: "PGN 棋谱文件能做什么？",
@@ -297,7 +297,7 @@ export default defineProduct({
               "棋谱库最多收 1 万局；导入会挤掉旧对局时，会先问你。",
               "Chess.com 没有单局接口，要去它的“分享”里复制 PGN。",
             ],
-            asOf: "v25.0.0",
+            asOf: "v28.0.0",
           },
           {
             title: "能看到自己的进步吗？",
@@ -308,7 +308,7 @@ export default defineProduct({
               "今天页有连续练习的天数和一个数：“你的水平”。",
               "“我的”页有两个等级分和各自的曲线、练习日历，以及强项与弱项。",
             ],
-            asOf: "v25.0.0",
+            asOf: "v28.0.0",
           },
         ],
       },

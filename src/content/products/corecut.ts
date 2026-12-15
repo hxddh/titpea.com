@@ -2,9 +2,10 @@ import { defineProduct } from "../schema";
 
 // Corecut: a read-only physical inspector for Parquet, Apache Iceberg v1–v3
 // and Lance datasets. Facts: the repository's README.md, crates/corecut-gui/
-// nsh.json, locales/zh-CN.json, .github/workflows/release.yml and the v3.1.0
-// release notes. Screenshots: the Linux v3.1.0 GTK 4 window at 2x (2640×1720)
-// on a sample 4-partition Hive Parquet table, in English and Simplified Chinese.
+// nsh.json, locales/zh-CN.json, .github/workflows/release.yml and the v4.0.0
+// release notes; CLI output and FAQs verified at v4.0.0. Screenshots: the Linux
+// v3.1.0 GTK 4 window at 2x (2640×1720) on a sample 4-partition Hive Parquet
+// table, in English and Simplified Chinese.
 export default defineProduct({
   slug: "corecut",
   line: "storage",
@@ -98,8 +99,8 @@ export default defineProduct({
           comment: "Inspect overview, findings, hotspots and columns",
           command: "corecut inspect events.corecut",
           capturedOutput:
-            "Corecut · Parquet 2 · events\nHealth 51/100   Data 89.2 MiB in 28 files   Rows 448000   Probe read 1.0% (896.0 KiB)\nReclaimable 0 B (orphans 0 B, historical 0 B, dead columns 0 B)\nQuery keys: event_time (declared)\n\nFindings\n  LOW      R4 Small files / small row groups — 89.2 MiB of 89.2 MiB (100.0%)  [ev.r4]\n  LOW      R3 Out-of-order data: overlapping zone maps — 55.7 MiB of 89.2 MiB (62.5%)  [ev.r3]\n           on event_time\n  LOW      R1 Dictionary encoding degraded to PLAIN — 5.9 MiB of 89.1 MiB (6.7%)  [ev.r1]\n           on event_time, user_id, event_type +2\n\nPartition hotspots (rules firing inside one partition; --scope partition=… shows them)\n  dt=2026-12-01                        R3 R4            14 files   51.6 MiB  on event_time\n  dt=2026-11-30                        R3 R4            10 files   36.8 MiB  on event_time",
-          asOf: "v3.1.0",
+            "Corecut · Parquet 2 · events\nHealth 52/100   Data 89.2 MiB in 28 files   Rows 448000   Probe read 1.0% (896.0 KiB)\nReclaimable 0 B (orphans 0 B, historical 0 B, dead columns 0 B)\nQuery keys: event_time (declared)\n\nFindings\n  LOW      R4 Small files / small row groups — 88.4 MiB of 89.2 MiB (99.1%)  [ev.r4]\n  LOW      R3 Out-of-order data: overlapping zone maps — 55.7 MiB of 89.2 MiB (62.5%)  [ev.r3]\n           on event_time\n  LOW      R1 Dictionary encoding degraded to PLAIN — 5.9 MiB of 89.1 MiB (6.7%)  [ev.r1]\n           on event_time, user_id, event_type +2\n\nPartition hotspots (rules firing inside one partition; --scope partition=… shows them)\n  dt=2026-12-01                        R3 R4            14 files   51.6 MiB  on event_time\n  dt=2026-11-30                        R3 R4            10 files   36.8 MiB  on event_time",
+          asOf: "v4.0.0",
         },
         {
           comment: "Plan a surgical rewrite of dirty partitions and emit SQL",
@@ -155,7 +156,7 @@ export default defineProduct({
               "When the catalog vends short-lived S3 keys for the table, Corecut reads with them; OAuth2 flows and SigV4-signed catalogs such as Glue or S3 Tables are not supported.",
               "`--no-orphans` lists only metadata directories on Iceberg and Lance tables with millions of objects.",
             ],
-            asOf: "v3.1.0",
+            asOf: "v4.0.0",
           },
           {
             title: "Does it ever modify my bucket or table?",
@@ -165,7 +166,7 @@ export default defineProduct({
               "S3 authentication follows the standard AWS chain, with `--profile`, `--endpoint`, `--region`, `--path-style` and `--no-sign` overrides.",
               "`--redact` anonymises names, paths and statistics in `.corecut` archives before you share them.",
             ],
-            asOf: "v3.1.0",
+            asOf: "v4.0.0",
           },
           {
             title: "Can I use it in CI or with coding agents?",
@@ -173,9 +174,9 @@ export default defineProduct({
             steps: [
               "`--fail-on <low|medium|high|critical>` exits with code 6 when a finding reaches that severity; `--annotations github` prints GitHub Actions annotations.",
               "`--keep-history <dir>` builds a shared timeline that `corecut rank` and the desktop app’s History view read.",
-              "`corecut mcp --allow-root <dir>` serves read-only inspection, simulation and SQL tools over stdio while keeping local access inside `--allow-root`.",
+              "`corecut mcp --allow-root <dir>` serves read-only inspection, simulation and SQL tools over stdio; local access stays inside `--allow-root` and loopback or private-IP hosts are refused unless `--allow-internal-hosts` is passed.",
             ],
-            asOf: "v3.1.0",
+            asOf: "v4.0.0",
           },
         ],
       },
@@ -259,8 +260,8 @@ export default defineProduct({
           comment: "查看概要、发现、热点分区与各列情况",
           command: "corecut inspect events.corecut",
           capturedOutput:
-            "Corecut · Parquet 2 · events\nHealth 51/100   Data 89.2 MiB in 28 files   Rows 448000   Probe read 1.0% (896.0 KiB)\nReclaimable 0 B (orphans 0 B, historical 0 B, dead columns 0 B)\nQuery keys: event_time (declared)\n\nFindings\n  LOW      R4 Small files / small row groups — 89.2 MiB of 89.2 MiB (100.0%)  [ev.r4]\n  LOW      R3 Out-of-order data: overlapping zone maps — 55.7 MiB of 89.2 MiB (62.5%)  [ev.r3]\n           on event_time\n  LOW      R1 Dictionary encoding degraded to PLAIN — 5.9 MiB of 89.1 MiB (6.7%)  [ev.r1]\n           on event_time, user_id, event_type +2\n\nPartition hotspots (rules firing inside one partition; --scope partition=… shows them)\n  dt=2026-12-01                        R3 R4            14 files   51.6 MiB  on event_time\n  dt=2026-11-30                        R3 R4            10 files   36.8 MiB  on event_time",
-          asOf: "v3.1.0",
+            "Corecut · Parquet 2 · events\nHealth 52/100   Data 89.2 MiB in 28 files   Rows 448000   Probe read 1.0% (896.0 KiB)\nReclaimable 0 B (orphans 0 B, historical 0 B, dead columns 0 B)\nQuery keys: event_time (declared)\n\nFindings\n  LOW      R4 Small files / small row groups — 88.4 MiB of 89.2 MiB (99.1%)  [ev.r4]\n  LOW      R3 Out-of-order data: overlapping zone maps — 55.7 MiB of 89.2 MiB (62.5%)  [ev.r3]\n           on event_time\n  LOW      R1 Dictionary encoding degraded to PLAIN — 5.9 MiB of 89.1 MiB (6.7%)  [ev.r1]\n           on event_time, user_id, event_type +2\n\nPartition hotspots (rules firing inside one partition; --scope partition=… shows them)\n  dt=2026-12-01                        R3 R4            14 files   51.6 MiB  on event_time\n  dt=2026-11-30                        R3 R4            10 files   36.8 MiB  on event_time",
+          asOf: "v4.0.0",
         },
         {
           comment: "只重写脏分区，预估范围查询裁剪并生成 Iceberg 脚本",
@@ -316,7 +317,7 @@ export default defineProduct({
               "catalog 为这张表签发临时 S3 密钥时，Corecut 就用它们读取；暂不支持 OAuth2 流程以及 Glue、S3 Tables 等 SigV4 签名 catalog。",
               "百万级对象表可加 `--no-orphans`，仅列举元数据目录而不扫描 `data/`。",
             ],
-            asOf: "v3.1.0",
+            asOf: "v4.0.0",
           },
           {
             title: "会改动我的存储桶或数据表吗？",
@@ -326,7 +327,7 @@ export default defineProduct({
               "S3 认证沿用标准 AWS 凭证链，可用命令行参数覆盖配置、自定义服务地址、区域、路径风格或匿名访问。",
               "分享 `.corecut` 快照前，可加 `--redact` 对表名、路径和统计值脱敏。",
             ],
-            asOf: "v3.1.0",
+            asOf: "v4.0.0",
           },
           {
             title: "可以接进 CI 或给编码 Agent 调用吗？",
@@ -334,9 +335,9 @@ export default defineProduct({
             steps: [
               "`--fail-on <low|medium|high|critical>` 在命中对应严重级别时返回退出码 6；`--annotations github` 会输出 GitHub Actions 注解。",
               "`--keep-history <dir>` 把每次快照存进共享历史目录，供 `corecut rank` 和桌面端“历史”页读取。",
-              "`corecut mcp --allow-root <dir>` 以 stdio 提供只读诊断、模拟与 SQL 工具，本地访问严格限制在 `--allow-root` 内。",
+              "`corecut mcp --allow-root <dir>` 以 stdio 提供只读诊断、模拟与 SQL 工具；本地访问严格限制在 `--allow-root` 内，且默认拒绝回环和内网地址（需传 `--allow-internal-hosts` 才放行）。",
             ],
-            asOf: "v3.1.0",
+            asOf: "v4.0.0",
           },
         ],
       },
