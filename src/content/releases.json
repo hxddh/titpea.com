@@ -27,16 +27,16 @@
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v37.0.0",
-    "published": "2026-12-13",
+    "version": "v38.0.0",
+    "published": "2026-12-16",
     "history": [
+      { "version": "v38.0.0", "published": "2026-12-16", "title": "sonde 38.0.0" },
       { "version": "v37.0.0", "published": "2026-12-13", "title": "sonde 37.0.0" },
       { "version": "v36.0.0", "published": "2026-12-11", "title": "sonde 36.0.0" },
       { "version": "v35.1.0", "published": "2026-12-09", "title": "sonde 35.1.0" },
-      { "version": "v35.0.1", "published": "2026-12-06", "title": "sonde 35.0.1" },
-      { "version": "v35.0.0", "published": "2026-12-05", "title": "sonde 35.0.0" }
+      { "version": "v35.0.1", "published": "2026-12-06", "title": "sonde 35.0.1" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v37.0.0" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v38.0.0" }
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
