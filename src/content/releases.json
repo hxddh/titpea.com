@@ -1,16 +1,16 @@
 {
   "s3-turbo-list": {
     "repo": "hxddh/s3-turbo-list",
-    "version": "v3.3.8",
-    "published": "2026-12-17",
+    "version": "v3.3.9",
+    "published": "2026-12-18",
     "history": [
+      { "version": "v3.3.9", "published": "2026-12-18", "title": "v3.3.9" },
       { "version": "v3.3.8", "published": "2026-12-17", "title": "v3.3.8" },
       { "version": "v3.3.7", "published": "2026-12-16", "title": "v3.3.7" },
       { "version": "v3.3.6", "published": "2026-12-14", "title": "v3.3.6" },
-      { "version": "v3.3.5", "published": "2026-12-14", "title": "v3.3.5" },
-      { "version": "v3.3.4", "published": "2026-12-13", "title": "v3.3.4" }
+      { "version": "v3.3.5", "published": "2026-12-14", "title": "v3.3.5" }
     ],
-    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v3.3.8" }
+    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v3.3.9" }
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
@@ -54,15 +54,15 @@
   "corecut": {
     "repo": "hxddh/corecut",
     "history": [
+      { "version": "v6.0.1", "published": "2026-12-18", "title": "Corecut 6.0.1" },
+      { "version": "v6.0.0", "published": "2026-12-18", "title": "Corecut 6.0.0" },
       { "version": "v5.0.1", "published": "2026-12-17", "title": "Corecut 5.0.1" },
       { "version": "v5.0.0", "published": "2026-12-17", "title": "Corecut 5.0.0" },
-      { "version": "v4.0.0", "published": "2026-12-13", "title": "Corecut 4.0.0" },
-      { "version": "v3.2.0", "published": "2026-12-09", "title": "Corecut 3.2.0" },
-      { "version": "v3.1.0", "published": "2026-12-06", "title": "Corecut 3.1.0" }
+      { "version": "v4.0.0", "published": "2026-12-13", "title": "Corecut 4.0.0" }
     ],
-    "version": "v5.0.1",
-    "published": "2026-12-17",
-    "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v5.0.1" }
+    "version": "v6.0.1",
+    "published": "2026-12-18",
+    "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v6.0.1" }
   },
   "storageops": {
     "pypi": "storageops",
@@ -105,16 +105,16 @@
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
-    "version": "v46.0.0",
-    "published": "2026-12-14",
+    "version": "v47.0.0",
+    "published": "2026-12-18",
     "history": [
+      { "version": "v47.0.0", "published": "2026-12-18", "title": "v47.0.0" },
       { "version": "v46.0.0", "published": "2026-12-14", "title": "v46.0.0" },
       { "version": "v45.0.0", "published": "2026-12-11", "title": "v45.0.0" },
       { "version": "v44.0.1", "published": "2026-12-11", "title": "v44.0.1" },
-      { "version": "v44.0.0", "published": "2026-12-11", "title": "v44.0.0" },
-      { "version": "v43.1.0", "published": "2026-12-11", "title": "v43.1.0" }
+      { "version": "v44.0.0", "published": "2026-12-11", "title": "v44.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v46.0.0" }
+    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v47.0.0" }
   },
   "pulse": {
     "repo": "hxddh/Pulse",
