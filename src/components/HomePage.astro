@@ -12,7 +12,13 @@ interface Props {
 const { model } = Astro.props;
 ---
 
-<SiteLayout seo={model.seo} current={model.current} locale={model.locale} language={model.language}>
+<SiteLayout
+  seo={model.seo}
+  current={model.current}
+  locale={model.locale}
+  language={model.language}
+  markdown="/llms.txt"
+>
   <section class="home-hero">
     <div class="shell">
       <p class="eyebrow">{model.hero.eyebrow}</p>
@@ -84,6 +90,67 @@ const { model } = Astro.props;
         </svg>
       </button>
     </div>
+  </section>
+
+  {/* The router: the two kits, each tool by the step it takes, then the tools
+      that hand a file on to the next. Every word is from site.ts. */}
+  <section class="shell page-section jobs-section" aria-labelledby="jobs-title">
+    <header class="section-head">
+      <h2 class="heading" id="jobs-title">
+        {headingText(model.jobs.title)}
+      </h2>
+      <p class="sub">{model.jobs.lead}</p>
+    </header>
+    <div class="jobs">
+      {model.jobs.families.map((family) => (
+        <div class="jobs-family">
+          <h3 class="index-title" id={`jobs-${family.id}`}>
+            {family.title}
+          </h3>
+          <ul class="jobs-rows" aria-labelledby={`jobs-${family.id}`}>
+            {family.rows.map((row) => (
+              <li>
+                <a href={row.href}>
+                  <span class="jobs-role">{row.role}</span>
+                  <span class="jobs-tool">
+                    <img class="icon-plate" src={row.icon} alt="" width="24" height="24" loading="lazy" />
+                    {row.name}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <h3 class="index-title handoffs-title" id="handoffs-title">
+      {model.jobs.handoffs.title}
+    </h3>
+    <ul class="handoffs" aria-labelledby="handoffs-title">
+      {model.jobs.handoffs.items.map((item) => (
+        <li class="handoff">
+          <strong class="handoff-name">{item.title}</strong>
+          <ol class="handoff-steps">
+            {item.steps.map((step) => (
+              <li>
+                <a href={step.href}>
+                  <img class="icon-plate" src={step.icon} alt="" width="28" height="28" loading="lazy" />
+                  <strong>{step.name}</strong>
+                </a>
+                <span class="handoff-text">{step.text}</span>
+                {step.hands && (
+                  <span class="handoff-format">
+                    {step.hands.before}
+                    <code>{step.hands.format}</code>
+                    {step.hands.after}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </li>
+      ))}
+    </ul>
   </section>
 
   {/* Everything, by line, as cards: icon, name, one line of value, platforms,

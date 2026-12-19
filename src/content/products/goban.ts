@@ -48,7 +48,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Goban",
-      frame: "wide",
       asOf: "v3.2.0",
       image: {
         src: "/assets/goban-game-board-en.webp",
@@ -169,7 +168,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Goban",
-      frame: "wide",
       asOf: "v3.2.0",
       image: {
         src: "/assets/goban-game-board-zh.webp",

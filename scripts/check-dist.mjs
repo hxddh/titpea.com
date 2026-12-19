@@ -127,6 +127,18 @@ for (const { file, html } of pages) {
     if (!target.includes(`id="${id}"`)) fail(`${file}: link to ${page || ""}#${id} has no matching id on that page`);
   }
 
+  // Cloudflare's Scrape Shield rewrites an email address in page HTML into
+  // "[email protected]" and adds a decoding script, unless the address sits
+  // between email_off markers (src/components/Email.astro): without them the
+  // address is gone for readers without JavaScript and for store crawlers.
+  const unshielded = html
+    .replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, " ")
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, " ");
+  if (/mailto:|[\w.+-]+@titpea\.com/.test(unshielded))
+    fail(`${file}: an email address outside <!--email_off--> (render it with Email.astro)`);
+  if ((html.match(/<!--email_off-->/g) ?? []).length !== (html.match(/<!--\/email_off-->/g) ?? []).length)
+    fail(`${file}: unbalanced email_off markers`);
+
   // Copy never shows raw Markdown code markers: `x` renders as <code>.
   const visible = text(
     html
@@ -181,6 +193,88 @@ for (const match of feed.matchAll(/<updated>([^<]+)<\/updated>/g)) {
 }
 for (const page of pages.filter(({ file }) => !file.endsWith("404.html"))) {
   if (!page.html.includes('href="/releases.xml"')) fail(`${page.file}: missing releases feed link`);
+}
+// One clock for the feed and the sitemap: an entry is published on its
+// release and updated no earlier; entries run most recently updated first,
+// and a product page's <lastmod> is its entry's <updated>, so a crawler and a
+// feed reader see the same change on the same day.
+const entries = [...feed.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) => ({
+  page: entry.match(/<link rel="alternate" href="([^"]+)"/)?.[1],
+  published: entry.match(/<published>(\d{4}-\d{2}-\d{2})T/)?.[1],
+  updated: entry.match(/<updated>(\d{4}-\d{2}-\d{2})T/)?.[1],
+}));
+const lastmods = new Map(
+  [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)].map(([, loc, lastmod]) => [
+    loc,
+    lastmod,
+  ]),
+);
+entries.forEach((entry, index) => {
+  if (!entry.published || !entry.updated) return fail(`releases.xml: ${entry.page} lacks <published> or <updated>`);
+  if (entry.updated < entry.published) fail(`releases.xml: ${entry.page} is updated before it was published`);
+  const previous = entries[index - 1];
+  if (previous?.updated && previous.updated < entry.updated)
+    fail(`releases.xml: ${entry.page} is out of <updated> order`);
+  if (lastmods.get(entry.page) !== entry.updated)
+    fail(`sitemap.xml: ${entry.page} lastmod ${lastmods.get(entry.page)} is not its feed entry's ${entry.updated}`);
+});
+const newestEntry = entries
+  .map((entry) => entry.updated)
+  .sort()
+  .at(-1);
+for (const page of ["https://titpea.com/", "https://titpea.com/releases/"]) {
+  if (lastmods.get(page) !== newestEntry) fail(`sitemap.xml: ${page} lastmod is not the newest entry's ${newestEntry}`);
+}
+
+/* ---------- The site for agents ---------- */
+
+// /llms.txt, each product's Markdown page, /llms-full.txt and /catalog.json
+// (src/lib/pages/machine.ts): every page that declares a Markdown twin has
+// one, every product page declares it, and every site link they carry lands.
+const builtFile = (url) => {
+  const local = url.replace(/^https:\/\/titpea\.com/, "").replace(/[?#].*$/, "");
+  return path.join("dist", decodeURIComponent(local), local.endsWith("/") ? "index.html" : "");
+};
+const resolves = (url) => fs.existsSync(builtFile(url)) && fs.statSync(builtFile(url)).isFile();
+const siteLinks = (text) => [...text.matchAll(/https:\/\/titpea\.com\/[^\s)"'<>]*/g)].map(([url]) => url);
+const markdownPages = [];
+for (const { file, html } of pages) {
+  const twin = html.match(/<link rel="alternate" type="text\/markdown" href="([^"]+)"/)?.[1];
+  const isProduct = /<body[^>]*\sdata-product=/.test(html);
+  if (isProduct && !twin)
+    fail(`${file}: a product page declares its Markdown page (rel="alternate" type="text/markdown")`);
+  if (!twin) continue;
+  if (!resolves(twin)) fail(`${file}: its Markdown page ${twin} is not in the build`);
+  else if (isProduct) markdownPages.push({ twin, canonical: html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] });
+}
+for (const { twin, canonical } of markdownPages) {
+  const markdown = fs.readFileSync(builtFile(twin), "utf8");
+  if (!/^# \S/.test(markdown)) fail(`${twin}: does not open on the product's name as a # heading`);
+  if (canonical && !markdown.includes(canonical)) fail(`${twin}: does not link its page ${canonical}`);
+  if (/\bundefined\b|\[object |\{(version|format|min|count)\}/.test(markdown))
+    fail(`${twin}: carries a placeholder or an unset value`);
+  for (const url of siteLinks(markdown)) if (!resolves(url)) fail(`${twin}: ${url} is not in the build`);
+}
+const llms = fs.existsSync("dist/llms.txt") ? fs.readFileSync("dist/llms.txt", "utf8") : "";
+if (!/^# Titpea\n\n> \S/.test(llms)) fail("llms.txt: missing, or not opening on # Titpea and a > summary");
+for (const url of siteLinks(llms)) if (!resolves(url)) fail(`llms.txt: ${url} is not in the build`);
+const englishTwins = markdownPages.filter(({ twin }) => !twin.startsWith("/zh/")).map(({ twin }) => twin);
+for (const twin of englishTwins) {
+  if (!llms.includes(`(https://titpea.com${twin})`)) fail(`llms.txt: does not list ${twin}`);
+}
+const full = fs.existsSync("dist/llms-full.txt") ? fs.readFileSync("dist/llms-full.txt", "utf8") : "";
+for (const twin of englishTwins) {
+  const heading = fs.readFileSync(builtFile(twin), "utf8").split("\n")[0];
+  if (!full.includes(`\n${heading}\n`)) fail(`llms-full.txt: lacks ${twin} (${heading})`);
+}
+try {
+  const catalog = JSON.parse(fs.readFileSync("dist/catalog.json", "utf8"));
+  if (catalog.products?.length !== englishTwins.length)
+    fail(`catalog.json: ${catalog.products?.length} products, the site has ${englishTwins.length}`);
+  for (const url of siteLinks(JSON.stringify(catalog)))
+    if (!resolves(url)) fail(`catalog.json: ${url} is not in the build`);
+} catch (error) {
+  fail(`catalog.json: ${error.message}`);
 }
 
 if (failures.length > 0) {

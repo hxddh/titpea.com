@@ -65,7 +65,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "PageWise",
-      frame: "wide",
       image: {
         src: "/assets/pagewise-analysis.webp",
         alt: "PageWise with the assistant panel closed: a question asked from the small bar at the foot of the page, and three answer cards in the page margin beside page 1, each marked Verified.",
@@ -238,7 +237,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "PageWise",
-      frame: "wide",
       image: {
         src: "/assets/pagewise-analysis.webp",
         alt: "PageWise 收起助手面板后：在页面底部的小输入条里提问，三张回答卡片显示在第 1 页旁的页边，均标为已核对（界面为英文）。",

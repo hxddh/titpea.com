@@ -1,5 +1,5 @@
 // Site-wide facts and interface copy. Product copy lives in ./products.
-import type { FamilyId, Image, Line, Locale, PrivacySummary } from "./schema";
+import type { AgentAccess, FamilyId, Image, Line, Locale, PrivacySummary } from "./schema";
 
 export const site = {
   brand: "Titpea",
@@ -26,6 +26,17 @@ export const familyMembers: Record<FamilyId, string[]> = {
   s3: ["s3-turbo-list", "storage-agent-workbench", "sonde", "oprobe", "corecut", "storageops", "httpmon", "lenslet"],
   agents: ["pulse", "readout", "agent-radar", "pressrun"],
 };
+
+/**
+ * Products that hand work to each other, each step a product and, before the
+ * next, the file it hands on (a format, never a claim). The words for each
+ * step are in `ui.workflows` and restate facts from that product's own page.
+ */
+export type WorkflowId = "bucket" | "briefing";
+export const workflows: Array<{ id: WorkflowId; steps: Array<{ slug: string; hands?: string }> }> = [
+  { id: "bucket", steps: [{ slug: "s3-turbo-list", hands: "Parquet" }, { slug: "storage-agent-workbench" }] },
+  { id: "briefing", steps: [{ slug: "pressrun", hands: "Markdown" }, { slug: "readout" }] },
+];
 
 export const familyOf = (slug: string) =>
   (Object.keys(familyMembers) as FamilyId[]).find((id) => familyMembers[id].includes(slug));
@@ -76,8 +87,6 @@ type Ui = {
   themeToLight: string;
   copy: string;
   copied: string;
-  /** Follows the version in the meta line; `{date}` is the latest release's publish date. */
-  released: string;
   /** Labels of the product page's spec sheet. */
   spec: { label: string; source: string };
   /** The hero's band of figures (design v8). Each figure is a fact from the
@@ -114,6 +123,34 @@ type Ui = {
   /** A family's title and one line; `roles` is each member's step, by slug. */
   families: Record<FamilyId, { title: string; roles: Record<string, string> }>;
   aboutMore: string;
+  /** Home's router: each family's members by the step they take (`families`), then the handoffs. */
+  jobsTitle: string;
+  jobsLead: string;
+  handoffsTitle: string;
+  /** `{format}` is the file one step hands the next. */
+  handoff: string;
+  workflows: Record<WorkflowId, { title: string; steps: string[] }>;
+  /** The footer's link to /llms.txt, and how an agent reaches a product (`agentAccess`). */
+  forAgents: string;
+  agentKinds: Record<AgentAccess["kind"], string>;
+  /** Field names in a product's Markdown page (/<slug>.md), for agents and readers without the page. */
+  markdown: {
+    kind: string;
+    platforms: string;
+    license: string;
+    version: string;
+    released: string;
+    network: string;
+    stays: string;
+    page: string;
+    source: string;
+    agents: string;
+    firstOpen: string;
+    changed: string;
+    family: string;
+    workflows: string;
+    capturedAt: string;
+  };
   // About
   aboutMetaTitle: string;
   aboutDescription: string;
@@ -141,7 +178,6 @@ type Ui = {
   privacyLead: string;
   privacyColumns: { tool: string; network: string; stays: string };
   privacyLevels: Record<PrivacySummary["network"], string>;
-  /** A product whose page has no data section yet. */
   // Catalog vocabulary: one word for each platform and kind, everywhere.
   products: string;
   allLabel: string;
@@ -176,7 +212,6 @@ export const ui: Record<Locale, Ui> = {
     themeToLight: "Switch to light theme",
     copy: "Copy",
     copied: "Copied",
-    released: " ({date})",
     spec: {
       label: "Specifications",
       source: "Source",
@@ -237,6 +272,45 @@ export const ui: Record<Locale, Ui> = {
       },
     },
     aboutMore: "About hxddh",
+    jobsTitle: "Start from the job",
+    jobsLead: "The storage and agent tools, each by the step it takes.",
+    handoffsTitle: "Tools that hand work on",
+    handoff: "hands on {format}",
+    workflows: {
+      bucket: {
+        title: "Audit a large bucket",
+        steps: [
+          "Lists the bucket in parallel into a Parquet dataset.",
+          "Loads the Parquet into local SQLite for your questions; a change runs only after you approve it.",
+        ],
+      },
+      briefing: {
+        title: "Read Hacker News as a briefing",
+        steps: [
+          "Keeps a Hacker News briefing in a Markdown file and refreshes it every hour.",
+          "Follows the file as it changes and marks what changed since you last read.",
+        ],
+      },
+    },
+    forAgents: "For agents (llms.txt)",
+    agentKinds: { mcp: "MCP server", json: "JSON output", skill: "Agent skills" },
+    markdown: {
+      kind: "Kind",
+      platforms: "Platforms",
+      license: "Licence",
+      version: "Version",
+      released: "released",
+      network: "Network",
+      stays: "Where data stays",
+      page: "Page",
+      source: "Source",
+      agents: "For coding agents",
+      firstOpen: "First open",
+      changed: "What changed in {version}",
+      family: "Works with",
+      workflows: "Hands work on",
+      capturedAt: "captured at {version}",
+    },
     aboutMetaTitle: "About Titpea — hxddh",
     aboutDescription:
       "Titpea is one person’s product shelf: object storage, agents, everyday apps, and games, built and released by hxddh.",
@@ -301,7 +375,6 @@ export const ui: Record<Locale, Ui> = {
     themeToLight: "切换到浅色主题",
     copy: "复制",
     copied: "已复制",
-    released: "（{date}）",
     spec: { label: "规格", source: "源码" },
     stats: {
       platforms: "个平台",
@@ -359,6 +432,45 @@ export const ui: Record<Locale, Ui> = {
       },
     },
     aboutMore: "关于 hxddh",
+    jobsTitle: "从要做的事开始",
+    jobsLead: "存储和 Agent 两套工具，按各自负责的那一步排列。",
+    handoffsTitle: "前后衔接的工具",
+    handoff: "交出 {format}",
+    workflows: {
+      bucket: {
+        title: "盘点一个大桶",
+        steps: [
+          "并行列出整个桶，写成 Parquet 数据集。",
+          "把 Parquet 载入本地 SQLite 供你提问；任何改动都要你批准后才执行。",
+        ],
+      },
+      briefing: {
+        title: "把 Hacker News 当晨报读",
+        steps: [
+          "把 Hacker News 晨报写进 Markdown 文件，每小时刷新。",
+          "文件一变就跟着更新，并标出你上次读过之后改了什么。",
+        ],
+      },
+    },
+    forAgents: "给 Agent（llms.txt）",
+    agentKinds: { mcp: "MCP 服务器", json: "JSON 输出", skill: "Agent 技能" },
+    markdown: {
+      kind: "类型",
+      platforms: "平台",
+      license: "许可",
+      version: "版本",
+      released: "发布于",
+      network: "联网",
+      stays: "数据留在哪里",
+      page: "页面",
+      source: "源码",
+      agents: "给编码 Agent 用",
+      firstOpen: "首次打开",
+      changed: "{version} 更新了什么",
+      family: "配合使用",
+      workflows: "前后衔接",
+      capturedAt: "截自 {version}",
+    },
     aboutMetaTitle: "关于 Titpea — hxddh",
     aboutDescription: "Titpea 是一个人的产品架：对象存储、Agent、日常小工具和游戏，由 hxddh 开发并发布。",
     aboutEyebrow: "关于 Titpea",

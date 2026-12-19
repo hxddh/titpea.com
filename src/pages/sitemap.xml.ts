@@ -1,15 +1,19 @@
-import { allPages, newestReleaseDate } from "../lib/pages";
+import { allPages, newestUpdate, updatedOf } from "../lib/pages";
 import { privacyRoutes } from "../lib/pages/privacy-routes";
-import releases from "../content/releases.json";
 
-// lastmod is the day a page's content last changed on its own: a product page
-// on its latest release, Home, About and Releases on the newest release
-// anywhere. Pages with no such date (the privacy index) carry none rather
-// than a build date that moves daily.
-const published = releases as Record<string, { published?: string }>;
-const newest = newestReleaseDate();
+// lastmod is the day a page's content last changed on its own, from the same
+// dates the feed uses (updatedOf): a product page on its latest release or on
+// the later day its highlights for that release were written; Home and
+// Releases, which list every release, on the latest such day anywhere. Pages
+// with no such date (About, the privacy pages, products without synced
+// releases) carry none rather than a build date that moves daily.
+const newest = newestUpdate();
 const lastmodFor = (model: (typeof allPages)[number]) =>
-  model.kind === "product" ? published[model.slug]?.published : model.kind === "privacy" ? undefined : newest;
+  model.kind === "product"
+    ? updatedOf(model.slug)
+    : model.kind === "home" || model.kind === "releases"
+      ? newest
+      : undefined;
 
 const escapeXml = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");

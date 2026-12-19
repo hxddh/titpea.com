@@ -16,8 +16,9 @@ export type AboutPageModel = {
   hero: { eyebrow: string; title: string };
   /** The owner's own words and portrait; absent until they supply them. */
   person?: AboutPerson;
-  /** One quiet line of text links under the paragraph. */
+  /** One quiet line of text links under the paragraph; the email link ends it. */
   links: Array<{ label: string; href: string }>;
+  emailLabel: string;
   /** Shown only while Web Analytics is on (edge-injected or by token). */
   analytics?: string;
   expectedText: string[];
@@ -58,10 +59,8 @@ export function aboutPage(locale: Locale): AboutPageModel {
     language: languageLink(locale, alternatePath),
     hero: { eyebrow: copy.aboutEyebrow, title: headline },
     person: about.person[locale],
-    links: [
-      { label: "GitHub", href: site.github },
-      { label: locale === "zh" ? "邮件" : "Email", href: `mailto:${site.email}` },
-    ],
+    links: [{ label: "GitHub", href: site.github }],
+    emailLabel: locale === "zh" ? "邮件" : "Email",
     analytics: site.analyticsAutoInjected || site.analyticsToken ? copy.aboutAnalytics : undefined,
     expectedText: [headline],
   };

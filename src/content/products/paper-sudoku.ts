@@ -53,7 +53,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Paper Sudoku",
-      frame: "wide",
       image: {
         src: "/assets/paper-sudoku-page.webp",
         alt: "A 9×9 practice page, Page 1: printed digits in black, your own digits in oxblood and small pencil marks; under the grid “Tap cells to write 4. Tap 4 again to put it down.”, “4 in hand · tap to put down”, Undo, Pencil and Coach, and the bare digit keys with 4 underlined",
@@ -158,7 +157,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "纸上数独",
-      frame: "wide",
       image: {
         src: "/assets/paper-sudoku-page.webp",
         alt: "纸上数独的 9×9 练习页（英文界面）“Page 1”：印刷数字为黑色，自己写的数字为暗红色，还有小号铅笔标记；棋盘下方提示“点格子写 4，再点 4 放下”，“手里拿着 4”，撤销、铅笔和教练按钮，以及选中 4 的数字键",

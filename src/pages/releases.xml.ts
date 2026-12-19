@@ -30,6 +30,7 @@ export function GET() {
       return `  <entry>
     <id>tag:titpea.com,${entry.published}:${entry.slug}/${escapeXml(entry.version)}</id>
     <title>${escapeXml(`${entry.name} ${entry.version}`)}</title>
+    <published>${entry.published}T00:00:00Z</published>
     <updated>${entry.updated}T00:00:00Z</updated>
     <link rel="alternate" href="${escapeXml(entry.pageUrl)}"/>
     <link rel="related" href="${escapeXml(entry.notesUrl)}"/>

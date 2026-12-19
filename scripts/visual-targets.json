@@ -6,9 +6,21 @@
       "state": "top"
     },
     {
+      "path": "/",
+      "viewport": "desktop",
+      "state": "section",
+      "section": "jobs-title"
+    },
+    {
       "path": "/zh/",
       "viewport": "mobile",
       "state": "menu"
+    },
+    {
+      "path": "/zh/",
+      "viewport": "mobile",
+      "state": "section",
+      "section": "jobs-title"
     },
     {
       "path": "/storage-agent-workbench/",

@@ -8,6 +8,7 @@ export default defineProduct({
   license: "MIT",
   repo: "hxddh/https-traffic-inspector",
   icon: "/assets/icons/httpmon.webp",
+  agentAccess: [{ kind: "mcp", command: "httpmon mcp" }],
   og: "/assets/og-httpmon.png",
   schema: {
     category: "DeveloperApplication",
@@ -53,10 +54,12 @@ export default defineProduct({
           comment: "Install (Linux, macOS)",
           command:
             "curl -fsSL https://github.com/hxddh/https-traffic-inspector/releases/latest/download/install.sh | sh",
+          install: { on: ["linux", "macos"] },
         },
         {
           comment: "Or install with Go",
           command: "go install github.com/hxddh/https-traffic-inspector/v5/cmd/httpmon@latest",
+          install: {},
         },
         {
           comment: "Wrap a command and watch its traffic",
@@ -179,10 +182,12 @@ export default defineProduct({
           comment: "安装（Linux、macOS）",
           command:
             "curl -fsSL https://github.com/hxddh/https-traffic-inspector/releases/latest/download/install.sh | sh",
+          install: { on: ["linux", "macos"] },
         },
         {
           comment: "或用 Go 安装",
           command: "go install github.com/hxddh/https-traffic-inspector/v5/cmd/httpmon@latest",
+          install: {},
         },
         {
           comment: "包住一条命令，看它的流量",

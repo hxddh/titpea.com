@@ -1,5 +1,5 @@
 // Browser QA over every route the site builds (siteRoutes plus the privacy
-// pages), in three viewports, against a running preview of this checkout:
+// pages), in three viewports (and product pages at 360px), against a running preview of this checkout:
 //   npm run preview -- --port 4401 & QA_PORT=4401 npm run qa:pages
 // Visits run in parallel on a small pool of pages (QA_WORKERS, default: the
 // machine's cores, at most six). QA_VERBOSE=1 logs every visit and the table.
@@ -9,6 +9,7 @@ import { loadChromium, prepareOutputDir } from "./qa/browser.mjs";
 import { checkMobileMenu } from "./qa/navigationChecks.mjs";
 import { printQaReport } from "./qa/report.mjs";
 import { checkRoute } from "./qa/routeMetrics.mjs";
+import { checkNarrowRoute, narrowViewport } from "./qa/cellChecks.mjs";
 import { runSectionIndexTask, sectionIndexTasks } from "./qa/sectionIndexChecks.mjs";
 import { privacyRoutes } from "./privacy-routes.mjs";
 
@@ -39,6 +40,10 @@ const mobile = viewports.find((viewport) => viewport.name === "mobile");
 const tasks = [
   ...viewports.flatMap((viewport) => routes.map((route) => ({ kind: "route", viewport, route }))),
   { kind: "menu", viewport: mobile },
+  // The narrowest phone, for product pages: their stats band is the densest row.
+  ...routes
+    .filter((route) => route.kind === "product")
+    .map((route) => ({ kind: "narrow", viewport: narrowViewport, route })),
   ...sectionIndexTasks(routes, viewports),
 ];
 
@@ -48,6 +53,7 @@ const results = (
     try {
       if (task.kind === "route") return [await checkRoute(page, task.viewport, task.route)];
       if (task.kind === "menu") return [await checkMobileMenu(page, routes)];
+      if (task.kind === "narrow") return [await checkNarrowRoute(page, task.route)];
       return [await runSectionIndexTask(page, task)];
     } catch (error) {
       // A task that throws (a timeout, a missing element) is a failed check, not a crashed run.

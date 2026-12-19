@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import Email from "./Email.astro";
 import "../styles/about.css";
 import type { AboutPageModel } from "../lib/pages";
 
@@ -33,6 +34,7 @@ const { model } = Astro.props;
               {link.label}
             </a>
           ))}
+          <Email class="textlink" label={model.emailLabel} />
         </p>
       </div>
       {model.person && (

@@ -1,7 +1,7 @@
 // Every page model, and what QA needs to know about each route.
 import { products } from "../../content/products";
 import { locales, type Locale } from "../../content/schema";
-import { type CurrentPage, newestRelease } from "./shared";
+import { type CurrentPage } from "./shared";
 import { type ProductPageModel, productPage } from "./product";
 import { type HomePageModel, homePage } from "./home";
 import { type ReleasesPageModel, releasesPage } from "./releases";
@@ -17,9 +17,6 @@ export const allPages: SitePageModel[] = locales.flatMap((locale) => [
   privacyPage(locale),
   ...products.map((product) => productPage(product, locale)),
 ]);
-
-/** The newest release date anywhere, for pages that change with every release. */
-export const newestReleaseDate = newestRelease;
 
 export const productBySlug = (slug: string) => {
   const product = products.find((item) => item.slug === slug);

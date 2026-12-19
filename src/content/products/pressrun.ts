@@ -8,6 +8,7 @@ export default defineProduct({
   license: "MIT",
   repo: "hxddh/pressrun",
   icon: "/assets/icons/pressrun.webp",
+  agentAccess: [{ kind: "mcp", command: "pressrun mcp" }],
   og: "/assets/og-pressrun.png",
   schema: {
     category: "DeveloperApplication",

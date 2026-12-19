@@ -215,8 +215,6 @@ export type Section = (CardsSection | FaqSection | DemoSection) & SectionNav;
 
 type VisualBase = {
   label: string;
-  /** Real screenshots take the wide frame; mocks and terminals stay narrow. */
-  frame?: "wide" | "narrow";
 };
 
 export type Visual = VisualBase &
@@ -357,6 +355,14 @@ export type ChartShowcase = AsOf & {
 
 export type Showcase = ImageShowcase | ChartShowcase;
 
+/**
+ * A command that installs the product. `on` lists the platforms it works on,
+ * as its comment says ("Install (Linux, macOS)"); omitted, it works wherever
+ * the product does. The hero offers the first one that fits the reader's
+ * system (public/scripts/install.js); without scripts, the first one.
+ */
+export type Install = { on?: Platform["id"][] };
+
 /** Commands a reader can copy. Only commands that appear verbatim in the product's README. */
 export type Commands = {
   title: string;
@@ -365,7 +371,7 @@ export type Commands = {
    * `capturedOutput` is real, captured output of that exact command (never
    * written by hand); `asOf` names the release it was captured from.
    */
-  items: Array<{ comment: string; command: string; capturedOutput?: string } & AsOf>;
+  items: Array<{ comment: string; command: string; capturedOutput?: string; install?: Install } & AsOf>;
 };
 
 /**
@@ -446,6 +452,15 @@ export type FirstOpen = {
   windows?: true;
 };
 
+/**
+ * How a coding agent drives the product, as its own docs say: an MCP server
+ * it serves (`mcp`), machine-readable output (`json`), or skills it installs
+ * into an agent (`skill`). A `command` must appear verbatim in the product's
+ * English copy (npm run check), so nothing here is written twice or guessed.
+ * Read by /llms.txt, the product's Markdown page and /catalog.json.
+ */
+export type AgentAccess = { kind: "mcp" | "json" | "skill"; command?: string };
+
 /** What the product is (drives `ui.kinds` and Home's CLI tag). */
 export type ProductType = "cli" | "pi" | "actions" | "desktop" | "mac" | "extension" | "game";
 /** Kinds a reader can filter Home by: what you install it into. */
@@ -490,6 +505,7 @@ export type Product = {
   icon: string;
   /** GitHub repository whose latest release fills `{version}`. */
   repo?: string;
+  agentAccess?: AgentAccess[];
   og: string;
   schema: {
     category: "DeveloperApplication" | "BrowserApplication" | "GameApplication" | "BusinessApplication";

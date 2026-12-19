@@ -1,7 +1,7 @@
-// Home: hero, then the catalog: featured work, then every other product by line.
+// Home: hero, the picks, the router (each kit by step, then the handoffs), then every product by line.
 import { products } from "../../content/products";
-import { absoluteUrl, site, ui } from "../../content/site";
-import { featuredSrc, lines, type Line, type Locale } from "../../content/schema";
+import { absoluteUrl, familyMembers, site, ui, workflows } from "../../content/site";
+import { featuredSrc, lines, type FamilyId, type Line, type Locale } from "../../content/schema";
 import { otherLocale, pathFor } from "./shared";
 import { type PageLanguageLink, type PageSeo, buildSeo, languageLink } from "./seo";
 import { type CatalogItem, catalogItem } from "./catalog";
@@ -34,6 +34,34 @@ export type HomePageModel = {
       }
     >;
   };
+  /**
+   * The router: each family's members by the step they take (`ui.families`),
+   * then the workflows whose tools hand a file to the next.
+   */
+  jobs: {
+    title: string;
+    lead: string;
+    families: Array<{
+      id: FamilyId;
+      title: string;
+      rows: Array<{ role: string; name: string; href: string; icon: string }>;
+    }>;
+    handoffs: {
+      title: string;
+      items: Array<{
+        id: string;
+        title: string;
+        /** `hands` is the line before the next step, split around the format it names. */
+        steps: Array<{
+          name: string;
+          href: string;
+          icon: string;
+          text: string;
+          hands?: { before: string; format: string; after: string };
+        }>;
+      }>;
+    };
+  };
   /** The index: every product by line, in site order, the picks included, with filters. */
   more: {
     title: string;
@@ -50,6 +78,7 @@ export function homePage(locale: Locale): HomePageModel {
   const path = pathFor(locale);
   const alternatePath = pathFor(otherLocale(locale));
   const featured = products.filter((product) => product.featured).sort((a, b) => a.featured!.order - b.featured!.order);
+  const bySlug = (slug: string) => products.find((product) => product.slug === slug)!;
   return {
     kind: "home",
     locale,
@@ -96,6 +125,40 @@ export function homePage(locale: Locale): HomePageModel {
         };
       }),
     },
+    jobs: {
+      title: copy.jobsTitle,
+      lead: copy.jobsLead,
+      families: (Object.keys(familyMembers) as FamilyId[]).map((id) => ({
+        id,
+        title: copy.families[id].title,
+        rows: familyMembers[id].map((slug) => ({
+          role: copy.families[id].roles[slug],
+          name: bySlug(slug)[locale].title,
+          href: pathFor(locale, slug),
+          icon: bySlug(slug).icon,
+        })),
+      })),
+      handoffs: {
+        title: copy.handoffsTitle,
+        items: workflows.map((workflow) => ({
+          id: workflow.id,
+          title: copy.workflows[workflow.id].title,
+          steps: workflow.steps.map((step, index) => ({
+            name: bySlug(step.slug)[locale].title,
+            href: pathFor(locale, step.slug),
+            icon: bySlug(step.slug).icon,
+            text: copy.workflows[workflow.id].steps[index],
+            hands: step.hands
+              ? {
+                  before: copy.handoff.split("{format}")[0],
+                  format: step.hands,
+                  after: copy.handoff.split("{format}")[1] ?? "",
+                }
+              : undefined,
+          })),
+        })),
+      },
+    },
     more: {
       title: copy.moreToolsTitle,
       filters: {
@@ -117,6 +180,6 @@ export function homePage(locale: Locale): HomePageModel {
       }),
     },
     gallery: { previous: copy.gallery.previous, next: copy.gallery.next },
-    expectedText: [copy.homeLead, copy.featuredTitle, copy.groups.storage],
+    expectedText: [copy.homeLead, copy.featuredTitle, copy.jobsTitle, copy.groups.storage],
   };
 }

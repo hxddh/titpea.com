@@ -55,6 +55,25 @@
 
   /* An unnotarized build: a quiet note under the actions. Open, it is the
    one step per system. */
+  /* The install line: a command panel like Get started's, under the actions. */
+  .quick-install {
+    max-width: 820px;
+    margin: 28px auto 0;
+    text-align: left;
+  }
+
+  /* One step down, so a typical install line fits on one line at full width. */
+  .quick-install .command-code {
+    font-size: var(--text-meta);
+  }
+
+  .quick-install-label {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: var(--text-meta);
+    text-align: center;
+  }
+
   .first-open {
     max-width: 34em;
     margin: 16px auto 0;
@@ -160,18 +179,24 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* A word, not a number: one step down, on one line, its foot on the
+  /* A word, not a number: a step and a notch down (so "Chrome 138+" fits a
+   third of the shell in either language), on one line, its foot on the
    numbers' line. */
-  .stat[data-long] b {
-    padding-top: calc(var(--text-stat) - var(--text-heading));
+  .stat[data-long] {
     font-size: var(--text-heading);
+  }
+
+  .stat[data-long] b {
+    padding-top: calc(var(--text-stat) - 0.9 * var(--text-heading));
+    font-size: 0.9em;
     line-height: 1;
     white-space: nowrap;
   }
 
-  /* Four across leaves narrower columns: every figure steps down to the
-   heading size, and a long phrase steps down further and may wrap so it never
-   collides across columns. */
+  /* Narrow columns (four across here; every band at 900px and below): every
+   figure steps down to the heading size, and a long phrase steps down further
+   and may wrap, so it never runs past its column or into the next one. The
+   900px rule repeats these three, whatever the band's count. */
   .stats[data-count="4"] .stat {
     font-size: var(--text-heading);
   }
@@ -187,6 +212,25 @@
     line-height: 1.08;
     white-space: normal;
     text-wrap: balance;
+  }
+
+  @media (max-width: 900px) {
+    .stats .stat {
+      font-size: var(--text-heading);
+    }
+
+    .stats .stat b {
+      padding-top: 0;
+      font-size: 1em;
+    }
+
+    .stats .stat[data-long] b {
+      padding-top: 0.28em;
+      font-size: 0.68em;
+      line-height: 1.08;
+      white-space: normal;
+      text-wrap: balance;
+    }
   }
 
   .stat span {

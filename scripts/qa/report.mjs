@@ -42,6 +42,7 @@ export function failureReasons(result) {
   const isHome = route?.kind === "home";
   const reasons = [];
   if (result.overflow > 1) reasons.push(`horizontal overflow ${result.overflow}px`);
+  if (result.statOverflow?.length) reasons.push(`stats figure overflows its cell: ${result.statOverflow.join("; ")}`);
   // Titles are sentences (design v7): two lines on wide screens, three on a phone (as visual:check).
   const h1Limit = result.viewport === "mobile" ? 3 : 2;
   if (result.h1Lines > h1Limit) reasons.push(`h1 wraps to ${result.h1Lines} lines`);

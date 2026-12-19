@@ -83,7 +83,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Chessboard",
-      frame: "wide",
       image: {
         src: "/assets/chessboard-game-board-en.webp",
         alt: "Chessboard in light appearance with the wood board: the rail with Today, Play, Train, Me and Settings, a finished game at move 17 of 33, the full move list from 1. e4 in the side panel, and Offer draw, Resign, Review and More below it",
@@ -221,7 +220,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Chessboard",
-      frame: "wide",
       image: {
         src: "/assets/chessboard-game-board-zh.webp",
         alt: "Chessboard 浅色外观、木色棋盘：左侧是今天、下棋、训练、我的与设置，棋盘停在第 17 回合（共 33 回合），侧栏列出从 1. e4 起的全部着法，下方是提和、认输、复盘与更多",

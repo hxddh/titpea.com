@@ -86,6 +86,22 @@ for (const target of baseline.targets) {
       if (section)
         window.scrollTo(0, Math.max(0, Math.round(section.getBoundingClientRect().top + window.scrollY - 96)));
     }, target.section);
+    // Icons below the first screen load lazily: wait for every one now in view
+    // (in main: the header's closed Products panel is laid out but never shown).
+    await page.waitForFunction(() =>
+      Array.from(document.querySelectorAll("main img"))
+        .filter((image) => {
+          const box = image.getBoundingClientRect();
+          return (
+            box.width > 0 &&
+            box.bottom > 0 &&
+            box.top < window.innerHeight &&
+            box.right > 0 &&
+            box.left < window.innerWidth
+          );
+        })
+        .every((image) => image.complete && image.naturalWidth > 0),
+    );
     await page.waitForTimeout(150);
   }
   if (target.state === "showcase") {

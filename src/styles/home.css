@@ -129,6 +129,145 @@
 
   /* The index: each line's label, then its products as cards. Only between
    groups that show, so a filtered list starts at the top. */
+  /* The router: each kit's tools by the step they take, as rows on a grey
+   panel; then the tools that hand a file to the next, one card each. */
+  .jobs,
+  .handoffs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .jobs-family,
+  .handoff {
+    padding: 22px 24px;
+    border-radius: var(--radius-card);
+    background: var(--paper-raised);
+  }
+
+  .jobs-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .jobs-rows li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .jobs-rows a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    padding-block: 8px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .jobs-role {
+    min-width: 0;
+    line-height: 1.35;
+  }
+
+  .jobs-tool {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .jobs-rows a:hover .jobs-role,
+  .handoff-steps a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .jobs + .handoffs-title {
+    margin-top: 56px;
+  }
+
+  .handoff-name {
+    display: block;
+    margin-bottom: 12px;
+    font-size: var(--text-heading-s);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .handoff-steps {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .handoff-steps > li {
+    display: grid;
+    gap: 2px;
+  }
+
+  .handoff-steps a {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .handoff-text {
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.47;
+    text-wrap: pretty;
+  }
+
+  /* What one step hands the next: a file format, on the line between. */
+  .handoff-format {
+    justify-self: start;
+    margin-block: 12px 4px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink-2);
+    font-size: var(--text-meta);
+  }
+
+  .handoff-format code {
+    color: var(--ink);
+    font-family: var(--mono);
+  }
+
+  .handoff-format::before {
+    content: "↓ " / "";
+  }
+
+  @media (max-width: 900px) {
+    .jobs,
+    .handoffs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .jobs-family,
+    .handoff {
+      padding: 16px 18px;
+      border-radius: 18px;
+    }
+  }
+
   .index-group:not([hidden]) ~ .index-group:not([hidden]) {
     margin-top: 56px;
   }

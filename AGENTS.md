@@ -22,6 +22,7 @@ Settled design decisions in DESIGN.md are the owner's. Do not reverse them, and 
 | `src/content/releases.json`      | Latest release per product (GitHub `repo` or PyPI `pypi`); `npm run releases:sync` refreshes it |
 | `src/lib/pages.ts`               | Page models, SEO, nav, routes — derived, never hand-written                                     |
 | `src/lib/pages/facts.ts`         | Platforms, kind, licence, version, first-open lines for every view                              |
+| `src/lib/pages/machine.ts`       | The site for agents: each product as Markdown, `/llms.txt`, `/llms-full.txt`, `/catalog.json`   |
 | `src/components/product/`        | One component per section kind, plus `visuals/` for hero objects                                |
 | `src/styles/`                    | Cascade layers; each page loads only its own sheets (below)                                     |
 
@@ -35,7 +36,7 @@ Everything else is imported by the component that renders it: `home` (HomePage),
 
 1. `npm run new:product <slug> -- --type <cli|pi|actions|desktop|mac|extension|game> --line <storage|agents|everyday|games>` writes `src/content/products/<slug>.ts` from a template, adds it to `src/content/products/index.ts` after the last product of its line, and adds placeholder colours to `tokens.css`. Every placeholder is marked `TODO(new-product)`, and `npm run check` fails while one is left.
 2. Write both locales (the closest existing product is the best model; keep the section ids identical across locales) and sample the colours from the icon.
-3. Set `platforms`, `license` and, for an unsigned macOS or Windows build, `firstOpen`. If it ships GitHub releases, set `repo` and add an entry to `releases.json` (`npm run releases:sync` fills the tag); a PyPI package gets `{ "pypi": "<name>" }`; otherwise set `version: "v1.2.0"`. Write `releaseHighlights` for the current tag in both languages, or Releases shows only the tag and its notes link, and set its `written` date (English block) so the feed shows readers the entry changed.
+3. Set `platforms`, `license` and, for an unsigned macOS or Windows build, `firstOpen`. Mark a command that installs it with `install` (and `on`, the platforms its comment names), and set `agentAccess` when its docs give an agent a way in (an MCP server, JSON output, skills); a command named there must appear verbatim in its copy. If it ships GitHub releases, set `repo` and add an entry to `releases.json` (`npm run releases:sync` fills the tag); a PyPI package gets `{ "pypi": "<name>" }`; otherwise set `version: "v1.2.0"`. Write `releaseHighlights` for the current tag in both languages, or Releases shows only the tag and its notes link, and set its `written` date (English block) so the feed shows readers the entry changed.
 4. Give it an icon: official artwork as `design/icons/<slug>-official.png`, or a site-designed `design/icons/<slug>.svg` (see `design/icons/README.md`), then `npm run assets:icons`.
 5. `npm run assets:og <slug>` renders its share image and records its inputs in `design/og-manifest.json`; `npm run check` fails when a product's title, headline, summary, icon or hero screenshot changes without a redraw.
 6. New or replaced screenshots: save as WebP, then `npm run assets:images` writes the `-900w.webp` and `-1200w.webp` variants that `srcset` uses.
@@ -50,6 +51,12 @@ Screenshot visuals, showcases, `commands.items` (for their `capturedOutput`) and
 
 `npm run check` also fails when a product names an image or recording under `public/` that does not exist, when an image's declared `width`/`height` differ from the file's own size, and when `tokens.css` lacks the product's `--tint-<slug>` (light and both dark blocks), or its `[data-product]` mapping.
 
+### For agents and other programs
+
+Every product page has a Markdown twin (`/<slug>.md`, `/zh/<slug>.md`); `/llms.txt` indexes them; `/llms-full.txt` and `/catalog.json` carry the same facts. They are endpoints under `src/pages/` that render `src/lib/pages/machine.ts`, so a product's file is still the only place to change. `check:dist` fails when a product page lacks its twin or when any link they carry does not land; the production smoke test fetches each. Home's router reads `familyMembers` and `ui.families`; its handoffs read `workflows` in `site.ts`, where each step but the last names the file it hands on.
+
+The site's email address is rendered only by `src/components/Email.astro`, inside `<!--email_off-->` markers, so Cloudflare's Scrape Shield never rewrites it; `check:dist` fails on an address outside them.
+
 ## After copy, layout, or style changes
 
 ```sh
@@ -58,7 +65,9 @@ npm run build
 npm run check:dist   # built output rules
 ```
 
-For layout or rendered copy, also run `npm run preview` and `npm run qa:pages`.
+For layout or rendered copy, also run `npm run preview` and `npm run qa:pages` (three viewports, plus product pages at 360px; it fails on page overflow and on a stats figure running past its cell).
+
+Playwright 1.66 drives Chromium 1259, as CI does. Where the machine only has another Chromium, install the matching one into a folder of its own (`PLAYWRIGHT_BROWSERS_PATH=<dir> npx playwright install chromium`) and run QA with that variable set, or the visual baselines differ by rasterization alone. The same holds for fontconfig: when every glyph on a screen differs, the machine renders text unlike a stock Ubuntu runner (sub-pixel RGB, or unhinted); point `FONTCONFIG_FILE` at a copy of `/etc/fonts/fonts.conf` whose `conf.d` leaves those rules out.
 
 After an intentional visual change to one of the baseline screens (`scripts/visual-targets.json`), refresh them with `VISUAL_BASELINE_PLATFORM=linux npm run visual:approve` on Linux with `fonts-noto-cjk` installed (as CI does). If visual CI fails on font rasterization, replace only the failed files from the `visual-baseline-<sha>` artifact; on a pull request the same screenshots are also pushed to the `captures/pr-<number>` branch, so `git fetch origin captures/pr-<number>` and `git show FETCH_HEAD:<file>.png` work where the artifact cannot be downloaded. CI runs on a pinned `ubuntu-24.04`, so the baselines change only when the image is changed on purpose.
 
