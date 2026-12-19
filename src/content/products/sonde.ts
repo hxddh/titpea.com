@@ -3,7 +3,7 @@ import { defineProduct } from "../schema";
 // sonde: records a program's S3 traffic and reads it as operations. Facts:
 // the repo's README.md, CHANGELOG.md, docs/security.md, docs/recording.md,
 // docs/configuration.md, docs/cli.md, docs/ci.md, docs/trials.md, docs/agents.md and
-// docs/credentials.md at v31.0.0 (cards) and v37.0.0 (FAQ); the screenshots are
+// docs/credentials.md at v31.0.0 (cards) and v37.0.0 (FAQ, rechecked at v40.0.0); the screenshots are
 // the repository's docs/images at v31.0.0 (run-view, run-view-zh, run, fix).
 // The name is not translated (the app says "sonde" in both languages; its
 // Chinese tagline is 对象存储诊断). Pictures: the app's own shots test
@@ -60,13 +60,13 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v37.0.0",
-      written: "2026-12-14",
+      version: "v40.0.0",
+      written: "2026-12-19",
       items: [
-        "Verdicts hold still: timing noise, a run from another checkout or an interpreter’s cold start no longer makes a run read better or worse.",
-        "`sonde check` holds CI to a limit out of the box: `check --init` writes request and error limits, and with nothing to check it fails instead of passing in silence.",
-        "The Time pane opens with where the run’s time went, a chart shows what each fix saves, and Compare draws both runs’ parts on one scale.",
-        "The app’s menus are its commands, with a new Run menu, a Help menu and Close Window (⌘W, Ctrl+W).",
+        "A run’s head gives one verdict on what limits it; when every request failed, it says why instead, such as a store never reached or AccessDenied, and names the next step.",
+        "A trial no longer says a read survived when the SDK gave up on it: it counts the reads given up and says how many attempts to allow.",
+        "Runs recorded in the app are held to the program’s runs before, as `sonde run`’s are, and the program a Run started ends if the app is killed or crashes.",
+        "A middle click on a run in the runs list opens it in its own window; on Windows 11 the sidebar and toolbar show the window’s Mica, and controls take the system’s accent colour.",
       ],
     },
     visual: {
@@ -163,7 +163,7 @@ export default defineProduct({
               "sonde sets up Spark, Flink, rclone, the DuckDB CLI and `docker run` commands itself.",
               "When nothing reaches it, it says how to point that program’s client at it.",
             ],
-            asOf: "v37.0.0",
+            asOf: "v40.0.0",
           },
           {
             title: "Which stores does it work with?",
@@ -173,12 +173,12 @@ export default defineProduct({
               "A replay ends with what the program relies on, such as checksums, conditional writes and ranges, and how that store answers each.",
               "`sonde endpoints test --probes` runs the compatibility probes on an endpoint and sets each verdict beside AWS’s.",
             ],
-            asOf: "v37.0.0",
+            asOf: "v40.0.0",
           },
           {
             title: "Can it read production traffic?",
             body: "Yes, without running it through sonde: `sonde import` reads S3 access logs, CloudTrail, HAR files and OpenTelemetry traces as operations, with the same findings (CloudTrail has no timings). That is how to read a job on Kubernetes or serverless.",
-            asOf: "v37.0.0",
+            asOf: "v40.0.0",
           },
         ],
       },
@@ -207,12 +207,12 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v37.0.0",
+      version: "v40.0.0",
       items: [
-        "判定不再摇摆：计时波动、另一个检出目录里的运行或解释器的冷启动，都不会再让一次运行显得变好或变差。",
-        "`sonde check` 开箱就能给 CI 设限：`check --init` 会写入请求数和错误数的上限；没有可检查的内容时，它会失败，而不是静默通过。",
-        "“时间”面板开头先说明运行的时间花在了哪里，另有一张图列出每项修复能省多少，对比时两次运行的各部分画在同一刻度上。",
-        "应用的菜单就是它的命令：新增“运行”菜单、“帮助”菜单，以及“关闭窗口”（⌘W、Ctrl+W）。",
+        "运行的开头对受限于什么只给一个结论；所有请求都失败时，改为说明原因（比如连不到存储，或 AccessDenied），并写出下一步。",
+        "SDK 放弃了某次读取时，试验不再说它“存活”，而是数出放弃了几次读取，并给出应允许的尝试次数。",
+        "在应用里录制的运行，和 `sonde run` 一样承接同一程序上一次运行的结论；应用被杀死或崩溃时，它的“运行”启动的程序也随之结束。",
+        "在运行列表里用鼠标中键点一个运行，会在单独的窗口里打开它；在 Windows 11 上，侧栏和工具栏透出窗口的 Mica 材质，控件使用系统的强调色。",
       ],
     },
     visual: {
@@ -306,7 +306,7 @@ export default defineProduct({
               "Spark、Flink、rclone、DuckDB 命令行和 `docker run` 的命令由 sonde 自己配好。",
               "如果没有请求到达，它会说明怎样让这个程序的客户端指向它。",
             ],
-            asOf: "v37.0.0",
+            asOf: "v40.0.0",
           },
           {
             title: "支持哪些存储？",
@@ -316,12 +316,12 @@ export default defineProduct({
               "重放结束时会列出程序依赖的功能（比如校验和、条件写入和范围读取），以及那个存储对每项的应答。",
               "`sonde endpoints test --probes` 会在一个端点上运行兼容性探测，并把每项结果和 AWS 的并列。",
             ],
-            asOf: "v37.0.0",
+            asOf: "v40.0.0",
           },
           {
             title: "能看生产环境的流量吗？",
             body: "能，而且不用让它经过 sonde。`sonde import` 把 S3 访问日志、CloudTrail、HAR 文件和 OpenTelemetry 链路读成操作，给出同样的发现（CloudTrail 没有耗时）。跑在 Kubernetes 或无服务器平台上的任务就这样看。",
-            asOf: "v37.0.0",
+            asOf: "v40.0.0",
           },
         ],
       },
