@@ -113,6 +113,7 @@
     border: 1px solid var(--soft-line);
     border-radius: var(--radius-window);
     background: var(--paper-raised);
+    text-align: left;
   }
 
   /* Captured terminal output (httpmon, Agent Radar), design v5: light
@@ -237,6 +238,7 @@
     border: 1px solid var(--soft-line);
     border-radius: var(--radius-window);
     background: var(--paper);
+    text-align: left;
   }
 
   .pulse-menubar-bar,
@@ -378,13 +380,21 @@
   }
 
   /* State classes built at render time (pulse-lamp-${state}). */
-  /* Lamp shapes, as in Pulse 24: solid = needs you, ring = running,
-   hollow = your turn / recent, dashed = process only. Shape carries the state
-   without colour; --muted keeps the grey outlines above 3:1 in both themes. */
+  /* Lamp shapes, as in Pulse 24+: solid = needs you, ring = running,
+   notched amber ring = stalled, hollow = your turn / recent, dashed = process
+   only. Shape carries the state without colour; --muted keeps the grey
+   outlines above 3:1 in both themes. */
   .pulse-lamp-running {
     color: var(--data-ref);
     background: transparent;
     border-width: 3px;
+  }
+
+  .pulse-lamp-stalled {
+    color: var(--data-caution);
+    background: transparent;
+    border-width: 3px;
+    border-top-color: transparent;
   }
 
   .pulse-lamp-recent {

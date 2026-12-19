@@ -370,8 +370,8 @@ export type Commands = {
 
 /**
  * Hand-written release highlights for one tag, in this page's language. Used
- * only while that tag is the latest release; any other tag falls back to the
- * notes quoted from GitHub, so an override can never outlive its release.
+ * only while that tag is the latest release; when stale, Releases shows only
+ * the tag, date and notes link (never raw GitHub text).
  */
 export type ReleaseHighlights = {
   version: string;
@@ -446,23 +446,12 @@ export type FirstOpen = {
   windows?: true;
 };
 
-/** What the product is. Picks the page template (`templateOf`). */
+/** What the product is (drives `ui.kinds` and Home's CLI tag). */
 export type ProductType = "cli" | "pi" | "actions" | "desktop" | "mac" | "extension" | "game";
 /** Kinds a reader can filter Home by: what you install it into. */
 export const isCommandLine = (type: ProductType) => type === "cli" || type === "pi" || type === "actions";
 /** Products that work together; members are listed in site.ts (`familyMembers`), roles in `ui.families`. */
 export type FamilyId = "s3" | "agents";
-/** One body composition per kind of product (DESIGN.md, "Templates"). */
-export type Template = "tool" | "app" | "extension" | "game";
-
-export const templateOf = (type: ProductType): Template =>
-  type === "cli" || type === "pi" || type === "actions"
-    ? "tool"
-    : type === "extension"
-      ? "extension"
-      : type === "game"
-        ? "game"
-        : "app";
 
 export type Product = {
   slug: string;
@@ -485,7 +474,7 @@ export type Product = {
    * leaves the Offer out until a price is set, so search engines are not told it is free.
    */
   price?: "unannounced";
-  /** The featured products (at most three) lead Home with this photograph. */
+  /** The featured products (two to five) lead Home in Selected work. */
   featured?: {
     /** Row order on Home, from 1. */
     order: number;

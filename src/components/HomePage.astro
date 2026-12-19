@@ -65,6 +65,7 @@ const { model } = Astro.props;
                   <span class="pick-eyebrow">{item.eyebrow}</span>
                 </span>
                 <span class="pick-text">{item.headline}</span>
+                {item.caption && <span class="fact">{item.caption}</span>}
               </span>
             </a>
           </li>

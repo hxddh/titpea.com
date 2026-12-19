@@ -160,17 +160,17 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* A word, not a number: one step down, on one line, its foot on the
-   numbers' line. */
+  /* A word, not a number: one step down, its foot near the numbers' line.
+   Keep wrapping allowed so multi-word figures never collide across columns. */
   .stat[data-long] b {
     padding-top: calc(var(--text-stat) - var(--text-heading));
     font-size: var(--text-heading);
-    line-height: 1;
-    white-space: nowrap;
+    line-height: 1.05;
+    text-wrap: balance;
   }
 
   /* Four across leaves narrower columns: every figure steps down to the
-   heading size, and a word a little further. */
+   heading size, and a long phrase steps down further so it fits its column. */
   .stats[data-count="4"] .stat {
     font-size: var(--text-heading);
   }
@@ -181,8 +181,9 @@
   }
 
   .stats[data-count="4"] .stat[data-long] b {
-    padding-top: 0.22em;
-    font-size: 0.78em;
+    padding-top: 0.28em;
+    font-size: 0.68em;
+    line-height: 1.08;
   }
 
   .stat span {
