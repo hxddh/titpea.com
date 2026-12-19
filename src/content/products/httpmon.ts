@@ -37,11 +37,12 @@ export default defineProduct({
         "Traffic shows in your terminal and is saved only to a session you start; a run’s temporary CA key never touches disk.",
     },
     releaseHighlights: {
-      version: "v5.1.0",
-      written: "2026-12-06",
+      version: "v5.2.0",
+      written: "2026-12-19",
       items: [
-        "Records the upstream certificate chain (`cert_sans`, `cert_not_before`, `cert_not_after`, `cert_chain`) even when TLS verification fails, so missing intermediates, untrusted roots, SAN mismatches and expired certificates can be told apart.",
-        "`query --id` prints the SANs, validity window and presented chain, marking any issuer the server did not send.",
+        "A failed request shows the phase it failed in (DNS, connect, TLS, send, wait or read) and the timings it got that far, so a stalled TLS handshake, a server that never answers and a refused port read differently.",
+        "A body that breaks off is marked as cut, with who ended it and how many bytes arrived, where a reset download used to look like a complete `200`; `--diagnose` lists such bodies.",
+        "`query --id` shows the server’s own `Server-Timing` beside httpmon’s phase timings, also for sessions recorded earlier, and a HAR export carries each exchange’s TLS state.",
       ],
     },
     commands: {
@@ -163,10 +164,11 @@ export default defineProduct({
       stays: "流量显示在终端，只有你开了会话才保存；每次运行的临时 CA 私钥从不写入磁盘。",
     },
     releaseHighlights: {
-      version: "v5.1.0",
+      version: "v5.2.0",
       items: [
-        "记录上游证书链（`cert_sans`、`cert_not_before`、`cert_not_after`、`cert_chain`），TLS 校验失败时也照常保留。可直接区分缺中间证书、根证书不受信任、SAN 不匹配或证书过期。",
-        "`query --id` 会列出 SAN、有效期和服务端发来的证书链，并标出服务端未发送的签发者。",
+        "失败的请求会标出失败在哪个阶段（DNS、建连、TLS、发送、等待或读取），以及到那一步为止的耗时。TLS 握手卡住、服务器一直不应答和端口被拒，一眼就能分清。",
+        "中途断掉的正文会标为被截断，写明是谁断开的、收到了多少字节；以前服务器中途重置的下载看起来像完整的 `200`。`--diagnose` 会单独列出这类正文。",
+        "`query --id` 把服务器自己报的 `Server-Timing` 和 httpmon 的分阶段耗时并排显示，以前录下的会话也一样；导出的 HAR 带上每次交换的 TLS 状态。",
       ],
     },
     commands: {

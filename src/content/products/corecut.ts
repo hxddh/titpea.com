@@ -1,9 +1,10 @@
 import { defineProduct } from "../schema";
 
-// Corecut: a read-only physical inspector for Parquet, Apache Iceberg v1–v3
-// and Lance datasets. Facts: the repository's README.md, crates/corecut-gui/
-// nsh.json, locales/zh-CN.json, .github/workflows/release.yml and the v4.0.0
-// release notes; CLI output and FAQs verified at v4.0.0. Screenshots: the Linux
+// Corecut: a read-only physical inspector for Parquet, Apache Iceberg v1–v3,
+// Delta Lake and Lance datasets. Facts: the repository's README.md, crates/
+// corecut-gui/nsh.json, locales/zh-CN.json, .github/workflows/release.yml and
+// the v4.0.0–v6.0.1 release notes; FAQs verified at v6.0.1, CLI output
+// captured at v4.0.0. Screenshots: the Linux
 // v3.1.0 GTK 4 window at 2x (2640×1720) on a sample 4-partition Hive Parquet
 // table, in English and Simplified Chinese.
 export default defineProduct({
@@ -38,8 +39,8 @@ export default defineProduct({
   en: {
     title: "Corecut",
     description:
-      "Read-only desktop app, CLI and MCP server for Parquet, Apache Iceberg and Lance: inspect zone maps, encodings and orphans, and simulate rewrites.",
-    eyebrow: "Parquet, Iceberg and Lance inspector",
+      "Read-only desktop app, CLI and MCP server for Parquet, Apache Iceberg, Delta Lake and Lance: inspect zone maps, encodings and orphans, and simulate rewrites.",
+    eyebrow: "Parquet, Iceberg, Delta and Lance inspector",
     headline: "See what slows Parquet, Iceberg and Lance tables.",
     lead: "Corecut reads only a table’s footers and metadata, shows why queries on your filter columns read more than they need, and works out what a rewrite would save.",
     summary: "Read-only layout inspector and rewrite planner for Parquet, Iceberg and Lance.",
@@ -60,13 +61,13 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Lance"],
     releaseHighlights: {
-      version: "v4.0.0",
-      written: "2026-12-14",
+      version: "v6.0.1",
+      written: "2026-12-19",
       items: [
-        "Every chart is redrawn: health as a gauge, columns as tiles sized by their bytes, a new distribution of file sizes, and partitions as a treemap shaded by what needs a rewrite.",
-        "The app does no work while idle and draws long lists only as far as the screen shows; ⌘W now closes the window, and closing the dataset moves to ⇧⌘W.",
-        "An Iceberg REST catalog that vends short-lived S3 keys now works: Corecut reads the table with them unless you name a profile, anonymous access or your own endpoint.",
-        "Iceberg position deletes are matched by sequence number, a v3 table still holding old position delete files beside deletion vectors says so, and every Lance fragment shows its file format version.",
+        "Delta Lake tables are read from their log, so removed files no longer count and deletion vectors count as deleted rows; a table of more than 1,000 files is modelled from the log’s file statistics.",
+        "Very wide tables open in a fraction of the time and memory: on 2 million column chunks, the app reaches the Summary in 2 seconds instead of 12.",
+        "Corecut now picks the fix: it ranks the rewrites the table’s engine can run by bytes saved per query and how soon each pays back, and the Summary shows the best one in a line.",
+        "When a table gets worse, Compare and `corecut diff` name the metric that slipped and the writers and partitions behind it.",
       ],
     },
     visual: {
@@ -133,15 +134,15 @@ export default defineProduct({
         items: [
           {
             title: "Footers only, never writes",
-            body: "It reads only the tail of each file, Iceberg manifests and Lance metadata, so a large table is inspected without reading its data. Nothing is ever written to storage.",
+            body: "It reads each file’s footer, Iceberg manifests, the Delta log and Lance metadata, so a large table is inspected without reading its data. Nothing is ever written to storage.",
           },
           {
             title: "Order judged on your query keys",
             body: "A table sorted by one column makes the others look out of order, so Corecut judges order only on the columns your queries filter on.",
           },
           {
-            title: "Nine rules, each with its SQL",
-            body: "Small files, out-of-order data, PLAIN fallbacks, uncompressed columns, missing indexes, deletes, dead columns, old snapshots and orphans; each links to read-only SQL.",
+            title: "Ten rules, each with its SQL",
+            body: "Small files, out-of-order data, PLAIN fallbacks, uncompressed columns, missing indexes, deletes, dead columns, old snapshots, orphans and badly shredded variant columns; each links to read-only SQL.",
           },
           {
             title: "Narrow it down",
@@ -149,7 +150,7 @@ export default defineProduct({
           },
           {
             title: "Rewrite only what pays",
-            body: "Partitions are ranked by what a rewrite would save; simulate ORDER BY, Z-order, Hilbert or a new codec, then copy the script.",
+            body: "Partitions are ranked by what a rewrite would save; simulate ORDER BY, Z-order, Hilbert or a new codec, or let Corecut pick the plan, then copy the script.",
           },
           {
             title: "In CI and for agents",
@@ -165,13 +166,14 @@ export default defineProduct({
         items: [
           {
             title: "Which table formats and catalogs are supported?",
-            body: "Corecut inspects plain and Hive-partitioned Parquet, Apache Iceberg v1–v3 and Lance, on local disk, S3-compatible storage and Iceberg REST catalogs.",
+            body: "Corecut inspects plain and Hive-partitioned Parquet, Apache Iceberg v1–v3, Delta Lake and Lance, on local disk, S3-compatible storage and Iceberg REST catalogs.",
             steps: [
+              "A directory with a `_delta_log/` is read as a Delta table from its log; `--as-parquet` reads it as plain Parquet files instead.",
               "Pass an Iceberg REST catalog table URL with a bearer token in `CORECUT_CATALOG_TOKEN` (sent only to the catalog, never stored).",
               "When the catalog vends short-lived S3 keys for the table, Corecut reads with them; OAuth2 flows and SigV4-signed catalogs such as Glue or S3 Tables are not supported.",
-              "`--no-orphans` lists only metadata directories on Iceberg and Lance tables with millions of objects.",
+              "`--no-orphans` lists only metadata directories on Iceberg, Delta and Lance tables with millions of objects.",
             ],
-            asOf: "v4.0.0",
+            asOf: "v6.0.1",
           },
           {
             title: "Does it ever modify my bucket or table?",
@@ -181,7 +183,7 @@ export default defineProduct({
               "S3 authentication follows the standard AWS chain, with `--profile`, `--endpoint`, `--region`, `--path-style` and `--no-sign` overrides.",
               "`--redact` anonymises names, paths and statistics in `.corecut` archives before you share them.",
             ],
-            asOf: "v4.0.0",
+            asOf: "v6.0.1",
           },
           {
             title: "Can I use it in CI or with coding agents?",
@@ -191,7 +193,7 @@ export default defineProduct({
               "`--keep-history <dir>` builds a shared timeline that `corecut rank` and the desktop app’s History view read.",
               "`corecut mcp --allow-root <dir>` serves read-only inspection, simulation and SQL tools over stdio; local access stays inside `--allow-root` and loopback or private-IP hosts are refused unless `--allow-internal-hosts` is passed.",
             ],
-            asOf: "v4.0.0",
+            asOf: "v6.0.1",
           },
         ],
       },
@@ -222,12 +224,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Lance"],
     releaseHighlights: {
-      version: "v4.0.0",
+      version: "v6.0.1",
       items: [
-        "所有图表都重画了：健康分是仪表盘，各列是按字节数定大小的方块，新增文件大小分布图，分区画成矩形树图，按需要重写的比例着色。",
-        "应用空闲时不再做任何工作，长列表只画屏幕上看得到的部分；⌘W 改为关闭窗口，关闭数据集改用 ⇧⌘W。",
-        "会签发临时 S3 密钥的 Iceberg REST catalog 现在可以用了：Corecut 用这些密钥读表，除非扫描时指定了 profile、匿名访问或自己的服务地址。",
-        "Iceberg 的位置删除按序列号匹配数据文件；v3 表在删除向量之外还留着旧的位置删除文件时会提示；每个 Lance 片段都显示其文件格式版本。",
+        "Delta Lake 表按事务日志读取：已删除的文件不再计入，删除向量计为已删除的行；超过 1,000 个文件的表直接用日志里的文件统计建模。",
+        "超宽的表打开得快得多，内存也少得多：在 200 万个列块上，应用打开到“概要”只要 2 秒，以前要 12 秒。",
+        "Corecut 现在会替你选修复方案：按每次查询省下的字节和多久能回本，给表的引擎能执行的重写方案排序，“概要”页用一行写出最好的那个。",
+        "表变差时，“对比”页和 `corecut diff` 会指出是哪项指标变差，以及该算在哪些写入方和分区头上。",
       ],
     },
     visual: {
@@ -294,15 +296,15 @@ export default defineProduct({
         items: [
           {
             title: "只读文件尾，从不写入",
-            body: "只读每个文件的尾部、Iceberg Manifest 和 Lance 元数据，表再大也不用读数据本身；从不向存储写入。",
+            body: "只读每个文件的 Footer、Iceberg Manifest、Delta 日志和 Lance 元数据，表再大也不用读数据本身；从不向存储写入。",
           },
           {
             title: "按查询键判断顺序",
             body: "表按一列排序，其他列看起来就都是乱的。Corecut 只在查询会过滤的列上判断顺序（用 `--key` 声明，或取自表的元数据），并在每个分区内单独判断。",
           },
           {
-            title: "九条规则，各附 SQL",
-            body: "小文件、乱序、字典退化为 PLAIN、未压缩列、缺索引、删除堆积、死列、旧快照和孤儿文件。每条发现都链接到能复核它的只读 SQL。",
+            title: "十条规则，各附 SQL",
+            body: "小文件、乱序、字典退化为 PLAIN、未压缩列、缺索引、删除堆积、死列、旧快照、孤儿文件，以及拆分（shredding）不当的 variant 列。每条发现都链接到能复核它的只读 SQL。",
           },
           {
             title: "缩小范围再看",
@@ -310,7 +312,7 @@ export default defineProduct({
           },
           {
             title: "只重写值得的",
-            body: "按重写能省多少给分区排序。模拟 ORDER BY、Z-order、Hilbert 或换编码，看一次查询在每一级裁剪里读多少，再复制脚本，重写后扫描一次对比。",
+            body: "按重写能省多少给分区排序。模拟 ORDER BY、Z-order、Hilbert 或换编码，也可以让 Corecut 选出回本最快的方案，再复制脚本，重写后扫描一次对比。",
           },
           {
             title: "接入 CI 和编码 Agent",
@@ -326,13 +328,14 @@ export default defineProduct({
         items: [
           {
             title: "支持哪些表格式和 Catalog？",
-            body: "支持普通与 Hive 分区 Parquet、Apache Iceberg v1–v3 与 Lance，可读取本地磁盘、S3 兼容存储以及 Iceberg REST catalog。",
+            body: "支持普通与 Hive 分区 Parquet、Apache Iceberg v1–v3、Delta Lake 与 Lance。表可以在本地磁盘、S3 兼容存储或 Iceberg REST catalog 中。",
             steps: [
+              "带 `_delta_log/` 的目录按 Delta 表从日志读取；加 `--as-parquet` 则当作普通 Parquet 文件读取。",
               "传入 Iceberg REST catalog 的表地址，并将令牌放在 `CORECUT_CATALOG_TOKEN` 环境变量里（仅发给 catalog，从不落盘）。",
               "catalog 为这张表签发临时 S3 密钥时，Corecut 就用它们读取；暂不支持 OAuth2 流程以及 Glue、S3 Tables 等 SigV4 签名 catalog。",
-              "百万级对象表可加 `--no-orphans`，仅列举元数据目录而不扫描 `data/`。",
+              "百万级对象的 Iceberg、Delta 或 Lance 表可加 `--no-orphans`，仅列举元数据目录而不扫描 `data/`。",
             ],
-            asOf: "v4.0.0",
+            asOf: "v6.0.1",
           },
           {
             title: "会改动我的存储桶或数据表吗？",
@@ -342,7 +345,7 @@ export default defineProduct({
               "S3 认证沿用标准 AWS 凭证链，可用命令行参数覆盖配置、自定义服务地址、区域、路径风格或匿名访问。",
               "分享 `.corecut` 快照前，可加 `--redact` 对表名、路径和统计值脱敏。",
             ],
-            asOf: "v4.0.0",
+            asOf: "v6.0.1",
           },
           {
             title: "可以接进 CI 或给编码 Agent 调用吗？",
@@ -352,7 +355,7 @@ export default defineProduct({
               "`--keep-history <dir>` 把每次快照存进共享历史目录，供 `corecut rank` 和桌面端“历史”页读取。",
               "`corecut mcp --allow-root <dir>` 以 stdio 提供只读诊断、模拟与 SQL 工具；本地访问严格限制在 `--allow-root` 内，且默认拒绝回环和内网地址（需传 `--allow-internal-hosts` 才放行）。",
             ],
-            asOf: "v4.0.0",
+            asOf: "v6.0.1",
           },
         ],
       },

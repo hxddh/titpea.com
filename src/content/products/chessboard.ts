@@ -65,13 +65,13 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v28.0.0",
-      written: "2026-12-14",
+      version: "v29.0.0",
+      written: "2026-12-19",
       items: [
-        "A move that drops your win chance by 20 points or more now always warns you, including one that allows mate; in an untimed game the board also draws the opponent’s reply as a red arrow without giving away your best move, and Z takes back only your move.",
-        "Press H once and a green circle marks the piece to move, with a reason that leaves the move to you, such as a mate in one, a fork or castling; press it again for the arrow and the move. Endgame camp hints work the same way.",
-        "A first wrong move in a lesson gets a hint instead of the answer square, a wrong puzzle move shows how the opponent refutes it, and Practise after a lesson now covers 59 lessons instead of 7.",
-        "Maia opponents rated 1374–1879 vary their openings, and a new Solid play style joins the custom opponents; after a better move in Try again, “Play on from here” finishes the game against the engine, unrated.",
+        "In Guess the move, a guess marked ? or ?? now explains how the opponent refutes it, with a red arrow on the board; in the Endgame camp’s drawn positions, a move that turns the draw into a loss is flagged with the reason.",
+        "“Spar with book” in My repertoire plays your own opening lines against you from move 1, weighted by your branches, and hands the game to the engine when the line ends or you leave it.",
+        "Lichess games you sync arrive with Lichess’s cloud evaluations, so a standard review skips the quiet moves; every swing and mistake still runs on local Stockfish, and Deep review checks every move locally.",
+        "Dragging a piece highlights its legal squares, the scroll wheel steps through the moves, and knight arrows bend in an L. On Windows 11 the title bar and border follow the board theme; on a Mac a language change reaches the menu bar at once.",
       ],
     },
     privacy: {
@@ -160,7 +160,7 @@ export default defineProduct({
           {
             title: "Can I play online?",
             body: "No. There is no online matchmaking: you play the engine or a friend on the same screen. Optional sync, off until you allow the network in Settings › Data, imports your Lichess or Chess.com games into the library.",
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
           {
             title: "What can I do with a PGN game file?",
@@ -172,7 +172,7 @@ export default defineProduct({
               "The library holds 10,000 games and asks before an import would push older ones out.",
               "Chess.com has no single-game link to fetch, so copy the PGN from its “Share” menu.",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
           {
             title: "Does it track my progress?",
@@ -183,7 +183,7 @@ export default defineProduct({
               "Today shows your streak and one number, “Your level”.",
               "The Me page has both ratings with their curves, a practice calendar, and your strengths and weaknesses.",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
         ],
       },
@@ -205,12 +205,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v28.0.0",
+      version: "v29.0.0",
       items: [
-        "走出让胜率掉 20 个百分点以上的棋，现在一定会提醒，送杀也不再漏掉；不计时对局里，棋盘还会用红箭头画出对方的反击，但不剧透你的最佳着，按 Z 只收回你这一步。",
-        "按一下 H，绿圈标出要动的子，并说明方向（如一步杀、捉双、易位），不说具体着法；再按一下才画箭头、给出着法。残局训练营的提示也改成这样。",
-        "课程里第一次走错只给提示，不再直接亮出答案格；谜题走错会指出对方怎么反驳；课后“接着练”从 7 课扩到 59 课。",
-        "1374–1879 分的 Maia 对手开局不再局局一样，自定义对手新增“稳健派”风格；复盘“再试一次”找到更好的一步后，可以点“从这步接着下”和引擎下完这盘，不计等级分。",
+        "名局猜着时猜出 ? 或 ?? 的着法，会解说对方怎样反击，并在棋盘上画出红色反击箭头；残局训练营的守和局面里，从和棋走成败局会立即说明原因。",
+        "在“我的开局书”点“按谱过招”，对手从第 1 步起按你开局书的分支加权应着，走完线路或离开开局书后交给引擎接着下。",
+        "同步 Lichess 对局时一并取回 Lichess 云评估，标准复盘会跳过平静的着法；有波动的着法和失误仍由本机 Stockfish 计算，“精细复盘”始终全盘本地深算。",
+        "拖动棋子时高亮可走的格子，滚轮可逐步翻看着法，马的箭头改为 L 形折线。Windows 11 的标题栏和边框随棋盘主题着色；Mac 上切换界面语言后，菜单栏立即生效。",
       ],
     },
     privacy: {
@@ -285,7 +285,7 @@ export default defineProduct({
           {
             title: "能在线对战吗？",
             body: "不能，没有在线匹配，对手是引擎或同屏的朋友。可选的同步要先在“设置 › 数据”里允许联网，能把你在 Lichess 或 Chess.com 的对局导入棋谱库。",
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
           {
             title: "PGN 棋谱文件能做什么？",
@@ -297,7 +297,7 @@ export default defineProduct({
               "棋谱库最多收 1 万局；导入会挤掉旧对局时，会先问你。",
               "Chess.com 没有单局接口，要去它的“分享”里复制 PGN。",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
           {
             title: "能看到自己的进步吗？",
@@ -308,7 +308,7 @@ export default defineProduct({
               "今天页有连续练习的天数和一个数：“你的水平”。",
               "“我的”页有两个等级分和各自的曲线、练习日历，以及强项与弱项。",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
         ],
       },

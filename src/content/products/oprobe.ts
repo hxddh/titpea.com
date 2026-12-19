@@ -47,13 +47,13 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v11.0.0",
-      written: "2026-12-14",
+      version: "v11.1.0",
+      written: "2026-12-19",
       items: [
-        "A prove’s result is a forest plot: each metric is a row with its change and 95% interval, the objective first, and the terminal prints the same rows.",
-        "Each finding draws what it was found from, such as time to first byte at each in-flight level for queueing, or new connections per second for cold connections.",
-        "The app opens a run about three times faster, shows its profile at once from the report, and holds about half the memory for a big run on Linux.",
-        "Runs, proves and traces from 10.x still open; `--set` refuses a setting that has its own flag, such as `concurrency`, and names the flag.",
+        "A busy machine no longer hides what the storage did: the client counts as saturated only when its CPU is near full or its lag is large beside the run’s requests, and a lag with the CPU idle is a caveat ranked last.",
+        "Each step says what to run next: a prove ends with the run that checks the change and, for an improvement not yet saved, how to save it; a run that matches its proof says what is left is the service’s.",
+        "A request’s waterfall bar marks where the upload was acknowledged, where the service’s own time began and where a requested `Retry-After` wait ends.",
+        "The app takes the system’s accent colour, shows run times in your time zone and has a Dock menu on macOS with New Run… and Stop; menu shortcuts and F11 work on Linux.",
       ],
     },
     visual: {
@@ -185,12 +185,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v11.0.0",
+      version: "v11.1.0",
       items: [
-        "“证明”的结果改成森林图：每项指标一行，标出变化和 95% 区间，目标指标在最前；终端里打印同样的行。",
-        "每条发现都画出它是从哪些数据得出的，比如排队时各在途数下的首字节时间，或冷连接时每秒新建的连接数。",
-        "应用打开运行快了约三倍，先按报告立即显示 Profile；在 Linux 上，打开大型运行占用的内存约减半。",
-        "10.x 的运行、证明结果和 trace 仍能打开；`--set` 不再接受有专门参数的设置（如 `concurrency`），并提示该用哪个参数。",
+        "机器忙时不再掩盖存储的表现：只有 CPU 接近占满，或调度延迟相对本次请求明显偏大时，才算客户端饱和；CPU 空闲时的延迟只作提醒，排在最后。",
+        "每一步都写明接下来运行什么：prove 结束时给出验证这项改动的运行，改进尚未保存时还给出保存它的命令；与证明结果相符的运行会说明剩下的是服务端自己的时间。",
+        "请求的瀑布条上标出上传被确认的位置、服务端自身耗时的起点，以及服务端要求的 `Retry-After` 等待在哪里结束。",
+        "应用跟随系统的强调色，运行时间按你的时区显示；macOS 的程序坞菜单里有“新建运行…”和“停止”；Linux 上菜单快捷键和 F11 可以用了。",
       ],
     },
     visual: {

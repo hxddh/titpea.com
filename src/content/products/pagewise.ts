@@ -50,15 +50,16 @@ export default defineProduct({
       network: "onRequest",
       networkNote: "When you ask a question, extracted text goes to the model you configure, or Ollama.",
       stays:
-        "Files, chats, marks and scan text on your machine; API keys in the system credential store or session memory when refused; no telemetry.",
+        "Files, chats, marks and scan text on your machine; API keys in the system credential store (an owner-only file on macOS), or session memory when refused; no telemetry.",
     },
     releaseHighlights: {
-      version: "v46.0.0",
-      written: "2026-12-15",
+      version: "v47.0.0",
+      written: "2026-12-19",
       items: [
-        "PDFs of 24 MB or more now load in byte ranges as you read instead of all at once—a 200 MB scan opens its first page in about 0.55 s in 16 MB of memory (down from ~1 s and 215 MB)—and long chats draw the newest 24 turns first.",
-        "Checklists run from the Record panel now track progress as resumable tasks (`5/8 items`) so Continue sends only what is still open; the assistant can also open a save dialog to export a report or highlighted PDF without writing files itself.",
-        "Every settled answer now has a single row underneath (with the citation tally opening the quote stepper), Settings moves into a centred window of its own, and macOS gains File → Open Recent.",
+        "The outline gains folded Tables and Definitions groups that jump to their page; searching a defined term shows the clause that defines it above the matches, and a section that another clause overrides points to it from the margin (“Overridden on p. 31”).",
+        "Copying a selection over a table keeps it a Markdown table, and an equation keeps its LaTeX. The assistant reads a table that runs across pages as one, and a checklist that runs out of length continues on its own for up to four parts, with “Stop after this part”.",
+        "The window starts with 31% less script, Settings shrinks from 14 rows to 9 (the page tone moves to the zoom menu), and right-clicking the page opens the system’s own menu; on a Mac the title bar shows the file’s proxy icon.",
+        "An API key pasted with `Bearer `, spaces or invisible characters is cleaned before it is stored, and a large PDF whose piece-by-piece read stops answering is read whole after 30 s instead of waiting forever.",
       ],
     },
     visual: {
@@ -177,9 +178,9 @@ export default defineProduct({
             steps: [
               "Connect OpenAI, DeepSeek, OpenRouter or any OpenAI-compatible service on one setup screen; PageWise tests the answer and vision roles before saving.",
               "Or use Ollama on your machine.",
-              "Keys are bound to each connection’s origin and stored in the OS credential store (or kept in session memory only if the store refuses).",
+              "Keys are bound to each connection’s origin and stored in Windows Credential Manager or the Linux Secret Service, or an owner-only file on macOS (kept in session memory only if the store refuses).",
             ],
-            asOf: "v46.0.0",
+            asOf: "v47.0.0",
           },
           {
             title: "Can it miss something?",
@@ -188,7 +189,7 @@ export default defineProduct({
               "In the background, PageWise reads at most 50 pages that have no text; the rest are read when needed, or all at once with “Read pages with no text”.",
               "A single question recognises up to 10 scanned pages by default, and a sentence stating something is absent ends with a “not in the document” mark.",
             ],
-            asOf: "v46.0.0",
+            asOf: "v47.0.0",
           },
           {
             title: "Can a found citation still be wrong?",
@@ -223,14 +224,15 @@ export default defineProduct({
       network: "onRequest",
       networkNote: "提问时，提取的文本发给你配置的模型或本机 Ollama。",
       stays:
-        "文件、会话、批注和识别出的文字都在本机；API 密钥存在系统凭据库（被拒时仅留当前会话内存，不落盘）；没有遥测。",
+        "文件、会话、批注和识别出的文字都在本机；API 密钥存在系统凭据库（macOS 上是仅本人可读的文件；被拒时仅留当前会话内存，不落盘）；没有遥测。",
     },
     releaseHighlights: {
-      version: "v46.0.0",
+      version: "v47.0.0",
       items: [
-        "24 MB 以上的 PDF 改为按需分块读取：200 MB 扫描件首屏从约 1 秒降到 0.55 秒，内存从 215 MB 降到 16 MB；长对话优先绘制最新 24 轮。",
-        "记录面板里的核查清单升级为可续跑任务（显示“5/8 项”与已读页码），点继续只补跑未完成项；助手也可应你要求弹出保存框导出报告或高亮 PDF，绝不自行写文件。",
-        "每条已完成的回答下只留一行操作（点引用计数可逐条核对原句），设置改为独立居中窗口，macOS 菜单新增“最近打开”。",
+        "大纲新增可折叠的“表格”和“定义”两组，点一下跳到所在页。搜索已定义的术语，会在匹配结果上方先显示定义它的条款；被其他条款优先适用的章节，页边会标出“第 31 页另有优先规定”，点击即跳过去。",
+        "选中表格复制时仍是 Markdown 表格，公式保留 LaTeX。助手会把跨页的表格当成一张来读；核查清单因长度用尽而中断时会自动接着跑，最多四段，可点“本段结束后停止”。",
+        "窗口启动时加载的脚本少了 31%，设置从 14 行精简到 9 行（页面色调移进缩放菜单），在页面上右键弹出系统原生菜单；Mac 的标题栏显示文件的代理图标。",
+        "粘贴 API 密钥时带上的 `Bearer `、空格或不可见字符会先清理再保存；大 PDF 分块读取没有响应时，30 秒后改为整份读取，不再一直等待。",
       ],
     },
     visual: {
@@ -349,9 +351,9 @@ export default defineProduct({
             steps: [
               "在一个引导页里接入 OpenAI、DeepSeek、OpenRouter 或兼容服务，应用会先测通问答与识图模型再保存。",
               "也可以直接使用本机的 Ollama。",
-              "密钥与服务地址绑定并存在系统凭据库里；若系统拒存，仅留在本次会话内存，绝不明文落盘。",
+              "密钥与服务地址绑定，存在 Windows 凭据管理器或 Linux Secret Service 里，macOS 上存在仅本人可读的文件里；若系统拒存，仅留在本次会话内存，绝不明文落盘。",
             ],
-            asOf: "v46.0.0",
+            asOf: "v47.0.0",
           },
           {
             title: "会漏掉内容吗？",
@@ -360,7 +362,7 @@ export default defineProduct({
               "后台最多自动识别 50 页没有文字层的扫描页，其余按需识别，也可手动触发“识别无文字页面”。",
               "单次提问默认最多识别 10 页扫描页；文档里确实没写的内容会带“文档未提及”标记。",
             ],
-            asOf: "v46.0.0",
+            asOf: "v47.0.0",
           },
           {
             title: "找到原文的引用还会错吗？",
