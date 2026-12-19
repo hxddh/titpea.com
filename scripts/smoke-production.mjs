@@ -12,14 +12,17 @@ async function loadChecks() {
   if (process.env.SMOKE_ROUTES_FILE) {
     return JSON.parse(fs.readFileSync(process.env.SMOKE_ROUTES_FILE, "utf8"));
   }
-  const [{ siteRoutes }, { privacyRoutes }] = await Promise.all([
+  const [{ siteRoutes }, { privacyRoutes }, { markdownPath }] = await Promise.all([
     import("../src/lib/pages.ts"),
     import("./privacy-routes.mjs"),
+    import("../src/lib/pages/machine.ts"),
   ]);
   return [...siteRoutes, ...privacyRoutes].map((route) => ({
     path: route.path,
     title: route.title,
     lang: route.locale === "zh" ? "zh-CN" : "en",
+    // A product page's Markdown twin, for agents (lib/pages/machine.ts).
+    ...(route.kind === "product" ? { markdown: markdownPath(route.locale, route.slug) } : {}),
   }));
 }
 
@@ -131,8 +134,49 @@ async function checkHeaders({ path, headers }) {
   return null;
 }
 
+// What only the live edge can break. Cloudflare's email obfuscation must leave
+// the address alone (it sits inside <!--email_off-->, src/components/Email.astro):
+// a rewritten "[email protected]" and its decoding script mean it did not.
+// And the files agents read are served as text.
+const contentChecks = [
+  ...["/", "/about/", ...checks.filter((check) => check.path.endsWith("/privacy/")).map((check) => check.path)].map(
+    (path) => ({
+      path,
+      includes: [/href="mailto:[^"@]+@titpea\.com"/],
+      excludes: [/email-protection|email-decode|__cf_email__/],
+    }),
+  ),
+  { path: "/llms.txt", type: "text/plain; charset=utf-8", includes: [/^# Titpea\n/] },
+  { path: "/catalog.json", type: "application/json", includes: [/^\{\s*"site": "https:\/\/titpea\.com"/] },
+  ...checks
+    .filter((check) => check.markdown)
+    .map((check) => ({ path: check.markdown, type: "text/markdown", includes: [/^# \S/] })),
+];
+
+async function checkContent({ path, type, includes = [], excludes = [] }) {
+  try {
+    const url = new URL(path, baseUrl);
+    url.searchParams.set("_cacheBust", `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    const response = await fetch(url, {
+      cache: "no-store",
+      headers: { "cache-control": "no-cache" },
+      signal: AbortSignal.timeout(requestTimeoutMs),
+    });
+    const body = await response.text();
+    if (!response.ok) return `${path}: ${response.status}`;
+    const contentType = response.headers.get("content-type") ?? "";
+    if (type && !contentType.startsWith(type)) return `${path}: content-type ${contentType}, expected ${type}`;
+    for (const pattern of includes) if (!pattern.test(body)) return `${path}: lacks ${pattern}`;
+    for (const pattern of excludes) if (pattern.test(body)) return `${path}: carries ${pattern}`;
+  } catch (error) {
+    return `${path}: ${error.message}`;
+  }
+  return null;
+}
+
 let pending = [
   ...checks.map((check) => () => checkRoute(check)),
+  ...contentChecks.map((check) => () => checkContent(check)),
   ...headerChecks.map((check) => () => checkHeaders(check)),
   ...missingPaths.map((check) => () => checkMissingPath(check)),
 ];

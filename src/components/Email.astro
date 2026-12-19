@@ -1,0 +1,24 @@
+---
+// The site's email address as a mailto link, inside Cloudflare's email_off
+// markers: Scrape Shield's email obfuscation would otherwise rewrite it at
+// the edge into "[email protected]" and add a script that decodes it, so the
+// address would vanish for readers without JavaScript and for store review
+// crawlers. `npm run check:dist` fails on an address outside the markers.
+// Written as one string, so no whitespace ever falls between the markers,
+// the link and the punctuation after it.
+import { site } from "../content/site";
+
+interface Props {
+  /** The link text; the address itself when omitted. */
+  label?: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+const escape = (value: string) =>
+  value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const classAttribute = className ? ` class="${escape(className)}"` : "";
+const html = `<!--email_off--><a${classAttribute} href="mailto:${escape(site.email)}">${escape(label ?? site.email)}</a><!--/email_off-->`;
+---
+
+<Fragment set:html={html} />

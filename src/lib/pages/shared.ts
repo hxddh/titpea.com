@@ -74,9 +74,3 @@ export function formatDate(date: string | undefined, locale: Locale) {
   const [, year, month, day] = match.map(Number);
   return locale === "zh" ? `${year}年${month}月${day}日` : `${months[month - 1]} ${day}, ${year}`;
 }
-
-export const newestRelease = () =>
-  Object.values(releaseTags)
-    .map((entry) => entry.published ?? "")
-    .sort()
-    .at(-1);

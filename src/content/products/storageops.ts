@@ -7,6 +7,7 @@ export default defineProduct({
   platforms: [],
   license: "MIT",
   icon: "/assets/icons/storageops.webp",
+  agentAccess: [{ kind: "skill", command: "storageops install" }],
   og: "/assets/og-storageops.png",
   schema: {
     category: "DeveloperApplication",
@@ -50,6 +51,7 @@ export default defineProduct({
         {
           comment: "Install the StorageOps package",
           command: "python3 -m pip install storageops -i https://pypi.org/simple",
+          install: {},
         },
         {
           comment: "Install the skills and tools into Pi",
@@ -178,6 +180,7 @@ export default defineProduct({
         {
           comment: "安装 StorageOps 软件包",
           command: "python3 -m pip install storageops -i https://pypi.org/simple",
+          install: {},
         },
         {
           comment: "把技能包和工具装进 Pi",

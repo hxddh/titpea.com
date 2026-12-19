@@ -31,6 +31,7 @@ export default defineProduct({
     },
   },
   icon: "/assets/icons/sonde.webp",
+  agentAccess: [{ kind: "json", command: "show -f json" }],
   og: "/assets/og-sonde.png",
   schema: {
     category: "DeveloperApplication",
@@ -72,7 +73,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "sonde",
-      frame: "wide",
       image: {
         src: "/assets/sonde-runview-en.webp",
         alt: "A sonde run of a SlateDB program on the built-in demo: its 467 ms split into the program’s own time and S3 round trips, 172 requests, a chart of requests in flight, and the operations, each with what came before it.",
@@ -109,6 +109,7 @@ export default defineProduct({
         {
           comment: "Install the terminal binary (Linux, macOS)",
           command: "curl -fsSL https://raw.githubusercontent.com/hxddh/sonde/main/install.sh | sh",
+          install: { on: ["linux", "macos"] },
         },
         {
           comment: "Take the tour on a built-in store",
@@ -218,14 +219,13 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "sonde",
-      frame: "wide",
       image: {
         src: "/assets/sonde-runview-zh.webp",
         alt: "中文界面下 sonde 里一个 SlateDB 程序的运行：467 毫秒分成程序自己的时间和 S3 往返，172 个请求，同时在途请求的图，以及每个操作和它之前发生了什么。",
         width: 1270,
         height: 810,
       },
-      caption: "一次演示运行：耗时拆成程序自身和 S3 往返；界面为英文。",
+      caption: "一次演示运行：耗时拆成程序自身和 S3 往返。",
       asOf: "v31.0.0",
     },
     showcases: [
@@ -255,6 +255,7 @@ export default defineProduct({
         {
           comment: "安装终端版（Linux、macOS）",
           command: "curl -fsSL https://raw.githubusercontent.com/hxddh/sonde/main/install.sh | sh",
+          install: { on: ["linux", "macos"] },
         },
         {
           comment: "在内置存储上走一遍导览",

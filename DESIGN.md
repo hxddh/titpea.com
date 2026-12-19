@@ -22,32 +22,39 @@ History: v2 launch page → v4 one centred column → v6 each thing said once �
 | First-open step for unsigned builds | `firstOpen` (product) + `ui.firstOpen` (wording)                | the note under the download                             |
 | Network level, where data stays     | `privacy`                                                       | the stats band's network figure, the Privacy index      |
 | Platform and kind words             | `ui.platforms`, `ui.kinds`; words under figures in `ui.stats`   | everywhere a fact appears                               |
+| Install command and where it works  | `commands.items[].install` (`on`: platforms)                    | the hero's install line, Markdown page, `catalog.json`  |
+| How an agent drives it              | `agentAccess` (a command quoted verbatim from the copy)         | `/llms.txt`, Markdown page, `catalog.json`              |
+| Which tool takes which step         | `familyMembers` + `ui.families` roles; `workflows` (handoffs)   | Home's router, family endings, `/llms.txt`              |
 
 Copy never contains a version, a platform list or a licence: those are facts the page adds. `npm run check` fails on `{version}`, on a product with both a synced and a written version, on highlights in one language only, and warns while highlights describe an older tag.
 
 ## Page shape
 
 - **Header.** A floating glass capsule, the shell's width, 10px below the top: the mark and wordmark; `Products` (one panel: the four lines side by side, icon and name only); `Releases`, `About`, `GitHub`; language; theme. Under 900px the three page links move to the panel's foot. Product pages swap it, once it scrolls away, for the product's own capsule (icon, name, up to four section links, the blue action).
-- **Footer.** One line: copyright, then only what the header lacks (Privacy, the feed, email).
+- **Footer.** One line: copyright, then only what the header lacks (Privacy, the feed, `llms.txt` for agents, email). The email is rendered by `Email.astro` inside Cloudflare's `email_off` markers, so the edge never rewrites it; `check:dist` fails on an address outside them.
 - **Widths.** The shell is 1120px; galleries run from the shell's left edge off the right of the window. Sections are parted by 120px of space (88px on phones) and open on a centred heading and one line.
 - **Washes.** Every page title sits on three soft radial washes (`--wash`); on a product page the first takes the product's colour. Decoration only: text keeps its contrast on the bare page.
 
 ### Home
 
-Eyebrow, title, lede, one action (About). `Selected work`: the picks (`featured.order`) as a gallery, each its real window rising from the foot of a tile in its product's colour, then icon, name, eyebrow and claim. `Everything`: a segmented control (All and the four lines, wired by `filter.js`; hidden without scripts), then each line's label and its products as grey cards: icon, name, summary, a facts line (platforms; the kind only for command-line tools), version in mono.
+Eyebrow, title, lede, one action (About). `Selected work`: the picks (`featured.order`) as a gallery, each its real window rising from the foot of a tile in its product's colour, then icon, name, eyebrow and claim. `Start from the job`: the two kits side by side, each tool on a row by the step it takes (its family role), then `Tools that hand work on`: each workflow a card of steps, the file one step hands the next (`Parquet`, `Markdown`) on the line between. A handoff is only real input and output, each step's words a fact from that product's page; never padded. `Everything`: a segmented control (All and the four lines, wired by `filter.js`; hidden without scripts), then each line's label and its products as grey cards: icon, name, summary, a facts line (platforms; the kind only for command-line tools), version in mono.
 
 ### Product pages
 
 In order, both languages identical in structure:
 
-1. **Hero**, centred: the icon (112px), the eyebrow line (name · eyebrow), the `h1`, the lede, the blue download (carrying the version) and a blue text action, the first-open note (a disclosure, only for unsigned builds).
+1. **Hero**, centred: the icon (112px), the eyebrow line (name · eyebrow), the `h1`, the lede, the blue download (carrying the version) and a blue text action; where the README gives one, the install line (the first `install` command that fits the reader's system, `install.js`; the first without scripts); the first-open note (a disclosure, only for unsigned builds).
 2. **Product object**: a capture whole on a tile (`--tile-fill`, the product's colour), or a demo, mock or terminal at product scale on the same tile; captioned with what it shows, and `Captured at v…` only when that release is not the current one.
-3. **Stats band**: up to four figures, each a fact with a few words under it: platforms (one platform by name with its kind; several as a count with their names; a tool with none by its kind), the network level (`0` network connections, `Opt-in`, `Online`, linking to its Privacy row), the licence, the version when the button does not carry it, the source when no action opens it.
+3. **Stats band** (on phones and four across, every figure one step down and a long one wrapping inside its column; `qa:pages` fails on a figure past its cell, down to 360px): up to four figures, each a fact with a few words under it: platforms (one platform by name with its kind; several as a count with their names; a tool with none by its kind), the network level (`0` network connections, `Opt-in`, `Online`, linking to its Privacy row), the licence, the version when the button does not carry it, the source when no action opens it.
 4. **Gallery**: the showcases, each on its tile with its name and line under it; a measured comparison may be one of them, drawn as a chart on the same tile; paddles page it (`gallery.js`), and it scrolls by swipe or keys without them. One showcase takes the shell.
 5. **Features** as grey cards (three across; two when four or fewer would leave one alone), one to six, never padded.
 6. **Get started**: commands verbatim from the README, each in a rounded code panel with Copy and a `$` prompt.
 7. **FAQ**: at most three, an accordion on hairlines; an answer is a sentence or two, then `steps` as a list.
 8. **Ending**: a family's members with their steps, or up to three other products of the same line, as small grey cards under a quiet label (the current page outlined in blue).
+
+### For agents
+
+Every product page has a Markdown twin at its path plus `.md` (`/sonde.md`, `/zh/sonde.md`), declared with `rel="alternate" type="text/markdown"`; `/llms.txt` indexes them by line, with agent access, the router and the handoffs; `/llms-full.txt` and `/catalog.json` carry the same. All derive from the product files (`lib/pages/machine.ts`); nothing is written for agents alone.
 
 ### About, Releases, Privacy
 
@@ -99,4 +106,4 @@ Menus are `<details>` that close on outside click and Escape. The segmented cont
 
 ## Review
 
-`check`, `check:dist`, `qa:pages`, `a11y:check` and `visual:check` run on every pull request. Then by eye: does the first screen say what the product changes and where it runs? did every qualifier survive? is each fact said once? would anything go without losing meaning?
+`check`, `check:dist`, `qa:pages`, `a11y:check` and `visual:check` run on every pull request. `check` prints a freshness table: per product, how many captures and claims trail its release (`asOf`) and by how many majors, marking those over the budget (a warning only; `-- --freshness` lists each). The feed's `<updated>` and the sitemap's `<lastmod>` read one date (`updatedOf`: the release, or later highlights). Then by eye: does the first screen say what the product changes and where it runs? did every qualifier survive? is each fact said once? would anything go without losing meaning?

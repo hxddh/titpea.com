@@ -59,7 +59,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Goban Studio",
-      frame: "wide",
       image: {
         src: "/assets/goban-studio-today-en.webp",
         alt: "Goban Studio’s Today screen: a suggested 9×9 even game against about 23 kyu that works on this week’s focus, cutting, today’s practice, 0 of 6, starting with The board and the stones, and your progress: the last four weeks as dots and recent milestones.",
@@ -171,7 +170,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Goban Studio",
-      frame: "wide",
       image: {
         src: "/assets/goban-studio-today-zh.webp",
         alt: "Goban Studio 的“今天”页面：推荐一盘 9 路分先、对约 23 级的对局，练本周重点“切断”；今天的练习 0/6，第一项是“棋盘和棋子”；下面是你的进步：最近四周的圆点和最近的里程碑。",

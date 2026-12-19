@@ -1,4 +1,5 @@
 ---
+import Email from "../../../../components/Email.astro";
 import SiteLayout from "../../../../layouts/SiteLayout.astro";
 import "../../../../styles/document.css";
 import { buildSeo, languageLink } from "../../../../lib/pages";
@@ -83,7 +84,7 @@ const seo = buildSeo({
       <section>
         <h2>联系方式</h2>
         <p>
-          隐私相关问题，请发邮件至 <a href="mailto:info@titpea.com">info@titpea.com</a>。
+          隐私相关问题，请发邮件至 <Email />。
         </p>
       </section>
     </div>

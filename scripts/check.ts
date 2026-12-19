@@ -6,7 +6,7 @@ import sharp from "sharp";
 import releases from "../src/content/releases.json" with { type: "json" };
 import { products } from "../src/content/products/index.ts";
 import { locales, type Locale, type Product, type ProductCopy } from "../src/content/schema.ts";
-import { familyMembers, site, ui } from "../src/content/site.ts";
+import { familyMembers, site, ui, workflows } from "../src/content/site.ts";
 import { allPages, siteRoutes } from "../src/lib/pages.ts";
 import { sectionIndexPolicy } from "../src/scripts/section-index-policy.ts";
 import { copyIssues, enCopyIssues } from "./copy-rules.mjs";
@@ -55,6 +55,42 @@ for (const [id, members] of Object.entries(familyMembers)) {
       const family = ui[locale].families[id as keyof typeof familyMembers];
       if (!family?.title) fail(`site.ts ${locale}: family ${id} needs a title`);
       if (!family?.roles[slug]) fail(`site.ts ${locale}: family ${id} has no role for ${slug}`);
+    }
+  }
+}
+
+/* ---------- Workflows and agent access ---------- */
+
+// A workflow joins real products, each step with its words in both
+// languages, and every step but the last names the file it hands on.
+for (const workflow of workflows) {
+  if (workflow.steps.length < 2) fail(`site.ts workflows.${workflow.id}: a handoff needs two steps`);
+  workflow.steps.forEach((step, index) => {
+    if (!slugs.includes(step.slug)) fail(`site.ts workflows.${workflow.id}: ${step.slug} is not a product`);
+    const last = index === workflow.steps.length - 1;
+    if (last === Boolean(step.hands))
+      fail(`site.ts workflows.${workflow.id}: every step but the last names what it hands on (step ${index + 1})`);
+  });
+  for (const locale of locales) {
+    const copy = ui[locale].workflows[workflow.id];
+    if (!copy?.title || copy.steps.length !== workflow.steps.length)
+      fail(`site.ts ${locale}: workflows.${workflow.id} needs a title and one line per step`);
+  }
+}
+// An agent's way in is a fact from the product's own docs: a named command
+// must already appear, verbatim, in what the product's page says.
+for (const product of products) {
+  const said = JSON.stringify(product.en);
+  for (const access of product.agentAccess ?? []) {
+    if (access.command && !said.includes(access.command))
+      fail(`${product.slug}.agentAccess: "${access.command}" appears nowhere in its English copy`);
+  }
+  // An install command says where it works, within where the product runs.
+  const platforms = product.platforms.map((platform) => platform.id);
+  for (const item of product.en.commands?.items ?? []) {
+    for (const id of item.install?.on ?? []) {
+      if (platforms.length > 0 && !platforms.includes(id))
+        fail(`${product.slug}: install command "${item.command}" names ${id}, which the product does not run on`);
     }
   }
 }
@@ -188,7 +224,6 @@ function visibleStrings(value: unknown, key = ""): string[] {
       "className",
       "kind",
       "id",
-      "frame",
       "zone",
       "country",
       "fen",
@@ -318,7 +353,7 @@ const shape = (copy: ProductCopy) =>
         : [[section.demo.kind, section.demo.fen, ...section.demo.line.map((move) => move.from + move.to)]],
     ),
     showcases: copy.showcases?.map((showcase) => ("kind" in showcase ? showcase.kind : "image")) ?? [],
-    commands: copy.commands?.items.map((item) => item.command) ?? [],
+    commands: copy.commands?.items.map((item) => [item.command, item.install?.on ?? (item.install ? "any" : "")]) ?? [],
     visual: copy.visual.kind,
   });
 
@@ -464,7 +499,11 @@ for (const card of ogCards) {
 // (not a failure), listing every such item to recheck.
 const tagPattern = /^v?(\d+)\.\d+(\.\d+)?([-+][\w.]+)?$/;
 const majorOf = (tag: string) => Number(tagPattern.exec(tag)?.[1]);
-const staleClaims: string[] = [];
+const staleClaims: Array<{ slug: string; release: string; asOf: string; at: string }> = [];
+// How far behind a product's captures and claims may fall before the report
+// marks it over budget. Only a warning: a new upstream major arrives with the
+// daily release sync, and a release must never stop the site from deploying.
+const freshnessBudgetMajors = 6;
 
 function asOfRefs(value: unknown, at: string): Array<{ at: string; asOf: string }> {
   if (Array.isArray(value)) return value.flatMap((item, index) => asOfRefs(item, `${at}[${index}]`));
@@ -497,6 +536,27 @@ for (const product of products) {
   }
 }
 
+// A Chinese capture (a "-zh" file) never says its interface is English: the
+// sonde hero once did, over a Chinese window.
+for (const product of products) {
+  const zh = product.zh;
+  const shots = [
+    ...(zh.visual.kind === "screenshot"
+      ? [{ at: "visual", src: zh.visual.image.src, words: [zh.visual.image.alt, zh.visual.caption] }]
+      : []),
+    ...(zh.showcases ?? []).flatMap((showcase, index) =>
+      showcase.kind === "chart"
+        ? []
+        : [{ at: `showcases[${index}]`, src: showcase.src, words: [showcase.alt, showcase.caption] }],
+    ),
+  ];
+  for (const shot of shots) {
+    if (!/-zh[.-]/.test(shot.src)) continue;
+    if (shot.words.some((text) => text && /(?<!下面两张)界面为英文|英文界面/.test(text)))
+      fail(`${product.slug}.zh.${shot.at}: ${shot.src} is a Chinese capture, but its words call the interface English`);
+  }
+}
+
 for (const product of products) {
   const release = releaseTags[product.slug]?.version ?? product.version;
   for (const locale of locales) {
@@ -509,7 +569,8 @@ for (const product of products) {
         fail(`${ref.at}: asOf ${ref.asOf}, but ${product.slug} has no version`);
         continue;
       }
-      if (majorOf(release) > majorOf(ref.asOf)) staleClaims.push(`${ref.at}: as of ${ref.asOf}, release is ${release}`);
+      if (majorOf(release) > majorOf(ref.asOf))
+        staleClaims.push({ slug: product.slug, release, asOf: ref.asOf, at: ref.at });
     }
   }
 }
@@ -604,7 +665,7 @@ const styleFiles = fs.readdirSync("src/styles").map((file) => `src/styles/${file
 for (const file of styleFiles) {
   const css = read(file);
   for (const match of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
-    if (!defined.has(match[1]) && !/--stat-columns/.test(match[1])) fail(`${file}: ${match[1]} is not a token`);
+    if (!defined.has(match[1])) fail(`${file}: ${match[1]} is not a token`);
   }
   if (/Noto Sans CJK|Source Han|LXGW|Sarasa|WenQuanYi/i.test(css) && file !== "src/styles/tokens.css") {
     fail(`${file}: CJK text uses the system face; do not load a CJK webfont`);
@@ -694,8 +755,27 @@ if (staleHighlights.length > 0) {
   for (const line of staleHighlights) console.warn(`- ${line}`);
 }
 if (staleClaims.length > 0) {
-  console.warn(`Warning: ${staleClaims.length} capture(s) or claim(s) are a major release behind (asOf):`);
-  for (const claim of staleClaims) console.warn(`- ${claim}`);
+  // One row per product: how many captures and claims trail its release, and
+  // by how many majors at worst. npm run check -- --freshness lists each one.
+  const rows = [...Map.groupBy(staleClaims, (claim) => claim.slug)].map(([slug, claims]) => {
+    const oldest = claims.reduce((worst, claim) => (majorOf(claim.asOf) < majorOf(worst.asOf) ? claim : worst));
+    const behind = majorOf(oldest.release) - majorOf(oldest.asOf);
+    return { slug, release: oldest.release, oldest: oldest.asOf, behind, items: claims.length };
+  });
+  rows.sort((a, b) => b.behind - a.behind);
+  const over = rows.filter((row) => row.behind > freshnessBudgetMajors);
+  console.warn(
+    `Warning: ${staleClaims.length} capture(s) or claim(s) in ${rows.length} product(s) are a major release behind (asOf); ` +
+      `${over.length} over the ${freshnessBudgetMajors}-major budget:`,
+  );
+  for (const row of rows) {
+    console.warn(
+      `- ${row.slug.padEnd(24)} ${row.release.padEnd(9)} oldest ${row.oldest.padEnd(9)} ${String(row.behind).padStart(2)} behind, ` +
+        `${row.items} item(s)${row.behind > freshnessBudgetMajors ? "  over budget: recapture or recheck" : ""}`,
+    );
+  }
+  if (process.argv.includes("--freshness"))
+    for (const claim of staleClaims) console.warn(`  ${claim.at}: as of ${claim.asOf}, release is ${claim.release}`);
 }
 if (failures.length > 0) {
   console.error(`Check failed (${failures.length}):`);

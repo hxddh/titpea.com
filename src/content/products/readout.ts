@@ -64,7 +64,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Readout",
-      frame: "wide",
       image: {
         src: "/assets/readout-live-en.webp",
         alt: "A plan open in Readout, with the outline on the left and task progress under the title.",
@@ -191,7 +190,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Readout",
-      frame: "wide",
       image: {
         src: "/assets/readout-live-zh.webp",
         alt: "中文界面的中文计划，中英混排，包含提示、任务列表和表格。",

@@ -40,7 +40,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Easier Bookmarks",
-      frame: "wide",
       image: {
         src: "/assets/easier-bookmarks-en.webp",
         alt: "The Easier Bookmarks side panel: a search box and star button at the top, the Bookmarks bar with the Work folder open on five bookmarks with site icons, Reading and Travel folded, three bookmarks on the bar itself, and a count of 14 bookmarks at the foot",
@@ -147,7 +146,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Easier Bookmarks",
-      frame: "wide",
       image: {
         src: "/assets/easier-bookmarks-zh.webp",
         alt: "Easier Bookmarks 侧边栏：顶部是搜索框和星标按钮，书签栏下“工作”文件夹已展开，五个书签带网站图标，“阅读”和“旅行”收起，书签栏上另有三个书签，底部显示 14 个书签",

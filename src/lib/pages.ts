@@ -15,14 +15,9 @@ export {
   releasesPage,
   type FeedEntry,
   feedEntries,
+  updatedOf,
+  newestUpdate,
 } from "./pages/releases";
 export { type AboutPageModel, aboutPage } from "./pages/about";
 export { type PrivacyPageModel, privacyPage } from "./pages/privacy";
-export {
-  type SitePageModel,
-  allPages,
-  newestReleaseDate,
-  productBySlug,
-  type SiteRoute,
-  siteRoutes,
-} from "./pages/routes";
+export { type SitePageModel, allPages, productBySlug, type SiteRoute, siteRoutes } from "./pages/routes";

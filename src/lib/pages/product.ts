@@ -6,6 +6,7 @@ import { type PageLanguageLink, type PageSeo, buildSeo, languageLink } from "./s
 import { maxNavLinks } from "./nav";
 import { type CatalogItem, type Family, familyFor, relatedFor } from "./catalog";
 import { firstOpenLines, platformLabels, productFacts, type ProductFacts } from "./facts";
+import { installCommands, markdownPath } from "./machine";
 
 export type ProductPageModel = {
   kind: "product";
@@ -19,13 +20,16 @@ export type ProductPageModel = {
   language: PageLanguageLink;
   copy: ProductCopy;
   icon: string;
-  /** Platforms, stack, licence, version and date, from the catalog and releases.json. */
+  /** This page as Markdown, for agents. */
+  markdownPath: string;
+  /** Install commands, each with the platforms it works on; the hero offers the first that fits. */
+  install: Array<{ comment: string; command: string; on: string[] }>;
+  /** Platforms, stack, licence and version, from the catalog and releases.json. */
   facts: ProductFacts;
   /** The first-open guide beside the download, for an unnotarized build. */
   firstOpen?: { summary: string; lines: string[] };
   /** The primary action downloads a release, so the button carries the tag. */
   downloadsRelease: boolean;
-  frame: "wide" | "narrow";
   sectionIndex: boolean;
   navItems: Array<{ id: string; label: string }>;
   /** Members of a family see the whole family, with this page marked, at the page's end. */
@@ -113,10 +117,11 @@ export function productPage(product: Product, locale: Locale): ProductPageModel 
     language: languageLink(locale, alternatePath),
     copy,
     icon: product.icon,
+    markdownPath: markdownPath(locale, product.slug),
+    install: installCommands(product, locale),
     facts: productFacts(product, locale),
     firstOpen: firstOpenLines(product, locale),
     downloadsRelease: !copy.primaryCta.soon && Boolean(version) && /\/releases/.test(copy.primaryCta.href),
-    frame: copy.visual.frame ?? "narrow",
     sectionIndex: product.sectionIndex,
     navItems,
     family,

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { baseUrl, outDir, screenshotName } from "./config.mjs";
 import { visit } from "./browser.mjs";
 import { forbiddenTermQuotes, zhForbiddenTerms } from "../copy-rules.mjs";
+import { statCellOverflow } from "./cellChecks.mjs";
 
 export async function checkRoute(page, viewport, route) {
   const path = route.path;
@@ -121,6 +122,7 @@ export async function checkRoute(page, viewport, route) {
     { route, zhForbiddenTerms, forbiddenTermQuotes },
   );
 
+  metrics.statOverflow = await page.evaluate(statCellOverflow);
   metrics.appearancePairs = await appearancePairs(page);
 
   const filename = screenshotName(viewport.name, path);

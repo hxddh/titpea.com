@@ -76,6 +76,7 @@ export default defineProduct({
         {
           comment: "Install (macOS, Linux)",
           command: "curl -fsSL https://github.com/hxddh/oprobe/releases/latest/download/install.sh | sh",
+          install: { on: ["macos", "linux"] },
         },
         {
           comment: "Profile a misbehaving S3 lab on your laptop: no account needed",
@@ -213,6 +214,7 @@ export default defineProduct({
         {
           comment: "安装（macOS、Linux）",
           command: "curl -fsSL https://github.com/hxddh/oprobe/releases/latest/download/install.sh | sh",
+          install: { on: ["macos", "linux"] },
         },
         {
           comment: "在本机剖析一个“行为不良”的 S3 实验室，无需任何账号",

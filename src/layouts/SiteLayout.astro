@@ -1,5 +1,6 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
+import Email from "../components/Email.astro";
 import { site, ui } from "../content/site";
 import type { Locale } from "../content/schema";
 import { pathFor } from "../lib/pages";
@@ -18,6 +19,8 @@ interface Props {
   product?: { slug: string; line: string };
   /** Stylesheets only this page needs, beyond the bundled ones (a product page's live demos). */
   styles?: string[];
+  /** The page as Markdown for agents (lib/pages/machine.ts): a product's .md, Home's /llms.txt. */
+  markdown?: string;
 }
 
 const {
@@ -29,15 +32,18 @@ const {
   localNav = false,
   product,
   styles = [],
+  markdown,
 } = Astro.props;
 const htmlLang = locale === "zh" ? "zh-CN" : "en";
 const imageUrl = seo.ogImageUrl;
 const copy = ui[locale];
 const year = new Date().getFullYear();
-// The footer holds only what the header does not: Privacy, the feed, email.
+// The footer holds only what the header does not: Privacy, the feed, the
+// index for agents, email.
 const footerLinks: Array<{ label: string; href: string }> = [
   { label: copy.privacy, href: pathFor(locale, "privacy") },
   { label: copy.footerFeed, href: "/releases.xml" },
+  { label: copy.forAgents, href: "/llms.txt" },
 ];
 ---
 
@@ -78,6 +84,7 @@ const footerLinks: Array<{ label: string; href: string }> = [
       )
     }
     <link rel="alternate" type="application/atom+xml" title="Titpea releases" href="/releases.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -117,7 +124,7 @@ const footerLinks: Array<{ label: string; href: string }> = [
           {footerLinks.map((item) => (
             <a href={item.href}>{item.label}</a>
           ))}
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <Email />
         </nav>
       </div>
     </footer>

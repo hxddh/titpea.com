@@ -51,7 +51,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Lenslet",
-      frame: "wide",
       image: {
         src: "/assets/lenslet-app-en.webp",
         alt: "Lenslet after python upload.py: the run succeeded with 4 calls, 2 of them made by AWS; the calls tree shows an S3 PutObject, the Lambda Invoke it triggered and that function’s DynamoDB PutItem, selected, with the inspector saying AWS made the call; the terminal is below.",
@@ -171,7 +170,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Lenslet",
-      frame: "wide",
       image: {
         src: "/assets/lenslet-app-en.webp",
         alt: "运行 python upload.py 之后的 Lenslet：这次运行成功，共 4 次调用，其中 2 次由 AWS 发起；调用树里是 S3 PutObject、它触发的 Lambda Invoke，以及那个函数的 DynamoDB PutItem（已选中），检查器写明这次调用由 AWS 发起；下方是终端。",

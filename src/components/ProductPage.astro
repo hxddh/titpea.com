@@ -38,9 +38,8 @@ const commandsProps = {
   copiedLabel: copyUi.copied,
   outputLabel: copyUi.commandOutput,
 };
-// The spec line: platforms, stack, licence, version and date, all from the
-// catalog and releases.json (lib/pages/facts.ts). Each is its own tag, so a
-// line breaks between facts and the spacing never depends on whitespace.
+// Platforms, stack, licence and version, all from the catalog and
+// releases.json (lib/pages/facts.ts); the stats band below reads them.
 const { facts } = model;
 // The source link is said once: not again when either hero action already opens it.
 const repoUrl = product.repo ? `https://github.com/${product.repo}` : undefined;
@@ -111,6 +110,7 @@ const showcaseLabels = showcases.map((showcase) => {
   localNav
   product={{ slug: model.slug, line: model.line }}
   styles={demoStyles(copy)}
+  markdown={model.markdownPath}
 >
   <LocalNav
     label={copy.title}
@@ -152,6 +152,33 @@ const showcaseLabels = showcases.map((showcase) => {
           {copy.secondaryCta.label}
         </a>
       </div>
+      {/* The one line that installs it, where the README gives one: the first
+          that fits the reader's system (install.js), the first without scripts.
+          Get started below keeps every command. */}
+      {model.install.length > 0 && (
+        <div class="quick-install" data-install>
+          {model.install.map((item, index) => (
+            <div class="quick-install-item" data-install-on={item.on.join(" ") || undefined} hidden={index > 0}>
+              <p class="quick-install-label">
+                <Prose text={item.comment} />
+              </p>
+              <div class="command-line">
+                <code class="command-code" tabindex="0" set:text={item.command} />
+                <button
+                  class="copy-button"
+                  type="button"
+                  data-copy={item.command}
+                  data-copy-label={copyUi.copy}
+                  data-copied-label={copyUi.copied}
+                  hidden
+                >
+                  {copyUi.copy}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
       {model.firstOpen && (
         <details class="first-open">
           <summary>{model.firstOpen.summary}</summary>
@@ -301,6 +328,7 @@ const showcaseLabels = showcases.map((showcase) => {
     )}
     {imageShowcases.some((showcase) => showcase.video) && <script is:inline src="/scripts/video.js" defer></script>}
     {showcases.length > 1 && <script is:inline src="/scripts/gallery.js" defer></script>}
+    {model.install.some((item) => item.on.length > 0) && <script is:inline src="/scripts/install.js" defer></script>}
     {(imageShowcases.length > 0 || (copy.visual.kind === "demo" && copy.visual.demo.kind === "worldClock")) && (
       <script is:inline src="/scripts/reveal.js" defer></script>
     )}

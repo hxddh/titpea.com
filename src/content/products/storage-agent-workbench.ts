@@ -8,6 +8,7 @@ export default defineProduct({
   license: "Apache-2.0",
   repo: "hxddh/storage-agent-workbench",
   icon: "/assets/icons/storage-agent-workbench.webp",
+  agentAccess: [{ kind: "mcp", command: "storage-agent --mcp" }],
   og: "/assets/og-storage-agent-workbench.png",
   schema: {
     category: "DeveloperApplication",
@@ -49,7 +50,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Storage Agent",
-      frame: "wide",
       image: {
         src: "/assets/storage-agent-run.webp",
         alt: "A Storage Agent task on its Prod profile: the question “Which buckets are public?”, then each read listed with its time (S3 ListBuckets, then GetBucketPolicyStatus and GetBucketAcl for web-assets and data-lake, one failing with NoSuchBucketPolicy, HTTP 404) and the answer “web-assets is public” with a citation.",
@@ -155,7 +155,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Storage Agent",
-      frame: "wide",
       image: {
         src: "/assets/storage-agent-run.webp",
         alt: "Storage Agent 在 Prod 配置下的一次任务：问“哪些桶是公开的？”，下面逐条列出每次读取的 S3 操作和用时，其中一次返回 404；回答是 web-assets 公开，带引用。",

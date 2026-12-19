@@ -166,20 +166,39 @@ export type FeedEntry = {
   items: string[];
 };
 
-/** Every product with a GitHub release, newest first, for /releases.xml. */
+/**
+ * The day a product's release entry last changed: its release, or the day its
+ * highlights for that release were written, if later. The feed's <updated>
+ * and the sitemap's <lastmod> both read it here.
+ */
+export function updatedOf(slug: string): string | undefined {
+  const published = releaseTags[slug]?.published;
+  if (!published) return undefined;
+  const product = products.find((item) => item.slug === slug);
+  const written = product && currentHighlights(product, "en")?.written;
+  return written && written > published ? written : published;
+}
+
+/** The latest such day anywhere: when Home and Releases last changed. */
+export const newestUpdate = () =>
+  products
+    .map((product) => updatedOf(product.slug) ?? "")
+    .sort()
+    .at(-1) || undefined;
+
+/** Every product with a synced release, most recently changed first, for /releases.xml. */
 export const feedEntries = (): FeedEntry[] =>
   products
     .filter((product) => releaseTags[product.slug]?.published)
     .map((product) => {
       const release = releaseTags[product.slug];
       const highlights = currentHighlights(product, "en");
-      const written = highlights?.written;
       return {
         slug: product.slug,
         name: product.en.title,
         version: release.version,
         published: release.published!,
-        updated: written && written > release.published! ? written : release.published!,
+        updated: updatedOf(product.slug)!,
         pageUrl: absoluteUrl(pathFor("en", product.slug)),
         notesUrl: notesUrlOf(product.slug),
         summary: product.en.summary,
@@ -187,4 +206,5 @@ export const feedEntries = (): FeedEntry[] =>
         items: highlights?.items ?? [],
       };
     })
-    .sort((a, b) => b.published.localeCompare(a.published));
+    // Readers list entries by <updated>, so the feed does too; a tie keeps the newer release first.
+    .sort((a, b) => b.updated.localeCompare(a.updated) || b.published.localeCompare(a.published));

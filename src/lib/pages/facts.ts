@@ -3,7 +3,7 @@
 // read them here, so no page words them on its own.
 import { ui } from "../../content/site";
 import { isCommandLine, platformOrder, type Locale, type Product } from "../../content/schema";
-import { releasedOf, versionOf } from "./shared";
+import { versionOf } from "./shared";
 
 export type PlatformId = Product["platforms"][number]["id"];
 
@@ -31,7 +31,6 @@ export type ProductFacts = {
   stack: string[];
   license?: string;
   version?: string;
-  released?: string;
 };
 
 /** The SPDX name as a figure: "GPL-3.0-or-later" reads "GPL-3.0+", "-only" is dropped. */
@@ -43,7 +42,6 @@ export const productFacts = (product: Product, locale: Locale): ProductFacts => 
   stack: product[locale].stack ?? [],
   license: licenseLabel(product.license),
   version: versionOf(product.slug),
-  released: releasedOf(product.slug, locale),
 });
 
 /** The first-open guide's lines for an unnotarized build, in the site's one wording. */

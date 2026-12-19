@@ -8,6 +8,7 @@ export default defineProduct({
   license: "Apache-2.0",
   repo: "hxddh/s3-turbo-list",
   icon: "/assets/icons/s3-turbo-list.webp",
+  agentAccess: [{ kind: "json" }],
   og: "/assets/og-s3-turbo-list.png",
   schema: {
     category: "DeveloperApplication",

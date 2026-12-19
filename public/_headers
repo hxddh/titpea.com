@@ -50,3 +50,17 @@
   Cross-Origin-Resource-Policy: cross-origin
   ! Content-Type
   Content-Type: application/atom+xml; charset=utf-8
+
+# The files agents read (src/lib/pages/machine.ts) carry curly quotes and
+# Chinese, so each names UTF-8 rather than leaving the reader to guess.
+/llms.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+
+/*.md
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8

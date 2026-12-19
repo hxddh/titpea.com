@@ -31,6 +31,7 @@ export default defineProduct({
     },
   },
   icon: "/assets/icons/corecut.webp",
+  agentAccess: [{ kind: "mcp", command: "corecut mcp" }],
   og: "/assets/og-corecut.png",
   schema: {
     category: "DeveloperApplication",
@@ -73,7 +74,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Corecut",
-      frame: "wide",
       image: {
         src: "/assets/corecut-overview-en.webp",
         alt: "Corecut’s Summary view on a 28-file partitioned Parquet table: health score 51/100, 89.2 MiB across 88 row groups, order judged on event_time, three findings, two dirty partition hotspots (dt=2026-12-01 and dt=2026-11-30), and the six columns by size.",
@@ -235,7 +235,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "Corecut",
-      frame: "wide",
       image: {
         src: "/assets/corecut-overview-zh.webp",
         alt: "Corecut 在 28 个文件的分区 Parquet 表上的“概要”视图：健康分 51/100，共 89.2 MiB、88 个行组，按 event_time 判断顺序。页面列出三条发现、两个问题集中的分区以及按大小排列的六列。",

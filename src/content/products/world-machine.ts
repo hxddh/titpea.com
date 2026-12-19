@@ -48,7 +48,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "World Machine",
-      frame: "wide",
       image: {
         src: "/assets/world-machine-morning.webp",
         alt: "Tiny Society's morning on day 21, the harbour still dark: the letter from Noah, today's choice about money in town, what Mia looked after overnight, and the gull's feather found by Island School. Captured from the app on macOS.",
@@ -172,7 +171,6 @@ export default defineProduct({
     visual: {
       kind: "screenshot",
       label: "World Machine",
-      frame: "wide",
       image: {
         src: "/assets/world-machine-morning.webp",
         alt: "Tiny Society 第 21 天的早晨，港口还未天亮：Noah 的信、今天的选择（镇上的钱紧）、Mia 夜里照看过的门，以及在学校岛捡到的海鸥羽毛。截自 macOS 应用，界面为英文。",
