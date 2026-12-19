@@ -22,7 +22,7 @@ export type HomePageModel = {
     lead: string;
     about: { label: string; href: string };
   };
-  /** The picks: three products, each with a capture, its claim and its latest tag. */
+  /** The picks: featured products, each with a capture, its claim and its latest tag. */
   featured: {
     title: string;
     items: Array<

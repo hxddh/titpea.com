@@ -172,11 +172,6 @@
     .chess-board {
       border-radius: 4px;
     }
-
-    .chess-square[data-rank]::before,
-    .chess-square[data-file]::after {
-      font-size: 11px;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

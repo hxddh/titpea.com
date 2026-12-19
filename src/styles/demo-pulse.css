@@ -102,6 +102,10 @@
     color: var(--data-ref-ink);
   }
 
+  .pulse-menubar-header strong.is-stalled {
+    color: var(--data-caution);
+  }
+
   /* Every scene keeps each row to its lines: long text truncates, as the tray does. */
   .pulse-menubar-visual.is-animated .pulse-menubar-header strong,
   .pulse-menubar-visual.is-animated .pulse-row strong,

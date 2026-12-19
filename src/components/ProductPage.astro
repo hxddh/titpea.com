@@ -5,7 +5,6 @@ import "../styles/demo.css";
 import "../styles/product.css";
 import { ui } from "../content/site";
 import { products } from "../content/products";
-import { templateOf } from "../content/schema";
 import type { ImageShowcase } from "../content/schema";
 import { screenshotSizes, srcsetFor } from "../lib/images";
 import { pathFor } from "../lib/pages";
@@ -33,7 +32,6 @@ const showcases = copy.showcases ?? [];
 const imageShowcases = showcases.filter((showcase): showcase is ImageShowcase => showcase.kind !== "chart");
 const demos = copy.sections.flatMap((section) => (section.kind === "demo" ? [section] : []));
 const product = products.find((entry) => entry.slug === model.slug)!;
-const template = templateOf(product.type);
 const controls = { pause: copyUi.pauseVideo, play: copyUi.playVideo };
 const commandsProps = {
   copyLabel: copyUi.copy,
@@ -44,15 +42,18 @@ const commandsProps = {
 // catalog and releases.json (lib/pages/facts.ts). Each is its own tag, so a
 // line breaks between facts and the spacing never depends on whitespace.
 const { facts } = model;
-// The source link is said once: not again when the second action already opens it.
+// The source link is said once: not again when either hero action already opens it.
 const repoUrl = product.repo ? `https://github.com/${product.repo}` : undefined;
-const sourceInActions = repoUrl !== undefined && copy.secondaryCta.href.replace(/\/$/, "") === repoUrl;
+const sourceInActions =
+  repoUrl !== undefined &&
+  [copy.primaryCta.href, copy.secondaryCta.href].some((href) => href.replace(/\/$/, "") === repoUrl);
 // Design v8: a band of figures under the hero picture, each one a fact from
 // the catalog (lib/pages/facts.ts), releases.json or \`privacy\`; the words
 // under a figure come from \`ui.stats\`. At most four, never padded.
 const stats = copyUi.stats;
 const list = (items: string[]) => items.join(model.locale === "zh" ? "、" : ", ");
 type Stat = { figure: string; caption: string; href?: string; tone?: "version" };
+const stackWithoutKind = facts.stack.filter((item) => item.toLowerCase() !== facts.kind.toLowerCase());
 const platformStat: Stat | undefined =
   facts.platforms.length > 1
     ? {
@@ -64,7 +65,7 @@ const platformStat: Stat | undefined =
       }
     : facts.platforms.length === 1
       ? { figure: facts.platforms[0], caption: facts.kind }
-      : { figure: facts.kind, caption: list(facts.stack) };
+      : { figure: facts.kind, caption: list(stackWithoutKind.length > 0 ? stackWithoutKind : facts.stack) };
 const privacyHref = `${pathFor(model.locale, "privacy")}#${model.slug}`;
 const networkStat: Stat =
   copy.privacy.network === "none"
@@ -119,7 +120,7 @@ const showcaseLabels = showcases.map((showcase) => {
     cta={copy.primaryCta}
   />
 
-  <section class="product-hero" data-template={template}>
+  <section class="product-hero">
     <div class="shell">
       <img class="app-icon" src={model.icon} alt="" width="112" height="112" />
       <p class="eyebrow">
@@ -166,27 +167,27 @@ const showcaseLabels = showcases.map((showcase) => {
     </div>
 
     <div class="shell hero-figure">
-      {screenshot ? (
+      {copy.visual.kind === "screenshot" ? (
         <figure class="product-scene product-screenshot-visual">
           <div
             class="g-tile stage-hero"
-            data-portrait={screenshot.image.height > screenshot.image.width ? "" : undefined}
+            data-portrait={copy.visual.image.height > copy.visual.image.width ? "" : undefined}
           >
             <div class="shot">
               <img
-                src={screenshot.image.src}
-                srcset={srcsetFor(screenshot.image.src, screenshot.image.width)}
-                sizes={screenshot.image.height > screenshot.image.width ? "380px" : screenshotSizes}
-                alt={screenshot.image.alt}
-                width={screenshot.image.width}
-                height={screenshot.image.height}
+                src={copy.visual.image.src}
+                srcset={srcsetFor(copy.visual.image.src, copy.visual.image.width)}
+                sizes={copy.visual.image.height > copy.visual.image.width ? "380px" : screenshotSizes}
+                alt={copy.visual.image.alt}
+                width={copy.visual.image.width}
+                height={copy.visual.image.height}
                 fetchpriority="high"
               />
             </div>
           </div>
-          {(heroCaptured || screenshot.caption) && (
+          {(heroCaptured || copy.visual.caption) && (
             <figcaption class="figure-note">
-              {screenshot.caption && <span>{screenshot.caption}</span>}
+              {copy.visual.caption && <span>{copy.visual.caption}</span>}
               {heroCaptured && <span class="fact">{heroCaptured}</span>}
             </figcaption>
           )}
@@ -202,7 +203,7 @@ const showcaseLabels = showcases.map((showcase) => {
 
     <ul class="shell stats" aria-label={copyUi.spec.label} data-count={statBand.length}>
       {statBand.map((stat) => (
-        <li class="stat" data-tone={stat.tone} data-long={stat.figure.length > 6 ? "" : undefined}>
+        <li class="stat" data-tone={stat.tone} data-long={stat.figure.length > 7 ? "" : undefined}>
           {stat.href ? (
             <a href={stat.href} rel={stat.href.startsWith("/") ? undefined : "noreferrer"}>
               <b>{stat.figure}</b>
@@ -300,5 +301,8 @@ const showcaseLabels = showcases.map((showcase) => {
     )}
     {imageShowcases.some((showcase) => showcase.video) && <script is:inline src="/scripts/video.js" defer></script>}
     {showcases.length > 1 && <script is:inline src="/scripts/gallery.js" defer></script>}
+    {(imageShowcases.length > 0 || (copy.visual.kind === "demo" && copy.visual.demo.kind === "worldClock")) && (
+      <script is:inline src="/scripts/reveal.js" defer></script>
+    )}
   </Fragment>
 </SiteLayout>

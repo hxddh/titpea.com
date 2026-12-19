@@ -17,9 +17,11 @@ const routes = [...siteRoutes, ...privacyRoutes];
 const chromium = loadChromium();
 const started = Date.now();
 
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;
+
 await assertServesThisBuild();
 prepareOutputDir();
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath });
 
 // One page per worker and viewport, reused across that worker's tasks.
 const pages = new Map();

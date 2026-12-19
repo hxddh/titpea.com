@@ -53,7 +53,8 @@ async function changedPixelRatio(actualPath, expectedPath) {
   return changed / (actual.info.width * actual.info.height);
 }
 
-const browser = await chromium.launch({ headless: true });
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;
+const browser = await chromium.launch({ headless: true, executablePath });
 for (const target of baseline.targets) {
   // Reduced motion: scroll reveal and smooth scrolling never race a capture.
   const page = await browser.newPage({

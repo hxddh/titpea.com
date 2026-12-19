@@ -3,12 +3,11 @@ import type { Visual } from "../../content/schema";
 import HeroDemo from "./visuals/HeroDemo.astro";
 import HttpTerminal from "./visuals/HttpTerminal.astro";
 import MenuBar from "./visuals/MenuBar.astro";
-import Screenshot from "./visuals/Screenshot.astro";
 import SkillMap from "./visuals/SkillMap.astro";
 import TerminalBrief from "./visuals/TerminalBrief.astro";
 
 interface Props {
-  visual: Visual;
+  visual: Exclude<Visual, { kind: "screenshot" }>;
   /** Pause / Play labels for an animated object. */
   controls: { pause: string; play: string };
 }
@@ -16,7 +15,6 @@ interface Props {
 const { visual, controls } = Astro.props;
 ---
 
-{visual.kind === "screenshot" && <Screenshot visual={visual} />}
 {visual.kind === "skillMap" && <SkillMap visual={visual} />}
 {visual.kind === "httpTerminal" && <HttpTerminal visual={visual} />}
 {visual.kind === "terminalBrief" && <TerminalBrief visual={visual} />}
