@@ -41,9 +41,9 @@ export default defineProduct({
     description:
       "Read-only desktop app, CLI and MCP server for Parquet, Apache Iceberg, Delta Lake and Lance: inspect zone maps, encodings and orphans, and simulate rewrites.",
     eyebrow: "Parquet, Iceberg, Delta and Lance inspector",
-    headline: "See what slows Parquet, Iceberg and Lance tables.",
+    headline: "See what slows Parquet, Iceberg, Delta and Lance.",
     lead: "Corecut reads only a table’s footers and metadata, shows why queries on your filter columns read more than they need, and works out what a rewrite would save.",
-    summary: "Read-only layout inspector and rewrite planner for Parquet, Iceberg and Lance.",
+    summary: "Read-only layout inspector and rewrite planner for Parquet, Iceberg, Delta and Lance.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/corecut/releases/latest",
@@ -57,9 +57,9 @@ export default defineProduct({
       networkNote:
         "No telemetry or update checks: it reads only the local paths, S3 buckets or Iceberg REST catalog tables you open, using suffix Range requests and never writing to storage.",
       stays:
-        "Snapshots (.corecut) and scan history stay in folders you choose; preferences and recent locations stay in Corecut’s app data folder, and catalog tokens are never saved.",
+        "`.corecut` snapshots and scan history stay in folders you choose; preferences and recent locations stay in Corecut’s app data folder, and catalog tokens are never saved.",
     },
-    stack: ["Rust", "Parquet", "Apache Iceberg", "Lance"],
+    stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
       version: "v6.0.1",
       written: "2026-12-19",
@@ -202,11 +202,11 @@ export default defineProduct({
   zh: {
     title: "Corecut",
     description:
-      "只读桌面应用、命令行与 MCP 服务：读取 Parquet、Apache Iceberg 与 Lance 的 Footer 和元数据，诊断乱序、小文件与孤儿文件，预估重写收益并生成维护脚本。",
+      "只读桌面应用、命令行与 MCP 服务：读取 Parquet、Apache Iceberg、Delta Lake 与 Lance 的 Footer 和元数据。诊断乱序、小文件与孤儿文件，预估重写收益并生成维护脚本。",
     eyebrow: "列存与湖仓表物理诊断",
     headline: "看清是什么拖慢了列存表",
     lead: "Corecut 只读表的文件尾和元数据，说明按过滤列查询时为什么读了多余的数据，并在你运行重写脚本之前，先算出重写能省下多少。",
-    summary: "只读诊断 Parquet、Iceberg 与 Lance 数据布局，预估重写收益。",
+    summary: "只读诊断 Parquet、Iceberg、Delta 与 Lance 数据布局，预估重写收益。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/corecut/releases/latest",
@@ -222,7 +222,7 @@ export default defineProduct({
       stays:
         "`.corecut` 快照与扫描历史保存在你选定的目录里；偏好设置和最近打开记录存在本机应用数据目录，catalog 令牌从不保存。",
     },
-    stack: ["Rust", "Parquet", "Apache Iceberg", "Lance"],
+    stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
       version: "v6.0.1",
       items: [

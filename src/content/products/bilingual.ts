@@ -146,7 +146,7 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote: "默认本地翻译；只有你要看精译时，段落才发给你选择的服务商。没有账号，没有分析服务，不收集任何数据。",
-      stays: "除非使用精准翻译，网页文字不离开你的电脑；你的密钥存在扩展的 IndexedDB 中。",
+      stays: "除非使用精译，网页文字不离开你的电脑；你的密钥存在扩展的 IndexedDB 中。",
       policy: {
         label: "隐私政策",
         href: "https://hxddh.github.io/bilingual-site/",

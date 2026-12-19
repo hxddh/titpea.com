@@ -79,7 +79,7 @@ type Ui = {
   /** Follows the version in the meta line; `{date}` is the latest release's publish date. */
   released: string;
   /** Labels of the product page's spec sheet. */
-  spec: { label: string; network: string; offline: string; source: string };
+  spec: { label: string; source: string };
   /** The hero's band of figures (design v8). Each figure is a fact from the
    catalog; these are only the words under it. */
   stats: {
@@ -102,7 +102,7 @@ type Ui = {
   about: string;
   releases: string;
   privacy: string;
-  groups: { main: string; external: string } & Record<Line, string>;
+  groups: Record<Line, string>;
   // Home
   productIndex: string;
   homeMetaTitle: string;
@@ -115,7 +115,6 @@ type Ui = {
   families: Record<FamilyId, { title: string; roles: Record<string, string> }>;
   aboutMore: string;
   // About
-  aboutTitle: string;
   aboutMetaTitle: string;
   aboutDescription: string;
   aboutEyebrow: string;
@@ -180,8 +179,6 @@ export const ui: Record<Locale, Ui> = {
     released: " ({date})",
     spec: {
       label: "Specifications",
-      network: "Network",
-      offline: "No network",
       source: "Source",
     },
     stats: {
@@ -203,12 +200,10 @@ export const ui: Record<Locale, Ui> = {
     releases: "Releases",
     privacy: "Privacy",
     groups: {
-      main: "Main",
       storage: "Storage",
       agents: "Agents",
       everyday: "Everyday",
       games: "Games",
-      external: "External",
     },
     productIndex: "One developer",
     homeMetaTitle: "Titpea — Small software by hxddh",
@@ -225,7 +220,7 @@ export const ui: Record<Locale, Ui> = {
           "storage-agent-workbench": "Find what needs attention",
           sonde: "See what a program does to S3",
           oprobe: "Profile and prove OpenDAL fixes",
-          corecut: "Inspect Parquet, Iceberg and Lance",
+          corecut: "Inspect Parquet, Iceberg, Delta and Lance",
           storageops: "Diagnose in Pi",
           httpmon: "See the real requests",
           lenslet: "Try AWS calls locally",
@@ -242,7 +237,6 @@ export const ui: Record<Locale, Ui> = {
       },
     },
     aboutMore: "About hxddh",
-    aboutTitle: "About",
     aboutMetaTitle: "About Titpea — hxddh",
     aboutDescription:
       "Titpea is one person’s product shelf: object storage, agents, everyday apps, and games, built and released by hxddh.",
@@ -257,7 +251,7 @@ export const ui: Record<Locale, Ui> = {
     releasesHeadline: "What shipped, and when.",
     releasesLead: "The latest version of each tool, newest first.",
     releasesEarlier: "Earlier",
-    releasesUndatedTitle: "Without GitHub releases.",
+    releasesUndatedTitle: "Without synced releases.",
     releasesUndatedSub:
       "Chrome extensions update through the Chrome Web Store, and Paper Sudoku is not in a store yet. The version is the one each page shows.",
     privacyMetaTitle: "Privacy — Titpea",
@@ -299,7 +293,7 @@ export const ui: Record<Locale, Ui> = {
   zh: {
     primaryLabel: "主导航",
     footerLabel: "页脚",
-    footerFeed: "发布订阅",
+    footerFeed: "发布订阅（英文）",
     skipLink: "跳到主要内容",
     homeLabel: "Titpea 首页",
     sectionDirectory: "目录",
@@ -308,7 +302,7 @@ export const ui: Record<Locale, Ui> = {
     copy: "复制",
     copied: "已复制",
     released: "（{date}）",
-    spec: { label: "规格", network: "联网", offline: "不联网", source: "源码" },
+    spec: { label: "规格", source: "源码" },
     stats: {
       platforms: "个平台",
       license: "开源许可",
@@ -328,12 +322,10 @@ export const ui: Record<Locale, Ui> = {
     releases: "发布记录",
     privacy: "隐私",
     groups: {
-      main: "主要",
       storage: "存储",
       agents: "Agent",
       everyday: "日常",
       games: "游戏",
-      external: "外部链接",
     },
     productIndex: "一个人开发",
     homeMetaTitle: "Titpea — hxddh 的小软件",
@@ -350,7 +342,7 @@ export const ui: Record<Locale, Ui> = {
           "storage-agent-workbench": "找问题",
           sonde: "看程序对 S3 做了什么",
           oprobe: "剖析并证明 OpenDAL 修复",
-          corecut: "查 Parquet、Iceberg 与 Lance",
+          corecut: "查 Parquet、Iceberg、Delta 与 Lance",
           storageops: "在 Pi 里排查",
           httpmon: "看实际请求",
           lenslet: "在本机试 AWS 调用",
@@ -367,20 +359,19 @@ export const ui: Record<Locale, Ui> = {
       },
     },
     aboutMore: "关于 hxddh",
-    aboutTitle: "关于",
     aboutMetaTitle: "关于 Titpea — hxddh",
     aboutDescription: "Titpea 是一个人的产品架：对象存储、Agent、日常小工具和游戏，由 hxddh 开发并发布。",
     aboutEyebrow: "关于 Titpea",
     aboutHeadline: "一个人做的 {count} 个工具",
     aboutLead: "对象存储、编码 Agent、日常应用和游戏。",
-    aboutFeed: "订阅发布（Atom）",
+    aboutFeed: "订阅发布（Atom，英文）",
     aboutAnalytics: "访问量由 Cloudflare Web Analytics 统计：不用 cookie，不做跨站追踪。",
     releasesMetaTitle: "发布记录 — Titpea",
     releasesDescription: "Titpea 每个工具的最新发布，最新的在前：版本、日期、更新了什么，以及完整发布说明的链接。",
     releasesHeadline: "最近发布了什么",
     releasesLead: "每个工具的最新版本，最新的在前。",
     releasesEarlier: "更早",
-    releasesUndatedTitle: "没有 GitHub 发布的工具",
+    releasesUndatedTitle: "未自动同步版本的工具",
     releasesUndatedSub: "Chrome 扩展通过 Chrome 网上应用店更新，纸上数独还未上架应用商店。版本号与各自页面一致。",
     privacyMetaTitle: "隐私 — Titpea",
     privacyDescription: "Titpea 的各个工具什么时候联网、发给谁、数据留在哪里，并链接到各自的隐私政策。",
