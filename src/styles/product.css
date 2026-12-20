@@ -471,6 +471,15 @@
     background: var(--paper-raised);
   }
 
+  /* The chart's title and explanation are part of the report card, not a
+     gallery caption under the tile. */
+  .benchmark-panel .g-caption {
+    max-width: none;
+    margin-top: 22px;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+  }
+
   .benchmark-chart {
     margin: 0;
   }

@@ -38,25 +38,23 @@ const single = showcases.length === 1;
         if (showcase.kind === "chart") {
           return (
             <li class="g-card" data-chart>
-              <figure>
-                <div class="g-tile" data-chart>
-                  <div class="benchmark-panel">
-                    <BenchmarkChart chart={showcase.chart} />
-                  </div>
-                </div>
-                <figcaption class="g-caption">
-                  <h2 class="g-title">{headingText(showcase.title)}</h2>
-                  <p>
-                    <Prose text={showcase.body} />
-                  </p>
-                  {(labels[index] || showcase.caption) && (
-                    <p class="figure-note">
-                      {showcase.caption && <span>{showcase.caption}</span>}
-                      {labels[index] && <span class="fact">{labels[index]}</span>}
+              <div class="g-tile" data-chart>
+                <figure class="benchmark-panel">
+                  <BenchmarkChart chart={showcase.chart} />
+                  <figcaption class="g-caption benchmark-caption">
+                    <h2 class="g-title">{headingText(showcase.title)}</h2>
+                    <p>
+                      <Prose text={showcase.body} />
                     </p>
-                  )}
-                </figcaption>
-              </figure>
+                    {(labels[index] || showcase.caption) && (
+                      <p class="figure-note">
+                        {showcase.caption && <span>{showcase.caption}</span>}
+                        {labels[index] && <span class="fact">{labels[index]}</span>}
+                      </p>
+                    )}
+                  </figcaption>
+                </figure>
+              </div>
             </li>
           );
         }
