@@ -136,6 +136,10 @@ export default defineProduct({
           {
             title: "Does it diagnose storage errors?",
             body: "No. httpmon shows the traffic and leaves the judgment to you. To diagnose S3-compatible storage errors in Pi, the open-source terminal coding agent, use StorageOps, which captures traces through httpmon.",
+            steps: [
+              "To read a program’s S3 requests as operations, cost findings and fault trials, use sonde.",
+              "To profile Apache OpenDAL operators and A/B-test layer changes, use oprobe.",
+            ],
             link: {
               label: "Open StorageOps",
               href: "/storageops/",
@@ -258,6 +262,10 @@ export default defineProduct({
           {
             title: "它能诊断存储故障吗？",
             body: "不能。httpmon 只展示流量，判断交给你。想在开源终端编码 Agent Pi 里诊断 S3 兼容存储的故障，请用 StorageOps，它会经 httpmon 采集 trace。",
+            steps: [
+              "想把程序对 S3 的请求读成操作、费用发现并做故障试运行，用 sonde。",
+              "想剖析 Apache OpenDAL 的 operator 并用 A/B 测试验证层改动，用 oprobe。",
+            ],
             link: {
               label: "打开 StorageOps",
               href: "/zh/storageops/",

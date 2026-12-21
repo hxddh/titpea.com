@@ -253,6 +253,90 @@
     content: "↓ " / "";
   }
 
+  .jobs-setup {
+    margin-top: 24px;
+  }
+
+  .jobs-setup summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--link);
+    font-size: var(--text-small);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .jobs-setup summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .jobs-setup summary::after {
+    content: "›";
+    transition: transform 0.2s ease;
+  }
+
+  .jobs-setup[open] summary::after {
+    transform: rotate(90deg);
+  }
+
+  .jobs-setup-body {
+    margin-top: 10px;
+    padding: 20px 24px;
+    border-radius: var(--radius-card);
+    background: var(--paper-raised);
+  }
+
+  .jobs-setup-note {
+    margin: 0 0 12px;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .jobs-setup-code-wrap {
+    position: relative;
+  }
+
+  .jobs-setup-code {
+    margin: 0;
+    padding: 16px 96px 16px 20px;
+    overflow-x: auto;
+    border-radius: 16px;
+    color: var(--ink);
+    background: var(--code-bg);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    line-height: 1.65;
+  }
+
+  .jobs-copy-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    min-width: 64px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    cursor: pointer;
+  }
+
+  .jobs-copy-button[hidden] {
+    display: none;
+  }
+
+  .jobs-copy-button[data-state="copied"] {
+    color: var(--link);
+  }
+
   @media (max-width: 900px) {
     .jobs,
     .handoffs {
@@ -262,9 +346,21 @@
 
   @media (max-width: 640px) {
     .jobs-family,
-    .handoff {
+    .handoff,
+    .jobs-setup-body {
       padding: 16px 18px;
       border-radius: 18px;
+    }
+
+    .jobs-setup-code {
+      padding-right: 20px;
+    }
+
+    .jobs-copy-button {
+      position: static;
+      margin-top: 8px;
+      background: var(--code-bg);
+      box-shadow: none;
     }
   }
 
@@ -382,7 +478,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .pick-tile,
-    .index-card {
+    .index-card,
+    .jobs-setup summary::after {
       transition: none;
     }
   }

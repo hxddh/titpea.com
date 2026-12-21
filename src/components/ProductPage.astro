@@ -158,8 +158,39 @@ const showcaseLabels = showcases.map((showcase) => {
           Get started below keeps every command. */}
       {model.install.length > 0 && (
         <div class="quick-install" data-install>
+          {model.install.length > 1 && (
+            <div
+              class="quick-install-tabs"
+              role="tablist"
+              aria-label={copyUi.installTabs.label}
+              data-install-tabs
+              hidden
+            >
+              {model.install.map((item, index) => (
+                <button
+                  class="quick-install-tab"
+                  type="button"
+                  role="tab"
+                  id={`install-tab-${index}`}
+                  aria-selected={index === 0 ? "true" : "false"}
+                  aria-controls={`install-panel-${index}`}
+                  tabindex={index === 0 ? "0" : "-1"}
+                  data-install-tab={index}
+                >
+                  {item.tabLabel}
+                </button>
+              ))}
+            </div>
+          )}
           {model.install.map((item, index) => (
-            <div class="quick-install-item" data-install-on={item.on.join(" ") || undefined} hidden={index > 0}>
+            <div
+              class="quick-install-item"
+              id={model.install.length > 1 ? `install-panel-${index}` : undefined}
+              role={model.install.length > 1 ? "tabpanel" : undefined}
+              aria-labelledby={model.install.length > 1 ? `install-tab-${index}` : undefined}
+              data-install-on={item.on.join(" ") || undefined}
+              hidden={index > 0}
+            >
               <p class="quick-install-label">
                 <Prose text={item.comment} />
               </p>
@@ -270,7 +301,40 @@ const showcaseLabels = showcases.map((showcase) => {
       Releases, privacy facts on the Privacy index. */}
   {copy.sections.map((section) => (section.kind === "cards" ? <CardsSection section={section} /> : null))}
 
-  {copy.commands && <CommandsSection commands={copy.commands} {...commandsProps} />}
+  {copy.commands ? (
+    <CommandsSection commands={copy.commands} agentEntry={model.agentEntry} {...commandsProps} />
+  ) : (
+    model.agentEntry && (
+      <section id="agents" class="shell page-section product-section commands-section">
+        <header class="section-head">
+          <h2 class="heading">{model.agentEntry.heading}</h2>
+        </header>
+        <div class="section-body">
+          <p class="command-comment">
+            <Prose text={model.agentEntry.comment} />
+          </p>
+          <div class="command-line">
+            <code class="command-code" tabindex="0" set:text={model.agentEntry.command} />
+            <button
+              class="copy-button"
+              type="button"
+              data-copy={model.agentEntry.command}
+              data-copy-label={copyUi.copy}
+              data-copied-label={copyUi.copied}
+              data-failed-label={copyUi.copyFailed}
+              aria-live="polite"
+              hidden
+            >
+              {copyUi.copy}
+            </button>
+          </div>
+          <a class="link-text agent-md-link" href={model.agentEntry.markdownHref}>
+            {model.agentEntry.markdownLabel}
+          </a>
+        </div>
+      </section>
+    )
+  )}
 
   {copy.sections.map((section) => (section.kind === "faq" ? <FaqSection section={section} /> : null))}
 
@@ -331,7 +395,12 @@ const showcaseLabels = showcases.map((showcase) => {
     )}
     {imageShowcases.some((showcase) => showcase.video) && <script is:inline src="/scripts/video.js" defer></script>}
     {showcases.length > 1 && <script is:inline src="/scripts/gallery.js" defer></script>}
-    {model.install.some((item) => item.on.length > 0) && <script is:inline src="/scripts/install.js" defer></script>}
+    {(model.install.length > 1 || model.install.some((item) => item.on.length > 0)) && (
+      <script is:inline src="/scripts/install.js" defer></script>
+    )}
+    {!copy.commands && (model.agentEntry || model.install.length > 0) && (
+      <script is:inline src="/scripts/copy.js" defer></script>
+    )}
     {(imageShowcases.length > 0 || (copy.visual.kind === "demo" && copy.visual.demo.kind === "worldClock")) && (
       <script is:inline src="/scripts/reveal.js" defer></script>
     )}

@@ -16,6 +16,10 @@ export type CatalogItem = {
   facts: ProductFacts;
   /** A command-line tool: Home names its kind on the card. */
   cli: boolean;
+  /** Exposes an MCP server, structured JSON output or agent skills. */
+  agent: boolean;
+  /** Short quiet tag for the card's meta line (MCP / JSON / Skill). */
+  agentTag?: string;
 };
 
 /** Products that work together, in order, each with its step. `current` marks this page. */
@@ -25,16 +29,21 @@ export type Family = {
   members: Array<{ slug: string; name: string; href: string; icon: string; role: string; current: boolean }>;
 };
 
-export const catalogItem = (product: Product, locale: Locale): CatalogItem => ({
-  slug: product.slug,
-  line: product.line,
-  name: product[locale].title,
-  href: pathFor(locale, product.slug),
-  text: product[locale].summary,
-  icon: product.icon,
-  facts: productFacts(product, locale),
-  cli: isCommandLine(product.type),
-});
+export const catalogItem = (product: Product, locale: Locale): CatalogItem => {
+  const firstAgent = product.agentAccess?.[0];
+  return {
+    slug: product.slug,
+    line: product.line,
+    name: product[locale].title,
+    href: pathFor(locale, product.slug),
+    text: product[locale].summary,
+    icon: product.icon,
+    facts: productFacts(product, locale),
+    cli: isCommandLine(product.type),
+    agent: Boolean(firstAgent),
+    agentTag: firstAgent ? ui[locale].agentShortTags[firstAgent.kind] : undefined,
+  };
+};
 
 export function familyFor(slug: string, locale: Locale): Family | undefined {
   const id = familyOf(slug);

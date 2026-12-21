@@ -178,6 +178,14 @@ export default defineProduct({
             ],
             asOf: "v4.0.0",
           },
+          {
+            title: "How does it fit with Storage Agent and Corecut?",
+            body: "s3-turbo-list writes the bucket inventory into Parquet; the other two pick up different questions after that.",
+            steps: [
+              "Storage Agent loads that Parquet dataset into local SQLite to answer questions across S3 and 15 other AWS services, with approval before any change.",
+              "Corecut inspects Parquet, Iceberg, Delta and Lance footers to see why table queries read more than they need and plan rewrites.",
+            ],
+          },
         ],
       },
     ],
@@ -331,6 +339,14 @@ export default defineProduct({
               "加上 `--resume` 再跑同一条命令，目录里最终是完整的结果，每个 key 只出现一次。",
             ],
             asOf: "v4.0.0",
+          },
+          {
+            title: "它和 Storage Agent、Corecut 如何分工？",
+            body: "s3-turbo-list 负责把大桶列成 Parquet 清单；另外两个工具各自回答不同的后续问题。",
+            steps: [
+              "Storage Agent 可以直接载入这份 Parquet 到本地 SQLite，跨 S3 和另外 15 个 AWS 服务排查问题，改动前须经你批准。",
+              "Corecut 只读 Parquet、Iceberg、Delta 和 Lance 的文件尾，诊断为什么表查询读了多余的数据，并预估重写收益。",
+            ],
           },
         ],
       },
