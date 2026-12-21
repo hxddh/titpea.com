@@ -642,10 +642,6 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 4px;
     }
-
-    .benchmark-resource dd {
-      grid-template-columns: 1.2fr 0.9fr 1fr;
-    }
   }
 
   /* The page's end (design v8): the family's tools, or other products of

@@ -1,9 +1,9 @@
 // Catalog items (Home, menus, related products) and families (product pages).
 import { products } from "../../content/products";
 import { familyMembers, familyOf, ui } from "../../content/site";
-import { type FamilyId, type Line, type Locale, type Product } from "../../content/schema";
+import { isCommandLine, type FamilyId, type Line, type Locale, type Product } from "../../content/schema";
 import { pathFor } from "./shared";
-import { filterKeys, productFacts, type ProductFacts } from "./facts";
+import { productFacts, type ProductFacts } from "./facts";
 
 export type CatalogItem = {
   slug: string;
@@ -14,8 +14,8 @@ export type CatalogItem = {
   text: string;
   icon: string;
   facts: ProductFacts;
-  /** Home's filter keys: platform ids, and `cli`. */
-  filters: string[];
+  /** A command-line tool: Home names its kind on the card. */
+  cli: boolean;
 };
 
 /** Products that work together, in order, each with its step. `current` marks this page. */
@@ -33,7 +33,7 @@ export const catalogItem = (product: Product, locale: Locale): CatalogItem => ({
   text: product[locale].summary,
   icon: product.icon,
   facts: productFacts(product, locale),
-  filters: filterKeys(product),
+  cli: isCommandLine(product.type),
 });
 
 export function familyFor(slug: string, locale: Locale): Family | undefined {

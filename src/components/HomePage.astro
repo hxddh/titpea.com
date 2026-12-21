@@ -71,7 +71,9 @@ const { model } = Astro.props;
                   <span class="pick-eyebrow">{item.eyebrow}</span>
                 </span>
                 <span class="pick-text">{item.headline}</span>
-                {item.caption && <span class="fact">{item.caption}</span>}
+                {(item.caption || item.captured) && (
+                  <span class="fact">{[item.caption, item.captured].filter(Boolean).join(" · ")}</span>
+                )}
               </span>
             </a>
           </li>
@@ -188,7 +190,7 @@ const { model } = Astro.props;
                 <span class="index-text">{item.text}</span>
                 <span class="index-meta tags">
                   {/* The kind only where no platform says it: a command-line tool. */}
-                  {item.filters.includes("cli") && <span>{item.facts.kind}</span>}
+                  {item.cli && <span>{item.facts.kind}</span>}
                   {item.facts.platforms.map((platform) => (
                     <span>{platform}</span>
                   ))}

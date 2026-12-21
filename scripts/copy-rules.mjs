@@ -33,6 +33,7 @@ export const forbiddenTermQuotes = [
   "“带证据的 PDF”", // the same export in PageWise's Chinese interface
   "Evidence: Strong (official blog)", // a line quoted verbatim from Agent Radar's radar.md
   "`sonde endpoints test --probes`", // sonde's command, typed as it is
+  "`endpoint.tls_error`", // s3tl's error code, typed as it is
 ];
 
 const withoutQuotes = (text) => forbiddenTermQuotes.reduce((rest, quote) => rest.split(quote).join(""), text);

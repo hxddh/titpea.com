@@ -36,6 +36,7 @@ const controls = { pause: copyUi.pauseVideo, play: copyUi.playVideo };
 const commandsProps = {
   copyLabel: copyUi.copy,
   copiedLabel: copyUi.copied,
+  failedLabel: copyUi.copyFailed,
   outputLabel: copyUi.commandOutput,
 };
 // Platforms, stack, licence and version, all from the catalog and
@@ -170,6 +171,8 @@ const showcaseLabels = showcases.map((showcase) => {
                   data-copy={item.command}
                   data-copy-label={copyUi.copy}
                   data-copied-label={copyUi.copied}
+                  data-failed-label={copyUi.copyFailed}
+                  aria-live="polite"
                   hidden
                 >
                   {copyUi.copy}

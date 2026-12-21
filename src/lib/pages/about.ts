@@ -46,12 +46,14 @@ export function aboutPage(locale: Locale): AboutPageModel {
       structuredData: {
         "@context": "https://schema.org",
         "@type": "AboutPage",
+        name: copy.aboutMetaTitle,
+        url: absoluteUrl(path),
         inLanguage: locale === "zh" ? "zh-CN" : "en",
         about: {
           "@type": "Person",
           name: "hxddh",
-          url: absoluteUrl(path),
-          sameAs: [site.github],
+          // One identity for both languages: the profile, not this page.
+          url: site.github,
           email: site.email,
         },
       },

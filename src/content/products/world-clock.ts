@@ -132,7 +132,7 @@ export default defineProduct({
         items: [
           {
             title: "What do I need to run it?",
-            body: "Chrome 123 or later. It works offline.",
+            body: "Chrome {min:chrome} or later. It works offline.",
           },
           {
             title: "How many cities can I keep?",
@@ -251,7 +251,7 @@ export default defineProduct({
         items: [
           {
             title: "需要什么环境？",
-            body: "Chrome 123 或更高版本。离线也能用。",
+            body: "Chrome {min:chrome} 或更高版本。离线也能用。",
           },
           {
             title: "最多能放几个城市？",

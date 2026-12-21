@@ -99,12 +99,19 @@ async function checkMissingPath({ path, title, lang }) {
 
 // Response headers only the edge sets (public/_headers): pages stay
 // same-origin; the share images, icons and the feed may be loaded by other
-// sites; the feed is served as Atom. Each value must be exact: Pages joins a
+// sites; the feed is served as Atom; versioned files are kept for a year. Each value must be exact: Pages joins a
 // header two rules both set with a comma.
 const headerChecks = [
   { path: "/", headers: { "cross-origin-resource-policy": "same-origin" } },
   { path: "/favicon.svg", headers: { "cross-origin-resource-policy": "cross-origin" } },
-  { path: "/assets/og-home.png", headers: { "cross-origin-resource-policy": "cross-origin" } },
+  {
+    path: "/assets/og-home.png",
+    headers: {
+      "cross-origin-resource-policy": "cross-origin",
+      "cache-control": "public, max-age=31536000, immutable",
+    },
+  },
+  { path: "/scripts/theme.js", headers: { "cache-control": "public, max-age=31536000, immutable" } },
   {
     path: "/releases.xml",
     headers: {
@@ -174,7 +181,35 @@ async function checkContent({ path, type, includes = [], excludes = [] }) {
   return null;
 }
 
+// The pages this deploy built, so a check cannot pass against the build that
+// was live before it: the edge serves each byte for byte, save that Cloudflare
+// drops the email_off markers. Run where dist/ is (the deploy job).
+const distDir = process.env.SMOKE_DIST_DIR ?? "dist";
+const builtPages = ["/", "/releases/", "/zh/releases/"]
+  .map((path) => ({ path, file: `${distDir}${path}index.html` }))
+  .filter(({ file }) => fs.existsSync(file));
+const unmarked = (html) => html.replace(/<!--\/?email_off-->/g, "").trim();
+
+async function checkBuilt({ path, file }) {
+  try {
+    const url = new URL(path, baseUrl);
+    url.searchParams.set("_cacheBust", `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    const response = await fetch(url, {
+      cache: "no-store",
+      headers: { "cache-control": "no-cache" },
+      signal: AbortSignal.timeout(requestTimeoutMs),
+    });
+    const body = await response.text();
+    if (!response.ok) return `${path}: ${response.status}`;
+    if (unmarked(body) !== unmarked(fs.readFileSync(file, "utf8"))) return `${path}: live page is not this build`;
+  } catch (error) {
+    return `${path}: ${error.message}`;
+  }
+  return null;
+}
+
 let pending = [
+  ...builtPages.map((check) => () => checkBuilt(check)),
   ...checks.map((check) => () => checkRoute(check)),
   ...contentChecks.map((check) => () => checkContent(check)),
   ...headerChecks.map((check) => () => checkHeaders(check)),

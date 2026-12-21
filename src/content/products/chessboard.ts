@@ -23,24 +23,10 @@ export default defineProduct({
   slug: "chessboard",
   line: "games",
   type: "game",
-  platforms: [{ id: "macos" }, { id: "windows" }],
+  platforms: [{ id: "macos", min: "13.3" }, { id: "windows" }],
   license: "GPL-3.0-or-later",
   firstOpen: { macos: "once" },
-  featured: {
-    order: 2,
-    image: {
-      src: {
-        en: "/assets/chessboard-game-board-en.webp",
-        zh: "/assets/chessboard-game-board-zh.webp",
-      },
-      width: 2446,
-      height: 1536,
-      alt: {
-        en: "Chessboard in light appearance with the wood board: the rail with Today, Play, Train, Me and Settings, a finished game at move 17 of 33, the full move list from 1. e4 in the side panel, and Offer draw, Resign, Review and More below it",
-        zh: "Chessboard 浅色外观、木色棋盘：左侧是今天、下棋、训练、我的与设置，棋盘停在第 17 回合（共 33 回合），侧栏列出从 1. e4 起的全部着法，下方是提和、认输、复盘与更多",
-      },
-    },
-  },
+  featured: { order: 2 },
   repo: "hxddh/chessboard",
   icon: "/assets/icons/chessboard.webp",
   og: "/assets/og-chessboard.png",
@@ -65,19 +51,19 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v29.0.0",
-      written: "2026-12-19",
+      version: "v31.0.0",
+      written: "2026-12-21",
       items: [
-        "In Guess the move, a guess marked ? or ?? now explains how the opponent refutes it, with a red arrow on the board; in the Endgame camp’s drawn positions, a move that turns the draw into a loss is flagged with the reason.",
-        "“Spar with book” in My repertoire plays your own opening lines against you from move 1, weighted by your branches, and hands the game to the engine when the line ends or you leave it.",
-        "Lichess games you sync arrive with Lichess’s cloud evaluations, so a standard review skips the quiet moves; every swing and mistake still runs on local Stockfish, and Deep review checks every move locally.",
-        "Dragging a piece highlights its legal squares, the scroll wheel steps through the moves, and knight arrows bend in an L. On Windows 11 the title bar and border follow the board theme; on a Mac a language change reaches the menu bar at once.",
+        "Games played on this computer record the clock on every move (`[%clk]`, as Lichess writes it), and the review tells running short of time apart from thinking long and still going wrong.",
+        "Weekly focus says, motif by motif and phase by phase, whether you are getting better or worse, and stays quiet when the change is too small to tell; the day’s plan gives its length in minutes, and the diagnoses on Me open straight into practice.",
+        "Guess the move can stop at the key moments only, explaining a ? or ?? before it goes on, and every move named in a classic game’s notes can be clicked: main-line moves jump there, variations play out on the board.",
+        "The 2000–2250 opponents now play on Maia-1900 with tighter guardrails, so their moves look more human, and the coach names four more reasons in quiet positions: development, open files, a rook on the seventh rank and the king walking to the centre in the endgame.",
       ],
     },
     privacy: {
       network: "onRequest",
       networkNote:
-        "Sync goes online only after you allow it, and sends only your user name; updates are checked only when you ask.",
+        "Goes online only after you allow sync: syncing sends only your user name, and the desktop app then checks GitHub for a new version at most once a week, without downloading it.",
       stays: "Games, puzzles, lessons and progress stay on this computer.",
     },
     visual: {
@@ -159,7 +145,7 @@ export default defineProduct({
           {
             title: "Can I play online?",
             body: "No. There is no online matchmaking: you play the engine or a friend on the same screen. Optional sync, off until you allow the network in Settings › Data, imports your Lichess or Chess.com games into the library.",
-            asOf: "v29.0.0",
+            asOf: "v31.0.0",
           },
           {
             title: "What can I do with a PGN game file?",
@@ -204,17 +190,18 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v29.0.0",
+      version: "v31.0.0",
       items: [
-        "名局猜着时猜出 ? 或 ?? 的着法，会解说对方怎样反击，并在棋盘上画出红色反击箭头；残局训练营的守和局面里，从和棋走成败局会立即说明原因。",
-        "在“我的开局书”点“按谱过招”，对手从第 1 步起按你开局书的分支加权应着，走完线路或离开开局书后交给引擎接着下。",
-        "同步 Lichess 对局时一并取回 Lichess 云评估，标准复盘会跳过平静的着法；有波动的着法和失误仍由本机 Stockfish 计算，“精细复盘”始终全盘本地深算。",
-        "拖动棋子时高亮可走的格子，滚轮可逐步翻看着法，马的箭头改为 L 形折线。Windows 11 的标题栏和边框随棋盘主题着色；Mac 上切换界面语言后，菜单栏立即生效。",
+        "在本机下的对局每一步都记下用时（`[%clk]`，与 Lichess 的写法相同），复盘会分开说“时间不够了”和“想了很久仍然走错”。",
+        "“本周重点”逐个母题、逐个阶段写出你在变好还是变差，变化不够明显就不说；今日计划写明大约要几分钟，“我的”页里的诊断可以直接点进去练。",
+        "名局猜着可以只猜关键时刻，猜出 ? 或 ?? 时先停下讲清原因再继续；名局注释里提到的着法都能点：主线着法跳到那一步，变化在棋盘上逐步走。",
+        "2000–2250 的两档对手改用 Maia-1900 加更紧的护栏，走法更像人；教练在安静局面里多说四种原因：出子、占开放线、车上第七横排、残局王向中心。",
       ],
     },
     privacy: {
       network: "onRequest",
-      networkNote: "要先在设置里允许联网才会同步，只发送用户名；“检查更新”只在你点它时查询。",
+      networkNote:
+        "要先在设置里允许联网同步才会联网：同步只发送用户名，桌面应用随后每周最多查一次 GitHub 上有没有新版本，只提示，不下载。",
       stays: "对局、谜题、课程与进度都留在这台电脑上。",
     },
     visual: {
@@ -283,7 +270,7 @@ export default defineProduct({
           {
             title: "能在线对战吗？",
             body: "不能，没有在线匹配，对手是引擎或同屏的朋友。可选的同步要先在“设置 › 数据”里允许联网，能把你在 Lichess 或 Chess.com 的对局导入棋谱库。",
-            asOf: "v29.0.0",
+            asOf: "v31.0.0",
           },
           {
             title: "PGN 棋谱文件能做什么？",

@@ -109,7 +109,7 @@ export default defineProduct({
         items: [
           {
             title: "What do I need to run it?",
-            body: "Desktop Chrome 138 or later.",
+            body: "Desktop Chrome {min:chrome} or later.",
             steps: [
               "Turning on a language pair downloads Chrome’s language pack once.",
               "After that the pair works on every site, because translation runs in the extension’s own hidden document.",
@@ -216,7 +216,7 @@ export default defineProduct({
         items: [
           {
             title: "需要什么环境？",
-            body: "桌面版 Chrome 138 或更高版本。",
+            body: "桌面版 Chrome {min:chrome} 或更高版本。",
             steps: [
               "启用一个语言对时，Chrome 会下载一次语言包。",
               "之后这个语言对在所有网站上都能用，因为翻译在扩展自己的隐藏页面里运行。",

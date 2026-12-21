@@ -12,18 +12,7 @@ export default defineProduct({
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/pagewise",
-  featured: {
-    order: 5,
-    image: {
-      src: "/assets/pagewise-analysis.webp",
-      width: 2560,
-      height: 1600,
-      alt: {
-        en: "PageWise with three verified answer cards in the margin beside page 1 of a PDF.",
-        zh: "PageWise 在 PDF 第 1 页旁的页边显示三张已核对的回答卡片。",
-      },
-    },
-  },
+  featured: { order: 5 },
   icon: "/assets/icons/pagewise.webp",
   og: "/assets/og-pagewise.png",
   schema: {

@@ -8,9 +8,10 @@
   var data = navigator.userAgentData;
   var name = ((data && data.platform) || navigator.platform || "").toLowerCase();
   var ua = navigator.userAgent.toLowerCase();
+  // iPadOS Safari reports itself as a Mac; a touch screen tells them apart.
   var system = /android/.test(ua)
     ? "android"
-    : /iphone|ipad/.test(ua)
+    : /iphone|ipad/.test(ua) || (/mac/.test(name) && navigator.maxTouchPoints > 1)
       ? "ios"
       : /mac/.test(name)
         ? "macos"
