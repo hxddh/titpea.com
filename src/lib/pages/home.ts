@@ -1,8 +1,8 @@
 // Home: hero, the picks, the router (each kit by step, then the handoffs), then every product by line.
 import { products } from "../../content/products";
 import { absoluteUrl, familyMembers, site, ui, workflows } from "../../content/site";
-import { featuredSrc, lines, type FamilyId, type Line, type Locale } from "../../content/schema";
-import { otherLocale, pathFor } from "./shared";
+import { lines, type FamilyId, type Line, type Locale } from "../../content/schema";
+import { otherLocale, pathFor, versionOf } from "./shared";
 import { type PageLanguageLink, type PageSeo, buildSeo, languageLink } from "./seo";
 import { type CatalogItem, catalogItem } from "./catalog";
 
@@ -30,7 +30,10 @@ export type HomePageModel = {
         eyebrow: string;
         headline: string;
         image: { src: string; width: number; height: number };
+        /** The hero's own caption, so a pick that is not a plain capture says so here too. */
         caption?: string;
+        /** The release the capture shows, when it is not the current one. */
+        captured?: string;
       }
     >;
   };
@@ -113,15 +116,18 @@ export function homePage(locale: Locale): HomePageModel {
     featured: {
       title: copy.featuredTitle,
       items: featured.map((product) => {
-        const { image } = product.featured!;
         const visual = product[locale].visual;
+        if (visual.kind !== "screenshot")
+          throw new Error(`${product.slug}: a featured product leads with a screenshot`);
+        const version = versionOf(product.slug);
         return {
           ...catalogItem(product, locale),
           eyebrow: product[locale].eyebrow,
           headline: product[locale].headline,
-          image:
-            visual.kind === "screenshot" ? visual.image : { ...image, src: featuredSrc(product.featured!, locale) },
-          caption: product.featured!.caption?.[locale],
+          image: visual.image,
+          caption: visual.caption,
+          captured:
+            visual.asOf && visual.asOf !== version ? copy.capturedAt.replace("{version}", visual.asOf) : undefined,
         };
       }),
     },

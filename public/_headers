@@ -17,20 +17,20 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# One block per path: while /assets/* had a second block, production served
+# assets without this Cache-Control (check:dist fails on a repeated path). /assets/ also holds the share images and icons that other
+# sites show (link previews, feed readers), so they may load cross-origin; the
+# value /* gave is detached first, since two matching rules join with a comma.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
 
 /scripts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Share images, icons and the feed are meant to be shown by other sites (link
-# previews, feed readers), so they may be loaded cross-origin; pages keep
-# same-origin. A header set by two matching rules is joined with a comma, so
-# each rule below first detaches the value /* gave it.
-/assets/*
-  ! Cross-Origin-Resource-Policy
-  Cross-Origin-Resource-Policy: cross-origin
-
+# The icons and the feed may likewise be loaded cross-origin; pages keep
+# same-origin.
 /favicon.ico
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin

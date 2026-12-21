@@ -87,6 +87,8 @@ type Ui = {
   themeToLight: string;
   copy: string;
   copied: string;
+  /** When the clipboard refuses: the command is selected instead. */
+  copyFailed: string;
   /** Labels of the product page's spec sheet. */
   spec: { label: string; source: string };
   /** The hero's band of figures (design v8). Each figure is a fact from the
@@ -107,7 +109,6 @@ type Ui = {
   commandOutput: string;
   releaseNotes: string;
   playVideo: string;
-  home: string;
   about: string;
   releases: string;
   privacy: string;
@@ -212,6 +213,7 @@ export const ui: Record<Locale, Ui> = {
     themeToLight: "Switch to light theme",
     copy: "Copy",
     copied: "Copied",
+    copyFailed: "Selected: copy it",
     spec: {
       label: "Specifications",
       source: "Source",
@@ -230,7 +232,6 @@ export const ui: Record<Locale, Ui> = {
     commandOutput: "Show real output",
     releaseNotes: "Release notes",
     playVideo: "Play",
-    home: "Home",
     about: "About",
     releases: "Releases",
     privacy: "Privacy",
@@ -327,7 +328,7 @@ export const ui: Record<Locale, Ui> = {
     releasesEarlier: "Earlier",
     releasesUndatedTitle: "Without synced releases.",
     releasesUndatedSub:
-      "Chrome extensions update through the Chrome Web Store, and Paper Sudoku is not in a store yet. The version is the one each page shows.",
+      "Their releases are not synced from GitHub or PyPI, so they carry no date. The version is the one each page shows.",
     privacyMetaTitle: "Privacy — Titpea",
     privacyDescription:
       "Which Titpea tools go online, when, and to whom, and where each keeps your data, with links to every privacy policy.",
@@ -375,6 +376,7 @@ export const ui: Record<Locale, Ui> = {
     themeToLight: "切换到浅色主题",
     copy: "复制",
     copied: "已复制",
+    copyFailed: "已选中，请手动复制",
     spec: { label: "规格", source: "源码" },
     stats: {
       platforms: "个平台",
@@ -390,7 +392,6 @@ export const ui: Record<Locale, Ui> = {
     commandOutput: "查看实际输出",
     releaseNotes: "发布说明",
     playVideo: "播放",
-    home: "首页",
     about: "关于",
     releases: "发布记录",
     privacy: "隐私",
@@ -484,7 +485,7 @@ export const ui: Record<Locale, Ui> = {
     releasesLead: "每个工具的最新版本，最新的在前。",
     releasesEarlier: "更早",
     releasesUndatedTitle: "未自动同步版本的工具",
-    releasesUndatedSub: "Chrome 扩展通过 Chrome 网上应用店更新，纸上数独还未上架应用商店。版本号与各自页面一致。",
+    releasesUndatedSub: "它们的版本不从 GitHub 或 PyPI 同步，所以没有日期。版本号与各自页面一致。",
     privacyMetaTitle: "隐私 — Titpea",
     privacyDescription: "Titpea 的各个工具什么时候联网、发给谁、数据留在哪里，并链接到各自的隐私政策。",
     privacyHeadline: "哪些工具会联网",

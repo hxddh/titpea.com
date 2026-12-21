@@ -178,13 +178,15 @@ jobs:
           path: dist
           retention-days: 7
           if-no-files-found: error
-      # The tags this build shipped, for the commit-back job after deploy.
+      # The tags this build shipped: deploy compares them with main's, and the
+      # commit-back job after it commits them. Kept as long as the site build,
+      # so a re-run can still make that comparison.
       - uses: actions/upload-artifact@v7.0.2
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           name: releases-shipped-${{ github.sha }}
           path: src/content/releases.json
-          retention-days: 1
+          retention-days: 7
           if-no-files-found: error
       # Route list for the deploy job's smoke test, so deploy needs no npm ci.
       - name: Write smoke routes
@@ -215,6 +217,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      pull-requests: read
     steps:
       - uses: actions/download-artifact@v8.0.2
         # None when validate failed before the screenshots were taken.
@@ -223,8 +226,14 @@ jobs:
           name: visual-baseline-${{ github.sha }}
           path: shots
       - name: Push screenshots to captures/pr-${{ github.event.number }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           ls shots/*.png > /dev/null 2>&1 || exit 0
+          # A PR closed while validate ran has had its branch cleaned up
+          # (cleanup-captures.yml); pushing now would leave one behind.
+          state=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.number }}" --jq .state)
+          if [ "$state" != open ]; then echo "PR is $state; no captures branch."; exit 0; fi
           cd shots
           git init -q -b captures
           git config user.name "github-actions[bot]"
@@ -246,18 +255,26 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: releases-shipped-${{ github.sha }}
+          path: /tmp/shipped
       # Never ship an older build over a newer one: a re-run of an earlier
       # commit's run would otherwise replace what main has since deployed.
-      # main may have moved on only by the commit-back of releases.json below.
+      # main may have moved on only by a commit-back of releases.json (below),
+      # and then only if that commit holds the tags this build shipped: a later
+      # run's commit-back means that run deployed newer tags than these.
       - name: Is this still main?
         id: fresh
         run: |
           git fetch -q --depth=100 origin main
           if git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD \
-            && git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- . ':!src/content/releases.json'; then
+            && git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- . ':!src/content/releases.json' \
+            && { git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- src/content/releases.json \
+              || git show FETCH_HEAD:src/content/releases.json | cmp -s - /tmp/shipped/releases.json; }; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::main has moved past $GITHUB_SHA; its own run deploys it, so this one does not."
+            echo "::notice::main has moved past $GITHUB_SHA (or shipped newer tags since); its own run deploys it, so this one does not."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-node@v7.2.0

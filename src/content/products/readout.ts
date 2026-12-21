@@ -8,21 +8,7 @@ export default defineProduct({
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/readout",
-  featured: {
-    order: 3,
-    image: {
-      src: {
-        en: "/assets/readout-live-en.webp",
-        zh: "/assets/readout-live-zh.webp",
-      },
-      width: 2489,
-      height: 1328,
-      alt: {
-        en: "A plan open in Readout, with the outline on the left and task progress under the title.",
-        zh: "中文界面的中文计划，中英混排，包含提示、任务列表和表格。",
-      },
-    },
-  },
+  featured: { order: 3 },
   icon: "/assets/icons/readout.webp",
   og: "/assets/og-readout.png",
   schema: {
@@ -47,7 +33,7 @@ export default defineProduct({
     },
     privacy: {
       network: "automatic",
-      networkNote: "A weekly update check against GitHub Releases, which you can turn off.",
+      networkNote: "A weekly update check against GitHub Releases, which you can turn off in Settings.",
       stays: "On your Mac: rendering a document sends no network request.",
     },
     releaseHighlights: {
@@ -196,7 +182,7 @@ export default defineProduct({
         width: 2489,
         height: 1328,
       },
-      caption: "一份计划：左边是大纲，标题下是任务完成了多少；下面两张界面为英文。",
+      caption: "一份计划：左边是大纲，标题下是任务完成了多少。",
       asOf: "v6.0.0",
     },
     showcases: [
@@ -208,6 +194,7 @@ export default defineProduct({
         alt: "“Changes since you last read”框里被修改的 front matter：in progress 被划掉，改为 ready to ship。",
         title: "改动标着，读过才消",
         body: "新增和修改的段落在页边有细线；修改过的段落直接标出改了哪几个词。",
+        caption: "界面为英文。",
       },
       {
         src: "/assets/readout-tabs-en.webp",
@@ -217,6 +204,7 @@ export default defineProduct({
         alt: "三个文档标签页，其中两个带蓝色未读圆点，下面是计划正文。",
         title: "所有待读文档，一眼可见",
         body: "有新内容的标签页带蓝点；按 N 逐处看改动，看完跳到下一份。",
+        caption: "界面为英文。",
       },
     ],
     sections: [

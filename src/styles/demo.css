@@ -30,8 +30,15 @@
   /* With scripts (html.js, set in <head>), the live copy holds the hero from the
    first paint; without them the stand-in image does. Nothing swaps later. */
   html.js .hero-demo .demo-fallback,
-  html:not(.js) .hero-demo .demo-live {
+  html:not(.js) .hero-demo .demo-live,
+  html.js .hero-demo .is-off .demo-live {
     display: none;
+  }
+
+  /* A demo script that cannot run in this browser marks its root .is-off and
+     the stand-in comes back. */
+  html.js .hero-demo .is-off .demo-fallback {
+    display: block;
   }
 
   /* Room for the visitor's own row and the four default cities before the

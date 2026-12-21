@@ -113,7 +113,7 @@ export default defineProduct({
         items: [
           {
             title: "What does it need?",
-            body: "Android 8.0 or later, on a phone, a tablet or a foldable. On a wide screen the notebook and the open page sit side by side.",
+            body: "Android {min:android} or later, on a phone, a tablet or a foldable. On a wide screen the notebook and the open page sit side by side.",
             asOf: "v14.0",
           },
           {
@@ -205,7 +205,7 @@ export default defineProduct({
         items: [
           {
             title: "需要什么设备？",
-            body: "Android 8.0 或更高版本的手机、平板或折叠屏。宽屏上，数独本和打开的那一页并排显示。",
+            body: "Android {min:android} 或更高版本的手机、平板或折叠屏。宽屏上，数独本和打开的那一页并排显示。",
             asOf: "v14.0",
           },
           {

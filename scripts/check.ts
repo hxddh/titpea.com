@@ -42,6 +42,11 @@ const featuredCount = products.filter((product) => product.featured).length;
 if (featuredCount < 2 || featuredCount > 5) fail("two to five products lead Home as featured");
 const featuredOrder = products.flatMap((product) => (product.featured ? [product.featured.order] : [])).sort();
 if (featuredOrder.some((order, index) => order !== index + 1)) fail("featured rows are ordered 1..N without gaps");
+for (const product of products) {
+  if (product.featured && locales.some((locale) => product[locale].visual.kind !== "screenshot")) {
+    fail(`${product.slug}: a featured product leads with a screenshot in both locales (Home shows it)`);
+  }
+}
 
 /* ---------- Families ---------- */
 
@@ -75,6 +80,22 @@ for (const workflow of workflows) {
     const copy = ui[locale].workflows[workflow.id];
     if (!copy?.title || copy.steps.length !== workflow.steps.length)
       fail(`site.ts ${locale}: workflows.${workflow.id} needs a title and one line per step`);
+  }
+}
+// A platform minimum lives in `platforms`; copy names it as {min:<id>}
+// (defineProduct fills it in), never as a number of its own.
+const platformNames = { macos: "macOS", windows: "Windows", linux: "Linux", chrome: "Chrome", android: "Android" };
+for (const product of products) {
+  const source = fs
+    .readFileSync(`src/content/products/${product.slug}.ts`, "utf8")
+    .split("\n")
+    .filter((line) => !line.trim().startsWith("//"))
+    .join("\n");
+  for (const platform of product.platforms) {
+    if (!platform.min) continue;
+    const written = `${platformNames[platform.id]} ${platform.min}`;
+    if (new RegExp(`${written.replace(/[.]/g, "\\.")}(?![\\d.])`).test(source))
+      fail(`${product.slug}: copy writes "${written}"; write {min:${platform.id}} so it follows platforms`);
   }
 }
 // An agent's way in is a fact from the product's own docs: a named command
@@ -202,9 +223,10 @@ const genericHeadings = new Set(
   ].map(norm),
 );
 // The product page shape (DESIGN.md, "Product Pages"; simplified at the owner's
-// request, October 2026): the product shown large up to three times after the
-// hero (showcases and at most one live demo), one feature list of at most six
-// items, at most one command block under Get started, at most five FAQ questions.
+// request, October 2026): the product shown large up to twice after the
+// hero (showcases and at most one live demo; maxShown), one feature list of at
+// most six items, at most one command block under Get started, at most three
+// FAQ questions.
 const maxCards = 6;
 const maxFaq = 3;
 const maxShown = 2;
@@ -428,7 +450,7 @@ for (const image of new Set(siteRoutes.map((route) => route.ogImage))) {
 
 /* ---------- Product images ---------- */
 
-// Every screenshot, showcase, featured photograph, demo fallback and
+// Every screenshot, showcase, demo fallback and
 // recording a product names must exist, and an image's declared width and
 // height (which size the frame and the srcset) must be the file's own.
 type ImageRef = { at: string; src: string; width?: number; height?: number };
@@ -443,12 +465,6 @@ function productImages(value: unknown, at: string): ImageRef[] {
     height: typeof record.height === "number" ? record.height : undefined,
   };
   if (typeof record.src === "string") refs.push({ at, src: record.src, ...size });
-  // A featured photograph may carry one capture per locale.
-  if (record.src && typeof record.src === "object") {
-    for (const [locale, src] of Object.entries(record.src)) {
-      if (typeof src === "string") refs.push({ at: `${at}.src.${locale}`, src, ...size });
-    }
-  }
   for (const key of ["mp4", "webm"]) {
     if (typeof record[key] === "string") refs.push({ at: `${at}.${key}`, src: record[key] as string });
   }
@@ -460,10 +476,7 @@ function productImages(value: unknown, at: string): ImageRef[] {
 
 const imageSizes = new Map<string, Promise<{ width?: number; height?: number }>>();
 for (const product of products) {
-  const refs = [
-    ...(product.featured ? productImages(product.featured, `${product.slug}.featured`) : []),
-    ...locales.flatMap((locale) => productImages(product[locale], `${product.slug}.${locale}`)),
-  ];
+  const refs = [...locales.flatMap((locale) => productImages(product[locale], `${product.slug}.${locale}`))];
   for (const ref of refs) {
     // Only files the site serves itself; external links are not images here.
     if (!ref.src.startsWith("/")) continue;

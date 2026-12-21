@@ -21,6 +21,13 @@ for (const header of [
   if (!headers.includes(header)) fail(`_headers: missing ${header}`);
 }
 if (headers.includes("unsafe-inline")) fail("_headers: CSP must not allow unsafe-inline");
+// Pages did not apply both blocks when /assets/* was written twice: give each
+// path one block.
+{
+  const paths = headers.split("\n").filter((line) => /^\S/.test(line) && !line.startsWith("#"));
+  const repeated = paths.filter((path, index) => paths.indexOf(path) !== index);
+  if (repeated.length > 0) fail(`_headers: one block per path; repeated: ${[...new Set(repeated)].join(", ")}`);
+}
 if (!/assetsInlineLimit:\s*0/.test(fs.readFileSync("astro.config.mjs", "utf8"))) {
   fail("astro.config.mjs: keep scripts external (assetsInlineLimit: 0) for the script-src 'self' CSP");
 }
@@ -67,6 +74,17 @@ for (const { file, html } of pages) {
     fail(`${file}: inline executable script conflicts with the CSP`);
   }
   if (/<style[\s>]/i.test(html)) fail(`${file}: inline <style> conflicts with the CSP`);
+  // The CSP (no 'unsafe-inline') also drops style="" and on…="" attributes and
+  // javascript: links, and astro preview does not apply it, so QA cannot see
+  // the loss. Text and attribute values are left out of the scan.
+  const tags = html.replace(/<script\b[\s\S]*?<\/script>/gi, "").match(/<[a-z][^>]*>/gi) ?? [];
+  for (const tag of tags) {
+    const bare = tag.replace(/"[^"]*"|'[^']*'/g, '""');
+    if (/\sstyle\s*=/i.test(bare)) fail(`${file}: inline style attribute conflicts with the CSP: ${tag.slice(0, 80)}`);
+    if (/\son[a-z]+\s*=/i.test(bare)) fail(`${file}: inline event handler conflicts with the CSP: ${tag.slice(0, 80)}`);
+    if (/\b(?:href|src|action)\s*=\s*["']?\s*javascript:/i.test(tag))
+      fail(`${file}: javascript: URL conflicts with the CSP`);
+  }
 
   // Cascade layers: the page's stylesheets, read in the order they load, must
   // set up the layers in global.css's order, whichever file comes first. A

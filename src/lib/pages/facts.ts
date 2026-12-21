@@ -2,7 +2,7 @@
 // it is, its licence and its version. Product page, Home, menus and Releases
 // read them here, so no page words them on its own.
 import { ui } from "../../content/site";
-import { isCommandLine, platformOrder, type Locale, type Product } from "../../content/schema";
+import { platformOrder, type Locale, type Product } from "../../content/schema";
 import { versionOf } from "./shared";
 
 export type PlatformId = Product["platforms"][number]["id"];
@@ -16,12 +16,6 @@ export function platformLabels(product: Product, locale: Locale): string[] {
       platform.min ? names[platform.id].min.replace("{min}", platform.min) : names[platform.id].name,
     );
 }
-
-/** Filter keys for Home: each platform id, and `cli` for command-line tools. */
-export const filterKeys = (product: Product): string[] => [
-  ...product.platforms.map((platform) => platform.id),
-  ...(isCommandLine(product.type) ? ["cli"] : []),
-];
 
 export const kindLabel = (product: Product, locale: Locale) => ui[locale].kinds[product.type];
 

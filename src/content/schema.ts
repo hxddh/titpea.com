@@ -340,9 +340,9 @@ export type ImageShowcase = Image &
   };
 
 /**
- * A measured comparison after the hero, on the same product-colour tile. The
- * title, line and caption sit under it like any other showcase; the chart
- * carries the bars and values.
+ * A measured comparison after the hero, on the same product-colour tile: a
+ * report card that holds the chart's title, line and caption with the bars
+ * and values (ShowcaseGallery.astro).
  */
 export type ChartShowcase = AsOf & {
   kind: "chart";
@@ -431,9 +431,6 @@ export type ProductCopy = {
   privacy: PrivacySummary;
 };
 
-export const featuredSrc = (featured: NonNullable<Product["featured"]>, locale: Locale) =>
-  typeof featured.image.src === "string" ? featured.image.src : featured.image.src[locale];
-
 /** Where a product runs; `min` is the oldest supported version ("14", "8.0"). */
 export type Platform = { id: "macos" | "windows" | "linux" | "chrome" | "android"; min?: string };
 export const platformOrder: Platform["id"][] = ["macos", "windows", "linux", "chrome", "android"];
@@ -489,14 +486,13 @@ export type Product = {
    * leaves the Offer out until a price is set, so search engines are not told it is free.
    */
   price?: "unannounced";
-  /** The featured products (two to five) lead Home in Selected work. */
+  /**
+   * The featured products (two to five) lead Home in Selected work, each with
+   * its hero screenshot, that screenshot's caption and the release it shows.
+   */
   featured?: {
     /** Row order on Home, from 1. */
     order: number;
-    /** One capture, or one per locale when the app's own UI is in that language. */
-    image: Omit<Image, "src" | "alt"> & { src: string | Record<Locale, string>; alt: Record<Locale, string> };
-    /** Shown under the image; required wording for anything that is not a plain capture. */
-    caption?: Record<Locale, string>;
   };
   /**
    * App icon: hero, local nav, catalog, About, 404, share image. Required
@@ -516,6 +512,25 @@ export type Product = {
   zh: ProductCopy;
 };
 
+/**
+ * A product's copy may name a platform's minimum as `{min:<id>}` ("Chrome
+ * {min:chrome} or later"): it is filled here from `platforms`, so the FAQ and
+ * the facts band read one field. A token for a platform with no `min` throws.
+ */
 export function defineProduct(product: Product): Product {
-  return product;
+  const fill = (value: unknown): unknown => {
+    if (typeof value === "string") {
+      return value.replace(/\{min:(\w+)\}/g, (_, id: string) => {
+        const min = product.platforms.find((platform) => platform.id === id)?.min;
+        if (!min) throw new Error(`${product.slug}: {min:${id}} names no platform minimum`);
+        return min;
+      });
+    }
+    if (Array.isArray(value)) return value.map(fill);
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, fill(child)]));
+    }
+    return value;
+  };
+  return { ...product, en: fill(product.en) as ProductCopy, zh: fill(product.zh) as ProductCopy };
 }

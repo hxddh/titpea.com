@@ -14,7 +14,10 @@ export default defineProduct({
   slug: "goban-studio",
   line: "games",
   type: "game",
-  platforms: [{ id: "macos", min: "13" }, { id: "windows" }],
+  platforms: [
+    { id: "macos", min: "13" },
+    { id: "windows", min: "10" },
+  ],
   license: "MIT",
   firstOpen: { macos: "once", macosFrom: "15", windows: true },
   repo: "hxddh/goban-studio",
@@ -116,9 +119,9 @@ export default defineProduct({
           },
           {
             title: "Which computers does it run on?",
-            body: "macOS 13 or later on Apple Silicon or Intel, and Windows 10 or 11 on x64.",
+            body: "macOS {min:macos} or later on Apple Silicon or Intel, and Windows {min:windows} or later on x64.",
             steps: [
-              "Windows needs WebView2, which Windows 10 and 11 usually include.",
+              "Windows needs WebView2, which the supported versions of Windows usually include.",
               "Windows on ARM runs the x64 build under emulation; analysis is slower there.",
               "On macOS 14 or earlier, open it the first time by right-clicking the app and choosing “Open”.",
             ],
@@ -218,9 +221,9 @@ export default defineProduct({
           },
           {
             title: "能在哪些电脑上运行？",
-            body: "macOS 13 或更高版本，Apple Silicon 和 Intel 都行；以及 x64 的 Windows 10 或 11。",
+            body: "macOS {min:macos} 或更高版本，Apple Silicon 和 Intel 都行；以及 x64 的 Windows {min:windows} 或更高版本。",
             steps: [
-              "Windows 需要 WebView2，Windows 10 和 11 一般已预装。",
+              "Windows 需要 WebView2，支持的 Windows 版本一般已预装。",
               "Windows on ARM 靠系统的 x64 模拟运行 x64 版，分析会慢一些。",
               "macOS 14 及更早版本第一次打开时，右键点应用，选“打开”。",
             ],

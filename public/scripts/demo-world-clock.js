@@ -5,7 +5,13 @@
 // image stays in place.
 (function () {
   var root = document.querySelector("[data-demo-clock]");
-  if (!root || !window.Intl || !Intl.DateTimeFormat.prototype.formatToParts) return;
+  if (!root) return;
+  // A browser that cannot read zone parts gets the store image back: html.js
+  // hid it from the first paint (demo.css) for the live copy this cannot run.
+  if (!window.Intl || !Intl.DateTimeFormat.prototype.formatToParts) {
+    root.classList.add("is-off");
+    return;
+  }
   var d = root.dataset;
   var $ = function (name) {
     return root.querySelector("[data-" + name + "]");

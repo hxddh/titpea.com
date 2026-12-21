@@ -15,21 +15,7 @@ export default defineProduct({
   platforms: [{ id: "macos" }, { id: "windows" }, { id: "linux" }],
   license: "Apache-2.0",
   repo: "hxddh/sonde",
-  featured: {
-    order: 1,
-    image: {
-      src: {
-        en: "/assets/sonde-runview-en.webp",
-        zh: "/assets/sonde-runview-zh.webp",
-      },
-      width: 1270,
-      height: 810,
-      alt: {
-        en: "A sonde run of a SlateDB program: 172 requests in 467 ms, a chart of requests in flight, and its operations, each with what came before it.",
-        zh: "sonde 里一个 SlateDB 程序的运行：467 毫秒内 172 个请求、同时在途的请求图，以及每个操作和它之前发生了什么。",
-      },
-    },
-  },
+  featured: { order: 1 },
   icon: "/assets/icons/sonde.webp",
   agentAccess: [{ kind: "json", command: "show -f json" }],
   og: "/assets/og-sonde.png",

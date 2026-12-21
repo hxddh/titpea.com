@@ -54,6 +54,10 @@
     }
   }
 
+  // The tags come before this script, so the browser chrome follows a stored
+  // choice from the first paint, on every page (with or without the toggle).
+  paintMeta();
+
   function sync(button) {
     paintMeta();
     var dark = resolved() === "dark";

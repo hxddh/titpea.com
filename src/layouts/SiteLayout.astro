@@ -52,6 +52,9 @@ const footerLinks: Array<{ label: string; href: string }> = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Before theme.js, which copies a stored theme's colour from them at once. */}
+    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <script is:inline src="/scripts/theme.js"></script>
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={seo.description} />
@@ -70,8 +73,6 @@ const footerLinks: Array<{ label: string; href: string }> = [
     <meta name="twitter:description" content={seo.description} />
     <meta name="twitter:image" content={imageUrl} />
     {seo.robots && <meta name="robots" content={seo.robots} />}
-    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     {
       /* A noindex page (the 404) has no canonical address and no translations. */
       !seo.robots?.includes("noindex") && (

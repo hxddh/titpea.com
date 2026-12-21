@@ -7,10 +7,11 @@ interface Props {
   commands: Commands;
   copyLabel: string;
   copiedLabel: string;
+  failedLabel: string;
   outputLabel: string;
 }
 
-const { commands, copyLabel, copiedLabel, outputLabel } = Astro.props;
+const { commands, copyLabel, copiedLabel, failedLabel, outputLabel } = Astro.props;
 const { items } = commands;
 ---
 
@@ -39,6 +40,8 @@ const { items } = commands;
                 data-copy={item.command}
                 data-copy-label={copyLabel}
                 data-copied-label={copiedLabel}
+                data-failed-label={failedLabel}
+                aria-live="polite"
                 hidden
               >
                 {copyLabel}

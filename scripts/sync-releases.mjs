@@ -38,9 +38,20 @@ const isVersion = (tag, prefix = "") =>
 
 /** The repository's last published releases, newest first; drafts and prereleases left out. */
 async function historyOf(repo, prefix = "") {
-  const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers });
-  if (!response.ok) throw new Error(`HTTP ${response.status} listing releases`);
-  return (await response.json())
+  // A shared repository's other products can fill a page, so read on (as far
+  // as latestRelease does) until this product's own releases fill the history.
+  const releases = [];
+  for (let page = 1; page <= 3; page += 1) {
+    const response = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${page}`, {
+      headers,
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status} listing releases`);
+    const batch = await response.json();
+    releases.push(...batch);
+    const own = releases.filter((release) => isVersion(release.tag_name, prefix)).length;
+    if (batch.length < 100 || own >= historyLength) break;
+  }
+  return releases
     .filter((release) => !release.draft && !release.prerelease && isVersion(release.tag_name, prefix))
     .filter((release) => /^\d{4}-\d{2}-\d{2}/.test(release.published_at ?? ""))
     .sort((a, b) => b.published_at.localeCompare(a.published_at))
@@ -87,7 +98,7 @@ async function syncPypi(slug, entry) {
   const response = await fetch(`https://pypi.org/pypi/${entry.pypi}/json`, { headers: { Accept: "application/json" } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const { info, releases: files } = await response.json();
-  const history = Object.entries(files)
+  const uploads = Object.entries(files)
     .filter(([, uploads]) => uploads.length > 0 && !uploads.every((upload) => upload.yanked))
     .filter(([version]) => /^\d+\.\d+(\.\d+)?$/.test(version))
     .map(([version, uploads]) => ({
@@ -95,12 +106,14 @@ async function syncPypi(slug, entry) {
       uploaded: uploads.map((upload) => upload.upload_time_iso_8601 ?? upload.upload_time).sort()[0],
     }))
     .sort((a, b) => b.uploaded.localeCompare(a.uploaded))
-    .slice(0, historyLength)
     .map(({ version, uploaded }) => ({ version, published: uploaded.slice(0, 10), title: version }));
   // The latest is PyPI's own current version (the highest non-pre-release),
-  // not the newest upload: a maintenance 1.9.1 after 2.0.0 is not current.
-  const latest = history.find((release) => release.version === `v${info?.version}`) ?? history[0];
+  // not the newest upload: a maintenance 1.9.1 after 2.0.0 is not current,
+  // even when later maintenance uploads push 2.0.0 out of the recent history.
+  const latest = uploads.find((release) => release.version === `v${info?.version}`) ?? uploads[0];
   if (!latest) throw new Error("no published version");
+  // The current version leads the history, so a date sort cannot drop it.
+  const history = [latest, ...uploads.filter((release) => release !== latest)].slice(0, historyLength);
   if (
     latest.version !== entry.version ||
     latest.published !== entry.published ||

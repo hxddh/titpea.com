@@ -354,6 +354,12 @@
     cursor: zoom-in;
   }
 
+  /* The button fills a frame that clips (overflow: hidden), so its ring is
+     drawn inside it. */
+  .zoom-trigger:focus-visible {
+    outline-offset: -3px;
+  }
+
   .zoom-trigger img {
     display: block;
     width: 100%;
