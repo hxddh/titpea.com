@@ -1,7 +1,9 @@
 @layer tokens {
-  /* Design tokens. One language shared by every page: a quiet canvas, ink
-   for every control, glass chrome, the product's own colour as the paper
-   under its capture, and shadows reserved for product photographs. */
+  /* Design v9 tokens — Mineral Alabaster × Cobalt Ink.
+   One quiet, architectural language shared by every page: mineral gallery
+   paper, a porcelain hero horizon, obsidian-ink primary actions, studio cobalt
+   for links and active signals, machined hairline elevation, and each
+   product's own colour as the soft tile under its capture. */
   :root {
     color-scheme: light;
     --section-index-sticky-top: 0px;
@@ -9,148 +11,146 @@
     --section-index-mobile-scroll-margin: 56px;
 
     /* Canvas and text */
-    --paper: #fbfbfd;
-    --paper-raised: #f5f5f7;
-    --ink: #1d1d1f;
-    --muted: #6e6e73;
-    /* Reading text (card bodies, answers): 10:1, where --muted is for labels. */
-    --ink-2: #515154;
-    --label: #6e6e73;
-    --faint: #86868b;
+    --paper: #fafaf8;
+    --paper-raised: #f4f4f0;
+    --surface: #ffffff;
+    --surface-sunk: #f5f6f9;
+    --hero-bg: #f2f4f9;
+    --hero-header-bg: color-mix(in srgb, var(--hero-bg) 86%, transparent);
+    --ink: #111318;
+    /* Reading text (card bodies, answers): >= 8:1 on paper and raised cards. */
+    --ink-2: #434957;
+    --muted: #5c6375;
+    --label: #5c6375;
+    --faint: #777e90;
 
     /* Lines */
-    --line: rgba(0, 0, 0, 0.08);
-    --soft-line: rgba(0, 0, 0, 0.13);
-    --code-bg: rgba(0, 0, 0, 0.035);
+    --line: rgba(17, 19, 24, 0.085);
+    --soft-line: rgba(17, 19, 24, 0.16);
+    --code-bg: rgba(17, 19, 24, 0.04);
+    --row-hover: rgba(17, 19, 24, 0.028);
 
-    /* One voice for every control: the primary action is filled with ink and
-     links are ink (underlined inside running text). Blue stays only on the
-     focus ring, where it has to stand apart from everything else. */
-    --accent: #0071e3;
-    --link: #0066cc;
-    --accent-fill: #0071e3;
-    --accent-fill-hover: #0066cc;
+    /* Controls: obsidian-ink primary CTA, studio cobalt for links & focus. */
+    --accent: #2549d8;
+    --link: #2549d8;
+    --accent-ink: #1d3cb8;
+    --accent-soft: rgba(37, 73, 216, 0.08);
+    --accent-fill: #111318;
+    --accent-fill-hover: #252935;
     --on-accent: #ffffff;
-    --link-underline: rgba(0, 0, 0, 0.3);
+    --link-underline: rgba(37, 73, 216, 0.34);
 
-    /* Glass chrome */
-    --glass: rgba(255, 255, 255, 0.66);
-    --glass-strong: rgba(255, 255, 255, 0.82);
-    --glass-edge: rgba(255, 255, 255, 0.85);
-    --glass-shade: rgba(0, 0, 0, 0.06);
-    --glass-blur: saturate(180%) blur(24px);
+    /* Translucent chrome */
+    --glass: rgba(250, 250, 248, 0.84);
+    --glass-strong: rgba(255, 255, 255, 0.94);
+    --glass-edge: rgba(255, 255, 255, 0.9);
+    --glass-shade: rgba(17, 24, 48, 0.08);
+    --glass-blur: saturate(160%) blur(18px);
 
-    /* Shadows */
-    /* Two depths only: a photograph resting on the page, and a panel above it. */
-    --shadow-shot: 0 40px 90px -30px rgba(20, 30, 60, 0.35), 0 12px 30px -12px rgba(20, 30, 60, 0.18);
-    /* A window on a tile: lifted a little, its edge drawn, no long drop. */
+    /* Machined layered elevation (never muddy drop shadows) */
+    --elev-card: 0 0 0 1px var(--line), 0 1px 2px rgba(17, 19, 24, 0.028);
+    --elev-card-hover: 0 0 0 1px var(--soft-line), 0 10px 26px -16px rgba(17, 24, 48, 0.14);
+    --elev-stage:
+      0 0 0 1px rgba(17, 19, 24, 0.075), 0 2px 4px rgba(17, 19, 24, 0.03), 0 24px 64px -28px rgba(17, 24, 48, 0.14);
+    --elev-seg: 0 1px 2px rgba(17, 19, 24, 0.08), 0 0 0 1px var(--line);
+    --elev-kbd: 0 1px 0 var(--soft-line), 0 0 0 1px var(--line);
+    --elev-danger: 0 0 0 1.5px var(--data-alert);
+    --shadow-shot: 0 36px 80px -28px rgba(17, 24, 48, 0.28), 0 10px 26px -12px rgba(17, 24, 48, 0.14);
     --shadow-tile-shot:
-      0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(20, 30, 60, 0.06), 0 18px 40px -16px rgba(20, 30, 60, 0.28);
-    --tile-edge: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
-    --shadow-panel: 0 18px 50px -24px rgba(20, 30, 60, 0.28);
+      0 0 0 1px rgba(17, 19, 24, 0.08), 0 2px 6px rgba(17, 24, 48, 0.05), 0 18px 40px -16px rgba(17, 24, 48, 0.22);
+    --tile-edge: inset 0 0 0 1px rgba(17, 19, 24, 0.055);
+    --shadow-panel: 0 20px 50px -20px rgba(17, 24, 48, 0.22);
     --shadow-glass: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px var(--line), 0 8px 24px -12px var(--glass-shade);
-    --zoom-backdrop: rgba(251, 251, 253, 0.82);
+    --zoom-backdrop: rgba(250, 250, 248, 0.86);
+
+    /* Home live stage & terminal surfaces */
+    --stage-frame: rgba(255, 255, 255, 0.72);
+    --term-bg: #111319;
+    --term-ink: #e8ecf6;
+    --term-muted: #98a2bc;
+    --term-line: rgba(255, 255, 255, 0.1);
+    --term-accent: #63e6be;
+    --term-warn: #fcd34d;
+    --term-danger: #fda4af;
+
     /* Per-card stagger for scroll reveal; public/scripts/reveal.js sets it inline. */
     --reveal-delay: 0ms;
-    /* Hairline around app icons, so dark tiles keep their edge on a black canvas. */
     --icon-radius: 22.5%;
-    /* Icon plate: every rendered app icon gets the same hairline edge and one
-     soft shadow (no ring of its own), so official artwork and site-drawn
-     tiles read as one family and dark tiles keep their edge on a dark canvas.
-     Three shadow depths by icon size (large ≥ 60px, medium 44–59px, small). */
-    --plate-edge: rgba(0, 0, 0, 0.07);
-    --plate-drop: rgba(20, 30, 60, 0.28);
-    --plate-s: 0 0 0 1px var(--plate-edge), 0 4px 10px -4px var(--plate-drop);
-    --button-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    /* The theme toggle's half-filled disc (chrome.css): the left half in the text colour. */
+    --plate-edge: rgba(17, 19, 24, 0.08);
+    --plate-drop: rgba(17, 24, 48, 0.2);
+    --plate-s: 0 0 0 1px var(--plate-edge), 0 3px 8px -3px var(--plate-drop);
+    --button-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     --glyph-half-fill: inset 5.5px 0 currentColor;
-    /* Titles and headings: the one sans, bold and tight (identity.css). */
     --display-face: var(--sans);
-    /* A capture stands on the page in both themes: no grey pad around a light
-     window on the dark canvas (its hairline keeps the edge). Never dimmed. */
     --stage: transparent;
     --stage-pad: 0px;
 
-    /* Semantic data colors: reference (baseline) and caution (outlier). */
-    --data-ref: #16805c;
-    --data-ref-ink: #126547;
-    --data-caution: #c27a17;
+    /* Semantic data and status colours */
+    --data-ref: #137a52;
+    --data-ref-ink: #0f6443;
+    --data-ref-soft: rgba(19, 122, 82, 0.09);
+    --data-caution: #9a5500;
+    --data-caution-soft: rgba(154, 85, 0, 0.09);
     --data-alert: #b42318;
+    --data-alert-soft: rgba(180, 35, 24, 0.085);
 
-    /* Demo board: Chessboard's classic squares and marks (src/web/js/board.js),
-     the same in both themes, as the board is in the app. */
-    --board-light: #f0d9b5;
-    --board-dark: #b58863;
-    --board-select: rgba(20, 85, 30, 0.5);
+    /* Demo board: Chessboard's classic squares and marks (src/web/js/board.js) */
+    --board-light: #ede3d1;
+    --board-dark: #b89872;
+    --board-select: rgba(37, 73, 216, 0.42);
     --board-last: rgba(155, 199, 0, 0.41);
-    --board-check: rgba(245, 70, 55, 0.6);
+    --board-check: rgba(220, 58, 46, 0.56);
     --board-wrong: rgba(180, 35, 24, 0.45);
-    /* Where a moving piece starts, relative to its new square; public/scripts/demo-chess.js sets them. */
     --piece-dx: 0px;
     --piece-dy: 0px;
+
+    /* World Clock daylight ribbon */
+    --daylight-gradient: linear-gradient(
+      90deg,
+      #1e2942 0%,
+      #2b3c63 22%,
+      #e8c78b 32%,
+      #d9e7ff 50%,
+      #f0c98a 74%,
+      #222d4a 86%,
+      #182138 100%
+    );
 
     /* Type */
     --sans:
       -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Segoe UI", "Helvetica Neue",
       "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    /* The type scale (design v5): seven steps, the only font sizes a page
-     stylesheet may use (npm run check). Product mocks (visuals.css, demo-*.css)
-     draw an app's own interface and keep its sizes.
-     13 labels, facts, captions: the floor
-     15 secondary text: catalog lines, captions, UI
-     17 reading text: bodies, answers, lists
-     19-21 the lede · 21 a group's heading · 26-32 a section's heading
-     40-64 the page title (Chinese and phone values below) */
     --text-meta: 13px;
     --text-small: 15px;
     --text-body: 17px;
-    --text-lede: clamp(1.1875rem, 2.2vw, 1.5rem);
+    --text-lede: clamp(1.0625rem, 1.5vw, 1.25rem);
     --text-heading-s: 19px;
-    --text-heading: clamp(2.125rem, 5vw, 3.5rem);
-    --title-display: clamp(2.75rem, 7.4vw, 5.25rem);
-    /* A product page's title is a sentence, not a slogan: one step smaller. */
-    --title-product: clamp(2.5rem, 5.6vw, 4.5rem);
-    /* Reading measure: about 66 Latin characters (34em for Chinese, locale.css). */
+    --text-heading: clamp(2.125rem, 3.6vw, 2.75rem);
+    --title-display: clamp(2.375rem, 5.2vw, 3.875rem);
+    --title-product: clamp(2.25rem, 4.8vw, 3.75rem);
+    --text-stat: clamp(2.5rem, 5.4vw, 4rem);
     --measure: 66ch;
 
-    /* Geometry */
+    /* Geometry: strict optical nesting */
     --radius-shot: 12px;
-    /* Two radii: media 12 and the pill. */
     --radius-window: 14px;
+    --radius-panel: 14px;
+    --radius-ctrl: 9px;
+    --radius-card: 16px;
+    --radius-frame: 20px;
+    --radius-tile: 22px;
     --radius-pill: 999px;
-    /* Omni's two rounded surfaces: a card (features, panels) and a tile (the
-     coloured ground a capture stands on). */
-    --radius-card: 22px;
-    --radius-tile: 28px;
-    /* The stats band's figures. */
-    --text-stat: clamp(2.5rem, 5.4vw, 4rem);
-    /* The soft colour wash behind a hero: three blurred lights. A product page
-     tints the first with its own colour. */
-    --wash-1: rgba(0, 113, 227, 0.1);
-    --wash-2: rgba(255, 55, 95, 0.07);
-    --wash-3: rgba(52, 199, 89, 0.07);
+
     --shell: 1120px;
     --narrow: 680px;
-    --gutter: 22px;
-    /* A gallery's first card lines up with the shell's edge. */
+    --gutter: 24px;
     --gallery-inset: max(var(--gutter), calc((100vw - var(--shell)) / 2));
-    --section-y: 128px;
-    /* A surface above the paper: panels that hold a list (the index, the spec
-     sheet, the FAQ) and Home's picks. */
-    --surface: #ffffff;
-    --row-hover: rgba(0, 0, 0, 0.03);
-    /* Editorial surface (design v7): a sunk panel for terminal lines and the
-     first-open guide. Hairlines, not shadows, draw every edge. */
-    --surface-sunk: #f5f5f7;
-    /* Reading rhythm: body text at 1.7, a 66ch measure. */
+    --section-y: 112px;
     --leading-body: 1.7;
-    --selection: rgba(0, 113, 227, 0.16);
+    --selection: rgba(37, 73, 216, 0.16);
 
-    /* Product colors, sampled from each product's icon (npm run assets:icons
-     does not write these; re-sample by hand when an icon changes). tint is
-     decoration only (washes, tiles, icon plates). A product page maps its
-     colour to --product-tint. */
+    /* Product colors, sampled from each product's icon */
     --tint-agent-radar: #28b868;
     --tint-bilingual: #e88828;
     --tint-chessboard: #c87828;
@@ -175,26 +175,23 @@
     --tint-world-machine: #e8a858;
   }
 
-  /* The page title's one size step, per language and screen: Chinese titles
-   run taller and narrower (nine characters fit a phone line). */
   html:lang(zh) {
-    --title-display: clamp(2.5rem, 6.4vw, 4.75rem);
+    --title-display: clamp(2.125rem, 4.8vw, 3.5rem);
   }
 
   @media (max-width: 640px) {
     :root {
-      --title-display: clamp(2.5rem, 11.5vw, 3rem);
+      --title-display: clamp(2.125rem, 9.5vw, 2.75rem);
       --title-product: clamp(1.875rem, 8vw, 2.25rem);
     }
 
     html:lang(zh) {
-      --title-display: clamp(2.125rem, 9.6vw, 2.5rem);
+      --title-display: clamp(2rem, 8.8vw, 2.5rem);
       --title-product: clamp(1.75rem, 7.6vw, 2.125rem);
     }
   }
 
-  /* Chinese pages: the same stack, but Latin text takes "Inter Latin", which
-   leaves General Punctuation (“ ” … —) to the CJK face, full width. */
+  /* Chinese pages: Latin text takes "Inter Latin", leaving full-width CJK punctuation to the CJK face. */
   html:lang(zh) {
     --sans:
       -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter Latin", "Segoe UI", "Helvetica Neue",
@@ -202,13 +199,15 @@
     --display-face: var(--sans);
   }
 
-  /* Dark theme. Applied when the OS prefers dark (unless the visitor forced
-   light) or when data-theme="dark" is set by the header toggle. The two
-   selectors share the same declarations; keep them in sync. */
+  /* Dark theme: deep obsidian precision with 1px top specular catch-lights.
+   Keep :root[data-theme="dark"] and prefers-color-scheme: dark in sync. */
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --paper: #000000;
-    --paper-raised: #0d0d0f;
+    --paper: #0b0d12;
+    --paper-raised: #12151e;
+    --surface: #151923;
+    --surface-sunk: #0d1017;
+    --hero-bg: #0f131d;
     --tint-agent-radar: #42d684;
     --tint-bilingual: #e98c30;
     --tint-chessboard: #d98c40;
@@ -231,49 +230,60 @@
     --tint-storageops: #39e0cb;
     --tint-world-clock: #36e283;
     --tint-world-machine: #e8a858;
-    --ink: #f5f5f7;
-    --muted: #a1a1a6;
-    --ink-2: #c7c7cc;
-    --label: #a1a1a6;
-    --faint: #6e6e73;
-    --line: rgba(255, 255, 255, 0.1);
-    --soft-line: rgba(255, 255, 255, 0.15);
-    --code-bg: rgba(255, 255, 255, 0.06);
-    --accent: #0a84ff;
-    --link: #2997ff;
-    --accent-fill: #0071e3;
-    --accent-fill-hover: #0066cc;
-    --on-accent: #ffffff;
-    --link-underline: rgba(255, 255, 255, 0.36);
-    --glass: rgba(30, 30, 32, 0.6);
-    --glass-strong: rgba(28, 28, 30, 0.94);
-    --glass-edge: rgba(255, 255, 255, 0.14);
-    --glass-shade: rgba(0, 0, 0, 0.4);
+    --ink: #f3f4f7;
+    --ink-2: #bcc2d0;
+    --muted: #929aae;
+    --label: #929aae;
+    --faint: #6c7489;
+    --line: rgba(243, 244, 247, 0.09);
+    --soft-line: rgba(243, 244, 247, 0.16);
+    --code-bg: rgba(243, 244, 247, 0.06);
+    --row-hover: rgba(243, 244, 247, 0.04);
+    --accent: #7898ff;
+    --link: #7898ff;
+    --accent-ink: #97b0ff;
+    --accent-soft: rgba(120, 152, 255, 0.14);
+    --accent-fill: #f3f4f7;
+    --accent-fill-hover: #ffffff;
+    --on-accent: #0b0d12;
+    --link-underline: rgba(120, 152, 255, 0.42);
+    --glass: rgba(15, 19, 29, 0.84);
+    --glass-strong: rgba(21, 25, 35, 0.94);
+    --glass-edge: rgba(255, 255, 255, 0.1);
+    --glass-shade: rgba(0, 0, 0, 0.45);
+    --elev-card: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 0 0 1px var(--line);
+    --elev-card-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.075), 0 0 0 1px var(--soft-line), 0 14px 32px -18px rgba(0, 0, 0, 0.6);
+    --elev-stage:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.085),
+      0 32px 72px -24px rgba(0, 0, 0, 0.72);
+    --elev-seg: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 1px var(--soft-line);
     --shadow-shot: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 12px 30px -12px rgba(0, 0, 0, 0.6);
     --shadow-tile-shot: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
-    --tile-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-    --shadow-panel: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
+    --tile-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 60px -16px rgba(0, 0, 0, 0.78);
+    --stage-frame: rgba(255, 255, 255, 0.03);
     --plate-edge: rgba(255, 255, 255, 0.14);
     --plate-drop: rgba(0, 0, 0, 0.85);
-    --zoom-backdrop: rgba(0, 0, 0, 0.82);
-    --data-ref: #36b386;
-    --data-ref-ink: #5fd0a6;
-    --data-caution: #e3a44f;
+    --zoom-backdrop: rgba(11, 13, 18, 0.86);
+    --data-ref: #38c78d;
+    --data-ref-ink: #57d6a3;
+    --data-ref-soft: rgba(56, 199, 141, 0.14);
+    --data-caution: #e5a94c;
+    --data-caution-soft: rgba(229, 169, 76, 0.14);
     --data-alert: #ff7b72;
-    --surface: #1c1c1e;
-    --row-hover: rgba(255, 255, 255, 0.04);
-    --surface-sunk: #0d0d0f;
-    --selection: rgba(10, 132, 255, 0.3);
-    --wash-1: rgba(10, 132, 255, 0.16);
-    --wash-2: rgba(255, 55, 95, 0.1);
-    --wash-3: rgba(48, 209, 88, 0.08);
+    --data-alert-soft: rgba(255, 123, 114, 0.14);
+    --selection: rgba(120, 152, 255, 0.28);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --paper: #000000;
-      --paper-raised: #0d0d0f;
+      --paper: #0b0d12;
+      --paper-raised: #12151e;
+      --surface: #151923;
+      --surface-sunk: #0d1017;
+      --hero-bg: #0f131d;
       --tint-agent-radar: #42d684;
       --tint-bilingual: #e98c30;
       --tint-chessboard: #d98c40;
@@ -296,48 +306,55 @@
       --tint-storageops: #39e0cb;
       --tint-world-clock: #36e283;
       --tint-world-machine: #e8a858;
-      --ink: #f5f5f7;
-      --muted: #a1a1a6;
-      --ink-2: #c7c7cc;
-      --label: #a1a1a6;
-      --faint: #6e6e73;
-      --line: rgba(255, 255, 255, 0.1);
-      --soft-line: rgba(255, 255, 255, 0.15);
-      --code-bg: rgba(255, 255, 255, 0.06);
-      --accent: #0a84ff;
-      --link: #2997ff;
-      --accent-fill: #0071e3;
-      --accent-fill-hover: #0066cc;
-      --on-accent: #ffffff;
-      --link-underline: rgba(255, 255, 255, 0.36);
-      --glass: rgba(30, 30, 32, 0.6);
-      --glass-strong: rgba(28, 28, 30, 0.94);
-      --glass-edge: rgba(255, 255, 255, 0.14);
-      --glass-shade: rgba(0, 0, 0, 0.4);
+      --ink: #f3f4f7;
+      --ink-2: #bcc2d0;
+      --muted: #929aae;
+      --label: #929aae;
+      --faint: #6c7489;
+      --line: rgba(243, 244, 247, 0.09);
+      --soft-line: rgba(243, 244, 247, 0.16);
+      --code-bg: rgba(243, 244, 247, 0.06);
+      --row-hover: rgba(243, 244, 247, 0.04);
+      --accent: #7898ff;
+      --link: #7898ff;
+      --accent-ink: #97b0ff;
+      --accent-soft: rgba(120, 152, 255, 0.14);
+      --accent-fill: #f3f4f7;
+      --accent-fill-hover: #ffffff;
+      --on-accent: #0b0d12;
+      --link-underline: rgba(120, 152, 255, 0.42);
+      --glass: rgba(15, 19, 29, 0.84);
+      --glass-strong: rgba(21, 25, 35, 0.94);
+      --glass-edge: rgba(255, 255, 255, 0.1);
+      --glass-shade: rgba(0, 0, 0, 0.45);
+      --elev-card: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 0 0 1px var(--line);
+      --elev-card-hover:
+        inset 0 1px 0 rgba(255, 255, 255, 0.075), 0 0 0 1px var(--soft-line), 0 14px 32px -18px rgba(0, 0, 0, 0.6);
+      --elev-stage:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.085),
+        0 32px 72px -24px rgba(0, 0, 0, 0.72);
+      --elev-seg: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 1px var(--soft-line);
       --shadow-shot: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 12px 30px -12px rgba(0, 0, 0, 0.6);
       --shadow-tile-shot: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
-      --tile-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-      --shadow-panel: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
+      --tile-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+      --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 60px -16px rgba(0, 0, 0, 0.78);
+      --stage-frame: rgba(255, 255, 255, 0.03);
       --plate-edge: rgba(255, 255, 255, 0.14);
       --plate-drop: rgba(0, 0, 0, 0.85);
-      --zoom-backdrop: rgba(0, 0, 0, 0.82);
-      --data-ref: #36b386;
-      --data-ref-ink: #5fd0a6;
-      --data-caution: #e3a44f;
+      --zoom-backdrop: rgba(11, 13, 18, 0.86);
+      --data-ref: #38c78d;
+      --data-ref-ink: #57d6a3;
+      --data-ref-soft: rgba(56, 199, 141, 0.14);
+      --data-caution: #e5a94c;
+      --data-caution-soft: rgba(229, 169, 76, 0.14);
       --data-alert: #ff7b72;
-      --surface: #1c1c1e;
-      --row-hover: rgba(255, 255, 255, 0.04);
-      --surface-sunk: #0d0d0f;
-      --selection: rgba(10, 132, 255, 0.3);
-      --wash-1: rgba(10, 132, 255, 0.16);
-      --wash-2: rgba(255, 55, 95, 0.1);
-      --wash-3: rgba(48, 209, 88, 0.08);
+      --data-alert-soft: rgba(255, 123, 114, 0.14);
+      --selection: rgba(120, 152, 255, 0.28);
     }
   }
 
   /* Each product page wears its own tint ([data-product], set on the body by
-   SiteLayout), used for the hero wash, tile fill and icon plate. Every
-   control stays ink. */
+   SiteLayout), used for the hero horizon tint, tile fill and icon plate. */
   [data-product="agent-radar"] {
     --product-tint: var(--tint-agent-radar);
   }
@@ -405,37 +422,28 @@
     --product-tint: var(--tint-world-machine);
   }
 
-  /* A product page's first light is its own colour. */
+  /* A product page's porcelain horizon carries a subtle whisper of its own tint. */
   body[data-product] {
-    --wash-1: color-mix(in srgb, var(--product-tint) 22%, transparent);
+    --hero-bg: color-mix(in srgb, var(--product-tint) 6%, var(--paper));
+    --hero-header-bg: color-mix(in srgb, var(--hero-bg) 88%, transparent);
   }
 
-  /* The two gradients the site draws (design v8), set here so light, dark and
-   each product's colour stay in step. They are recomputed on any element that
-   names a product, so a tile on Home takes that product's colour.
-   --wash: three soft fields behind a hero. --tile-fill: the field a capture
-   sits on. */
+  /* Gradients live only in tokens.css so light, dark and product colours stay in step. */
   :root,
   [data-product] {
-    --wash:
-      radial-gradient(40% 36% at 22% 42%, var(--wash-1), transparent 70%),
-      radial-gradient(38% 34% at 80% 36%, var(--wash-2), transparent 70%),
-      radial-gradient(44% 38% at 55% 78%, var(--wash-3), transparent 72%);
-    /* One even field of the product's colour, lighter at the top left:
-     a tint of the paper, never a fade to grey. */
+    --wash: linear-gradient(180deg, var(--hero-bg) 0%, var(--hero-bg) 78%, var(--paper) 100%);
     --tile-fill:
       radial-gradient(
         120% 100% at 0% 0%,
-        color-mix(in srgb, var(--product-tint, var(--accent-fill)) 22%, transparent),
+        color-mix(in srgb, var(--product-tint, var(--accent)) 18%, transparent),
         transparent 65%
       ),
-      color-mix(in srgb, var(--product-tint, var(--accent-fill)) 9%, var(--paper-raised));
+      color-mix(in srgb, var(--product-tint, var(--accent)) 8%, var(--paper-raised));
   }
 
-  /* Phones: sections sit closer together. */
   @media (max-width: 640px) {
     :root {
-      --section-y: 88px;
+      --section-y: 80px;
     }
   }
 }

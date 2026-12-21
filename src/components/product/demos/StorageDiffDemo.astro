@@ -1,0 +1,116 @@
+---
+import type { StorageDiffDemo } from "../../../content/schema";
+
+interface Props {
+  demo: StorageDiffDemo;
+  caption: string;
+}
+
+const { demo, caption } = Astro.props;
+---
+
+<figure class="demo-figure">
+  <div class="sd-stage" data-storage-diff role="group" aria-label={demo.label}>
+    <div class="sd-bar">
+      <div class="sd-tabs" role="tablist" aria-label={demo.label}>
+        {demo.scenarios.map((scenario, index) => (
+          <button
+            type="button"
+            role="tab"
+            class="sd-tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            data-sd-tab={scenario.id}
+          >
+            {scenario.tab}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {demo.scenarios.map((scenario, index) => (
+      <div class="sd-pane" data-sd-pane={scenario.id} hidden={index > 0}>
+        <div class="sd-term">
+          <div class="sd-term-head">
+            <code>{scenario.operation}</code>
+            <code>{scenario.snapshot}</code>
+          </div>
+          <ul class="sd-trace">
+            {scenario.trace.map((row) => (
+              <li class="sd-trace-row">
+                <code>{row.op}</code>
+                <span class={row.tone ? `sd-tone-${row.tone}` : undefined}>{row.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <p
+            class="sd-log"
+            data-sd-log
+            data-waiting={demo.logWaiting}
+            data-applied={demo.logApplied}
+            data-rolledback={demo.logRolledBack}
+            aria-live="polite"
+          >
+            {demo.logWaiting}
+          </p>
+        </div>
+
+        <div class="sd-card">
+          <div class="sd-card-head">
+            <code class="sd-target">{scenario.target}</code>
+            <span
+              class="sd-pill"
+              data-sd-pill
+              data-pending={demo.statusPending}
+              data-applied={demo.statusApplied}
+              data-rolledback={demo.statusRolledBack}
+            >
+              {demo.statusPending}
+            </span>
+          </div>
+          <p class="sd-prompt">{scenario.prompt}</p>
+          <div class="sd-diff-box">
+            <div class="sd-diff-head">
+              <code>{scenario.snapshot}</code>
+              <button
+                type="button"
+                class="sd-link-btn"
+                data-sd-raw-toggle
+                data-inspect={demo.inspectRaw}
+                data-back={demo.backToDiff}
+              >
+                {demo.inspectRaw}
+              </button>
+            </div>
+            <div data-sd-diff>
+              {scenario.diffDel.map((line) => (
+                <div class="sd-diff-line is-del">
+                  <span aria-hidden="true">-</span>
+                  <code>{line}</code>
+                </div>
+              ))}
+              {scenario.diffAdd.map((line) => (
+                <div class="sd-diff-line is-add">
+                  <span aria-hidden="true">+</span>
+                  <code>{line}</code>
+                </div>
+              ))}
+            </div>
+            <pre class="sd-raw" data-sd-raw tabindex="0" hidden><code>{scenario.rawJson}</code></pre>
+          </div>
+          <div class="sd-actions">
+            <button type="button" class="button primary sd-btn" data-sd-approve>
+              {demo.approve}
+            </button>
+            <button type="button" class="button secondary sd-btn" data-sd-rollback disabled>
+              {demo.rollback}
+            </button>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <figcaption class="figure-note">{caption}</figcaption>
+</figure>
+
+<script is:inline src="/scripts/demo-storage-agent.js" defer></script>

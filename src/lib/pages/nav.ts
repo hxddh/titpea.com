@@ -38,6 +38,7 @@ export function navGroups(locale: Locale): NavGroup[] {
 export function sitePages(locale: Locale): NavItem[] {
   const copy = ui[locale];
   return [
+    { label: copy.kits.navLabel, href: pathFor(locale, "kits"), current: "kits" },
     { label: copy.releases, href: pathFor(locale, "releases"), current: "releases" },
     { label: copy.about, href: pathFor(locale, "about"), current: "about" },
     { label: "GitHub", href: site.github, external: true },

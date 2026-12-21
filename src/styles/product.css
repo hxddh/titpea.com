@@ -340,27 +340,95 @@
     scroll-margin-top: var(--section-index-desktop-scroll-margin);
   }
 
-  /* Larger points span the shell, so their heading takes the shell's edge too. */
+  /* Larger points and wide interactive stages span the full shell. */
   .features-section:has(.feature-points) .section-head {
     max-width: none;
     margin-inline: 0;
   }
 
-  /* Feature cards (design v8): soft grey cards, three across; two across
-   when the count would leave one alone. */
+  .demo-section:has(.sd-stage) .section-body {
+    max-width: none;
+  }
+
+  /* OS switcher tabs above hero quick-install when multiple install lines exist */
+  .quick-install-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-bottom: 10px;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--paper-raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .quick-install-tabs[hidden] {
+    display: none;
+  }
+
+  .quick-install-tab {
+    position: relative;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-ctrl);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--text-meta);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .quick-install-tab::before {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+
+  .quick-install-tab[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--elev-seg);
+  }
+
+  /* Feature matrix (design v9): Swiss 1px hairline-collapsed surface grid,
+   exact rectangle across 1..6 items with zero orphan empty cells. */
   .feature-points {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 1px;
     margin: 0;
     padding: 0;
     list-style: none;
+    background: var(--line);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--elev-card);
   }
 
-  .feature-points:is([data-count="1"], [data-count="2"], [data-count="4"]) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: calc(var(--narrow) + 200px);
+  .feature-points[data-count="1"] {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: var(--narrow);
     margin-inline: auto;
+  }
+
+  .feature-points:is([data-count="2"], [data-count="4"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: calc(var(--narrow) + 220px);
+    margin-inline: auto;
+  }
+
+  .feature-points[data-count="5"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .feature-points[data-count="5"] li {
+    grid-column: span 2;
+  }
+
+  .feature-points[data-count="5"] li:nth-child(n + 4) {
+    grid-column: span 3;
   }
 
   .feature-points li {
@@ -368,8 +436,7 @@
     align-content: start;
     gap: 8px;
     padding: 26px 26px 28px;
-    border-radius: var(--radius-card);
-    background: var(--paper-raised);
+    background: var(--surface);
   }
 
   .feature-points h3 {
@@ -676,13 +743,17 @@
     padding: 18px 20px;
     border-radius: var(--radius-card);
     color: var(--ink);
-    background: var(--paper-raised);
+    background: var(--surface);
+    box-shadow: var(--elev-card);
     text-decoration: none;
-    transition: transform 0.25s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
   :is(.related-list a, .family-section .tool-links a):hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
+    box-shadow: var(--elev-card-hover);
   }
 
   :is(.related-list a, .family-section .tool-links a):hover :is(strong, span:first-of-type) {
@@ -717,9 +788,9 @@
     line-height: 1.45;
   }
 
-  /* The page you are on, among its family: marked, not a link. */
+  /* The page you are on, among its family: marked in studio cobalt, not a link. */
   .family-section .tool-links span.tool-link[aria-current] {
-    box-shadow: inset 0 0 0 1.5px var(--accent-fill);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
   }
 
   @media (max-width: 900px) {
@@ -794,9 +865,252 @@
     line-height: 1.6;
   }
 
+  /* Honest comparison matrix (FitSection.astro) */
+  .fit-matrix {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--line);
+    box-shadow: var(--elev-card);
+  }
+
+  .fit-head,
+  .fit-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1.35fr);
+    gap: 1px;
+  }
+
+  .fit-head {
+    margin-bottom: 1px;
+  }
+
+  .fit-head span {
+    padding: 12px 20px;
+    background: var(--surface-sunk);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .fit-rows {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fit-cell {
+    padding: 20px;
+    background: var(--surface);
+  }
+
+  .fit-col-label {
+    display: none;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .fit-scenario strong {
+    color: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .fit-cell p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .fit-cell a {
+    color: var(--accent-ink);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Auto-derived Connect your agent strip (AgentConnectSection.astro) */
+  .agent-connect-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 28px 36px;
+    align-items: center;
+    padding: 32px;
+    border-radius: var(--radius-frame);
+    background: var(--surface);
+    box-shadow: var(--elev-card);
+  }
+
+  .agent-connect-eyebrow {
+    margin: 0 0 10px;
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .agent-connect-title {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: var(--text-heading-s);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .agent-connect-lead {
+    margin: 0 0 18px;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .agent-connect-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .agent-connect-tags li {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    font-weight: 500;
+  }
+
+  .agent-connect-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+
+  .agent-connect-links a {
+    color: var(--accent-ink);
+  }
+
+  .agent-connect-term {
+    border-radius: var(--radius-card);
+    background: var(--term-bg);
+    color: var(--term-ink);
+    overflow: hidden;
+    box-shadow: var(--elev-card);
+  }
+
+  .agent-connect-term-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--term-line);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    color: var(--term-muted);
+  }
+
+  .agent-connect-copy-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-ctrl);
+    background: var(--term-line);
+    color: var(--term-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .agent-connect-copy-btn[hidden] {
+    display: none;
+  }
+
+  .agent-connect-code {
+    margin: 0;
+    padding: 18px 20px 22px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    line-height: 1.7;
+  }
+
+  /* Family heading paired with Workflow Kit link */
+  .family-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+  }
+
+  .family-head .closing-label {
+    margin: 0;
+  }
+
+  .family-kit-link {
+    color: var(--accent-ink);
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+
   @media (max-width: 900px) {
-    .feature-points {
+    .feature-points,
+    .feature-points[data-count="5"] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-points[data-count="5"] li,
+    .feature-points[data-count="5"] li:nth-child(n + 4) {
+      grid-column: auto;
+    }
+
+    .feature-points li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .agent-connect-grid {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 24px;
+    }
+
+    .fit-head {
+      display: none;
+    }
+
+    .fit-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .fit-cell {
+      padding: 14px 18px;
+    }
+
+    .fit-cell + .fit-cell {
+      padding-top: 0;
+    }
+
+    .fit-col-label {
+      display: block;
     }
 
     .product-section {
@@ -827,14 +1141,18 @@
     }
 
     .feature-points,
-    .feature-points:is([data-count="1"], [data-count="2"], [data-count="4"]) {
+    .feature-points:is([data-count="1"], [data-count="2"], [data-count="4"], [data-count="5"]) {
       grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
     }
 
-    .feature-points li {
+    .feature-points li,
+    .feature-points li:last-child:nth-child(odd) {
+      grid-column: auto;
       padding: 18px 18px 20px;
-      border-radius: 18px;
+    }
+
+    .agent-connect-grid {
+      padding: 20px;
     }
 
     /* The button under the command, never over it. */
@@ -861,6 +1179,105 @@
     .related-list a,
     .family-section .tool-links :is(a, span.tool-link) {
       transition: none;
+    }
+  }
+}
+
+@layer base {
+  /* Screenshot zoom (public/scripts/zoom.js, loaded on product pages). */
+  .zoom-trigger {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  /* The button fills a frame that clips (overflow: hidden), so its ring is
+     drawn inside it. */
+  .zoom-trigger:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .zoom-trigger img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .zoom-dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 56px var(--gutter) var(--gutter);
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+  }
+
+  .zoom-dialog::backdrop {
+    background: var(--zoom-backdrop);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .zoom-dialog[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .zoom-dialog img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 80px);
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-shot);
+    box-shadow: var(--shadow-shot);
+  }
+
+  .zoom-close {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    background: var(--glass-strong);
+    box-shadow: var(--shadow-glass);
+    font: inherit;
+    font-size: var(--text-small);
+    cursor: pointer;
+  }
+
+  .zoom-close::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+
+  .zoom-open {
+    overflow: hidden;
+  }
+
+  /* On phones the zoomed screenshot keeps a readable width and pans sideways. */
+  @media (max-width: 640px) {
+    .zoom-dialog[open] {
+      display: block;
+      place-items: normal;
+      overflow: auto;
+      padding-top: 64px;
+    }
+
+    .zoom-dialog img {
+      width: 960px;
+      max-width: none;
+      max-height: none;
     }
   }
 }

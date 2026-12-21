@@ -1,0 +1,127 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import "../styles/kits.css";
+import { headingText } from "../lib/heading";
+import type { KitDetailPageModel } from "../lib/pages/kits";
+
+interface Props {
+  model: KitDetailPageModel;
+}
+
+const { model } = Astro.props;
+---
+
+<SiteLayout seo={model.seo} current={model.current} locale={model.locale} language={model.language}>
+  <section class="kits-hero">
+    <div class="shell">
+      <nav class="kits-crumb" aria-label={model.eyebrow}>
+        <a href={model.backHref}>{model.backLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span>{model.title}</span>
+      </nav>
+      <h1 class="display">{model.headline}</h1>
+      <p class="lead">{model.lead}</p>
+    </div>
+  </section>
+
+  <section class="shell page-section" aria-labelledby="kit-when-title">
+    <header class="section-head">
+      <h2 id="kit-when-title" class="heading">
+        {headingText(model.whenTitle)}
+      </h2>
+    </header>
+    <ol class="kit-when">
+      {model.whenPoints.map((point, index) => (
+        <li>
+          <span class="kit-when-num">{String(index + 1).padStart(2, "0")}</span>
+          <p>{point}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="shell page-section" aria-labelledby="kit-steps-title">
+    <header class="section-head">
+      <h2 id="kit-steps-title" class="heading">
+        {headingText(model.stepsTitle)}
+      </h2>
+    </header>
+    <ol class="kit-steps">
+      {model.tools.map((tool) => (
+        <li class="kit-step">
+          <span class="kit-step-num">{tool.index}</span>
+          <div class="kit-step-main">
+            <div class="kit-step-top">
+              <a class="kit-step-name" href={tool.href}>
+                <img class="icon-plate" src={tool.icon} alt="" width="28" height="28" loading="lazy" />
+                <span>{tool.name}</span>
+              </a>
+              <span class="kit-step-role">{tool.role}</span>
+            </div>
+            <p class="kit-step-summary">{tool.summary}</p>
+          </div>
+          <div class="kit-step-meta">
+            {tool.agentTag && <span class="kit-step-tag">{tool.agentTag}</span>}
+            {tool.version && <span>{tool.version}</span>}
+            <a class="kit-step-md" href={tool.markdownHref}>
+              {model.markdownTwinLabel}
+            </a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="shell page-section page-end" aria-labelledby="kit-agent-title">
+    <header class="section-head">
+      <h2 id="kit-agent-title" class="heading">
+        {headingText(model.agentSetupTitle)}
+      </h2>
+      <p class="sub">{model.agentSetupLead}</p>
+    </header>
+    <div class="kit-split">
+      <div class="kit-handoffs">
+        {model.handoffs.map((wf) => (
+          <div class="kit-handoff-card">
+            <h3 class="kit-handoff-title">{wf.title}</h3>
+            <ol class="kit-handoff-list">
+              {wf.steps.map((step) => (
+                <li>
+                  <a href={step.href}>
+                    <img class="icon-plate" src={step.icon} alt="" width="24" height="24" loading="lazy" />
+                    <span>{step.name}</span>
+                  </a>
+                  <p>{step.note}</p>
+                  {step.hands && <span class="kit-handoff-format">{step.hands}</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+
+      <div class="kit-term">
+        <div class="kit-term-head">
+          <span>{model.setupLabel}</span>
+          <button
+            type="button"
+            class="kit-copy-btn"
+            data-copy={model.setupCode}
+            data-copy-label={model.copy.copy}
+            data-copied-label={model.copy.copied}
+            data-failed-label={model.copy.failed}
+            aria-live="polite"
+            hidden
+          >
+            {model.copy.copy}
+          </button>
+        </div>
+        <pre class="kit-code" tabindex="0"><code>{model.setupCode}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline src="/scripts/copy.js" defer></script>
+  </Fragment>
+</SiteLayout>

@@ -1,0 +1,103 @@
+---
+import type { SondeTraceDemo } from "../../../content/schema";
+
+interface Props {
+  demo: SondeTraceDemo;
+  caption: string;
+}
+
+const { demo, caption } = Astro.props;
+const ops = Array.from(new Set(demo.rows.map((row) => row.op)));
+const first = demo.rows[0];
+---
+
+<figure class="demo-figure">
+  <div class="sd-stage sn-stage" data-sonde-demo role="group" aria-label={demo.label}>
+    <div class="sd-bar sn-bar">
+      <code class="sn-cmd">$ {demo.command}</code>
+      <div class="sd-tabs" role="group" aria-label={demo.filterAll}>
+        <button type="button" class="sd-tab" aria-pressed="true" data-sn-filter="all">
+          {demo.filterAll}
+        </button>
+        {ops.map((op) => (
+          <button type="button" class="sd-tab" aria-pressed="false" data-sn-filter={op}>
+            {op}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="sn-summary">{demo.summary}</div>
+
+    <div class="sn-grid">
+      <div class="sn-list-wrap">
+        <div class="sn-list-head" aria-hidden="true">
+          <span>{demo.colOp}</span>
+          <span>{demo.colKey}</span>
+          <span>{demo.colTiming}</span>
+        </div>
+        <ul class="sn-rows">
+          {demo.rows.map((row, index) => {
+            const x = Math.round((row.startMs / row.totalMs) * 140);
+            const w = Math.max(8, Math.round((row.durationMs / row.totalMs) * 140));
+            return (
+              <li data-sn-op={row.op}>
+                <button
+                  type="button"
+                  class="sn-row-btn"
+                  aria-pressed={index === 0 ? "true" : "false"}
+                  data-sn-row={row.id}
+                  data-sn-detail-op={row.op}
+                  data-sn-detail-key={row.key}
+                  data-sn-detail-ms={`${row.durationMs} ms`}
+                  data-sn-detail-bytes={row.bytes}
+                  data-sn-detail-status={row.status}
+                  data-sn-detail-note={row.note}
+                >
+                  <code class="sn-op">{row.op}</code>
+                  <code class="sn-key">{row.key}</code>
+                  <span class="sn-timing">
+                    <svg viewBox="0 0 144 10" width="144" height="10" aria-hidden="true">
+                      <rect class="sn-track" x="0" y="3" width="144" height="4" rx="2" />
+                      <rect class="sn-span" x={x} y="1" width={w} height="8" rx="3" />
+                    </svg>
+                    <code class="sn-ms">{row.durationMs} ms</code>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div class="sn-inspector" aria-live="polite">
+        <p class="sn-inspector-title">{demo.inspectorTitle}</p>
+        <div class="sn-inspector-op">
+          <code data-sn-out-op>{first.op}</code>
+          <span class="sn-status" data-sn-out-status>
+            {first.status}
+          </span>
+        </div>
+        <code class="sn-inspector-key" data-sn-out-key>
+          {first.key}
+        </code>
+        <dl class="sn-inspector-meta">
+          <div>
+            <dt>{demo.colTiming}</dt>
+            <dd data-sn-out-ms>{first.durationMs} ms</dd>
+          </div>
+          <div>
+            <dt>Bytes</dt>
+            <dd data-sn-out-bytes>{first.bytes}</dd>
+          </div>
+        </dl>
+        <p class="sn-inspector-note" data-sn-out-note>
+          {first.note}
+        </p>
+      </div>
+    </div>
+  </div>
+  <figcaption class="figure-note">{caption}</figcaption>
+</figure>
+
+<script is:inline src="/scripts/demo-sonde.js" defer></script>

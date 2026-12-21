@@ -1,0 +1,376 @@
+/* The layer order of global.css, repeated: this file loads on its own. */
+@layer tokens, base, chrome, components, demos, templates, locale, identity;
+
+@layer templates {
+  /* Workflow Kits pages (KitsIndexPage.astro, KitDetailPage.astro) */
+  .kits-hero {
+    padding: 56px 0 64px;
+    background: var(--hero-bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kits-eyebrow {
+    margin: 0 0 12px;
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .kits-crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+  }
+
+  .kits-crumb a {
+    color: var(--accent-ink);
+  }
+
+  .kits-hero .display {
+    max-width: 16em;
+    margin-bottom: 18px;
+  }
+
+  .kits-hero .lead {
+    max-width: 56ch;
+  }
+
+  /* Kits Index grid */
+  .kits-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--elev-card);
+  }
+
+  .kit-card {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    padding: 28px;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .kit-card:hover {
+    background: var(--paper-raised);
+    text-decoration: none;
+  }
+
+  .kit-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+  }
+
+  .kit-card-title {
+    margin: 0;
+    font-size: var(--text-heading-s);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .kit-card-lead {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.55;
+  }
+
+  .kit-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-icons li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 6px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-sunk);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink-2);
+    font-size: var(--text-meta);
+  }
+
+  .kit-card-cta {
+    margin-top: 4px;
+    color: var(--accent-ink);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  /* Kit Detail: 3-col hairline "when" points */
+  .kit-when {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--line);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--elev-card);
+  }
+
+  .kit-when li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 24px;
+    background: var(--surface);
+  }
+
+  .kit-when-num {
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    font-weight: 600;
+  }
+
+  .kit-when p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  /* Ordered pipeline tools */
+  .kit-steps {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--line);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--elev-card);
+  }
+
+  .kit-step {
+    display: grid;
+    grid-template-columns: 3.5em minmax(0, 1fr) auto;
+    gap: 12px 20px;
+    align-items: center;
+    padding: 20px 24px;
+    background: var(--surface);
+  }
+
+  .kit-step-num {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+  }
+
+  .kit-step-main {
+    display: grid;
+    gap: 6px;
+  }
+
+  .kit-step-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .kit-step-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: var(--text-heading-s);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .kit-step-role {
+    color: var(--accent-ink);
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+
+  .kit-step-summary {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .kit-step-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+
+  .kit-step-tag {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .kit-step-md {
+    color: var(--accent-ink);
+  }
+
+  /* Handoffs + Agent setup split */
+  .kit-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .kit-handoffs {
+    display: grid;
+    gap: 16px;
+  }
+
+  .kit-handoff-card {
+    padding: 22px 24px;
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--elev-card);
+  }
+
+  .kit-handoff-title {
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-size: var(--text-heading-s);
+    font-weight: 600;
+  }
+
+  .kit-handoff-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-handoff-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .kit-handoff-list p {
+    margin: 2px 0 0;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .kit-handoff-format {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--paper-raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+  }
+
+  .kit-term {
+    border-radius: var(--radius-card);
+    background: var(--term-bg);
+    color: var(--term-ink);
+    overflow: hidden;
+    box-shadow: var(--elev-card);
+  }
+
+  .kit-term-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--term-line);
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    color: var(--term-muted);
+  }
+
+  .kit-copy-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-ctrl);
+    background: var(--term-line);
+    color: var(--term-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .kit-copy-btn[hidden] {
+    display: none;
+  }
+
+  .kit-code {
+    margin: 0;
+    padding: 18px 20px 22px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .kits-cards,
+    .kit-when,
+    .kit-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kit-step {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kits-hero {
+      padding: 40px 0 48px;
+    }
+
+    .kit-card,
+    .kit-when li,
+    .kit-step,
+    .kit-handoff-card {
+      padding: 18px;
+    }
+  }
+}

@@ -85,6 +85,13 @@ export function productMarkdown(product: Product, locale: Locale): string {
         const link = card.link ? ` [${card.link.label}](${absolute(card.link.href)})` : "";
         out.push(`- **${card.title}**${colon(locale)}${card.body}${link}`);
       }
+    } else if (section.kind === "fit") {
+      out.push("", `## ${section.label}`, "");
+      if (section.sub) out.push(section.sub, "");
+      for (const row of section.rows) {
+        const link = row.link ? ` [${row.link.label}](${absolute(row.link.href)})` : "";
+        out.push(`- **${row.scenario}**${colon(locale)}${row.fit} (${row.alternative}${link})`);
+      }
     } else if (section.kind === "demo") {
       out.push("", `## ${section.title}`, "", section.body);
     }
@@ -176,6 +183,7 @@ export function llmsTxt(): string {
     "",
     "## Optional",
     "",
+    `- [Workflow Kits](${absoluteUrl(pathFor("en", "kits"))}): end-to-end guides for the S3 Triage Kit and Coding-Agent Cockpit`,
     `- [Everything in one file](${absoluteUrl("/llms-full.txt")}): every product page above as Markdown, in site order`,
     `- [Catalog](${absoluteUrl("/catalog.json")}): every product's facts as JSON, in both languages`,
     `- [Releases feed](${absoluteUrl("/releases.xml")}): Atom, the latest release of each product`,
