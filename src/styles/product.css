@@ -369,7 +369,8 @@
     gap: 8px;
     padding: 26px 26px 28px;
     border-radius: var(--radius-card);
-    background: var(--paper-raised);
+    background: var(--surface);
+    box-shadow: var(--elev-card);
   }
 
   .feature-points h3 {
@@ -676,13 +677,17 @@
     padding: 18px 20px;
     border-radius: var(--radius-card);
     color: var(--ink);
-    background: var(--paper-raised);
+    background: var(--surface);
+    box-shadow: var(--elev-card);
     text-decoration: none;
-    transition: transform 0.25s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
   :is(.related-list a, .family-section .tool-links a):hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
+    box-shadow: var(--elev-card-hover);
   }
 
   :is(.related-list a, .family-section .tool-links a):hover :is(strong, span:first-of-type) {
@@ -717,9 +722,9 @@
     line-height: 1.45;
   }
 
-  /* The page you are on, among its family: marked, not a link. */
+  /* The page you are on, among its family: marked in studio cobalt, not a link. */
   .family-section .tool-links span.tool-link[aria-current] {
-    box-shadow: inset 0 0 0 1.5px var(--accent-fill);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
   }
 
   @media (max-width: 900px) {
@@ -861,6 +866,105 @@
     .related-list a,
     .family-section .tool-links :is(a, span.tool-link) {
       transition: none;
+    }
+  }
+}
+
+@layer base {
+  /* Screenshot zoom (public/scripts/zoom.js, loaded on product pages). */
+  .zoom-trigger {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  /* The button fills a frame that clips (overflow: hidden), so its ring is
+     drawn inside it. */
+  .zoom-trigger:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .zoom-trigger img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .zoom-dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 56px var(--gutter) var(--gutter);
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+  }
+
+  .zoom-dialog::backdrop {
+    background: var(--zoom-backdrop);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .zoom-dialog[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .zoom-dialog img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 80px);
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-shot);
+    box-shadow: var(--shadow-shot);
+  }
+
+  .zoom-close {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    background: var(--glass-strong);
+    box-shadow: var(--shadow-glass);
+    font: inherit;
+    font-size: var(--text-small);
+    cursor: pointer;
+  }
+
+  .zoom-close::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+
+  .zoom-open {
+    overflow: hidden;
+  }
+
+  /* On phones the zoomed screenshot keeps a readable width and pans sideways. */
+  @media (max-width: 640px) {
+    .zoom-dialog[open] {
+      display: block;
+      place-items: normal;
+      overflow: auto;
+      padding-top: 64px;
+    }
+
+    .zoom-dialog img {
+      width: 960px;
+      max-width: none;
+      max-height: none;
     }
   }
 }

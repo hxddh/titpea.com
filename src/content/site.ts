@@ -134,6 +134,82 @@ type Ui = {
   /** The footer's link to /llms.txt, and how an agent reaches a product (`agentAccess`). */
   forAgents: string;
   agentKinds: Record<AgentAccess["kind"], string>;
+  /** Home v9: hero actions, four-line overview, agent hub, velocity ledger and 4-line stage. */
+  homeV9: {
+    browseCta: string;
+    agentsCta: string;
+    pulseMore: string;
+    trust: [string, string, string, string];
+    linesTitle: string;
+    linesLead: string;
+    lineDescriptions: Record<Line, string>;
+    toolCount: string;
+    agentFilter: string;
+    agentHub: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      tabs: { claude: string; codex: string; llms: string };
+    };
+    velocity: {
+      title: string;
+      lead: string;
+      all: string;
+    };
+    stage: {
+      label: string;
+      meta: string;
+      tabs: Record<Line, string>;
+      storage: {
+        prompt: string;
+        pending: string;
+        applied: string;
+        rolledBack: string;
+        approve: string;
+        rollback: string;
+        inspectRaw: string;
+        backToDiff: string;
+        awaitingLog: string;
+        appliedLog: string;
+        rolledBackLog: string;
+        openLink: string;
+      };
+      agents: {
+        title: string;
+        desc: string;
+        guardNote: string;
+        allow: string;
+        deny: string;
+        reset: string;
+        waitingSummary: string;
+        clearSummary: string;
+        allowedState: string;
+        deniedState: string;
+        blockedState: string;
+        waitingState: string;
+        returnDisabled: string;
+        openLink: string;
+      };
+      everyday: {
+        title: string;
+        desc: string;
+        now: string;
+        reset: string;
+        sliderLabel: string;
+        openLink: string;
+        cities: Array<{ name: string; zone: string }>;
+      };
+      games: {
+        title: string;
+        desc: string;
+        puzzleTitle: string;
+        prompt: string;
+        solved: string;
+        reset: string;
+        openLink: string;
+      };
+    };
+  };
   /** Field names in a product's Markdown page (/<slug>.md), for agents and readers without the page. */
   markdown: {
     kind: string;
@@ -295,6 +371,101 @@ export const ui: Record<Locale, Ui> = {
     },
     forAgents: "For agents (llms.txt)",
     agentKinds: { mcp: "MCP server", json: "JSON output", skill: "Agent skills" },
+    homeV9: {
+      browseCta: "Explore all {count} tools",
+      agentsCta: "For coding agents",
+      pulseMore: "All releases",
+      trust: [
+        "Local-first · no accounts, no telemetry",
+        "{agents} tools with native MCP, JSON or skills",
+        "4 lines · {count} focused tools",
+        "Built and maintained by one developer",
+      ],
+      linesTitle: "Four lines, one craft bar",
+      linesLead: "Every line follows the same standard: local execution, one clear job, steady maintenance.",
+      lineDescriptions: {
+        storage: "Parallel S3 listing, traffic recording, lakehouse layout inspection and approval-gated triage.",
+        agents: "Menu-bar status lamp for nine coding agents, live Markdown diff reading and hourly briefings.",
+        everyday: "Local desktop PDF reader, world clock scrubber, key-hold translation and bookmark search.",
+        games: "Offline chess, Go study studio, paper-feel Android Sudoku and a quiet macOS harbour game.",
+      },
+      toolCount: "{count} tools",
+      agentFilter: "Agent-ready",
+      agentHub: {
+        eyebrow: "For coding agents",
+        title: "Your agent in the terminal. Titpea on standby.",
+        lead: "Every product page ships a Markdown twin and /llms.txt. Core tools expose native MCP servers, structured JSON output or installable skills.",
+        tabs: { claude: "Claude Code", codex: "Codex · Cursor", llms: "llms.txt" },
+      },
+      velocity: {
+        title: "Recent releases",
+        lead: "Synced from GitHub and PyPI — the five newest releases across the shelf.",
+        all: "All releases",
+      },
+      stage: {
+        label: "Interactive preview across all four product lines",
+        meta: "Zero-framework interactive preview · Click to try",
+        tabs: {
+          storage: "Storage · Storage Agent",
+          agents: "Agents · Pulse",
+          everyday: "Everyday · World Clock",
+          games: "Games · Chessboard",
+        },
+        storage: {
+          prompt: "“Find public buckets and enable PublicAccessBlock without disrupting static assets.”",
+          pending: "Pending approval",
+          applied: "Applied · HTTP 200",
+          rolledBack: "Rolled back",
+          approve: "Approve & apply",
+          rollback: "Rollback snapshot",
+          inspectRaw: "Inspect raw JSON",
+          backToDiff: "Back to diff",
+          awaitingLog: "Awaiting human diff approval…",
+          appliedLog: "Approved · PutPublicAccessBlock applied (snapshot #84a2 saved)",
+          rolledBackLog: "Restored snapshot #84a2 · Bucket returned to prior state",
+          openLink: "Open Storage Agent",
+        },
+        agents: {
+          title: "Run nine coding agents; see which one needs you.",
+          desc: "Listens over a local 0600 Unix socket with zero network connections. Approve Claude Code and OpenCode prompts in place, with destructive-command guardrails.",
+          guardNote: "Return disabled on destructive commands",
+          allow: "Allow",
+          deny: "Deny",
+          reset: "Reset",
+          waitingSummary: "{count} needs you",
+          clearSummary: "All clear · nothing waiting",
+          allowedState: "allowed · running",
+          deniedState: "denied",
+          blockedState: "blocked & denied",
+          waitingState: "waiting · 2m",
+          returnDisabled: "Return disabled",
+          openLink: "Open Pulse",
+        },
+        everyday: {
+          title: "Scrub across time zones without mental math.",
+          desc: "Alongside PageWise (local desktop PDF reader), Bilingual key-hold translation, Easier Bookmarks and Douban ratings — zero accounts, zero telemetry.",
+          now: "Now",
+          reset: "Reset",
+          sliderLabel: "Time offset in hours",
+          openLink: "Open World Clock",
+          cities: [
+            { name: "San Francisco", zone: "America/Los_Angeles" },
+            { name: "London", zone: "Europe/London" },
+            { name: "Singapore", zone: "Asia/Singapore" },
+            { name: "Tokyo", zone: "Asia/Tokyo" },
+          ],
+        },
+        games: {
+          title: "Offline board games and a harbour town, zero ads.",
+          desc: "Includes Chessboard, Goban Studio, Goban, Paper Sudoku for Android, and the quiet macOS harbour-town simulation World Machine.",
+          puzzleTitle: "Chessboard · Mate in 1",
+          prompt: "White to mate in 1: select the queen on f6, then move to g7.",
+          solved: "1. Qg7# Checkmate.",
+          reset: "Reset",
+          openLink: "Open Chessboard",
+        },
+      },
+    },
     markdown: {
       kind: "Kind",
       platforms: "Platforms",
@@ -455,6 +626,101 @@ export const ui: Record<Locale, Ui> = {
     },
     forAgents: "给 Agent（llms.txt）",
     agentKinds: { mcp: "MCP 服务器", json: "JSON 输出", skill: "Agent 技能" },
+    homeV9: {
+      browseCta: "浏览全部 {count} 款作品",
+      agentsCta: "给编码 Agent 接入",
+      pulseMore: "全部发布记录",
+      trust: [
+        "本地运行 · 不建账号，不埋遥测",
+        "{agents} 款工具支持 MCP、JSON 或技能",
+        "4 条产品线 · {count} 款专注软件",
+        "一个人持续维护 · 源码开放",
+      ],
+      linesTitle: "四条产品线，同一把标尺",
+      linesLead: "每条线都遵循同一套标准：本地运行、专心做好一件事、持续维护。",
+      lineDescriptions: {
+        storage: "S3 并行列桶、流量诊断、湖仓布局体检与审批式排查。",
+        agents: "多 Agent 菜单栏状态灯、实时文件变更阅读与定时晨报。",
+        everyday: "本地桌面 PDF 阅读器、时区滑块、按键双语对照与书签检索。",
+        games: "离线国际象棋、围棋研究台、纸感数独本与 macOS 海港小镇。",
+      },
+      toolCount: "{count} 款",
+      agentFilter: "支持 Agent",
+      agentHub: {
+        eyebrow: "给编码 Agent 用",
+        title: "Agent 在终端里，Titpea 随时待命",
+        lead: "每个产品页都同步生成 Markdown 镜像与 /llms.txt；多款核心工具原生支持 MCP、JSON 输出或 Agent 技能。",
+        tabs: { claude: "Claude Code", codex: "Codex · Cursor", llms: "llms.txt" },
+      },
+      velocity: {
+        title: "近期发布",
+        lead: "同步自 GitHub 与 PyPI，按时间列出最近更新的五款工具。",
+        all: "全部发布记录",
+      },
+      stage: {
+        label: "四条产品线交互预览",
+        meta: "原生零框架交互 · 点击即可体验",
+        tabs: {
+          storage: "存储 · Storage Agent",
+          agents: "Agent · Pulse",
+          everyday: "日常 · World Clock",
+          games: "游戏 · Chessboard",
+        },
+        storage: {
+          prompt: "“找出公开暴露的存储桶，并在不影响静态资源的前提下开启公开访问拦截。”",
+          pending: "等待批准",
+          applied: "已应用 · HTTP 200",
+          rolledBack: "已回滚",
+          approve: "批准并执行",
+          rollback: "一键回滚",
+          inspectRaw: "查看原始 JSON",
+          backToDiff: "返回差异视图",
+          awaitingLog: "等待人工审阅前后差异…",
+          appliedLog: "已批准执行并保存快照 #84a2",
+          rolledBackLog: "已按快照 #84a2 恢复到修改前状态",
+          openLink: "打开 Storage Agent",
+        },
+        agents: {
+          title: "同时跑九个编码 Agent，一眼看清谁需要你",
+          desc: "在本机 0600 Unix Socket 接收钩子事件，不联网。支持就地批准 Claude Code 与 OpenCode 请求，对破坏性命令禁用回车放行。",
+          guardNote: "破坏性命令自动禁用回车键",
+          allow: "批准",
+          deny: "拒绝",
+          reset: "重置",
+          waitingSummary: "{count} 个待处理",
+          clearSummary: "全部顺畅 · 无需介入",
+          allowedState: "已批准 · 运行中",
+          deniedState: "已拒绝",
+          blockedState: "已拦截并拒绝",
+          waitingState: "等待中 · 2 分钟",
+          returnDisabled: "已禁用回车",
+          openLink: "打开 Pulse",
+        },
+        everyday: {
+          title: "拖动时间滑块，跨时区约会不再心算",
+          desc: "同产品线还包括本地桌面 PDF 阅读器 PageWise、按键浮现的双语对照扩展 Bilingual、书签检索与豆瓣评分卡片。",
+          now: "现在",
+          reset: "重置",
+          sliderLabel: "时间偏移（小时）",
+          openLink: "打开 World Clock",
+          cities: [
+            { name: "旧金山", zone: "America/Los_Angeles" },
+            { name: "伦敦", zone: "Europe/London" },
+            { name: "新加坡", zone: "Asia/Singapore" },
+            { name: "东京", zone: "Asia/Tokyo" },
+          ],
+        },
+        games: {
+          title: "没有广告与体力条的离线棋盘与海港小镇",
+          desc: "涵盖国际象棋 Chessboard、围棋研究台 Goban Studio、静谧围棋盘 Goban、纸感数独本 Paper Sudoku 与 macOS 海港小镇 World Machine。",
+          puzzleTitle: "Chessboard · 白先一步杀",
+          prompt: "点击 f6 上的白后，走到 g7 将死黑王。",
+          solved: "1. Qg7# 将死。",
+          reset: "重置",
+          openLink: "打开 Chessboard",
+        },
+      },
+    },
     markdown: {
       kind: "类型",
       platforms: "平台",

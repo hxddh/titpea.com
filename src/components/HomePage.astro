@@ -10,6 +10,17 @@ interface Props {
 }
 
 const { model } = Astro.props;
+const stage = model.stage.copy;
+const files = ["a", "b", "c", "d", "e", "f", "g", "h"];
+const ranks = [8, 7, 6, 5, 4, 3, 2, 1];
+const chessInitial: Record<string, string> = {
+  g8: "♚",
+  f8: "♜",
+  h7: "♟",
+  f7: "♟",
+  h6: "♔",
+  f6: "♕",
+};
 ---
 
 <SiteLayout
@@ -21,23 +32,498 @@ const { model } = Astro.props;
 >
   <section class="home-hero">
     <div class="shell">
-      <p class="eyebrow">{model.hero.eyebrow}</p>
-      <h1 class="display">
-        {model.hero.titleParts.map((part) => (
-          <span class="display-line">{part}</span>
-        ))}
-      </h1>
-      <p class="lead">{model.hero.lead}</p>
-      <div class="actions">
-        <a class="button ghost large" href={model.hero.about.href}>
-          {model.hero.about.label}
+      {model.hero.pulse.items.length > 0 && (
+        <a class="hero-pulse h-row" href={model.hero.pulse.href} data-visual-live>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="h-mono pulse-tags">
+            {model.hero.pulse.items.map((item) => `${item.name} ${item.version}`).join(" · ")}
+          </span>
+          <span class="h-accent">{model.hero.pulse.moreLabel} →</span>
         </a>
+      )}
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow h-mono h-accent h-caps">{model.hero.eyebrow}</p>
+          <h1 class="display">
+            {model.hero.titleParts.map((part) => (
+              <span class="display-line">{part}</span>
+            ))}
+          </h1>
+          <p class="lead">{model.hero.lead}</p>
+          <div class="actions">
+            <a class="button primary large" href={model.hero.browse.href}>
+              {model.hero.browse.label}
+            </a>
+            <a class="button secondary large" href={model.hero.agents.href}>
+              {model.hero.agents.label}
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-diagram" viewBox="0 0 400 248" width="390" height="242">
+            <g class="hd-line" stroke-opacity="0.24">
+              <path d="M 16 24 H 24 M 20 20 V 28" />
+              <path d="M 376 24 H 384 M 380 20 V 28" />
+              <path d="M 16 224 H 24 M 20 220 V 228" />
+              <path d="M 376 224 H 384 M 380 220 V 228" />
+            </g>
+            <line class="hd-line" x1="36" y1="224" x2="364" y2="224" stroke-opacity="0.12" />
+            <line class="hd-line" x1="36" y1="24" x2="364" y2="24" stroke-opacity="0.06" />
+            <rect
+              class="hd-plane"
+              x="158"
+              y="42"
+              width="166"
+              height="106"
+              rx="14"
+              fill-opacity="0.38"
+              stroke-opacity="0.16"
+            />
+            <text x="312" y="61" text-anchor="end" fill-opacity="0.44">
+              03
+            </text>
+            <rect
+              class="hd-plane"
+              x="116"
+              y="70"
+              width="166"
+              height="106"
+              rx="14"
+              fill-opacity="0.68"
+              stroke-opacity="0.28"
+            />
+            <text x="270" y="89" text-anchor="end" fill-opacity="0.44">
+              02
+            </text>
+            <rect class="hd-plane" x="74" y="98" width="176" height="108" rx="14" stroke-opacity="0.72" />
+            <line class="hd-line" x1="74" y1="124" x2="250" y2="124" stroke-opacity="0.12" />
+            <circle cx="90" cy="111" r="2.2" fill="currentColor" fill-opacity="0.32" />
+            <circle cx="100" cy="111" r="2.2" fill="currentColor" fill-opacity="0.32" />
+            <circle cx="110" cy="111" r="2.2" fill="currentColor" fill-opacity="0.32" />
+            <text class="hd-accent-text" x="236" y="115" text-anchor="end">
+              local-first
+            </text>
+            <line class="hd-line" x1="90" y1="144" x2="176" y2="144" stroke-width="1.6" stroke-opacity="0.55" />
+            <line class="hd-line" x1="90" y1="158" x2="206" y2="158" stroke-width="1.6" stroke-opacity="0.22" />
+            <line class="hd-line" x1="90" y1="172" x2="152" y2="172" stroke-width="1.6" stroke-opacity="0.22" />
+            <rect class="hd-pill" x="90" y="182" width="58" height="16" rx="8" />
+            <circle class="hd-accent-fill" cx="100" cy="190" r="2.5" />
+            <line class="hd-accent-stroke" x1="108" y1="190" x2="138" y2="190" />
+            <path
+              class="hd-accent-stroke"
+              d="M 250 154 C 292 154, 304 128, 326 128"
+              fill="none"
+              stroke-dasharray="3 3"
+            />
+            <circle class="hd-node" cx="334" cy="128" r="14" />
+            <circle class="hd-accent-fill" cx="334" cy="128" r="4" />
+            <text x="334" y="158" text-anchor="middle" fill-opacity="0.58">
+              MCP
+            </text>
+            <text x="36" y="17" fill-opacity="0.44">
+              0 TELEMETRY
+            </text>
+            <text x="200" y="241" text-anchor="middle" fill-opacity="0.44">
+              STORAGE · AGENTS · EVERYDAY · GAMES
+            </text>
+          </svg>
+        </div>
       </div>
+
+      {/* 4-Line Interactive Studio Stage */}
+      <div class="stage-outer" data-home-stage role="region" aria-label={stage.label}>
+        <div class="stage-inner">
+          <div class="stage-bar h-between">
+            <div class="seg-bar" role="tablist" aria-label={stage.label}>
+              {(["storage", "agents", "everyday", "games"] as const).map((line, index) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class="seg-item"
+                  id={`stage-tab-${line}`}
+                  aria-controls={`stage-pane-${line}`}
+                  aria-selected={index === 0 ? "true" : "false"}
+                  tabindex={index === 0 ? 0 : -1}
+                  data-stage-tab={line}
+                >
+                  {stage.tabs[line]}
+                </button>
+              ))}
+            </div>
+            <span class="h-mono h-muted">{stage.meta}</span>
+          </div>
+
+          <div class="stage-body">
+            {/* TAB 1: Storage */}
+            <div
+              class="stage-pane stage-pane-storage"
+              id="stage-pane-storage"
+              role="tabpanel"
+              aria-labelledby="stage-tab-storage"
+              data-stage-pane="storage"
+            >
+              <div class="stage-term h-mono">
+                <div class="stage-term-head h-between">
+                  <code>s3-turbo-list → Storage Agent</code>
+                  <code>MCP</code>
+                </div>
+                <div>
+                  <p>
+                    <span class="term-accent">$</span> <code>s3-turbo-list s3://prod-assets --out inv.parquet</code>
+                  </p>
+                  <p class="term-dim">
+                    <code>2,763,919 objects · 14.2 s → inv.parquet</code>
+                  </p>
+                  <ul class="term-trace">
+                    <li class="h-between">
+                      <code>s3:ListBuckets</code>
+                      <span class="term-dim">38 ms</span>
+                    </li>
+                    <li class="h-between">
+                      <code>s3:GetBucketPolicyStatus</code>
+                      <code class="term-danger">isPublic: true</code>
+                    </li>
+                    <li class="h-between">
+                      <code>s3:GetPublicAccessBlock</code>
+                      <code class="term-warn">404 NoSuch</code>
+                    </li>
+                  </ul>
+                </div>
+                <p
+                  class="stage-term-log"
+                  aria-live="polite"
+                  data-sa-log
+                  data-log-applied={stage.storage.appliedLog}
+                  data-log-rolledback={stage.storage.rolledBackLog}
+                >
+                  {stage.storage.awaitingLog}
+                </p>
+              </div>
+
+              <div class="h-sunk h-stack">
+                <div class="h-between">
+                  <code class="h-strong">PutPublicAccessBlock · web-assets</code>
+                  <span
+                    class="stage-pill h-mono"
+                    data-sa-pill
+                    data-state="pending"
+                    data-label-applied={stage.storage.applied}
+                    data-label-rolledback={stage.storage.rolledBack}
+                  >
+                    {stage.storage.pending}
+                  </span>
+                </div>
+                <p class="h-body">{stage.storage.prompt}</p>
+                <div class="h-box h-mono">
+                  <div class="diff-head h-between h-muted">
+                    <code>snapshot #84a2</code>
+                    <button
+                      type="button"
+                      class="stage-text-btn h-accent"
+                      data-sa-raw-toggle
+                      data-label-inspect={stage.storage.inspectRaw}
+                      data-label-back={stage.storage.backToDiff}
+                    >
+                      {stage.storage.inspectRaw}
+                    </button>
+                  </div>
+                  <div data-sa-diff>
+                    <div class="diff-line is-del">
+                      <span aria-hidden="true">−</span>
+                      <code>BlockPublicAcls: false</code>
+                    </div>
+                    <div class="diff-line is-del">
+                      <span aria-hidden="true">−</span>
+                      <code>RestrictPublicBuckets: false</code>
+                    </div>
+                    <div class="diff-line is-add">
+                      <span aria-hidden="true">+</span>
+                      <code>BlockPublicAcls: true</code>
+                    </div>
+                    <div class="diff-line is-add">
+                      <span aria-hidden="true">+</span>
+                      <code>RestrictPublicBuckets: true</code>
+                    </div>
+                  </div>
+                  <pre
+                    class="diff-raw"
+                    data-sa-raw
+                    tabindex="0"
+                    hidden
+                  ><code>{`{ "Bucket": "web-assets", "PolicyStatus": { "IsPublic": true }, "SnapshotId": "84a2" }`}</code></pre>
+                </div>
+                <div class="stage-foot h-between">
+                  <div class="h-row">
+                    <button type="button" class="button primary stage-btn" data-sa-approve>
+                      {stage.storage.approve}
+                    </button>
+                    <button type="button" class="button secondary stage-btn" data-sa-rollback disabled>
+                      {stage.storage.rollback}
+                    </button>
+                  </div>
+                  <a class="stage-open h-accent" href={model.stage.links.storage}>
+                    {stage.storage.openLink} →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* TAB 2: Agents */}
+            <div
+              class="stage-pane stage-pane-split"
+              id="stage-pane-agents"
+              role="tabpanel"
+              aria-labelledby="stage-tab-agents"
+              data-stage-pane="agents"
+              hidden
+            >
+              <div class="h-sunk pulse-mock">
+                <div class="pulse-bar h-between">
+                  <span class="h-row">
+                    <span class="pulse-lamp" data-p-lamp data-state="waiting" aria-hidden="true"></span>
+                    <strong>Pulse</strong>
+                    <span
+                      class="h-mono h-muted"
+                      aria-live="polite"
+                      data-p-summary
+                      data-waiting={stage.agents.waitingSummary}
+                      data-clear={stage.agents.clearSummary}
+                    >
+                      {stage.agents.waitingSummary.replace("{count}", "2")}
+                    </span>
+                  </span>
+                  <button type="button" class="stage-text-btn h-accent" data-p-reset>
+                    {stage.agents.reset}
+                  </button>
+                </div>
+
+                <div class="pulse-rows">
+                  <div class="h-box pulse-row" data-p-row="1" data-state="waiting">
+                    <div class="h-between">
+                      <span class="h-row h-strong">
+                        <span class="pulse-lamp" aria-hidden="true"></span>
+                        <code>Claude Code · cargo test</code>
+                      </span>
+                      <span
+                        class="pulse-chip h-mono"
+                        data-p-chip="1"
+                        data-waiting={stage.agents.waitingState}
+                        data-allowed={stage.agents.allowedState}
+                        data-denied={stage.agents.deniedState}
+                      >
+                        {stage.agents.waitingState}
+                      </span>
+                    </div>
+                    <code class="pulse-cmd">Bash: cargo test --workspace</code>
+                    <div class="h-row" data-p-actions="1">
+                      <button type="button" class="button primary stage-btn" data-p-allow1>
+                        {stage.agents.allow} ↩
+                      </button>
+                      <button type="button" class="button secondary stage-btn" data-p-deny1>
+                        {stage.agents.deny} ⌫
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="h-box pulse-row" data-p-row="2" data-state="danger">
+                    <div class="h-between">
+                      <span class="h-row h-strong">
+                        <span class="pulse-lamp" aria-hidden="true"></span>
+                        <code>OpenCode · clean cache</code>
+                      </span>
+                      <span
+                        class="pulse-chip h-mono"
+                        data-p-chip="2"
+                        data-danger={stage.agents.returnDisabled}
+                        data-blocked={stage.agents.blockedState}
+                      >
+                        {stage.agents.returnDisabled}
+                      </span>
+                    </div>
+                    <code class="pulse-cmd is-danger">Bash: rm -rf ./dist /tmp/cache</code>
+                    <div class="h-row" data-p-actions="2">
+                      <button type="button" class="stage-btn stage-btn-danger" data-p-deny2>
+                        {stage.agents.deny} ⌫
+                      </button>
+                      <span class="h-muted">{stage.agents.guardNote}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-aside">
+                <p class="h-mono h-accent">Pulse · macOS</p>
+                <p class="h-title">{stage.agents.title}</p>
+                <p class="h-body">{stage.agents.desc}</p>
+                <div class="h-row kbd-legend h-muted">
+                  <kbd>↩</kbd>
+                  <span>{stage.agents.allow}</span>
+                  <kbd>⌫</kbd>
+                  <span>{stage.agents.deny}</span>
+                  <kbd>⌘↩</kbd>
+                  <span>Terminal</span>
+                </div>
+                <a class="stage-open h-accent" href={model.stage.links.agents}>
+                  {stage.agents.openLink} →
+                </a>
+              </div>
+            </div>
+
+            {/* TAB 3: Everyday */}
+            <div
+              class="stage-pane stage-pane-split"
+              id="stage-pane-everyday"
+              role="tabpanel"
+              aria-labelledby="stage-tab-everyday"
+              data-stage-pane="everyday"
+              hidden
+            >
+              <div class="h-sunk h-stack">
+                <div class="h-between">
+                  <strong>World Clock</strong>
+                  <span class="h-row">
+                    <span class="h-mono h-muted" data-wc-offset data-now={stage.everyday.now}>
+                      {stage.everyday.now}
+                    </span>
+                    <button type="button" class="stage-text-btn h-accent" data-wc-reset>
+                      {stage.everyday.reset}
+                    </button>
+                  </span>
+                </div>
+                <div class="h-row wc-slider-row">
+                  <span class="h-mono h-muted">-12h</span>
+                  <input
+                    class="wc-range"
+                    type="range"
+                    min="-12"
+                    max="12"
+                    step="0.5"
+                    value="0"
+                    aria-label={stage.everyday.sliderLabel}
+                    data-wc-slider
+                  />
+                  <span class="h-mono h-muted">+12h</span>
+                </div>
+                <ul class="h-stack">
+                  {stage.everyday.cities.map((city) => (
+                    <li class="h-box wc-row" data-wc-zone={city.zone}>
+                      <span class="h-strong">{city.name}</span>
+                      <span class="wc-ribbon" aria-hidden="true">
+                        <svg viewBox="0 0 240 10" preserveAspectRatio="none" width="240" height="10">
+                          <rect class="wc-cursor" data-wc-cursor x="118" y="0" width="4" height="10" rx="2" />
+                        </svg>
+                      </span>
+                      <span class="h-mono wc-time" data-wc-time>
+                        12:00
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="stage-aside">
+                <p class="h-mono h-accent">Everyday</p>
+                <p class="h-title">{stage.everyday.title}</p>
+                <p class="h-body">{stage.everyday.desc}</p>
+                <a class="stage-open h-accent" href={model.stage.links.everyday}>
+                  {stage.everyday.openLink} →
+                </a>
+              </div>
+            </div>
+
+            {/* TAB 4: Games */}
+            <div
+              class="stage-pane stage-pane-split"
+              id="stage-pane-games"
+              role="tabpanel"
+              aria-labelledby="stage-tab-games"
+              data-stage-pane="games"
+              hidden
+            >
+              <div class="chess-mock">
+                <div class="chess-head h-between">
+                  <strong>{stage.games.puzzleTitle}</strong>
+                  <button type="button" class="stage-text-btn h-accent" data-chess-reset>
+                    {stage.games.reset}
+                  </button>
+                </div>
+                <div class="chess-grid" data-chess-board role="group" aria-label={stage.games.puzzleTitle}>
+                  {ranks.map((rank, rIdx) =>
+                    files.map((file, cIdx) => {
+                      const sq = `${file}${rank}`;
+                      const piece = chessInitial[sq] ?? "";
+                      const light = (rIdx + cIdx) % 2 === 0;
+                      return (
+                        <button
+                          type="button"
+                          class:list={["chess-sq", light ? "is-light" : "is-dark"]}
+                          data-sq={sq}
+                          aria-label={piece ? `${sq} ${piece}` : sq}
+                        >
+                          {piece}
+                        </button>
+                      );
+                    }),
+                  )}
+                </div>
+                <p
+                  class="chess-status"
+                  aria-live="polite"
+                  data-chess-status
+                  data-prompt={stage.games.prompt}
+                  data-solved={stage.games.solved}
+                >
+                  {stage.games.prompt}
+                </p>
+              </div>
+
+              <div class="stage-aside">
+                <p class="h-mono h-accent">Games</p>
+                <p class="h-title">{stage.games.title}</p>
+                <p class="h-body">{stage.games.desc}</p>
+                <a class="stage-open h-accent" href={model.stage.links.games}>
+                  {stage.games.openLink} →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="hero-trust h-muted">
+        {model.hero.trust.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  {/* The picks, as a gallery: each product's real window on a tile of its own
-      colour, its name and claim under it. */}
+  {/* Four equal product lines in a single 1px hairline-collapsed Swiss matrix. */}
+  <section class="shell page-section" aria-labelledby="lines-title">
+    <header class="section-head section-head-split">
+      <h2 class="heading" id="lines-title">
+        {headingText(model.lineOverview.title)}
+      </h2>
+      <p class="sub">{model.lineOverview.lead}</p>
+    </header>
+    <div class="matrix-grid lines-matrix">
+      {model.lineOverview.items.map((item) => (
+        <button type="button" class="matrix-cell line-card" data-jump-line={item.line}>
+          <span class="h-between h-mono h-muted">
+            <span>{item.index}</span>
+            <span>{item.countLabel}</span>
+          </span>
+          <strong class="h-title">{item.label}</strong>
+          <span class="h-body">{item.description}</span>
+          <span class="h-mono h-accent line-flagships">{item.flagships}</span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  {/* Selected work gallery */}
   <section class="page-section picks-section gallery-section">
     <header class="shell section-head">
       <h2 class="heading" id="picks-title">
@@ -65,12 +551,12 @@ const { model } = Astro.props;
                 </span>
               </span>
               <span class="g-caption">
-                <span class="pick-ident">
+                <span class="h-row">
                   <img class="icon-plate" src={item.icon} alt="" width="28" height="28" loading="lazy" />
                   <strong class="g-title">{item.name}</strong>
                   <span class="pick-eyebrow">{item.eyebrow}</span>
                 </span>
-                <span class="pick-text">{item.headline}</span>
+                <span class="h-body pick-text">{item.headline}</span>
                 {(item.caption || item.captured) && (
                   <span class="fact">{[item.caption, item.captured].filter(Boolean).join(" · ")}</span>
                 )}
@@ -94,8 +580,73 @@ const { model } = Astro.props;
     </div>
   </section>
 
-  {/* The router: the two kits, each tool by the step it takes, then the tools
-      that hand a file on to the next. Every word is from site.ts. */}
+  {/* Built for coding agents */}
+  <section
+    class="shell page-section agent-hub-section"
+    id="for-agents"
+    aria-labelledby="agents-hub-title"
+    data-agent-hub
+  >
+    <header class="section-head section-head-split">
+      <p class="eyebrow h-mono h-accent h-caps">{model.agentHub.eyebrow}</p>
+      <h2 class="heading" id="agents-hub-title">
+        {headingText(model.agentHub.title)}
+      </h2>
+      <p class="sub">{model.agentHub.lead}</p>
+    </header>
+
+    <div class="h-cols-2">
+      <div class="matrix-grid agent-matrix">
+        {model.agentHub.items.map((item) => (
+          <a class="matrix-cell agent-cell" href={item.href}>
+            <code class="h-accent h-strong">{item.command}</code>
+            <span class="agent-summary">{item.summary}</span>
+            <span class="h-muted">
+              {item.name} · {item.kind}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="agent-term h-mono">
+        <div class="agent-term-head h-between">
+          <div class="h-row" role="tablist" aria-label={model.agentHub.eyebrow}>
+            {model.agentHub.tabs.map((tab, index) => (
+              <button
+                type="button"
+                role="tab"
+                class="agent-tab"
+                aria-selected={index === 0 ? "true" : "false"}
+                data-agent-tab={tab.id}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            class="agent-copy"
+            data-copy={model.agentHub.tabs[0].code}
+            data-copy-label={model.agentHub.copy.copy}
+            data-copied-label={model.agentHub.copy.copied}
+            data-failed-label={model.agentHub.copy.failed}
+            aria-live="polite"
+            hidden
+          >
+            {model.agentHub.copy.copy}
+          </button>
+        </div>
+        {model.agentHub.tabs.map((tab, index) => <pre
+          class="agent-code"
+          data-agent-panel={tab.id}
+          tabindex="0"
+          hidden={index > 0}
+        ><code>{tab.code}</code></pre>)}
+      </div>
+    </div>
+  </section>
+
+  {/* Router, handoffs & recent release velocity */}
   <section class="shell page-section jobs-section" aria-labelledby="jobs-title">
     <header class="section-head">
       <h2 class="heading" id="jobs-title">
@@ -103,9 +654,9 @@ const { model } = Astro.props;
       </h2>
       <p class="sub">{model.jobs.lead}</p>
     </header>
-    <div class="jobs">
+    <div class="h-cols-2">
       {model.jobs.families.map((family) => (
-        <div class="jobs-family">
+        <div class="h-card jobs-family">
           <h3 class="index-title" id={`jobs-${family.id}`}>
             {family.title}
           </h3>
@@ -114,7 +665,7 @@ const { model } = Astro.props;
               <li>
                 <a href={row.href}>
                   <span class="jobs-role">{row.role}</span>
-                  <span class="jobs-tool">
+                  <span class="h-row jobs-tool">
                     <img class="icon-plate" src={row.icon} alt="" width="24" height="24" loading="lazy" />
                     {row.name}
                   </span>
@@ -125,50 +676,78 @@ const { model } = Astro.props;
         </div>
       ))}
     </div>
-    <h3 class="index-title handoffs-title" id="handoffs-title">
-      {model.jobs.handoffs.title}
-    </h3>
-    <ul class="handoffs" aria-labelledby="handoffs-title">
-      {model.jobs.handoffs.items.map((item) => (
-        <li class="handoff">
-          <strong class="handoff-name">{item.title}</strong>
-          <ol class="handoff-steps">
-            {item.steps.map((step) => (
-              <li>
-                <a href={step.href}>
-                  <img class="icon-plate" src={step.icon} alt="" width="28" height="28" loading="lazy" />
-                  <strong>{step.name}</strong>
-                </a>
-                <span class="handoff-text">{step.text}</span>
-                {step.hands && (
-                  <span class="handoff-format">
-                    {step.hands.before}
-                    <code>{step.hands.format}</code>
-                    {step.hands.after}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </li>
-      ))}
-    </ul>
+
+    <div class="h-cols-2 handoffs-velocity">
+      <div>
+        <h3 class="index-title" id="handoffs-title">
+          {model.jobs.handoffs.title}
+        </h3>
+        <ul class="h-stack" aria-labelledby="handoffs-title">
+          {model.jobs.handoffs.items.map((item) => (
+            <li class="h-card handoff">
+              <strong class="h-title handoff-name">{item.title}</strong>
+              <ol class="handoff-steps">
+                {item.steps.map((step) => (
+                  <li>
+                    <a href={step.href}>
+                      <img class="icon-plate" src={step.icon} alt="" width="28" height="28" loading="lazy" />
+                      <strong>{step.name}</strong>
+                    </a>
+                    <span class="h-body">{step.text}</span>
+                    {step.hands && (
+                      <span class="handoff-format">
+                        {step.hands.before}
+                        <code>{step.hands.format}</code>
+                        {step.hands.after}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div class="h-between">
+          <h3 class="index-title" id="velocity-title">
+            {model.velocity.title}
+          </h3>
+          <a class="velocity-all h-accent" href={model.velocity.allHref}>
+            {model.velocity.allLabel} →
+          </a>
+        </div>
+        <p class="velocity-lead">{model.velocity.lead}</p>
+        <ul class="h-card velocity-list" aria-labelledby="velocity-title" data-visual-live>
+          {model.velocity.items.map((item, index) => (
+            <li>
+              <a href={item.href}>
+                <strong class="velocity-name">{item.name}</strong>
+                <span class:list={["h-row h-mono velocity-meta", index === 0 && "h-accent"]}>
+                  <span>{item.version}</span>
+                  {item.released && <time datetime={item.published}>{item.released}</time>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   </section>
 
-  {/* Everything, by line, as cards: icon, name, one line of value, platforms,
-      version. The segmented control is wired by public/scripts/filter.js;
-      without scripts it stays hidden and every line shows. */}
+  {/* Everything shelf */}
   <section class="shell page-section page-end index-section" id="tools" aria-labelledby="index-title">
     <header class="section-head">
       <h2 class="heading" id="index-title">
         {headingText(model.more.title)}
       </h2>
     </header>
-    <div class="filters" role="group" aria-label={model.more.filters.label} data-filters hidden>
+    <div class="filters seg-bar" role="group" aria-label={model.more.filters.label} data-filters hidden>
       {model.more.filters.options.map((option) => (
         <button
           type="button"
-          class="chip"
+          class="chip seg-item"
           data-filter-line={option.key}
           aria-pressed={option.key === "all" ? "true" : "false"}
         >
@@ -183,13 +762,15 @@ const { model } = Astro.props;
         </h3>
         <ul class="index-cards" aria-labelledby={`line-${group.line}-title`}>
           {group.items.map((item) => (
-            <li data-line={item.line}>
-              <a class="index-card" href={item.href}>
-                <img class="icon-plate" src={item.icon} alt="" width="48" height="48" loading="lazy" />
-                <strong class="index-name">{item.name}</strong>
-                <span class="index-text">{item.text}</span>
+            <li data-line={item.line} data-agent={item.agent ? "true" : "false"}>
+              <a class="h-card index-card" href={item.href}>
+                <span class="h-between index-card-top">
+                  <img class="icon-plate" src={item.icon} alt="" width="44" height="44" loading="lazy" />
+                  {item.agentTag && <span class="h-mono h-accent index-agent-tag">{item.agentTag}</span>}
+                </span>
+                <strong class="h-title index-name">{item.name}</strong>
+                <span class="h-body index-text">{item.text}</span>
                 <span class="index-meta tags">
-                  {/* The kind only where no platform says it: a command-line tool. */}
                   {item.cli && <span>{item.facts.kind}</span>}
                   {item.facts.platforms.map((platform) => (
                     <span>{platform}</span>
@@ -207,7 +788,10 @@ const { model } = Astro.props;
       </div>
     ))}
   </section>
+
   <Fragment slot="scripts">
+    <script is:inline src="/scripts/home-stage.js" defer></script>
+    <script is:inline src="/scripts/copy.js" defer></script>
     <script is:inline src="/scripts/filter.js" defer></script>
     <script is:inline src="/scripts/gallery.js" defer></script>
   </Fragment>

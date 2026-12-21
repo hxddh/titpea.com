@@ -56,41 +56,37 @@
     padding-top: 0;
   }
 
-  /* A page opens on its title (design v5: closer to the header, so the first
-   screen reaches the product). */
+  /* A page opens on a quiet porcelain horizon (design v9). */
   .home-hero,
   .about-hero,
   .product-hero,
   .page-hero {
-    padding-top: 72px;
+    padding-top: 64px;
   }
 
-  /* Positioned, so a section paints over the title's washes above it. */
   .page-section {
     position: relative;
-    padding-top: 120px;
+    padding-top: var(--section-y);
   }
 
-  /* Three soft washes behind every page's title (design v8); on a product
-   page the first takes the product's colour (tokens.css). Decoration only:
-   the text keeps its contrast on the bare page. */
-  :is(.home-hero, .product-hero, .about-hero, .page-hero) {
+  /* Porcelain horizon behind every hero; product pages tint it gently with
+   their own colour via tokens.css. */
+  :is(.product-hero, .about-hero, .page-hero) {
     position: relative;
     isolation: isolate;
   }
 
-  :is(.home-hero, .product-hero, .about-hero, .page-hero)::before {
+  :is(.product-hero, .about-hero, .page-hero)::before {
     content: "";
     position: absolute;
-    inset: -160px 0 auto;
+    inset: 0 0 auto;
     z-index: -1;
-    height: 1000px;
+    height: 620px;
     background: var(--wash);
     pointer-events: none;
   }
 
-  /* A list that follows a title, and a list's own panel: one soft grey
-   surface with rounded corners, its rows on hairlines inside. */
+  /* A list that follows a title, and a list's own panel: machined hairline surface. */
   .about-hero + .page-section {
     padding-top: 72px;
   }
@@ -98,7 +94,8 @@
   .list-panel {
     padding: 4px 28px;
     border-radius: var(--radius-card);
-    background: var(--paper-raised);
+    background: var(--surface);
+    box-shadow: var(--elev-card);
   }
 
   .list-panel > :last-child {
