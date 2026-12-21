@@ -1,61 +1,56 @@
-# Titpea Design Principles (v9)
+# Titpea Design Principles (v8)
 
-Titpea is one developer's local-first engineering workshop: 22 tools across four lines (Storage, Agents, Everyday, Games), built for humans and coding agents alike. Since v9 it wears a quiet, architectural visual signature — **Mineral Alabaster × Cobalt Ink**: warm mineral gallery paper (`#fafaf8`; dark obsidian `#0b0d12`), a porcelain horizon band behind the hero (`#f2f4f9`; dark `#0f131d`), obsidian-ink primary actions (`#111318`; dark `#f3f4f7`), refined studio cobalt (`#2549d8`; dark `#7898ff`) for links and craft signals, `1px` hairline-collapsed matrices, and a live interactive studio stage on Home. Every fact about a product is still written once, as data, and every page reads it from there.
+Titpea is one developer's shelf of software. Since v8 it reads like a product launch page in the Apple manner: cool white paper, heavy tight sans titles, a floating glass capsule for navigation, soft colour washes behind each title, captures shown whole on rounded tiles of the product's own colour, and big figures for the facts. Every fact about a product is still written once, as data, and every page reads it from there.
 
-History: v2 launch page → v4 one centred column → v6 each thing said once → v7 the catalog as the single source of facts → v8 Apple-style cool-white shelf (capsule nav, washes, tiles, stats band) → **v9 (December 2026)**: Mineral Alabaster × Cobalt Ink (porcelain horizon header & hero, obsidian-ink CTAs, hairline matrices, 4-line interactive Home stage, surfaced Agent-first toolkit, live release velocity). Change settled design decisions in a pull request, never straight on `main`.
+History: v2 launch page → v4 one centred column → v6 each thing said once → v7 the catalog as the single source of facts, the Products menu, Home's index with filters → **v8 (November 2026)**: the visual language of a modern product page (capsule nav, washes, tiles, stats band, gallery, cards), replacing v7.2's serif-on-warm-paper. The owner chose it; change it in a pull request, never straight on `main`.
 
 ## When rules compete
 
 1. Facts and CI floors: contrast, 44px targets, CSP, one source per fact.
 2. The reader's job: what the tool changes, where it runs, what it touches.
 3. The page shapes below.
-4. Craft: optical nesting, machined elevation, bilingual typography, zero visual noise.
+4. Craft: type, spacing, depth, bilingual density.
 
 ## One source per fact
 
-| Fact                                | Lives in                                                        | Read by                                                    |
-| ----------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------- |
-| Name, summary, eyebrow, copy        | `products/<slug>.ts` (`en`, `zh`)                               | every page, menus, footer, share images                    |
-| Line, type, platforms, licence      | `products/<slug>.ts` (product level)                            | the stats band, Home cards and filter, structured data     |
-| Version and date                    | `releases.json` (GitHub or PyPI, synced), else `version`        | `versionOf()`: hero pulse, Home, Releases, feed, sitemap   |
-| What changed                        | `releaseHighlights` for exactly the current tag, both languages | Releases, feed; none when stale (never raw GitHub text)    |
-| First-open step for unsigned builds | `firstOpen` (product) + `ui.firstOpen` (wording)                | the note under the download                                |
-| Network level, where data stays     | `privacy`                                                       | the stats band's network figure, the Privacy index         |
-| Platform and kind words             | `ui.platforms`, `ui.kinds`; words under figures in `ui.stats`   | everywhere a fact appears                                  |
-| Install command and where it works  | `commands.items[].install` (`on`: platforms)                    | the hero's install line, Markdown page, `catalog.json`     |
-| How an agent drives it              | `agentAccess` (a command quoted verbatim from the copy)         | Home Agent hub, `/llms.txt`, Markdown page, `catalog.json` |
-| Which tool takes which step         | `familyMembers` + `ui.families` roles; `workflows` (handoffs)   | Home's router, family endings, `/llms.txt`                 |
+| Fact                                | Lives in                                                        | Read by                                                 |
+| ----------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| Name, summary, eyebrow, copy        | `products/<slug>.ts` (`en`, `zh`)                               | every page, menus, footer, share images                 |
+| Line, type, platforms, licence      | `products/<slug>.ts` (product level)                            | the stats band, Home cards and filter, structured data  |
+| Version and date                    | `releases.json` (GitHub or PyPI, synced), else `version`        | `versionOf()`: hero, Home, Releases, feed, sitemap      |
+| What changed                        | `releaseHighlights` for exactly the current tag, both languages | Releases, feed; none when stale (never raw GitHub text) |
+| First-open step for unsigned builds | `firstOpen` (product) + `ui.firstOpen` (wording)                | the note under the download                             |
+| Network level, where data stays     | `privacy`                                                       | the stats band's network figure, the Privacy index      |
+| Platform and kind words             | `ui.platforms`, `ui.kinds`; words under figures in `ui.stats`   | everywhere a fact appears                               |
+| Install command and where it works  | `commands.items[].install` (`on`: platforms)                    | the hero's install line, Markdown page, `catalog.json`  |
+| How an agent drives it              | `agentAccess` (a command quoted verbatim from the copy)         | `/llms.txt`, Markdown page, `catalog.json`              |
+| Which tool takes which step         | `familyMembers` + `ui.families` roles; `workflows` (handoffs)   | Home's router, family endings, `/llms.txt`              |
 
 Copy never contains a version, a platform list or a licence: those are facts the page adds. `npm run check` fails on `{version}`, on a product with both a synced and a written version, on highlights in one language only, and warns while highlights describe an older tag.
 
 ## Page shape
 
-- **Header.** A full-width translucent porcelain top bar aligned to the 1120px shell under a `1px` hairline: the three-tile mark and wordmark; `Products` (one panel: the four lines side by side, icon and name only); `Releases`, `About`, `GitHub`; language; theme. Under 900px the three page links move to the panel's foot. Product pages swap it, once it scrolls away, for the product's own machined local nav capsule (icon, name, up to four section links, primary action).
-- **Footer.** One line under a hairline with a whisper-thin monoline three-tile mark resting on the rule: copyright, then only what the header lacks (Privacy, the feed, `llms.txt` for agents, email). The email is rendered by `Email.astro` inside Cloudflare's `email_off` markers, so the edge never rewrites it; `check:dist` fails on an address outside them.
-- **Widths and geometry.** The shell is 1120px; galleries run from the shell's left edge off the right of the window. Sections are parted by 112px of space (80px on phones). Outer-to-inner radius nesting holds everywhere (`20px` outer stage frame → `6px` pad → `14px` inner window; `16px` cards; `999px` pills).
-- **Horizons.** Every page hero sits on a calm porcelain horizon (`--hero-bg`); product pages tint it softly with their own `--product-tint` through `--wash` (7% light, 11% dark), separated from the mineral paper below by a single crisp `1px` hairline. Decoration only: text keeps its contrast on the bare page.
+- **Header.** A floating glass capsule, the shell's width, 10px below the top: the mark and wordmark; `Products` (one panel: the four lines side by side, icon and name only); `Releases`, `About`, `GitHub`; language; theme. Under 900px the three page links move to the panel's foot. Product pages swap it, once it scrolls away, for the product's own capsule (icon, name, up to four section links, the blue action).
+- **Footer.** One line: copyright, then only what the header lacks (Privacy, the feed, `llms.txt` for agents, email). The email is rendered by `Email.astro` inside Cloudflare's `email_off` markers, so the edge never rewrites it; `check:dist` fails on an address outside them.
+- **Widths.** The shell is 1120px; galleries run from the shell's left edge off the right of the window. Sections are parted by 120px of space (88px on phones) and open on a centred heading and one line.
+- **Washes.** Every page title sits on three soft radial washes (`--wash`); on a product page the first takes the product's colour. Decoration only: text keeps its contrast on the bare page.
 
 ### Home
 
-1. **Porcelain Horizon Hero.** Live release pulse pill (derived from `releases.json`); asymmetric 12-column opening (left: eyebrow, `h1`, lede, primary `Explore tools` and secondary `For coding agents` actions; right: restrained Swiss monoline three-plane architectural SVG echoing Titpea's mark); immediately below inside the horizon sits the **4-Line Interactive Studio Stage** (equal tabs for Storage, Agents, Everyday, Games, powered by `home-stage.js`, fixed height with zero jump, graceful static view without JS) and a 4-item trust bar.
-2. **Four lines.** A `1px` hairline-collapsed 4-column matrix giving Storage, Agents, Everyday and Games equal standing, each with its live tool count and flagship names, jumping cleanly into the filter below.
-3. **Selected work.** The picks (`featured.order`) as a gallery, each its hero screenshot on a tile in its product's colour, then icon, name, eyebrow, claim, and the hero's own caption and release tag.
-4. **Built for coding agents.** Derived directly from `agentAccess`: a `1px` hairline 2×3 command matrix beside an obsidian tabbed setup terminal (`Claude Code`, `Codex · Cursor`, `llms.txt`) with `Copy`.
-5. **Start from the job & Recent velocity.** The two kits (`familyMembers`) and handoffs (`workflows`) beside a live release ledger showing the five newest synced releases from `releases.json`.
-6. **Everything.** A machined segmented control (`All`, the four lines, and `Agent-ready`, wired by `filter.js`; hidden without scripts), then each line's label and its products as machined cards on mineral paper: icon, name, summary, facts line, version in mono.
+Eyebrow, title, lede, one action (About). `Selected work`: the picks (`featured.order`) as a gallery, each its hero screenshot rising from the foot of a tile in its product's colour, then icon, name, eyebrow and claim, and under them the hero's own caption and the release it shows, as on its page, so an illustration never passes for a plain capture. `Start from the job`: the two kits side by side, each tool on a row by the step it takes (its family role), then `Tools that hand work on`: each workflow a card of steps, the file one step hands the next (`Parquet`, `Markdown`) on the line between. A handoff is only real input and output, each step's words a fact from that product's page; never padded. `Everything`: a segmented control (All and the four lines, wired by `filter.js`; hidden without scripts), then each line's label and its products as grey cards: icon, name, summary, a facts line (platforms; the kind only for command-line tools), version in mono.
 
 ### Product pages
 
 In order, both languages identical in structure:
 
-1. **Hero**, centred on a softly product-tinted porcelain horizon: the icon (112px), the eyebrow line (name · eyebrow), the `h1`, the lede, the obsidian-ink primary action (carrying the version) and a secondary action; where the README gives one, the install line (`install.js`); the first-open disclosure (only for unsigned builds).
+1. **Hero**, centred: the icon (112px), the eyebrow line (name · eyebrow), the `h1`, the lede, the blue download (carrying the version) and a blue text action; where the README gives one, the install line (the first `install` command that fits the reader's system, `install.js`; the first without scripts); the first-open note (a disclosure, only for unsigned builds).
 2. **Product object**: a capture whole on a tile (`--tile-fill`, the product's colour), or a demo, mock or terminal at product scale on the same tile; captioned with what it shows, and `Captured at v…` only when that release is not the current one.
-3. **Stats band** (on phones and four across, figures step down and wrap inside their column; `qa:pages` fails on overflow down to 360px): up to four figures from facts, privacy and releases.
-4. **Gallery**: showcases on product tiles; measured comparisons as report cards inside their tile; paddles page it (`gallery.js`).
-5. **Features** as machined cards (three across; two when four or fewer would leave one alone), one to six, never padded.
+3. **Stats band** (on phones and four across, every figure one step down and a long one wrapping inside its column; `qa:pages` fails on a figure past its cell, down to 360px): up to four figures, each a fact with a few words under it: platforms (one platform by name with its kind; several as a count with their names; a tool with none by its kind), the network level (`0` network connections, `Opt-in`, `Online`, linking to its Privacy row), the licence, the version when the button does not carry it, the source when no action opens it.
+4. **Gallery**: the showcases, each on its tile with its name and line under it; a measured comparison is a report card on the same tile with its bars, resources, title and line inside that card; paddles page it (`gallery.js`), and it scrolls by swipe or keys without them. One showcase takes the shell.
+5. **Features** as grey cards (three across; two when four or fewer would leave one alone), one to six, never padded.
 6. **Get started**: commands verbatim from the README, each in a rounded code panel with Copy and a `$` prompt.
 7. **FAQ**: at most three, an accordion on hairlines; an answer is a sentence or two, then `steps` as a list.
-8. **Ending**: a family's members with their steps, or up to three other products of the same line, as machined cards under a quiet label (the current page outlined in studio cobalt).
+8. **Ending**: a family's members with their steps, or up to three other products of the same line, as small grey cards under a quiet label (the current page outlined in blue).
 
 ### For agents
 
@@ -63,7 +58,7 @@ Every product page has a Markdown twin at its path plus `.md` (`/sonde.md`, `/zh
 
 ### About, Releases, Privacy
 
-Each opens on its title on the porcelain horizon. **About**: `{count} tools, made by one person.`, the owner's own paragraphs, links, the analytics disclosure. **Releases**: every product with a synced release, newest first, in one machined `.list-panel`: tag, date, notes link, current highlights, four earlier tags; then the products without synced releases. **Privacy**: one table from each product's `privacy`, in the same panel.
+Each opens on its title on the washes. **About**: `{count} tools, made by one person.`, the owner's own paragraphs, links, the analytics disclosure. **Releases**: every product with a synced release, newest first, in one rounded grey panel (`.list-panel`): tag, date, notes link, current highlights, four earlier tags; then the products without synced releases. **Privacy**: one table from each product's `privacy`, in the same panel.
 
 ## Voice
 
@@ -80,35 +75,35 @@ Each opens on its title on the porcelain horizon. **About**: `{count} tools, mad
 | Label           | `--text-meta`      | 13px    | facts lines, captions, dates, column labels        |
 | Secondary       | `--text-small`     | 15px    | card bodies, eyebrows, menus, words under a figure |
 | Reading         | `--text-body`      | 17px    | answers, lists, buttons                            |
-| Lede            | `--text-lede`      | 19–22px | the hero's lede                                    |
+| Lede            | `--text-lede`      | 19–24px | the hero's lede                                    |
 | Card title      | `--text-heading-s` | 19px    | a card's or gallery item's title, a section's line |
-| Section heading | `--text-heading`   | 32–48px | each section; a word in the stats band             |
+| Section heading | `--text-heading`   | 34–56px | each section; a word in the stats band             |
 | Figure          | `--text-stat`      | 40–64px | a number in the stats band                         |
-| Title           | `--title-display`  | 42–72px | the page title                                     |
-| Product title   | `--title-product`  | 38–64px | a product page's sentence headline                 |
+| Title           | `--title-display`  | 44–84px | the page title                                     |
+| Product title   | `--title-product`  | 40–72px | a product page's sentence headline                 |
 
 - Only these steps may set a page's font size (`em` allowed). Product mocks keep their app's sizes, never under 12px.
 - **One sans** for everything: Inter (then the system face) for Latin, the system CJK face (PingFang, YaHei) for Chinese. Titles and headings bold (700) and tightly tracked in English (−0.035em titles, −0.03em headings); Chinese at 700 with no negative tracking and never a synthesised bold.
-- **Mono** for what is typed and for versions. Tabular figures only on versions and clocks.
-- Reading text `--ink-2` (≥ 7:1 in both themes).
+- **Mono** for what is typed and for versions. Tabular figures only on versions: in Inter they also widen hyphens.
+- Reading text `--ink-2` (7:1).
 
 ## Colour and depth
 
-- Tokens only, in `tokens.css`: `--paper` (`#fafaf8`; dark `#0b0d12`), `--paper-raised` (`#f4f4f0`; dark `#12151e`), `--surface` (`#ffffff`; dark `#151923`), `--hero-bg` (`#f2f4f9`; dark `#0f131d`), `--ink` (`#111318`; dark `#f3f4f7`), `--ink-2`, `--muted`, `--faint`, `--line`, `--link` / `--accent` (`#2549d8`; dark `#7898ff`), `--accent-fill` (`#111318`; dark `#f3f4f7`), product `--tint-*`.
-- Gradients and shadows live only in `tokens.css` (`--wash`, `--tile-fill`, `--daylight-gradient`, `--elev-*`, `--shadow-*`). Dark elevated surfaces carry a subtle `1px` top specular highlight.
-- **Tiles** follow one rule: an even field of the product's colour (`--tile-fill`) with a faint edge (`--tile-edge`), 5% margins on every side, and the whole window centred under `--shadow-tile-shot`. Captures are never cropped, padded with chrome or dimmed.
-- No glow, floating badges, emoji or decorative icons on headings. Only restrained architectural monoline SVGs in the hero and footer. Dark mode is first-class.
+- Tokens only, in `tokens.css`: `--paper` (#fbfbfd; dark #000), `--paper-raised` (cards, tiles, panels), `--surface` (menus), `--ink`, `--ink-2`, `--muted`, `--faint`, `--line`, `--link` (#0066cc), `--accent-fill` (#0071e3, the primary action), `--accent` (focus rings), `--wash-1..3`, product `--tint-*`.
+- Gradients only through `--wash` and `--tile-fill` (check fails on a gradient in a page stylesheet); shadows only through tokens. Radii: `--radius-tile` 28px (tiles), `--radius-card` 22px (cards, panels), `--radius-window` 14px (captures), pills for buttons and capsules.
+- **Tiles** (hero captures and objects, gallery, Home's picks) follow one rule: an even field of the product's colour (`--tile-fill`, never a fade to grey) with a faint edge (`--tile-edge`), 5% margins on every side, and the whole window centred in it, filling the opening's width or, when narrower (`tileFit`), its height, under `--shadow-tile-shot`. Captures are never cropped by the tile, padded with chrome or dimmed. Translucency (`--glass`, `--glass-blur`) only on the two capsules.
+- No glow, floating badges, emoji or decorative icons on headings. Dark mode is first-class.
 
 ## Interaction
 
-Menus are `<details>` that close on outside click and Escape. Segmented controls and stage tabs use `aria-pressed` / `aria-selected`. Galleries are focusable regions; paddles disable at either end and hide on touch screens. The local capsule marks the section in view. Copy says `Copied` / `已复制`. Captures open full size in a `<dialog>`. `prefers-reduced-motion` stops motion. No inline script or style (CSP `script-src 'self'; style-src 'self'`).
+Menus are `<details>` that close on outside click and Escape. The segmented control's buttons are `aria-pressed`. Galleries are focusable regions; paddles disable at either end and hide on touch screens. The local capsule marks the section in view. Copy says `Copied` / `已复制`. Captures open full size in a `<dialog>`. `prefers-reduced-motion` stops motion. No inline script or style (CSP `script-src 'self'; style-src 'self'`).
 
 ## Floors
 
-- Contrast 4.5:1 (3:1 for large text and UI), reading text 7:1; targets 44×44px; every image has `alt`; no text outside mocks under 13px.
+- Contrast 4.5:1 (3:1 for large text and UI), reading text 7:1; targets 44×44px; every image has `alt`.
 - WebP with declared size, `-900w` / `-1200w` variants. Non-product pages under 40 KB of CSS. Breakpoints 900px and 640px.
 - Share images are drawn from the page copy (`npm run assets:og`); a changed title, headline or summary needs a redraw.
 
 ## Review
 
-`check`, `check:dist`, `qa:pages`, `a11y:check` and `visual:check` run on every pull request. Then by eye: does the first screen show real craft and what the tools do? did every qualifier survive? is each fact said once? would anything go without losing meaning?
+`check`, `check:dist`, `qa:pages`, `a11y:check` and `visual:check` run on every pull request. `check` prints a freshness table: per product, how many captures and claims trail its release (`asOf`) and by how many majors, marking those over the budget (a warning only; `-- --freshness` lists each). The feed's `<updated>` and the sitemap's `<lastmod>` read one date (`updatedOf`: the release, or later highlights). Then by eye: does the first screen say what the product changes and where it runs? did every qualifier survive? is each fact said once? would anything go without losing meaning?

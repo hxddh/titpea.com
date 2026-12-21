@@ -7,24 +7,14 @@ import { type HomePageModel, homePage } from "./home";
 import { type ReleasesPageModel, releasesPage } from "./releases";
 import { type AboutPageModel, aboutPage } from "./about";
 import { type PrivacyPageModel, privacyPage } from "./privacy";
-import { type KitDetailPageModel, type KitsIndexPageModel, kitDetailPage, kitFamilies, kitsIndexPage } from "./kits";
 
-export type SitePageModel =
-  | HomePageModel
-  | AboutPageModel
-  | ReleasesPageModel
-  | PrivacyPageModel
-  | KitsIndexPageModel
-  | KitDetailPageModel
-  | ProductPageModel;
+export type SitePageModel = HomePageModel | AboutPageModel | ReleasesPageModel | PrivacyPageModel | ProductPageModel;
 
 export const allPages: SitePageModel[] = locales.flatMap((locale) => [
   homePage(locale),
   aboutPage(locale),
   releasesPage(locale),
   privacyPage(locale),
-  kitsIndexPage(locale),
-  ...kitFamilies.map((id) => kitDetailPage(id, locale)),
   ...products.map((product) => productPage(product, locale)),
 ]);
 

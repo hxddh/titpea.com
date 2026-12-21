@@ -159,28 +159,6 @@ export default defineProduct({
         ],
       },
       {
-        kind: "fit",
-        id: "fit",
-        nav: "Where it fits",
-        label: "When to reach for s3-turbo-list",
-        sub: "Built for peak-throughput parallel listing and snapshot diffs—not interactive policy audits or runtime traffic capture.",
-        columns: ["Job", "s3-turbo-list", "Reach for instead"],
-        rows: [
-          {
-            scenario: "List millions of objects into Parquet or diff two snapshots",
-            fit: "Splits keyspace in parallel, streams straight to Parquet/CSV/JSON, and compares runs cleanly.",
-            alternative: "To question that Parquet inventory and approve bucket fixes, hand it to",
-            link: { label: "Storage Agent", href: "/storage-agent-workbench/" },
-          },
-          {
-            scenario: "Diagnose why a Parquet or Iceberg table scans slowly",
-            fit: "Lists keys and object sizes without reading columnar footers or zone maps.",
-            alternative: "To inspect row groups, zone maps and rewrite savings, use",
-            link: { label: "Corecut", href: "/corecut/" },
-          },
-        ],
-      },
-      {
         kind: "faq",
         id: "faq",
         nav: "FAQ",
@@ -331,28 +309,6 @@ export default defineProduct({
           {
             title: "其他 S3 兼容存储",
             body: "支持任何 S3 兼容端点，不需要针对服务商的预设。文档里有 MinIO、R2、B2 和 OSS 示例；其他服务先运行 `s3tl check`。",
-          },
-        ],
-      },
-      {
-        kind: "fit",
-        id: "fit",
-        nav: "适用边界",
-        label: "什么时候该用 s3-turbo-list",
-        sub: "专注高速并行列桶与快照对比，不做账号权限审计，也不录制程序流量。",
-        columns: ["任务场景", "s3-turbo-list", "更适合的工具"],
-        rows: [
-          {
-            scenario: "把数百万对象高速列成 Parquet 或比对两次快照",
-            fit: "并行切分键空间，直接流式写出 Parquet、CSV 或 JSON，并对比增删变化。",
-            alternative: "需要接着对这份清单提问并审批修改桶配置时，交给",
-            link: { label: "Storage Agent", href: "/zh/storage-agent-workbench/" },
-          },
-          {
-            scenario: "排查 Parquet 或 Iceberg 表为什么查询变慢",
-            fit: "只列对象键与体积，不解析列存文件尾或 Zone Map。",
-            alternative: "需要分析行组、Zone Map 与重写收益，请用",
-            link: { label: "Corecut", href: "/zh/corecut/" },
           },
         ],
       },

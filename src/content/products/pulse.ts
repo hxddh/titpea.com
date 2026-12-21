@@ -192,28 +192,6 @@ export default defineProduct({
         ],
       },
       {
-        kind: "fit",
-        id: "fit",
-        nav: "Where it fits",
-        label: "When to reach for Pulse",
-        sub: "Pulse watches which coding agent needs your approval—it never reads your plans or runs scheduled research.",
-        columns: ["Job", "Pulse", "Reach for instead"],
-        rows: [
-          {
-            scenario: "Know which parallel agent is blocked on a prompt",
-            fit: "One quiet menu-bar lamp across nine agents, with Allow/Deny/Jump shortcuts and destructive-command guards.",
-            alternative: "To read the Markdown plan or notes an agent just rewrote, open",
-            link: { label: "Readout", href: "/readout/" },
-          },
-          {
-            scenario: "Run scheduled web research or hourly HN briefings",
-            fit: "Stays passive in the menu bar and only surfaces live interactive sessions.",
-            alternative: "For hourly Hacker News briefings and MCP field reports, use",
-            link: { label: "pressrun", href: "/pressrun/" },
-          },
-        ],
-      },
-      {
         kind: "faq",
         id: "faq",
         label: "FAQ",
@@ -425,28 +403,6 @@ export default defineProduct({
           {
             title: "平铺到底，绝不堆功能",
             body: "已结束会话、`/clear` 重置和脚本里的 `claude -p` 不留残影。没有二级详情页、没有自动审批规则，也不显示 token 和费用，设置只保留四项。",
-          },
-        ],
-      },
-      {
-        kind: "fit",
-        id: "fit",
-        nav: "适用边界",
-        label: "什么时候该用 Pulse",
-        sub: "Pulse 只负责盯住哪个编码 Agent 在等你批准，不替你读长文档，也不跑定时任务。",
-        columns: ["任务场景", "Pulse", "更适合的工具"],
-        rows: [
-          {
-            scenario: "并行开多个会话时，一眼看出谁卡在审批",
-            fit: "一盏菜单栏状态灯覆盖九款 Agent，支持键盘批准、拒绝、跳回窗格与危险命令拦截。",
-            alternative: "要紧跟 Agent 刚写好的 Markdown 方案和改动，请打开",
-            link: { label: "Readout", href: "/zh/readout/" },
-          },
-          {
-            scenario: "定时追踪网页调研或每小时生成 HN 晨报",
-            fit: "只静默监视正在运行的交互式终端会话。",
-            alternative: "要每小时刷新 Hacker News 晨报并提供 MCP 报告，请用",
-            link: { label: "pressrun", href: "/zh/pressrun/" },
           },
         ],
       },

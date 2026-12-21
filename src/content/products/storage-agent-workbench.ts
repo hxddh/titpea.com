@@ -61,66 +61,8 @@ export default defineProduct({
     },
     sections: [
       {
-        kind: "demo",
-        id: "try",
-        nav: "Try it",
-        title: "Try an approval diff before installing",
-        body: "Switch between two sample S3 findings, inspect the raw AWS payload, approve the change, then roll back the snapshot.",
-        caption: "Interactive browser simulation using sample payloads; no AWS account is contacted.",
-        demo: {
-          kind: "storageDiff",
-          label: "Storage Agent approval diff walkthrough",
-          scenarios: [
-            {
-              id: "public-access",
-              tab: "PublicAccessBlock",
-              operation: "PutPublicAccessBlock",
-              target: "s3://web-assets",
-              prompt: "“Find public buckets and enable PublicAccessBlock without disrupting static assets.”",
-              snapshot: "snapshot #84a2",
-              trace: [
-                { op: "s3:ListBuckets", detail: "38 ms", tone: "muted" },
-                { op: "s3:GetBucketPolicyStatus", detail: "IsPublic: true", tone: "danger" },
-                { op: "s3:GetPublicAccessBlock", detail: "404 NoSuch", tone: "warn" },
-              ],
-              diffDel: ["BlockPublicAcls: false", "RestrictPublicBuckets: false"],
-              diffAdd: ["BlockPublicAcls: true", "RestrictPublicBuckets: true"],
-              rawJson: '{ "Target": "web-assets", "PolicyStatus": { "IsPublic": true }, "SnapshotId": "84a2" }',
-            },
-            {
-              id: "lifecycle",
-              tab: "Lifecycle rule",
-              operation: "PutBucketLifecycleConfiguration",
-              target: "s3://logs-archive",
-              prompt: "“Move 90-day-old access logs to Glacier Instant Retrieval and expire incomplete uploads.”",
-              snapshot: "snapshot #91f0",
-              trace: [
-                { op: "s3:GetBucketLifecycle", detail: "404 NoSuch", tone: "warn" },
-                { op: "s3:ListMultipartUploads", detail: "412 stale parts", tone: "danger" },
-                { op: "sqlite:query", detail: "1.42 TiB > 90d", tone: "muted" },
-              ],
-              diffDel: ["LifecycleRules: []", "AbortIncompleteMultipartUpload: none"],
-              diffAdd: ["Transition: GLACIER_IR after 90d", "AbortIncompleteMultipartUpload: 7d"],
-              rawJson:
-                '{ "Target": "logs-archive", "StaleParts": 412, "EligibleBytes": 1561306898432, "SnapshotId": "91f0" }',
-            },
-          ],
-          statusPending: "Pending approval",
-          statusApplied: "Applied · HTTP 200",
-          statusRolledBack: "Rolled back",
-          approve: "Approve & apply",
-          rollback: "Rollback snapshot",
-          inspectRaw: "Inspect raw JSON",
-          backToDiff: "Back to diff",
-          logWaiting: "Awaiting human diff approval…",
-          logApplied: "✓ Applied with audit trail. Snapshot retained for one-click rollback.",
-          logRolledBack: "↺ Restored snapshot cleanly. Bucket returned to pre-change state.",
-        },
-      },
-      {
         kind: "cards",
         id: "features",
-        nav: "Features",
         label: "Account-wide, changes on approval",
         items: [
           {
@@ -142,34 +84,6 @@ export default defineProduct({
           {
             title: "Workspace, schedules and delegation",
             body: "Keeps notes, Markdown skills, datasets, scripts and Home boards in a folder you can edit. Schedule prompts with a token cap, or delegate sub-investigations in parallel.",
-          },
-        ],
-      },
-      {
-        kind: "fit",
-        id: "fit",
-        nav: "Where it fits",
-        label: "When to reach for Storage Agent",
-        sub: "Built for account-wide investigation and human-approved remediation—not raw bulk listing or live wire capture.",
-        columns: ["Job", "Storage Agent", "Reach for instead"],
-        rows: [
-          {
-            scenario: "Audit public buckets, KMS, IAM & logs",
-            fit: "Queries 16 AWS services read-only, opens raw responses, and requires diff approval before any change.",
-            alternative: "If you prefer running S3 triage directly inside the Pi coding agent, use",
-            link: { label: "StorageOps", href: "/storageops/" },
-          },
-          {
-            scenario: "List tens of millions of objects fast",
-            fit: "Loads an existing Parquet inventory into local SQLite for SQL and QuickJS analysis.",
-            alternative: "To generate the Parquet dataset at peak throughput first, run",
-            link: { label: "s3-turbo-list", href: "/s3-turbo-list/" },
-          },
-          {
-            scenario: "Debug what an SDK sends over the wire",
-            fit: "Inspects account state and CloudTrail/access logs after the fact.",
-            alternative: "To record every live request and timing from a program, run",
-            link: { label: "sonde", href: "/sonde/" },
           },
         ],
       },
@@ -252,66 +166,8 @@ export default defineProduct({
     },
     sections: [
       {
-        kind: "demo",
-        id: "try",
-        nav: "试一试",
-        title: "安装前先体验审批差异",
-        body: "在两条示例排查之间切换，展开原始 AWS 返回，点击批准执行再体验一键回滚快照。",
-        caption: "基于示例数据的浏览器交互演练，不会连接任何 AWS 账号。",
-        demo: {
-          kind: "storageDiff",
-          label: "Storage Agent 审批差异演练",
-          scenarios: [
-            {
-              id: "public-access",
-              tab: "公开访问拦截",
-              operation: "PutPublicAccessBlock",
-              target: "s3://web-assets",
-              prompt: "“找出公开暴露的存储桶，并在不影响静态资源的前提下开启公开访问拦截。”",
-              snapshot: "snapshot #84a2",
-              trace: [
-                { op: "s3:ListBuckets", detail: "38 ms", tone: "muted" },
-                { op: "s3:GetBucketPolicyStatus", detail: "IsPublic: true", tone: "danger" },
-                { op: "s3:GetPublicAccessBlock", detail: "404 NoSuch", tone: "warn" },
-              ],
-              diffDel: ["BlockPublicAcls: false", "RestrictPublicBuckets: false"],
-              diffAdd: ["BlockPublicAcls: true", "RestrictPublicBuckets: true"],
-              rawJson: '{ "Target": "web-assets", "PolicyStatus": { "IsPublic": true }, "SnapshotId": "84a2" }',
-            },
-            {
-              id: "lifecycle",
-              tab: "生命周期规则",
-              operation: "PutBucketLifecycleConfiguration",
-              target: "s3://logs-archive",
-              prompt: "“把超过 90 天的访问日志转为 Glacier 即时检索，并自动清理未完成的分段上传。”",
-              snapshot: "snapshot #91f0",
-              trace: [
-                { op: "s3:GetBucketLifecycle", detail: "404 NoSuch", tone: "warn" },
-                { op: "s3:ListMultipartUploads", detail: "412 stale parts", tone: "danger" },
-                { op: "sqlite:query", detail: "1.42 TiB > 90d", tone: "muted" },
-              ],
-              diffDel: ["LifecycleRules: []", "AbortIncompleteMultipartUpload: none"],
-              diffAdd: ["Transition: GLACIER_IR after 90d", "AbortIncompleteMultipartUpload: 7d"],
-              rawJson:
-                '{ "Target": "logs-archive", "StaleParts": 412, "EligibleBytes": 1561306898432, "SnapshotId": "91f0" }',
-            },
-          ],
-          statusPending: "等待批准",
-          statusApplied: "已执行 · HTTP 200",
-          statusRolledBack: "已回滚快照",
-          approve: "批准并执行",
-          rollback: "一键回滚",
-          inspectRaw: "查看原始 JSON",
-          backToDiff: "返回差异视图",
-          logWaiting: "等待人工审阅前后差异…",
-          logApplied: "✓ 已写入并记录审计快照，可随时一键回滚。",
-          logRolledBack: "↺ 已按快照恢复至变更前配置。",
-        },
-      },
-      {
         kind: "cards",
         id: "features",
-        nav: "功能",
         label: "只读调查，差异审批",
         items: [
           {
@@ -333,34 +189,6 @@ export default defineProduct({
           {
             title: "工作区、定时巡检与并行委派",
             body: "笔记、Markdown 技能、数据集、脚本和首页看板都存在你可直接编辑的本地文件夹里。支持带 token 预算的定时任务，也能并行委派子 Agent 分头排查。",
-          },
-        ],
-      },
-      {
-        kind: "fit",
-        id: "fit",
-        nav: "适用边界",
-        label: "什么时候该用 Storage Agent",
-        sub: "适合跨账号只读排查与人工审批变更，而非高速列桶或实时抓包。",
-        columns: ["任务场景", "Storage Agent", "更适合的工具"],
-        rows: [
-          {
-            scenario: "排查公开桶、KMS、IAM 与日志",
-            fit: "只读关联 16 个 AWS 服务并展开原始返回，任何改动前强制弹出差异审批卡。",
-            alternative: "如果你习惯直接在 Pi 编码 Agent 里排查 S3，请用",
-            link: { label: "StorageOps", href: "/zh/storageops/" },
-          },
-          {
-            scenario: "高速列出数千万对象清单",
-            fit: "可将现成的 Parquet 清单载入本地 SQLite 做 SQL 或 QuickJS 检索。",
-            alternative: "若需先以最高吞吐把大桶列成 Parquet，请用",
-            link: { label: "s3-turbo-list", href: "/zh/s3-turbo-list/" },
-          },
-          {
-            scenario: "录下 SDK 实际发往 S3 的请求",
-            fit: "侧重读取账号配置与事后日志，不拦截程序运行时的网络往返。",
-            alternative: "想看清程序运行时的每次请求与耗时，请用",
-            link: { label: "sonde", href: "/zh/sonde/" },
           },
         ],
       },

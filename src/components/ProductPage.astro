@@ -9,12 +9,10 @@ import type { ImageShowcase } from "../content/schema";
 import { screenshotSizes, srcsetFor } from "../lib/images";
 import { pathFor } from "../lib/pages";
 import type { ProductPageModel } from "../lib/pages";
-import AgentConnectSection from "./product/AgentConnectSection.astro";
 import CardsSection from "./product/CardsSection.astro";
 import CommandsSection from "./product/CommandsSection.astro";
 import DemoSection from "./product/DemoSection.astro";
 import FaqSection from "./product/FaqSection.astro";
-import FitSection from "./product/FitSection.astro";
 import LocalNav from "./product/LocalNav.astro";
 import Prose from "./product/Prose.astro";
 import ShowcaseGallery from "./product/ShowcaseGallery.astro";
@@ -156,32 +154,10 @@ const showcaseLabels = showcases.map((showcase) => {
         </a>
       </div>
       {/* The one line that installs it, where the README gives one: the first
-          that fits the reader's system (install.js), with OS switcher tabs when
-          multiple install lines exist. Get started below keeps every command. */}
+          that fits the reader's system (install.js), the first without scripts.
+          Get started below keeps every command. */}
       {model.install.length > 0 && (
         <div class="quick-install" data-install>
-          {model.install.length > 1 && (
-            <div
-              class="quick-install-tabs"
-              role="tablist"
-              aria-label={copyUi.productV9.installTabsLabel}
-              data-install-tabs
-              hidden
-            >
-              {model.install.map((item, index) => (
-                <button
-                  type="button"
-                  role="tab"
-                  class="quick-install-tab"
-                  aria-selected={index === 0 ? "true" : "false"}
-                  tabindex={index === 0 ? 0 : -1}
-                  data-install-tab={index}
-                >
-                  {item.tabLabel}
-                </button>
-              ))}
-            </div>
-          )}
           {model.install.map((item, index) => (
             <div class="quick-install-item" data-install-on={item.on.join(" ") || undefined} hidden={index > 0}>
               <p class="quick-install-label">
@@ -290,43 +266,23 @@ const showcaseLabels = showcases.map((showcase) => {
     />
   )}
 
-  {/* What it does; Where it fits; Get started; Connect your agent; then the FAQ. */}
-  {copy.sections.map((section) =>
-    section.kind === "cards" ? (
-      <CardsSection section={section} />
-    ) : section.kind === "fit" ? (
-      <FitSection section={section} />
-    ) : null,
-  )}
+  {/* What it does; then Get started; then the FAQ. Release notes are on
+      Releases, privacy facts on the Privacy index. */}
+  {copy.sections.map((section) => (section.kind === "cards" ? <CardsSection section={section} /> : null))}
 
   {copy.commands && <CommandsSection commands={copy.commands} {...commandsProps} />}
 
-  {model.agentConnect && (
-    <AgentConnectSection
-      connect={model.agentConnect}
-      copyLabel={copyUi.copy}
-      copiedLabel={copyUi.copied}
-      failedLabel={copyUi.copyFailed}
-    />
-  )}
-
   {copy.sections.map((section) => (section.kind === "faq" ? <FaqSection section={section} /> : null))}
 
-  {/* Design v5.2+: the page ends on its FAQ and family/kit navigation; the hero
-      and pinned local nav carry the actions, the footer every product. */}
+  {/* Design v5.2: the page ends on its FAQ; the hero and the pinned local nav
+      carry the actions, the footer every product. A member of a family shows
+      the family, each tool with its step, because that is said nowhere else. */}
   {model.family && (
     <section class="shell page-section page-end family-section">
       <nav class="closing-next" aria-labelledby="family-title">
-        <div class="family-head">
-          <h2 id="family-title" class="closing-label">
-            {model.family.title}
-          </h2>
-          {model.kitLink && (
-            <a class="family-kit-link" href={model.kitLink.href}>
-              {model.kitLink.label} →
-            </a>
-          )}
-        </div>
+        <h2 id="family-title" class="closing-label">
+          {model.family.title}
+        </h2>
         <ul class="tool-links">
           {model.family.members.map((member) => (
             <li>
@@ -375,10 +331,7 @@ const showcaseLabels = showcases.map((showcase) => {
     )}
     {imageShowcases.some((showcase) => showcase.video) && <script is:inline src="/scripts/video.js" defer></script>}
     {showcases.length > 1 && <script is:inline src="/scripts/gallery.js" defer></script>}
-    {(model.install.length > 1 || model.install.some((item) => item.on.length > 0)) && (
-      <script is:inline src="/scripts/install.js" defer></script>
-    )}
-    {model.agentConnect && !copy.commands && <script is:inline src="/scripts/copy.js" defer></script>}
+    {model.install.some((item) => item.on.length > 0) && <script is:inline src="/scripts/install.js" defer></script>}
     {(imageShowcases.length > 0 || (copy.visual.kind === "demo" && copy.visual.demo.kind === "worldClock")) && (
       <script is:inline src="/scripts/reveal.js" defer></script>
     )}

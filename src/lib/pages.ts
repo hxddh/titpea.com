@@ -20,12 +20,4 @@ export {
 } from "./pages/releases";
 export { type AboutPageModel, aboutPage } from "./pages/about";
 export { type PrivacyPageModel, privacyPage } from "./pages/privacy";
-export {
-  type KitsIndexPageModel,
-  type KitDetailPageModel,
-  kitFamilies,
-  kitSlugFor,
-  kitsIndexPage,
-  kitDetailPage,
-} from "./pages/kits";
 export { type SitePageModel, allPages, productBySlug, type SiteRoute, siteRoutes } from "./pages/routes";
