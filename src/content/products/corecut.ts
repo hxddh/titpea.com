@@ -29,7 +29,7 @@ export default defineProduct({
       "Read-only desktop app, CLI and MCP server for Parquet, Apache Iceberg, Delta Lake and Lance: inspect zone maps, encodings and orphans, and simulate rewrites.",
     eyebrow: "Parquet, Iceberg, Delta and Lance inspector",
     headline: "See what slows Parquet, Iceberg, Delta and Lance.",
-    lead: "Corecut reads only a table’s footers and metadata, shows why queries on your filter columns read more than they need, and works out what a rewrite would save.",
+    lead: "Reads only footers and table metadata to show why queries over-read—and simulates what a rewrite saves before touching data.",
     summary: "Read-only layout inspector and rewrite planner for Parquet, Iceberg, Delta and Lance.",
     primaryCta: {
       label: "Download",
@@ -51,10 +51,9 @@ export default defineProduct({
       version: "v6.0.1",
       written: "2026-12-19",
       items: [
-        "Delta Lake tables are read from their log, so removed files no longer count and deletion vectors count as deleted rows; a table of more than 1,000 files is modelled from the log’s file statistics.",
-        "Very wide tables open in a fraction of the time and memory: on 2 million column chunks, the app reaches the Summary in 2 seconds instead of 12.",
-        "Corecut now picks the fix: it ranks the rewrites the table’s engine can run by bytes saved per query and how soon each pays back, and the Summary shows the best one in a line.",
-        "When a table gets worse, Compare and `corecut diff` name the metric that slipped and the writers and partitions behind it.",
+        "Delta Lake tables read directly from the log, counting deletion vectors and modelling 1,000+ file tables from log stats.",
+        "Wide tables with 2M column chunks open in 2 s instead of 12 s.",
+        "Ranks engine rewrites by bytes saved and payback time, and `corecut diff` pinpoints which writer or partition regressed.",
       ],
     },
     visual: {
@@ -120,27 +119,27 @@ export default defineProduct({
         items: [
           {
             title: "Footers only, never writes",
-            body: "It reads each file’s footer, Iceberg manifests, the Delta log and Lance metadata, so a large table is inspected without reading its data. Nothing is ever written to storage.",
+            body: "Reads Parquet footers, Iceberg manifests, Delta logs and Lance metadata via suffix Range reads—never touches data or writes.",
           },
           {
             title: "Order judged on your query keys",
-            body: "A table sorted by one column makes the others look out of order, so Corecut judges order only on the columns your queries filter on.",
+            body: "Evaluates sort order only on the columns your queries filter on, per partition.",
           },
           {
             title: "Ten rules, each with its SQL",
-            body: "Small files, out-of-order data, PLAIN fallbacks, uncompressed columns, missing indexes, deletes, dead columns, old snapshots, orphans and badly shredded variant columns; each links to read-only SQL.",
+            body: "Flags small files, overlap, PLAIN fallbacks, deletes, dead columns, old snapshots and orphans—each linked to read-only SQL.",
           },
           {
             title: "Narrow it down",
-            body: "Re-check one slice in memory: a finding’s files, one partition, one writer or recent writes, and see which writer made which files.",
+            body: "Slice in memory by finding, partition, writer or recent writes to see which writer made which files.",
           },
           {
             title: "Rewrite only what pays",
-            body: "Partitions are ranked by what a rewrite would save; simulate ORDER BY, Z-order, Hilbert or a new codec, or let Corecut pick the plan, then copy the script.",
+            body: "Ranks dirty partitions by savings; simulate ORDER BY, Z-order, Hilbert or codec changes and copy the script.",
           },
           {
             title: "In CI and for agents",
-            body: "`corecut rank` ranks every dataset you keep history for, `--fail-on` fails a CI job with GitHub annotations, and `corecut mcp` gives a coding agent the same read-only tools.",
+            body: "`corecut rank` tracks history, `--fail-on` gates CI with GitHub annotations, and `corecut mcp` serves agents over stdio.",
           },
         ],
       },
@@ -191,7 +190,7 @@ export default defineProduct({
       "只读桌面应用、命令行与 MCP 服务：读取 Parquet、Apache Iceberg、Delta Lake 与 Lance 的 Footer 和元数据。诊断乱序、小文件与孤儿文件，预估重写收益并生成维护脚本。",
     eyebrow: "列存与湖仓表物理诊断",
     headline: "看清是什么拖慢了列存表",
-    lead: "Corecut 只读表的文件尾和元数据，说明按过滤列查询时为什么读了多余的数据，并在你运行重写脚本之前，先算出重写能省下多少。",
+    lead: "只读文件尾与表元数据，看清查询为何多读数据，并在动数据前预估重写收益。",
     summary: "只读诊断 Parquet、Iceberg、Delta 与 Lance 数据布局，预估重写收益。",
     primaryCta: {
       label: "下载",
@@ -212,10 +211,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v6.0.1",
       items: [
-        "Delta Lake 表按事务日志读取：已删除的文件不再计入，删除向量计为已删除的行；超过 1,000 个文件的表直接用日志里的文件统计建模。",
-        "超宽的表打开得快得多，内存也少得多：在 200 万个列块上，应用打开到“概要”只要 2 秒，以前要 12 秒。",
-        "Corecut 现在会替你选修复方案：按每次查询省下的字节和多久能回本，给表的引擎能执行的重写方案排序，“概要”页用一行写出最好的那个。",
-        "表变差时，“对比”页和 `corecut diff` 会指出是哪项指标变差，以及该算在哪些写入方和分区头上。",
+        "Delta Lake 按事务日志读取，计入删除向量，并对超千文件表直接按日志统计建模。",
+        "200 万列块的超宽表打开时间从 12 秒降至 2 秒。",
+        "按每次查询省下的字节与回本周期排序重写方案，`corecut diff` 指出退化的写入方与分区。",
       ],
     },
     visual: {
@@ -281,27 +279,27 @@ export default defineProduct({
         items: [
           {
             title: "只读文件尾，从不写入",
-            body: "只读每个文件的 Footer、Iceberg Manifest、Delta 日志和 Lance 元数据，表再大也不用读数据本身；从不向存储写入。",
+            body: "仅用尾部 Range 请求读 Parquet Footer、Iceberg Manifest、Delta 日志与 Lance 元数据，绝不写存储。",
           },
           {
             title: "按查询键判断顺序",
-            body: "表按一列排序，其他列看起来就都是乱的。Corecut 只在查询会过滤的列上判断顺序（用 `--key` 声明，或取自表的元数据），并在每个分区内单独判断。",
+            body: "只在查询过滤列上逐分区评估顺序，避免无关列干扰判断。",
           },
           {
             title: "十条规则，各附 SQL",
-            body: "小文件、乱序、字典退化为 PLAIN、未压缩列、缺索引、删除堆积、死列、旧快照、孤儿文件，以及拆分（shredding）不当的 variant 列。每条发现都链接到能复核它的只读 SQL。",
+            body: "检查小文件、乱序、PLAIN 退化、删除堆积、死列、旧快照与孤儿文件，每条都附复核 SQL。",
           },
           {
             title: "缩小范围再看",
-            body: "在内存里单独评估一部分：某条发现涉及的文件、一个分区、一个写入方或最近写入的文件，并看清哪个写入方写了哪些文件。",
+            body: "在内存里按发现、分区、写入方或近期写入切片排查，定位问题源头。",
           },
           {
             title: "只重写值得的",
-            body: "按重写能省多少给分区排序。模拟 ORDER BY、Z-order、Hilbert 或换编码，也可以让 Corecut 选出回本最快的方案，再复制脚本，重写后扫描一次对比。",
+            body: "按重写收益排序脏分区，模拟 ORDER BY、Z-order、Hilbert 或换编码并直接复制脚本。",
           },
           {
             title: "接入 CI 和编码 Agent",
-            body: "`corecut rank` 给保留了历史的所有数据集排序，`--fail-on` 让 CI 任务失败并附 GitHub 注解，`corecut mcp` 把同样的只读工具交给编码 Agent。",
+            body: "`corecut rank` 追踪历史，`--fail-on` 配合 GitHub 注解守 CI，`corecut mcp` 供 Agent 只读调用。",
           },
         ],
       },

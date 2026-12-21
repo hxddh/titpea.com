@@ -50,10 +50,9 @@ export default defineProduct({
       version: "v11.1.0",
       written: "2026-12-19",
       items: [
-        "A busy machine no longer hides what the storage did: the client counts as saturated only when its CPU is near full or its lag is large beside the run’s requests, and a lag with the CPU idle is a caveat ranked last.",
-        "Each step says what to run next: a prove ends with the run that checks the change and, for an improvement not yet saved, how to save it; a run that matches its proof says what is left is the service’s.",
-        "A request’s waterfall bar marks where the upload was acknowledged, where the service’s own time began and where a requested `Retry-After` wait ends.",
-        "The app takes the system’s accent colour, shows run times in your time zone and has a Dock menu on macOS with New Run… and Stop; menu shortcuts and F11 work on Linux.",
+        "Client saturation triggers only under real CPU load or large scheduling lag, keeping storage findings visible.",
+        "Every prove run prints the exact next check or save command.",
+        "Waterfalls mark upload ack, server time start and `Retry-After` waits; macOS gains a Dock menu and Linux gains F11.",
       ],
     },
     visual: {
@@ -71,7 +70,7 @@ export default defineProduct({
     },
     commands: {
       title: "Get started",
-      sub: "The script installs the app and the CLI. GitHub Releases also has a Windows .msi and PowerShell script, .deb and .rpm packages, and a CLI-only build for servers and CI.",
+      sub: "The script installs both app and CLI; GitHub Releases also ships Windows `.msi`, `.deb`/`.rpm` and a CLI-only build.",
       items: [
         {
           comment: "Install (macOS, Linux)",
@@ -103,27 +102,27 @@ export default defineProduct({
         items: [
           {
             title: "Every request, stage by stage",
-            body: "Under each operation, its backend requests split into queue, connect, send, time to first byte, body and retry backoff.",
+            body: "Splits each backend request into queue, connect, send, TTFB, body and retry backoff.",
           },
           {
             title: "One remedy per finding",
-            body: "A finding names its cause and one OpenDAL remedy as an `op.toml` path, such as `layers.tail_cut`. It does not guess how much the change will gain: `prove` measures that.",
+            body: "Names the cause and one `op.toml` remedy such as `layers.tail_cut`, leaving impact measurement to `prove`.",
           },
           {
             title: "Proved before you ship",
-            body: "`oprobe prove` runs the current operator and the changed one interleaved, A B A B, and gives the layer diff only when the change is better.",
+            body: "`oprobe prove` interleaves current and changed operators (A B A B) and emits a layer diff only when better.",
           },
           {
             title: "Profile production",
-            body: "Add the `oprobe-trace` layer to your own operator; the `.oprobe` file it saves opens like any other run.",
+            body: "Attach `oprobe-trace` to your own operator; its `.oprobe` file opens like any local run.",
           },
           {
             title: "A window or a terminal",
-            body: "`oprobe` with no command opens the app: a native window when there is a display, the same app in the terminal otherwise, also over SSH.",
+            body: "Run `oprobe` for a native window on desktop or the same TUI over SSH.",
           },
           {
             title: "Compare runs side by side",
-            body: "Two runs, or the operators of one run, in columns; differences stay a neutral colour, since only `prove` measures a change.",
+            body: "Set two runs or operators side by side in neutral colours—only `prove` judges a change.",
           },
         ],
       },
@@ -192,10 +191,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v11.1.0",
       items: [
-        "机器忙时不再掩盖存储的表现：只有 CPU 接近占满，或调度延迟相对本次请求明显偏大时，才算客户端饱和；CPU 空闲时的延迟只作提醒，排在最后。",
-        "每一步都写明接下来运行什么：prove 结束时给出验证这项改动的运行，改进尚未保存时还给出保存它的命令；与证明结果相符的运行会说明剩下的是服务端自己的时间。",
-        "请求的瀑布条上标出上传被确认的位置、服务端自身耗时的起点，以及服务端要求的 `Retry-After` 等待在哪里结束。",
-        "应用跟随系统的强调色，运行时间按你的时区显示；macOS 的程序坞菜单里有“新建运行…”和“停止”；Linux 上菜单快捷键和 F11 可以用了。",
+        "仅在 CPU 接近占满或调度延迟偏大时判定客户端饱和，不再掩盖存储问题。",
+        "每次 prove 结束后直接打印下一步验证或保存命令。",
+        "瀑布条标出上传确认、服务端耗时起点与 `Retry-After`；macOS 新增程序坞菜单，Linux 支持 F11。",
       ],
     },
     visual: {
@@ -213,7 +211,7 @@ export default defineProduct({
     },
     commands: {
       title: "开始使用",
-      sub: "安装脚本会装上应用和命令行。GitHub Releases 页面还有 Windows 的 .msi 和 PowerShell 脚本、.deb 和 .rpm 软件包，以及给服务器和 CI 用的纯命令行版。",
+      sub: "安装脚本会一并装上应用与命令行；GitHub Releases 另提供 Windows `.msi`、`.deb`/`.rpm` 与纯命令行版。",
       items: [
         {
           comment: "安装（macOS、Linux）",
@@ -245,27 +243,27 @@ export default defineProduct({
         items: [
           {
             title: "逐阶段看每个请求",
-            body: "每个操作下列出它的后端请求，分成排队、建连、发送、首字节、传输和重试退避。",
+            body: "把每次后端请求拆成排队、建连、发送、首字节、传输与重试退避。",
           },
           {
             title: "每条发现只给一个补救",
-            body: "发现写明原因和一个 OpenDAL 补救措施，用 `op.toml` 路径表示，比如 `layers.tail_cut`。它不估算改动能带来多少收益，那要由 `prove` 实测。",
+            body: "指明原因与一条 `op.toml` 补救（如 `layers.tail_cut`），实际收益交由 `prove` 实测。",
           },
           {
             title: "上线之前先证明",
-            body: "`oprobe prove` 交错运行当前的 operator 和改动后的 operator（A B A B），只有改动更好时才给出 layer diff。",
+            body: "`oprobe prove` 交错运行新旧 operator（A B A B），确认变好才输出 layer diff。",
           },
           {
             title: "剖析生产环境",
-            body: "给你自己的 operator 加上 `oprobe-trace` 这一层，它存下的 `.oprobe` 文件可以像其他运行一样打开。",
+            body: "给自己的 operator 挂上 `oprobe-trace` 层，存出的 `.oprobe` 文件可像本地运行一样打开。",
           },
           {
             title: "原生窗口或终端",
-            body: "不带命令运行 `oprobe` 就打开应用：有显示器时是原生窗口，否则在终端里打开同一个应用，SSH 下也行。",
+            body: "运行 `oprobe` 在桌面打开原生窗口，在无显示环境或 SSH 下打开同一 TUI。",
           },
           {
             title: "并排对比运行",
-            body: "两次运行，或一次运行里的多个 operator，分列对照；差异只用中性色显示，因为只有 `prove` 才能衡量改动。",
+            body: "将两次运行或多个 operator 并排对照，差异保持中性色——只由 `prove` 判定好坏。",
           },
         ],
       },

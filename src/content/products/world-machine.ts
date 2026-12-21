@@ -34,10 +34,9 @@ export default defineProduct({
       version: "v1.1.0",
       written: "2026-12-02",
       items: [
-        "A damaged or hostile World file or World code can no longer crash the app.",
-        "Saves hold up on real disks: the day backup is stamped with when it was kept, and a removal that fails part way leaves the World where it was.",
-        "“Begin the day” takes the camera to what was looked after overnight, and Goodnight darkens the day’s own sky through a warm dusk into night.",
-        "Saves from 1.0 open, replay and play on as they are.",
+        "Damaged or untrusted World files no longer crash the app.",
+        "Daily backups stamp their save time; failed deletes leave the World intact.",
+        "Begin the day pans to overnight events; Goodnight fades through warm dusk, with 1.0 saves compatible.",
       ],
     },
     privacy: {
@@ -50,7 +49,7 @@ export default defineProduct({
       label: "World Machine",
       image: {
         src: "/assets/world-machine-morning.webp",
-        alt: "Tiny Society's morning on day 21, the harbour still dark: the letter from Noah, today's choice about money in town, what Mia looked after overnight, and the gull's feather found by Island School. Captured from the app on macOS.",
+        alt: "Harbour town morning on day 21, the harbour still dark: the letter from Noah, today's choice about money in town, what Mia looked after overnight, and the gull's feather found by Island School. Captured from the app on macOS.",
         width: 2560,
         height: 1430,
       },
@@ -63,9 +62,9 @@ export default defineProduct({
         width: 2200,
         height: 1696,
         asOf: "v0.30.0",
-        alt: "Pocket Universe on Ares, sol 35: domes, habitat modules and a greenhouse on red regolith, gauges for trust, tension and stores, and Nia asking whether the grow lights can run an hour longer because the beans are sulking. Captured from the app running in its Linux preview.",
-        title: "Other places in Pocket Universe.",
-        body: "Ares, Maple Street and Icebridge still open, though New offers only the harbour.",
+        alt: "World Machine on Ares, sol 35: domes, habitat modules and a greenhouse on red regolith, gauges for trust, tension and stores, and Nia asking whether the grow lights can run an hour longer because the beans are sulking. Captured from the app running in its Linux preview.",
+        title: "Other worlds you can still open.",
+        body: "Existing Ares, Maple Street and Icebridge saves still open; new games start in the harbour.",
         caption: "Captured from a development build, like the next picture.",
       },
       {
@@ -73,7 +72,7 @@ export default defineProduct({
         width: 2200,
         height: 1696,
         asOf: "v0.30.0",
-        alt: "A moment in Tiny Society on day 360: a three-panel strip titled Rosa settles for good, captioned before, during and after, over the harbour. Captured from the app running in its Linux preview.",
+        alt: "A moment in the harbour town on day 360: a three-panel strip titled Rosa settles for good, captioned before, during and after, over the harbour. Captured from the app running in its Linux preview.",
         title: "Big moments get three panels.",
         body: "Weddings, births and farewells, drawn as before, during and after.",
       },
@@ -122,7 +121,7 @@ export default defineProduct({
           },
           {
             title: "Is there a free demo?",
-            body: "Yes. World Machine Demo, also on GitHub Releases, is about half an hour of Tiny Society: the first six days and the next morning. Your harbour stays in My Worlds, and the full app opens it and carries on.",
+            body: "Yes. World Machine Demo on GitHub Releases plays the first six days and next morning of the harbour town. Your save carries straight into the full app.",
             asOf: "v1.0.0",
           },
           {
@@ -157,10 +156,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v1.1.0",
       items: [
-        "损坏或恶意的 World 文件、World 代码不会再让应用崩溃。",
-        "存档经得起真实磁盘：当天备份按保存时间标记；删除中途失败时，World 留在原处。",
-        "“开始这一天”会把镜头带到夜里照看过的地方；“晚安”让当天的天空经过暖色黄昏慢慢入夜。",
-        "1.0 的存档照常打开、回放、继续玩。",
+        "损坏或异常的 World 文件不再导致应用崩溃。",
+        "每日备份按保存时间命名；删除中途失败时原存档保持完整。",
+        "“开始这一天”自动聚焦夜里发生的事，“晚安”渐入暖色黄昏，兼容 1.0 存档。",
       ],
     },
     privacy: {
@@ -173,7 +171,7 @@ export default defineProduct({
       label: "World Machine",
       image: {
         src: "/assets/world-machine-morning.webp",
-        alt: "Tiny Society 第 21 天的早晨，港口还未天亮：Noah 的信、今天的选择（镇上的钱紧）、Mia 夜里照看过的门，以及在学校岛捡到的海鸥羽毛。截自 macOS 应用，界面为英文。",
+        alt: "海港小镇第 21 天的早晨，港口还未天亮：Noah 的信、今天的选择（镇上的钱紧）、Mia 夜里照看过的门，以及在学校岛捡到的海鸥羽毛。截自 macOS 应用，界面为英文。",
         width: 2560,
         height: 1430,
       },
@@ -186,9 +184,9 @@ export default defineProduct({
         width: 2200,
         height: 1696,
         asOf: "v0.30.0",
-        alt: "Pocket Universe 的 Ares 第 35 个火星日：红色风化层上的穹顶、居住舱和温室，信任、紧张与储备三个指标，Nia 问能不能让补光灯多开一小时，因为豆子在闹脾气。截自应用在 Linux 预览环境中的运行画面，界面为英文。",
-        title: "Pocket Universe 里的其他地方",
-        body: "Ares、Maple Street 和 Icebridge 仍能打开，只是新建时只提供港口。",
+        alt: "World Machine 的 Ares 第 35 个火星日：红色风化层上的穹顶、居住舱和温室，信任、紧张与储备三个指标，Nia 问能不能让补光灯多开一小时，因为豆子在闹脾气。截自应用在 Linux 预览环境中的运行画面，界面为英文。",
+        title: "仍可打开的其他世界",
+        body: "已有的 Ares、Maple Street 和 Icebridge 存档仍能打开，新建游戏只从海港小镇开始。",
         caption: "此图与下一张截自开发版本。",
       },
       {
@@ -196,7 +194,7 @@ export default defineProduct({
         width: 2200,
         height: 1696,
         asOf: "v0.30.0",
-        alt: "Tiny Society 第 360 天的一个时刻：港口上方一组三格画，标题“Rosa settles for good”，分别配着之前、当时、之后的说明。截自应用在 Linux 预览环境中的运行画面，界面为英文。",
+        alt: "海港小镇第 360 天的一个时刻：港口上方一组三格画，标题“Rosa settles for good”，分别配着之前、当时、之后的说明。截自应用在 Linux 预览环境中的运行画面，界面为英文。",
         title: "大事画成三格",
         body: "婚礼、出生和告别，按之前、当时、之后画出来。",
       },
@@ -233,7 +231,7 @@ export default defineProduct({
           },
           {
             title: "有免费试玩版吗？",
-            body: "有。同样在 GitHub Releases 上的 World Machine Demo 是大约半小时的 Tiny Society：头六天，再加第七天的早晨。你的港口会留在“我的世界”里，完整版应用能打开它接着玩。",
+            body: "有。GitHub Releases 提供 World Machine Demo，可体验海港小镇的头六天与第七天早晨；存档可直接在完整版里接着玩。",
             asOf: "v1.0.0",
           },
           {

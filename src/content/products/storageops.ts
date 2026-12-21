@@ -38,9 +38,9 @@ export default defineProduct({
       version: "v2.0.0",
       written: "2026-12-09",
       items: [
-        "Works with Pi 1.0 and later as one package; `storageops install` removes the loose files that 0.8.x left behind.",
-        "Read-only diagnose mode launches Pi without `bash`, `edit` or `write`, replacing shell helpers with `run_analyzer` unless you pass your own tool flags.",
-        "`search_cases` replaces `search_memory`: it searches earlier diagnoses kept as redacted case files, and every skill and `submit_diagnosis` now use one set of root-cause names.",
+        "Ships as one package for Pi 1.0+; `storageops install` cleans up loose 0.8.x files.",
+        "Read-only diagnose mode disables `bash`, `edit` and `write` in favour of `run_analyzer`.",
+        "`search_cases` replaces `search_memory` with redacted case records and unified root-cause names.",
       ],
     },
     stack: ["Python", "Pi", "S3-compatible"],
@@ -134,7 +134,7 @@ export default defineProduct({
           },
           {
             title: "When should I open Storage Agent?",
-            body: "Choose StorageOps when you already use Pi and want help with storage problems there. Choose Storage Agent when you want a complete desktop app that reads the whole account, analyses locally, keeps a workspace between tasks and changes a bucket setting only when you approve.",
+            body: "Use StorageOps inside Pi with logs you already have; use Storage Agent for a desktop app that inspects your whole AWS account and awaits approval before any change.",
             link: {
               label: "Open Storage Agent",
               href: "/storage-agent-workbench/",
@@ -168,8 +168,8 @@ export default defineProduct({
       version: "v2.0.0",
       items: [
         "作为一个扩展包支持 Pi 1.0 及以上版本；`storageops install` 会清掉 0.8.x 留下的零散文件。",
-        "只读排查模式启动 Pi 时默认关闭 `bash`、`edit` 和 `write`，改用 `run_analyzer` 替代脚本调用（传入自定义工具参数时除外）。",
-        "`search_cases` 取代了 `search_memory`：它检索存成脱敏案例文件的以往诊断；所有技能和 `submit_diagnosis` 现在用同一套根因名称。",
+        "只读排查模式默认关闭 `bash`、`edit` 和 `write`，改用 `run_analyzer`。",
+        "`search_cases` 取代 `search_memory` 检索脱敏案例，所有技能统一根因名称。",
       ],
     },
     stack: ["Python", "Pi", "S3 兼容"],
@@ -254,7 +254,7 @@ export default defineProduct({
           },
           {
             title: "什么时候改用 Storage Agent？",
-            body: "已经在用 Pi、想在里面排查对象存储问题时，选 StorageOps；想要完整的桌面应用，能读整个账户、在本地分析、跨任务保留工作区，并且只在你批准后才改存储桶设置时，选 Storage Agent。",
+            body: "在 Pi 里用手头日志排障选 StorageOps；需要跨整个 AWS 账号排查并审差异审批时，用桌面端 Storage Agent。",
             link: {
               label: "打开 Storage Agent",
               href: "/zh/storage-agent-workbench/",

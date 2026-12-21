@@ -33,7 +33,7 @@ export default defineProduct({
   schema: {
     category: "GameApplication",
   },
-  sectionIndex: false,
+  sectionIndex: true,
   en: {
     title: "Chessboard",
     description:
@@ -54,10 +54,9 @@ export default defineProduct({
       version: "v31.0.0",
       written: "2026-12-21",
       items: [
-        "Games played on this computer record the clock on every move (`[%clk]`, as Lichess writes it), and the review tells running short of time apart from thinking long and still going wrong.",
-        "Weekly focus says, motif by motif and phase by phase, whether you are getting better or worse, and stays quiet when the change is too small to tell; the day’s plan gives its length in minutes, and the diagnoses on Me open straight into practice.",
-        "Guess the move can stop at the key moments only, explaining a ? or ?? before it goes on, and every move named in a classic game’s notes can be clicked: main-line moves jump there, variations play out on the board.",
-        "The 2000–2250 opponents now play on Maia-1900 with tighter guardrails, so their moves look more human, and the coach names four more reasons in quiet positions: development, open files, a rook on the seventh rank and the king walking to the centre in the endgame.",
+        "Local games record move clocks (`[%clk]`), so reviews separate time trouble from long-thought blunders.",
+        "Weekly focus tracks motif and phase trends, the daily plan shows its length in minutes, and Me diagnoses jump straight to practice.",
+        "Guess the move can pause at key moments only, classic notes play clickable variations, and 2000–2250 opponents use Maia-1900.",
       ],
     },
     privacy: {
@@ -94,6 +93,7 @@ export default defineProduct({
       {
         kind: "demo",
         id: "try",
+        nav: "Puzzle",
         title: "Solve one here.",
         body: "Tap a piece, then the square to move it to, or use the arrow keys and Enter.",
         caption: "A position from Chessboard’s built-in Lichess puzzle set (puzzle GJsTC).",
@@ -117,6 +117,7 @@ export default defineProduct({
       {
         kind: "cards",
         id: "features",
+        nav: "Features",
         label: "Practice from your own games",
         items: [
           {
@@ -140,6 +141,7 @@ export default defineProduct({
       {
         kind: "faq",
         id: "faq",
+        nav: "FAQ",
         label: "FAQ",
         items: [
           {
@@ -192,10 +194,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v31.0.0",
       items: [
-        "在本机下的对局每一步都记下用时（`[%clk]`，与 Lichess 的写法相同），复盘会分开说“时间不够了”和“想了很久仍然走错”。",
-        "“本周重点”逐个母题、逐个阶段写出你在变好还是变差，变化不够明显就不说；今日计划写明大约要几分钟，“我的”页里的诊断可以直接点进去练。",
-        "名局猜着可以只猜关键时刻，猜出 ? 或 ?? 时先停下讲清原因再继续；名局注释里提到的着法都能点：主线着法跳到那一步，变化在棋盘上逐步走。",
-        "2000–2250 的两档对手改用 Maia-1900 加更紧的护栏，走法更像人；教练在安静局面里多说四种原因：出子、占开放线、车上第七横排、残局王向中心。",
+        "本机对局每步记录用时（`[%clk]`），复盘区分时间紧张与长考失误。",
+        "“本周重点”按母题和阶段标出进退，今日计划标明时长，“我的”页诊断可直达练习。",
+        "名局猜着支持仅停在关键时刻、注释着法可点击演练，2000–2250 档改用 Maia-1900。",
       ],
     },
     privacy: {
@@ -231,6 +232,7 @@ export default defineProduct({
       {
         kind: "demo",
         id: "try",
+        nav: "试一道",
         title: "在这里解一道",
         body: "先点棋子，再点要走到的格子；也可以用方向键和回车。",
         caption: "取自 Chessboard 内置的 Lichess 题库（谜题 GJsTC）。",
@@ -254,6 +256,7 @@ export default defineProduct({
       {
         kind: "cards",
         id: "features",
+        nav: "功能",
         label: "从你自己的对局里练",
         items: [
           { title: "失着会再回来", body: "标了 ? 或 ?? 的着法，会在 1、3、7、21 天后再出现。" },
@@ -265,6 +268,7 @@ export default defineProduct({
       {
         kind: "faq",
         id: "faq",
+        nav: "常见问题",
         label: "常见问题",
         items: [
           {

@@ -39,9 +39,9 @@ export default defineProduct({
       version: "v0.26.3",
       written: "2026-11-12",
       items: [
-        "If the AI Gateway rejects your key as invalid (HTTP 401), a run now stops at once instead of trying the fallback models: they use the same key, so they could not help.",
-        "A 403 or 404, which means a model is not available to your account, still moves on to the next model.",
-        "`validate` now warns about days published in English only because their Chinese half could not be generated. It stays a warning, never an error.",
+        "Invalid AI Gateway keys (HTTP 401) now stop the run immediately instead of retrying fallbacks.",
+        "HTTP 403/404 model unavailability still falls through to the next model.",
+        "`validate` now warns when a day publishes in English only because its Chinese half failed.",
       ],
     },
     commands: {
@@ -106,11 +106,11 @@ export default defineProduct({
           },
           {
             title: "Where does it run?",
-            body: "Daily, weekly, and monthly jobs run on GitHub Actions and produce bilingual reports. If a Chinese half comes out thin, the runner regenerates it, or labels the report when it cannot. Local runs are available for debugging.",
+            body: "Daily, weekly and monthly GitHub Actions jobs publish bilingual reports (regenerating or labelling thin Chinese drafts); local runs work for debugging.",
           },
           {
             title: "What if a check fails?",
-            body: "Most checks repair or label instead of refusing: a missing section gets an explicit gap line. Failures stay visible in the run telemetry, in warnings from `validate`, and in GitHub issues; Git records what was published.",
+            body: "Checks repair or label missing sections instead of blocking commits; failures stay visible in run telemetry, `validate` warnings and GitHub issues.",
           },
         ],
       },
@@ -140,9 +140,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v0.26.3",
       items: [
-        "AI Gateway 判定密钥无效（HTTP 401）时，运行会立即停止，不再逐个尝试备用模型：它们用的是同一个密钥，换模型也没用。",
-        "403 或 404 表示这个模型对你的账号不可用，这时仍会换下一个模型。",
-        "中文部分没能生成、只以英文发布的日子，`validate` 现在会单独列出警告。它仍只是警告，不算错误。",
+        "AI Gateway 返回密钥无效（HTTP 401）时立即停止，不再空试备用模型。",
+        "模型不可用（HTTP 403/404）仍自动切换下一个备用模型。",
+        "中文部分缺失、仅发布英文的日期，`validate` 会给出警告提示。",
       ],
     },
     commands: {
@@ -204,11 +204,11 @@ export default defineProduct({
           },
           {
             title: "在哪里运行？",
-            body: "日报、周报、月报任务在 GitHub Actions 上运行，输出中英双语报告。中文部分过薄时，运行脚本会重新生成；仍然失败就在报告里注明。本地运行可用于调试。",
+            body: "日报、周报和月报在 GitHub Actions 上输出双语报告（中文过薄时自动重生成或标注）；本地也可运行调试。",
           },
           {
             title: "校验失败会怎样？",
-            body: "多数校验会修复或标注，而不是拒绝提交：缺失的章节会写明缺口。失败记录保留在运行遥测、`validate` 的警告和 GitHub issue 里，Git 记录实际发布的内容。",
+            body: "多数校验会修复或标明缺口，而不阻止提交；失败记录留在遥测、`validate` 警告和 GitHub issue 中。",
           },
         ],
       },

@@ -39,16 +39,15 @@ export default defineProduct({
       network: "onRequest",
       networkNote: "When you ask a question, extracted text goes to the model you configure, or Ollama.",
       stays:
-        "Files, chats, marks and scan text on your machine; API keys in the system credential store (an owner-only file on macOS), or session memory when refused; no telemetry.",
+        "Files, chats, marks and OCR text stay on your machine; API keys live in the system credential store or session memory; no telemetry.",
     },
     releaseHighlights: {
-      version: "v47.0.0",
-      written: "2026-12-19",
+      version: "v47.1.0",
+      written: "2026-12-21",
       items: [
-        "The outline gains folded Tables and Definitions groups that jump to their page; searching a defined term shows the clause that defines it above the matches, and a section that another clause overrides points to it from the margin (“Overridden on p. 31”).",
-        "Copying a selection over a table keeps it a Markdown table, and an equation keeps its LaTeX. The assistant reads a table that runs across pages as one, and a checklist that runs out of length continues on its own for up to four parts, with “Stop after this part”.",
-        "The window starts with 31% less script, Settings shrinks from 14 rows to 9 (the page tone moves to the zoom menu), and right-clicking the page opens the system’s own menu; on a Mac the title bar shows the file’s proxy icon.",
-        "An API key pasted with `Bearer `, spaces or invisible characters is cleaned before it is stored, and a large PDF whose piece-by-piece read stops answering is read whole after 30 s instead of waiting forever.",
+        "Citation checks now catch reversed profit/loss or rose/fell claims, mismatched currencies, FY years and basis points vs percent.",
+        "Scrolled pages release decoded images, high-zoom rendering stays crisp across display switches, and local-network endpoints ask once before connecting.",
+        "Follows v47.0.0: outline Tables/Definitions groups, Markdown/LaTeX copy, and auto-continuing checklists.",
       ],
     },
     visual: {
@@ -134,23 +133,23 @@ export default defineProduct({
         items: [
           {
             title: "Citations checked against the page",
-            body: "Checks quoted wording, figures, units, dates and reversed prohibitions on the page—giving the model one extra pass to re-read and fix a broken quote.",
+            body: "Verifies quotes, figures, units, dates and reversed prohibitions on the page, giving the model one pass to fix mismatches.",
           },
           {
             title: "200 MB PDFs without waiting",
-            body: "Files of 24 MB+ read by byte range (0.55 s and 16 MB in the 200 MB probe); switching documents paints page one immediately.",
+            body: "Files over 24 MB read by byte range (0.55 s and 16 MB on a 200 MB scan) so page one paints right away.",
           },
           {
             title: "Resumable review checklists",
-            body: "Run a built-in playbook or your own saved checklist from the Record panel. PageWise tracks covered items (`5/8 items`) and pages read, and Continue re-runs only what is still open.",
+            body: "Run built-in or saved checklists, track progress (`5/8 items`) and resume only unfinished items.",
           },
           {
             title: "Scanned pages, searchable locally",
-            body: "Recognised text is laid over each scan on your machine so you can select, highlight and search across accents or hyphenated words without calling a model.",
+            body: "Local OCR lays selectable text over each scan for offline highlighting and full-document search.",
           },
           {
             title: "Cited tables and controlled exports",
-            body: "Export cited tables to CSV, or ask the assistant to save a Markdown report or highlighted PDF—it opens your save dialog and never writes files itself.",
+            body: "Export cited tables to CSV, or save Markdown reports and highlighted PDFs via your own save dialog.",
           },
         ],
       },
@@ -211,16 +210,14 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote: "提问时，提取的文本发给你配置的模型或本机 Ollama。",
-      stays:
-        "文件、会话、批注和识别出的文字都在本机；API 密钥存在系统凭据库（macOS 上是仅本人可读的文件；被拒时仅留当前会话内存，不落盘）；没有遥测。",
+      stays: "文件、会话、批注与识别文字都在本机；API 密钥存在系统凭据库或当前会话内存；没有遥测。",
     },
     releaseHighlights: {
-      version: "v47.0.0",
+      version: "v47.1.0",
       items: [
-        "大纲新增可折叠的“表格”和“定义”两组，点一下跳到所在页。搜索已定义的术语，会在匹配结果上方先显示定义它的条款；被其他条款优先适用的章节，页边会标出“第 31 页另有优先规定”，点击即跳过去。",
-        "选中表格复制时仍是 Markdown 表格，公式保留 LaTeX。助手会把跨页的表格当成一张来读；核查清单因长度用尽而中断时会自动接着跑，最多四段，可点“本段结束后停止”。",
-        "窗口启动时加载的脚本少了 31%，设置从 14 行精简到 9 行（页面色调移进缩放菜单），在页面上右键弹出系统原生菜单；Mac 的标题栏显示文件的代理图标。",
-        "粘贴 API 密钥时带上的 `Bearer `、空格或不可见字符会先清理再保存；大 PDF 分块读取没有响应时，30 秒后改为整份读取，不再一直等待。",
+        "引用核对现可识别盈亏/涨跌反转、币种不符、财年错配及基点与百分比混淆。",
+        "滚过的页面自动释放解码内存、跨屏缩放保持清晰，连本机或局域网模型前先征询一次。",
+        "承接 v47.0.0：大纲新增表格与定义分组、复制保留 Markdown/LaTeX、长清单自动续跑。",
       ],
     },
     visual: {
@@ -306,23 +303,23 @@ export default defineProduct({
         items: [
           {
             title: "引用与矛盾逐条核对原页",
-            body: "核对引文是否真的在原页且未被划掉，比对数字、单位和年份，并揪出“不得/可以”反转或买卖方对调；引文对不上时自动给模型一次重读改写机会。",
+            body: "核对原页引文、数字、单位、年份与“不得/可以”反转；对不上时自动给模型一次重读改写。",
           },
           {
             title: "200 MB 大文档不必干等",
-            body: "24 MB 以上的 PDF 边翻页边按字节范围读取（实测 200 MB 扫描件首屏约 0.55 秒、仅占 16 MB 内存）；切换文档时立刻画出第一页，不等全文读完。",
+            body: "24 MB 以上 PDF 按字节范围读取（200 MB 扫描件首屏 0.55 秒、仅占 16 MB），切换文档即画首页。",
           },
           {
             title: "核查清单支持断点续跑",
-            body: "在记录面板运行内置剧本或你保存的核查清单，实时显示已完成项（如“5/8 项”）与读过的页码，暂停或漏项后点继续只补跑未完成项。",
+            body: "运行内置或自定义核查清单，追踪已完成项（如“5/8 项”），中断后只补跑未完成项。",
           },
           {
             title: "扫描页本机识别、离线搜索",
-            body: "识别出的文字铺在扫描页上，可直接选中、批注和全文检索；全文搜索不依赖模型，在本地就能跑完。",
+            body: "本机 OCR 将可选文字铺在扫描页上，离线完成高亮批注与全文检索。",
           },
           {
             title: "带来源的表格与受控导出",
-            body: "核对过的表格可连同页码导出 CSV；让助手保存报告或带高亮批注的 PDF 副本时，它只弹出系统保存框由你决定路径，绝不自行写文件。",
+            body: "核对过的表格连同页码导出 CSV；报告与带批注 PDF 只通过你的保存对话框写出。",
           },
         ],
       },

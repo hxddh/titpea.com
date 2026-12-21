@@ -81,7 +81,7 @@ export default defineProduct({
           },
           {
             title: "Which pages does it run on?",
-            body: "Only on movie.douban.com, and you can switch it off in the toolbar popup. Away from a film’s own info panel, as in a detail page’s recommendations, it looks a film up only when you rest the pointer on its link.",
+            body: "Only on movie.douban.com (with a popup toggle); outside a film’s info panel, lookups run only on link hover.",
           },
           {
             title: "Why are ratings sometimes missing?",
@@ -158,7 +158,7 @@ export default defineProduct({
           },
           {
             title: "在哪些页面上运行？",
-            body: "只在 movie.douban.com 上运行，也可以在工具栏弹窗里关掉。影片信息以外的地方，比如详情页的推荐，只有鼠标停在影片链接上时才查询该片。",
+            body: "只在 movie.douban.com 上运行（可在弹窗关闭）；影片信息以外的位置只在悬停链接时查询。",
           },
           {
             title: "为什么有时看不到评分？",
