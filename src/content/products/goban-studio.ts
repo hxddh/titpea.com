@@ -47,10 +47,9 @@ export default defineProduct({
       version: "v19.0.0",
       written: "2026-12-21",
       items: [
-        "The board and stones are redrawn: kaya wood with a bevelled edge, matte slate and clam-shell stones with soft contact shadows, and in dark mode a desk-lamp pool of light.",
-        "Settings → Board adds Paper, a calm printed Go-book style for long reading, beside Kaya and High contrast.",
-        "Review overlays and the balance chart are redrawn, and the chart switches between Win % and Score; exported review PNGs share the new board.",
-        "Once you drill key mistakes from your own reviewed games, Practice → Problems shows them under From your games, due ones first, beside the 543 curated problems.",
+        "Redrawn kaya board and slate/shell stones with soft contact shadows, plus a calm Paper board theme.",
+        "Redrawn review overlays and balance chart switching between Win % and Score, shared by PNG exports.",
+        "Drilled mistakes from your own games now surface under Practice → Problems beside the 543 curated problems.",
       ],
     },
     privacy: {
@@ -159,10 +158,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v19.0.0",
       items: [
-        "棋盘与棋子重新绘制：带倒角边缘的榧木，哑光的那智黑与蛤碁石白子带柔和的接地阴影；深色模式下，棋盘落在一圈台灯光里。",
-        "“设置 → 棋盘”新增“素纸”，像纸质棋谱一样安静，适合长时间阅读，与“本榧”“高对比”并列。",
-        "复盘的标记和形势曲线重新设计，曲线可在胜率与目差之间切换；导出的复盘 PNG 也用新的棋盘。",
-        "练过自己复盘对局里的关键失误后，“练习 → 题目”会把它们列在“实战错题”下，到期的在前，与 543 道精选题并列。",
+        "重绘榧木棋盘与那智黑/蛤碁石棋子，新增纸质棋谱风格的“素纸”棋盘。",
+        "重绘复盘标记与形势曲线（支持胜率与目差切换），导出 PNG 同步采用新棋盘。",
+        "复盘练过的实战失误归入“练习 → 题目”的实战错题，与 543 道精选题并列。",
       ],
     },
     privacy: {

@@ -13,14 +13,14 @@ export default defineProduct({
   schema: {
     category: "DeveloperApplication",
   },
-  sectionIndex: false,
+  sectionIndex: true,
   en: {
     title: "Storage Agent",
     description:
       "A local desktop agent for S3 storage and the AWS account around it: ask in plain words; it reads, and changes a setting only after you approve the diff.",
     eyebrow: "Object storage agent",
     headline: "Find S3 problems; nothing changes until you approve.",
-    lead: "Ask about your S3 storage in plain words. The agent reads across 16 AWS services, shows every raw response, and runs a write only after you approve the before-and-after diff.",
+    lead: "Ask in plain words across 16 AWS services. Every read shows its raw response, and every write waits for your diff approval.",
     summary: "An agent for S3 and the account around it; it reads, and a change runs only when you approve it.",
     primaryCta: {
       label: "Download",
@@ -35,16 +35,16 @@ export default defineProduct({
       networkNote:
         "Requests go to the model, MCP and storage endpoints you configure, and to a public host the agent probes; packaged builds check GitHub Releases for updates.",
       stays:
-        "Keys sealed in the system keychain or an encrypted local file; tasks in SQLite and the agent’s workspace of notes, datasets and scripts in a folder on this machine; no telemetry.",
+        "Keys in the system keychain or an encrypted file; tasks in SQLite and workspace files on this machine; no telemetry.",
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
       version: "v45.0.0",
       written: "2026-12-15",
       items: [
-        "Change proposals are no longer limited to a fixed list of bucket settings: any write with a matching read can be snapshotted and proposed for your approval, with registered pairs keeping one-click rollback.",
-        "Follows v44’s native-agent overhaul: connect external MCP servers in Settings, run a sandboxed `shell` command with the named account’s credentials, discover tools on demand, and delegate work in the background.",
-        "View sizes, kept datasets and sandbox memory no longer hit fixed caps, and the 16,384-token window floor is gone—models down to 4,096 tokens now adapt compaction and chunk size to their window.",
+        "Any write with a matching read can now be snapshotted and proposed for approval, with one-click rollback on registered pairs.",
+        "Follows v44: connect external MCP servers, run a sandboxed `shell` command with account credentials, and delegate background sub-tasks.",
+        "View sizes, datasets and the 16k window floor are gone—models down to 4,096 tokens now adapt compaction automatically.",
       ],
     },
     visual: {
@@ -63,33 +63,35 @@ export default defineProduct({
       {
         kind: "cards",
         id: "features",
+        nav: "Features",
         label: "Account-wide, changes on approval",
         items: [
           {
             title: "Sixteen AWS services, raw traces",
-            body: "Read-only calls across S3, IAM, KMS, CloudTrail, Config, CloudFront, Security Hub and GuardDuty. Every step opens to the raw payload, and credential-handout reads are refused.",
+            body: "Reads S3, IAM, KMS, CloudTrail, Config, CloudFront, Security Hub and GuardDuty; credential-handout calls are blocked.",
           },
           {
-            title: "Diff cards with rollback",
-            body: "On accounts allowing changes, `change` snapshots current state first and shows a before-and-after card. Nothing runs until you click Approve; registered bucket changes roll back.",
+            title: "Snapshots with rollback",
+            body: "`change` captures current state before proposing a diff card; registered bucket edits roll back in one click.",
           },
           {
             title: "Bulk checks in QuickJS and SQLite",
-            body: "Runs a network-free QuickJS script across thousands of objects, or loads access logs, S3 Inventory, CSV, JSON and Parquet into local SQLite with every column kept.",
+            body: "Run offline QuickJS over thousands of objects, or query logs, S3 Inventory, CSV, JSON and Parquet in local SQLite.",
           },
           {
             title: "External MCP and sandboxed shell",
-            body: "Attach external MCP servers under the same audit and redaction layer, run a scoped `shell` command, or expose Storage Agent itself over `storage-agent --mcp`.",
+            body: "Attach external MCP servers under one audit layer, run a scoped `shell` command, or expose `storage-agent --mcp`.",
           },
           {
             title: "Workspace, schedules and delegation",
-            body: "Keeps notes, Markdown skills, datasets, scripts and Home boards in a folder you can edit. Schedule prompts with a token cap, or delegate sub-investigations in parallel.",
+            body: "Notes, skills, datasets and scripts live in a local folder; run token-capped schedules or parallel sub-investigations.",
           },
         ],
       },
       {
         kind: "faq",
         id: "faq",
+        nav: "FAQ",
         label: "FAQ",
         items: [
           {
@@ -126,7 +128,7 @@ export default defineProduct({
       "面向 S3 兼容存储与所在 AWS 账号的本地桌面 Agent：用平常的话提问，它只读调查并展示原始返回，任何改动都等你批准差异后再执行。",
     eyebrow: "对象存储 Agent",
     headline: "排查 S3 问题，任何改动都等你批准",
-    lead: "用平常的话问你的 S3 存储。它只读 16 个 AWS 服务并展开每次原始返回，任何写入都先亮出前后差异，等你批准才执行。",
+    lead: "用平常的话跨 16 个 AWS 服务提问。每步都可展开原始返回，每次写入都先审差异再执行。",
     summary: "S3 排查 Agent，覆盖存储所在的整个账号；它负责读取，改动要你批准才执行。",
     primaryCta: {
       label: "下载",
@@ -140,16 +142,15 @@ export default defineProduct({
       network: "automatic",
       networkNote:
         "请求发往你配置的模型、MCP 与存储服务地址，以及 Agent 探测的公网主机；安装版会向 GitHub Releases 检查更新。",
-      stays:
-        "密钥封存在系统钥匙串或本机加密文件里；任务存在本机的 SQLite 中，Agent 的笔记、数据集和脚本放在本机的工作区文件夹里；不收集遥测。",
+      stays: "密钥存在系统钥匙串或加密文件；任务在 SQLite，工作区文件留在本机；没有遥测。",
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
       version: "v45.0.0",
       items: [
-        "变更审批不再局限于固定存储桶白名单：凡是有同名只读接口的写入操作，都会先拍快照再请你审批，已注册配对保留一键回滚。",
-        "承接 v44 重构：可在设置里接入外部 MCP 服务器、在任务沙箱运行带指定账号凭证的 `shell` 命令、按需搜索工具，并支持后台委派子 Agent。",
-        "取消视图大小、保留数据集数量、沙箱内存与 16,384 token 的固定上限——低至 4,096 token 的模型也能按窗口自适应压缩与分片。",
+        "凡有同名只读接口的写入都可先拍快照再提交审批，已注册配对支持一键回滚。",
+        "承接 v44：支持接入外部 MCP、在沙箱跑带账号凭证的 `shell` 命令及后台委派子任务。",
+        "取消视图大小、数据集与 16k 窗口固定上限，低至 4,096 token 的模型也能自适应压缩。",
       ],
     },
     visual: {
@@ -168,33 +169,35 @@ export default defineProduct({
       {
         kind: "cards",
         id: "features",
+        nav: "功能",
         label: "只读调查，差异审批",
         items: [
           {
             title: "覆盖 16 个 AWS 服务与原始返回",
-            body: "只读调用 S3、IAM、KMS、CloudTrail、Config、CloudFront、Security Hub 和 GuardDuty 等服务。每一步都能展开查看完整返回，会吐出凭证的读取会被自动拦截。",
+            body: "只读调用 S3、IAM、KMS、CloudTrail、Config、CloudFront、Security Hub 等服务，自动拦截吐出凭证的读取。",
           },
           {
-            title: "先拍快照，再审差异，可回滚",
-            body: "在允许改动的账号上，`change` 会先读取现状并在对话里给出前后对比卡。点批准前绝不执行，已注册的存储桶配置改动支持一键回滚。",
+            title: "先拍快照，支持回滚",
+            body: "`change` 先读取现状再给出前后对比卡，已注册的存储桶改动可一键回滚。",
           },
           {
             title: "多对象排查用 QuickJS 与 SQLite",
-            body: "可用不能联网的 QuickJS 脚本排查大批对象，或将访问日志、S3 清单、CSV、JSON 与 Parquet 导入本地 SQLite 查询。",
+            body: "用离线 QuickJS 排查大批对象，或把日志、S3 清单、CSV、JSON 与 Parquet 导入本地 SQLite 查询。",
           },
           {
             title: "接外部 MCP，也能服务其他 Agent",
-            body: "可在设置里接入自定义 MCP 服务器并共用同一套审计与脱敏层，在沙箱里跑单条 `shell` 命令，也能用 `storage-agent --mcp` 把只读能力提供给其他 Agent。",
+            body: "可在同一审计层下接外部 MCP、在沙箱跑 `shell` 命令，或用 `storage-agent --mcp` 暴露只读能力。",
           },
           {
             title: "工作区、定时巡检与并行委派",
-            body: "笔记、Markdown 技能、数据集、脚本和首页看板都存在你可直接编辑的本地文件夹里。支持带 token 预算的定时任务，也能并行委派子 Agent 分头排查。",
+            body: "笔记、技能、数据集和脚本都存在本地文件夹；支持带 token 预算的定时任务与并行子排查。",
           },
         ],
       },
       {
         kind: "faq",
         id: "faq",
+        nav: "常见问题",
         label: "常见问题",
         items: [
           {

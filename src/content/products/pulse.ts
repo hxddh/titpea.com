@@ -37,12 +37,11 @@ export default defineProduct({
       stays: "The event log, snapshot and settings stay on this Mac, readable only by you.",
     },
     releaseHighlights: {
-      version: "v42.0.0",
-      written: "2026-12-15",
+      version: "v43.0.1",
+      written: "2026-12-21",
       items: [
-        "One row per live conversation: ended sessions and `/clear` resets leave at once, one-shot script runs (`claude -p`, `droid exec`) stay out, and Droid Task subagents fold into the calling row.",
-        "Clicking Allow or Deny now drops a row out of red the moment the agent receives the reply, instead of staying red while a long command runs; undelivered replies never pretend they succeeded.",
-        "Follows the v41 rebuild: in-place approval with destructive-command guardrails for Claude Code and OpenCode, three new agents (Google Antigravity, Qwen Code, Factory Droid — nine total), and a Liquid Glass tray.",
+        "Return (`↩`) quick-allow now applies only to a single plain command; multi-command OpenCode bash requests stay in the tray for review.",
+        "Follows v43.0.0: replies bind to the exact request ID, destructive rules cover wrapped commands (`sh -c`, `kubectl delete`, `terraform destroy`), and single-session agents stay listed until exit.",
       ],
     },
     visual: {
@@ -171,23 +170,23 @@ export default defineProduct({
         items: [
           {
             title: "Answer Claude and OpenCode in place",
-            body: "Allow (`↩`) or deny (`⌫`) over a local `0600` Unix socket, with up to 4,096 command characters shown and secrets redacted. Switch to the terminal and Pulse yields.",
+            body: "Allow (`↩`) or deny (`⌫`) over a local `0600` Unix socket with secrets redacted; switching to the terminal yields immediately.",
           },
           {
             title: "Guardrails against blind approval",
-            body: "Fifteen rules catch raw `rm -rf`, `git push --force`, `sudo` and `curl | sh`: red border, `↩` disabled, no banner Allow. Write, Edit and MCP stay in the tray.",
+            body: "Rules flag destructive commands like `rm -rf`, `git push --force` and `sudo` with a red border and disabled `↩`.",
           },
           {
             title: "Nine agents, honest about limits",
-            body: "Six turn red: Claude Code, OpenCode, Copilot CLI, Pi, Qwen Code and Droid. Codex, Cursor and Antigravity have no wait hook, so Pulse never fakes a red lamp.",
+            body: "Six report waits and turn red; Codex, Cursor and Antigravity have no wait hook, so Pulse never fakes a red lamp.",
           },
           {
             title: "Jump straight to the pane",
-            body: "Press `⌘↩` to focus the exact pane in tmux, Zellij, WezTerm, kitty, iTerm2, Terminal, Ghostty 1.4+ or Warp; editor terminals like VS Code and Cursor open the project window.",
+            body: "`⌘↩` focuses the exact pane in tmux, Zellij, WezTerm, kitty, iTerm2, Terminal, Ghostty 1.4+ or Warp.",
           },
           {
             title: "One flat tray, no clutter",
-            body: "Ended sessions, `/clear` resets and one-shot `claude -p` runs stay out of the list. No detail sub-views, no auto-approval rules, and no token or cost counters—just four core settings.",
+            body: "Ended sessions and one-shot `claude -p` runs stay out. No sub-views, auto-approval rules or cost counters—just four settings.",
           },
         ],
       },
@@ -204,7 +203,7 @@ export default defineProduct({
               "Copilot CLI, Google Antigravity and Factory Droid have only synchronous hooks; Pulse’s launcher discards their stdout and exits 0 so it never makes a decision for them.",
               "Removing hooks restores each file byte for byte, or strips only Pulse’s entries if you edited the file afterwards.",
             ],
-            asOf: "v42.0.0",
+            asOf: "v43.0.1",
           },
           {
             title: "Why is an agent not turning red?",
@@ -214,7 +213,7 @@ export default defineProduct({
               "If a hook row says “needs update” (for example, an older async Claude `PermissionRequest`), click Update so in-place approval works.",
               "For Droid, events defined in `~/.factory/hooks.json` override `~/.factory/settings.json` and will silence Pulse’s entry.",
             ],
-            asOf: "v42.0.0",
+            asOf: "v43.0.1",
           },
           {
             title: "How do I remove Pulse?",
@@ -225,7 +224,7 @@ export default defineProduct({
               "Drag `Pulse.app` to the Trash and delete `~/Library/Application Support/Pulse`.",
               "If Open at login was enabled, remove Pulse in System Settings → General → Login Items.",
             ],
-            asOf: "v42.0.0",
+            asOf: "v43.0.1",
           },
         ],
       },
@@ -253,11 +252,10 @@ export default defineProduct({
       stays: "事件日志、快照和设置都只留在这台 Mac 上，只有你能读。",
     },
     releaseHighlights: {
-      version: "v42.0.0",
+      version: "v43.0.1",
       items: [
-        "一个活跃对话一行：会话结束或 `/clear` 后立刻离开托盘，脚本里的 `claude -p` / `droid exec` 不再占位，Droid 子代理并入调用它的那一行。",
-        "在托盘点允许或拒绝后，Agent 收到答复的瞬间灯就离开红色，不再等长命令跑完；未能送达的答复不会假装成功。",
-        "承接 v41 重构：Claude Code 与 OpenCode 支持带高危护栏的原地审批，托盘适配 Liquid Glass。另新增 Google Antigravity、Qwen Code 与 Factory Droid，共支持九个 Agent。",
+        "回车（`↩`）快捷放行改为只认单条普通命令；OpenCode 带多条命令的 bash 请求需在托盘查看后允许。",
+        "承接 v43.0.0：答复绑定具体请求 ID，高危规则覆盖 `sh -c`、`kubectl delete` 等绕过写法，单会话 Agent 退出前不提前消失。",
       ],
     },
     visual: {
@@ -386,23 +384,23 @@ export default defineProduct({
         items: [
           {
             title: "Claude 与 OpenCode 原地审批",
-            body: "走本机 `0600` Unix Socket 直接点允许（`↩`）或拒绝（`⌫`），展开最多 4,096 字符完整命令原文并自动打码密钥。切回终端时 Pulse 立刻让路。",
+            body: "走本机 `0600` Unix Socket 直接允许（`↩`）或拒绝（`⌫`）并自动打码密钥；切回终端立刻让路。",
           },
           {
-            title: "堵住对着摘要盲批的坑",
-            body: "15 条规则检查原文里的 `rm -rf`、`git push --force`、`sudo` 等高危命令：标红框、禁回车，也不许在横幅放行。写文件和 MCP 同样留在托盘审阅。",
+            title: "堵住盲批的护栏",
+            body: "规则自动拦下 `rm -rf`、`git push --force`、`sudo` 等高危命令：标红框并禁用回车。",
           },
           {
             title: "九个 Agent，不伪造红灯",
-            body: "Claude Code、OpenCode、Copilot CLI、Pi、Qwen Code 与 Factory Droid 会亮红灯；Codex、Cursor 和 Google Antigravity 没有非拦截等待事件，只如实显示运行中与停在提示符。",
+            body: "六个会报告等待并亮红灯；Codex、Cursor 与 Antigravity 无等待事件，只如实显示状态。",
           },
           {
             title: "直达那个分屏或窗格",
-            body: "按 `⌘↩` 可切到 tmux、Zellij、WezTerm、kitty、iTerm2、Terminal、Ghostty 1.4+ 与 Warp 对应的窗格；VS Code 和 Cursor 等编辑器会打开项目窗口。",
+            body: "按 `⌘↩` 直达 tmux、Zellij、WezTerm、kitty、iTerm2、Terminal、Ghostty 1.4+ 或 Warp 对应窗格。",
           },
           {
             title: "平铺到底，绝不堆功能",
-            body: "已结束会话、`/clear` 重置和脚本里的 `claude -p` 不留残影。没有二级详情页、没有自动审批规则，也不显示 token 和费用，设置只保留四项。",
+            body: "已结束会话与一次性 `claude -p` 不留残影；无二级页、无自动审批、无费用统计，仅四项设置。",
           },
         ],
       },
@@ -419,7 +417,7 @@ export default defineProduct({
               "Copilot CLI、Google Antigravity 与 Factory Droid 只有同步 hook，启动器会丢弃全部输出并以 0 退出，绝不替你做决定。",
               "移除时逐字节还原原文件；若你之后改过文件，只删除 Pulse 自己的条目。",
             ],
-            asOf: "v42.0.0",
+            asOf: "v43.0.1",
           },
           {
             title: "Agent 为什么没亮红灯？",
@@ -429,7 +427,7 @@ export default defineProduct({
               "若某行提示“需要更新”（例如旧版异步 Claude `PermissionRequest`），点一次更新即可启用原地审批。",
               "Factory Droid 若在 `~/.factory/hooks.json` 定义了同名事件，会覆盖 `~/.factory/settings.json` 里 Pulse 的那一条。",
             ],
-            asOf: "v42.0.0",
+            asOf: "v43.0.1",
           },
           {
             title: "怎样卸载 Pulse？",
@@ -440,7 +438,7 @@ export default defineProduct({
               "把 `Pulse.app` 拖进废纸篓，再删除 `~/Library/Application Support/Pulse`。",
               "开过“开机启动”的话，再到“系统设置 → 通用 → 登录项”里移除 Pulse。",
             ],
-            asOf: "v42.0.0",
+            asOf: "v43.0.1",
           },
         ],
       },

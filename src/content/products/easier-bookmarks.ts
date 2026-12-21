@@ -30,8 +30,7 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote: "Nothing is sent: no servers, no analytics, no ads. Chrome Sync, if on, syncs bookmarks.",
-      stays:
-        "Open folders, recent opens, the last-picked folder and a copy of the rows last on screen, so the panel opens at once, in the extension’s local storage.",
+      stays: "Open folders, recent opens, last-picked folder and a local cache of recent rows stay in browser storage.",
       policy: {
         label: "Privacy policy",
         href: "/easier-bookmarks/privacy/",
@@ -78,7 +77,7 @@ export default defineProduct({
           },
           {
             title: "Save in one click",
-            body: "The page goes in with that site’s other bookmarks, or the folder you last picked. If the star is filled, clicking edits the bookmark instead of adding a copy.",
+            body: "Saves beside that site’s existing bookmarks or in your last folder; clicking a filled star edits instead of duplicating.",
           },
           {
             title: "Pick several",
@@ -136,8 +135,7 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote: "不发送任何数据：没有服务器，没有分析服务，也没有广告；开启 Chrome 同步时书签照常同步。",
-      stays:
-        "展开的文件夹、最近打开的书签、上次选的文件夹，以及上次显示的那部分书签列表（让面板一打开就有内容），都存在扩展的本地存储里。",
+      stays: "展开的文件夹、最近打开记录、上次选的文件夹与最近列表缓存都存在扩展本地存储中。",
       policy: {
         label: "隐私政策",
         href: "/zh/easier-bookmarks/privacy/",
@@ -178,7 +176,7 @@ export default defineProduct({
           { title: "标题、网址、文件夹都能搜", body: "认简繁，也认全拼；字母带重音、错一个字也找得到。" },
           {
             title: "一键收藏",
-            body: "存进同一网站书签所在的文件夹，或你上次选的文件夹。星标已是实心时，点它是编辑原书签，不会重复添加。",
+            body: "自动存进同站书签所在文件夹或上次选的文件夹；已收藏时再点直接编辑，不重复添加。",
           },
           { title: "一次处理一批", body: "勾选几项，一起拖动、移动或删除；撤销一次全部恢复。" },
           { title: "一键清理", body: "重复保存的网址和空文件夹，一步就能删掉。" },

@@ -20,7 +20,7 @@ export default defineProduct({
       "A Hacker News briefing daemon that keeps bilingual digests in Markdown files, plus an MCP server that gives coding agents HN field reports.",
     eyebrow: "Hacker News briefing CLI",
     headline: "Read Hacker News as a Markdown file in your editor.",
-    lead: "A daemon keeps the file current from bilingual Hacker News digests; tick the box under a story to expand its comments. Its MCP server gives coding agents HN field reports.",
+    lead: "A daemon refreshes the Markdown briefing from bilingual digests; tick a box to expand comments, or query HN field reports over MCP.",
     summary: "Hacker News as a Markdown briefing, plus HN field reports for coding agents.",
     primaryCta: {
       label: "Download",
@@ -41,9 +41,9 @@ export default defineProduct({
       version: "v0.4.3",
       written: "2026-12-02",
       items: [
-        "With `--watch`, an edit to `saved.md` saved right behind one to `today.md` is no longer missed: every change in the batch now counts.",
-        "Links in `hn_skeptic_audit` and `hn_recent_radar` reports whose URLs contain spaces, parentheses or angle brackets are wrapped in `<…>`, as `today.md` already did, so they no longer break.",
-        "A Zeli digest whose format has drifted now fails the sync with `digest format drift` and is retried, instead of marking the day synced with no stories.",
+        "`--watch` no longer misses a `saved.md` edit made right after `today.md`.",
+        "`hn_skeptic_audit` and `hn_recent_radar` wrap URLs with spaces or brackets in `<…>`.",
+        "Digest format changes now fail with `digest format drift` and retry instead of syncing an empty day.",
       ],
     },
     commands: {
@@ -105,7 +105,7 @@ export default defineProduct({
           },
           {
             title: "Built to run unattended",
-            body: "A single-instance lock, a WAL checkpoint on shutdown, log rotation and backoff after a Wi-Fi wake; `service install-launchd` sets it up on macOS.",
+            body: "Single-instance lock, clean SQLite shutdown and wake backoff; `service install-launchd` sets it up on macOS.",
           },
         ],
       },
@@ -121,12 +121,11 @@ export default defineProduct({
             asOf: "v0.4.3",
           },
           {
-            title: "How do I connect a coding agent?",
-            body: "Add a stdio server that runs `pressrun mcp` to your MCP client, such as Claude Code, Cursor or Codex.",
+            title: "What tools does the MCP server expose, and can it run offline?",
+            body: "`pressrun mcp` serves two Markdown tools over stdio; add `--offline` to answer from your local SQLite archive only.",
             steps: [
-              "`hn_skeptic_audit` takes a subject (a name, slug, URL or CVE) and a number of days, 180 by default.",
-              "`hn_recent_radar` takes an optional topic, a kind (`all`, `show`, `papers` or `ratioed`) and days, 14 by default.",
-              "Both return Markdown; `pressrun mcp --offline` answers from the local archive only.",
+              "`hn_skeptic_audit` queries a library, service, URL or CVE (180 days by default).",
+              "`hn_recent_radar` lists `all`, `show`, `papers` or `ratioed` threads (14 days by default).",
             ],
             asOf: "v0.4.3",
           },
@@ -144,7 +143,7 @@ export default defineProduct({
       "Hacker News 本地晨报守护进程，把双语日报写成 Markdown 文件；附带 MCP Server，为编码 Agent 查 HN 上的踩坑记录。",
     eyebrow: "Hacker News 晨报命令行工具",
     headline: "在你的编辑器里读 Hacker News 晨报",
-    lead: "守护进程按双语日报持续更新这份文件，勾选即可展开长评；MCP Server 为编码 Agent 查 HN 上的踩坑记录。",
+    lead: "守护进程按双语日报刷新晨报，勾选即展开长评，也可通过 MCP 查 HN 踩坑记录。",
     summary: "Markdown 版 Hacker News 晨报，外加给编码 Agent 的 HN 踩坑核查。",
     primaryCta: {
       label: "下载",
@@ -164,9 +163,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v0.4.3",
       items: [
-        "`--watch` 模式下，紧跟 `today.md` 之后保存的 `saved.md` 修改不再被漏掉，同一批里的每次改动都会处理。",
-        "`hn_skeptic_audit` 和 `hn_recent_radar` 报告里，含空格、括号或尖括号的链接地址会用 `<…>` 包起来，和 `today.md` 一致，链接不再断开。",
-        "Zeli 日报格式变了时，同步会以 `digest format drift` 报错并稍后重试，不再把这一天记为已同步却一篇帖子都没有。",
+        "`--watch` 不再漏掉紧跟 `today.md` 之后保存的 `saved.md` 修改。",
+        "`hn_skeptic_audit` 与 `hn_recent_radar` 中含空格或括号的链接自动用 `<…>` 包裹。",
+        "Zeli 日报格式变化时改报 `digest format drift` 并重试，不再把当天记为空同步。",
       ],
     },
     commands: {
@@ -228,7 +227,7 @@ export default defineProduct({
           },
           {
             title: "为后台常驻而设计",
-            body: "单实例锁、退出时做 WAL checkpoint、日志轮转、Wi-Fi 唤醒后退避重试；macOS 上用 `service install-launchd` 安装。",
+            body: "单实例锁、退出前清理 SQLite、休眠唤醒退避；macOS 用 `service install-launchd` 安装。",
           },
         ],
       },
@@ -244,12 +243,11 @@ export default defineProduct({
             asOf: "v0.4.3",
           },
           {
-            title: "怎样接入编码 Agent？",
-            body: "在 Claude Code、Cursor、Codex 等 MCP 客户端里，添加一个运行 `pressrun mcp` 的 stdio 服务。",
+            title: "MCP 服务提供哪些工具？能离线运行吗？",
+            body: "`pressrun mcp` 通过 stdio 提供两个返回 Markdown 的工具；加 `--offline` 仅查询本地 SQLite 归档。",
             steps: [
-              "`hn_skeptic_audit` 接收查询对象（名称、slug、URL 或 CVE）和天数，默认 180 天。",
-              "`hn_recent_radar` 接收可选的主题、类型（`all`、`show`、`papers` 或 `ratioed`）和天数，默认 14 天。",
-              "两个工具都返回 Markdown；`pressrun mcp --offline` 只查本地归档。",
+              "`hn_skeptic_audit` 查询库、服务、URL 或 CVE（默认回溯 180 天）。",
+              "`hn_recent_radar` 列出 `all`、`show`、`papers` 或 `ratioed` 讨论（默认 14 天）。",
             ],
             asOf: "v0.4.3",
           },

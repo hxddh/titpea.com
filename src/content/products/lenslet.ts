@@ -28,7 +28,7 @@ export default defineProduct({
       "A desktop app with an emulated AWS account inside it: run your code in its terminal and see every call, what AWS did because of it, and the IAM policy it needed.",
     eyebrow: "A local AWS account in a window",
     headline: "See what AWS did with each command you run.",
-    lead: "It opens on an empty AWS account and a terminal pointed at it. Each command you run shows its calls, what AWS did because of them and the IAM policy it needed.",
+    lead: "Opens an empty local AWS account with a terminal wired to it—showing every call, every AWS follow-on action and the IAM policy required.",
     summary: "A local AWS account in a window: each command’s calls, and what AWS did because of them.",
     primaryCta: { label: "Download", href: "https://github.com/hxddh/lenslet/releases/latest" },
     secondaryCta: { label: "View source", href: "https://github.com/hxddh/lenslet" },
@@ -37,15 +37,15 @@ export default defineProduct({
       networkNote:
         "The AWS account is emulated inside the app; only commands you run in its terminal reach further, and the terminal leaves out your real AWS credentials.",
       stays:
-        "The account is saved as it changes, one file per project folder that only you can read, and offered back at the next launch, never opened unasked; an IAM policy or session export is saved only where you choose.",
+        "Account state is saved per project folder (readable only by you) and offered on next launch; IAM and session exports go only where you choose.",
     },
     releaseHighlights: {
       version: "v21.0.0",
       written: "2026-12-09",
       items: [
-        "API Gateway (REST v1 and HTTP/WebSocket v2) and SES (v1 and v2) are now served: a local API request appears in the call tree with the Lambda and DynamoDB calls behind it, and verified identities show the emails they sent.",
-        "Failed Lambda invocations (including ones triggered by notifications) now mark the call failed with the function’s error and show its logs; policy denials identify which policy blocked the call.",
-        "Rewind now tracks all emulator-minted IDs (KMS, SNS, event source mappings, Step Functions) and Run Again compares fixed, new and remaining failures against the previous run.",
+        "API Gateway (REST v1, HTTP/WS v2) and SES (v1/v2) now run locally, linking requests straight to Lambda, DynamoDB and sent emails.",
+        "Failed Lambda runs now show their error and logs; IAM denials name the exact blocking policy.",
+        "Rewind tracks emulator-minted IDs, and Run Again diffs fixed, new and remaining failures.",
       ],
     },
     visual: {
@@ -62,7 +62,7 @@ export default defineProduct({
     },
     commands: {
       title: "Get started",
-      sub: "Download the build for your system from the latest release; on Linux it needs GTK 4.14 or newer. Lenslet’s terminal already has `AWS_ENDPOINT_URL`, the region and placeholder keys set; for another shell, File → Copy Environment copies them.",
+      sub: "Download from Releases (Linux needs GTK 4.14+). The built-in terminal pre-sets `AWS_ENDPOINT_URL` and placeholder keys; use File → Copy Environment for another shell.",
       items: [
         {
           comment: "In Lenslet’s terminal: make a queue",
@@ -83,23 +83,23 @@ export default defineProduct({
         items: [
           {
             title: "Every command is a run",
-            body: "Each command in the terminal shows how it ended, its calls, the first failure and why, what it changed and the IAM policy it needed.",
+            body: "See each command’s outcome, calls, first failure, resource diffs and required IAM policy.",
           },
           {
             title: "What AWS did because of it",
-            body: "Deliveries, triggers and your functions’ own calls hang under the call that caused them. On AWS this takes CloudTrail, X-Ray and CloudWatch together.",
+            body: "Triggers, deliveries and Lambda calls nest under the call that started them—replacing CloudTrail, X-Ray and CloudWatch.",
           },
           {
             title: "Fix it, run it again",
-            body: "Allow for role names the blocking policy and grants what was missing; Rewind restores the account and minted IDs; Run Again diffs fixed, new and remaining failures.",
+            body: "Grant missing permissions in one click, Rewind account state and minted IDs, and diff failures on Run Again.",
           },
           {
             title: "Twenty AWS services, opened",
-            body: "Inspect buckets, tables, queues, functions, API Gateway routes, SES emails, Step Functions and KMS keys—every call the emulator lacks is marked “not emulated”.",
+            body: "Browse buckets, tables, queues, Lambda, API Gateway, SES and KMS; unsupported calls read “not emulated”.",
           },
           {
             title: "Every call, in full",
-            body: "Request and response, the client and its retry attempt, the request ID; copy any call as an AWS CLI command, curl or boto3.",
+            body: "Inspect raw payloads, retries and request IDs, or copy any call as AWS CLI, curl or boto3.",
           },
         ],
       },
@@ -149,22 +149,21 @@ export default defineProduct({
       "内置模拟 AWS 账户的桌面应用：在它的终端里运行代码，就能看到每次调用、AWS 因此做了什么，以及所需的 IAM 策略。",
     eyebrow: "窗口里的本地 AWS 账户",
     headline: "看清每条命令在 AWS 里引发了什么",
-    lead: "打开它，就有一个空的 AWS 账户，和一个已经指向它的终端。在终端里运行的每条命令，都能看到它的调用、AWS 因此做了什么，以及它需要的 IAM 策略。",
+    lead: "自带空本地 AWS 账户与指向它的终端：每条命令都列出调用、AWS 的连锁动作和所需 IAM 策略。",
     summary: "窗口里的本地 AWS 账户：看清每条命令的调用，以及 AWS 因此做了什么。",
     primaryCta: { label: "下载", href: "https://github.com/hxddh/lenslet/releases/latest" },
     secondaryCta: { label: "查看源码", href: "https://github.com/hxddh/lenslet" },
     privacy: {
       network: "onRequest",
       networkNote: "AWS 账户在应用内部模拟；只有你在它的终端里运行的命令会连到别处，终端里也不带你真实的 AWS 凭证。",
-      stays:
-        "账户随改动存成文件，每个项目文件夹一份，只有你能读；下次启动时会问你是否打开，从不自动打开。IAM 策略和会话导出只存到你选的位置。",
+      stays: "账户状态按项目存为仅本人可读的文件，下次启动询问是否打开；导出内容只存到你选的位置。",
     },
     releaseHighlights: {
       version: "v21.0.0",
       items: [
-        "现在支持 API Gateway（REST v1 与 HTTP/WebSocket v2）和 SES（v1 与 v2）。本机 API 请求会和它背后的 Lambda、DynamoDB 调用出现在同一调用树里；已验证身份能看到自己发出的邮件。",
-        "报错的 Lambda 调用（含通知触发的函数）现在会标为失败并显示错误和日志；权限拒绝会说明具体是哪条策略拦下的。",
-        "“回到这次运行之前”现在会追踪模拟器生成的各类 ID（KMS、SNS、事件源映射、Step Functions）；“再运行一次”会对比上次，列出已修好、新增和仍失败的调用。",
+        "新增 API Gateway（REST v1、HTTP/WS v2）与 SES（v1/v2），本地请求与背后 Lambda、邮件同树展示。",
+        "失败的 Lambda 调用直接显示错误与日志；权限拒绝精确指出拦截策略。",
+        "“回到之前”同步回滚生成的资源 ID，“再运行一次”对比已修好、新增与剩余失败。",
       ],
     },
     visual: {
@@ -181,7 +180,7 @@ export default defineProduct({
     },
     commands: {
       title: "开始使用",
-      sub: "从最新发布里下载对应系统的版本；Linux 上需要 GTK 4.14 或更新。Lenslet 的终端里已经设好指向它的 AWS 地址、区域和占位密钥；别的 shell 要用，可以通过“文件 → 复制环境变量”拷过去。",
+      sub: "从 Releases 下载（Linux 需 GTK 4.14+）。内置终端已配好本地地址与占位密钥；其他 shell 可用“文件 → 复制环境变量”。",
       items: [
         {
           comment: "在 Lenslet 的终端里建一个队列",
@@ -202,23 +201,23 @@ export default defineProduct({
         items: [
           {
             title: "每条命令都是一次运行",
-            body: "终端里的每条命令都能看到它怎么结束、发了哪些调用、第一个失败及原因、改了什么，以及需要的 IAM 策略。",
+            body: "列出每条命令的结束状态、调用链、首个失败原因、资源变化与所需 IAM 策略。",
           },
           {
             title: "AWS 因此做了什么",
-            body: "投递、触发器和你的函数自己发出的调用，都挂在引发它们的那次调用下面。在 AWS 上，这要把 CloudTrail、X-Ray 和 CloudWatch 合起来看。",
+            body: "触发器、投递与函数后续调用直接挂在源头下——省去拼凑 CloudTrail、X-Ray 与 CloudWatch。",
           },
           {
             title: "改好再跑一次",
-            body: "被拒时标出拦下策略并一键补权；“回到之前”把账户与生成的 ID 一并回滚；“再跑一次”列出已修好与新增失败。",
+            body: "一键补齐缺失权限，“回到之前”回滚账户与资源 ID，“再跑一次”对比失败变化。",
           },
           {
             title: "二十个服务，随时打开",
-            body: "覆盖存储桶、表、队列、Lambda、API Gateway 与 SES 等二十个服务；未实现的调用会标为“未模拟”。",
+            body: "覆盖存储桶、表、队列、Lambda、API Gateway 与 SES 等二十个服务；未实现调用标为“未模拟”。",
           },
           {
             title: "每次调用的全貌",
-            body: "请求和响应、客户端和它的重试次数、请求 ID；任何一次调用都能复制成 AWS CLI 命令、curl 或 boto3 代码。",
+            body: "查看原始请求响应、重试次数与请求 ID，并可一键复制为 AWS CLI、curl 或 boto3。",
           },
         ],
       },

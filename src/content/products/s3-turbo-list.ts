@@ -39,10 +39,9 @@ export default defineProduct({
       version: "v4.1.0",
       written: "2026-12-21",
       items: [
-        "Public buckets: `--no-sign-request` lists, diffs and checks without credentials, sending unsigned requests.",
-        "Private clouds: s3tl trusts the CA bundle in `AWS_CA_BUNDLE` or the profile’s `ca_bundle`, and fails with `endpoint.tls_error` when that bundle is missing or invalid, rather than falling back to the system roots. A custom endpoint that fails on a bucket subdomain is tried once with path-style addressing.",
-        "S3 Express One Zone directory buckets list with their zonal endpoint and session resolved automatically; `diff` and `--versions` say up front that they are not supported there.",
-        "Sorted Parquet output now declares its key order, so DuckDB, Polars, Spark and DataFusion can merge and prune without sorting again; `s3tl list … -o - | head -n 1` stops the listing as soon as `head` exits.",
+        "`--no-sign-request` lists, diffs and checks public buckets without credentials.",
+        "Honours `AWS_CA_BUNDLE` / profile `ca_bundle` strictly and retries custom endpoints with path-style addressing.",
+        "Lists S3 Express One Zone directory buckets automatically and declares sorted Parquet key order for DuckDB and Polars.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -166,7 +165,7 @@ export default defineProduct({
         items: [
           {
             title: "Isn’t aws s3 ls enough?",
-            body: "For a quick look at a small bucket, often yes. On a large bucket, the measured comparison above is the answer. Set `-c` explicitly on endpoints that throttle; the default hit 1,563 throttles and took 20.04 s here.",
+            body: "For a small bucket, often yes. On millions of objects, the chart above shows the difference; pass `-c` on endpoints that throttle.",
             asOf: "v3.3.6",
           },
           {
@@ -213,10 +212,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v4.1.0",
       items: [
-        "公开桶：加 `--no-sign-request` 即可不带凭据列举、对比和检查，请求不签名。",
-        "私有云：s3tl 信任 `AWS_CA_BUNDLE` 或 profile 里 `ca_bundle` 指定的 CA 证书。证书缺失或无效时直接报 `endpoint.tls_error`，不退回系统根证书。自定义端点在桶子域名上失败时，会改用 path-style 试一次。",
-        "S3 Express One Zone 目录桶可直接列举，可用区端点与会话自动解析；`diff` 和 `--versions` 在这类桶上会预先说明不支持。",
-        "排好序的 Parquet 输出会声明 key 顺序，DuckDB、Polars、Spark 和 DataFusion 合并、裁剪时不必再排序；`s3tl list … -o - | head -n 1` 在 `head` 退出后立即停止列举。",
+        "`--no-sign-request` 支持不带凭据列举、对比和检查公开桶。",
+        "严格遵循 `AWS_CA_BUNDLE` / `ca_bundle` 证书，自定义端点自动回退 path-style 重试。",
+        "自动列举 S3 Express One Zone 目录桶，并为排序后的 Parquet 声明 key 顺序供 DuckDB、Polars 裁剪。",
       ],
     },
     stack: ["Rust", "S3 兼容"],
@@ -328,7 +326,7 @@ export default defineProduct({
         items: [
           {
             title: "aws s3 ls 不够用吗？",
-            body: "临时看一眼小桶时，通常够用。桶很大时，上面的实测对比就是答案。端点限流明显时要显式设 `-c`：同一次测试里，默认参数触发 1,563 次限流，用了 20.04 秒。",
+            body: "看小桶通常够用；百万级对象看上方实测对比。限流明显的端点请显式设置 `-c`。",
             asOf: "v3.3.6",
           },
           {

@@ -41,9 +41,9 @@ export default defineProduct({
       version: "v5.2.0",
       written: "2026-12-19",
       items: [
-        "A failed request shows the phase it failed in (DNS, connect, TLS, send, wait or read) and the timings it got that far, so a stalled TLS handshake, a server that never answers and a refused port read differently.",
-        "A body that breaks off is marked as cut, with who ended it and how many bytes arrived, where a reset download used to look like a complete `200`; `--diagnose` lists such bodies.",
-        "`query --id` shows the server’s own `Server-Timing` beside httpmon’s phase timings, also for sessions recorded earlier, and a HAR export carries each exchange’s TLS state.",
+        "Failed requests name the exact phase (DNS, connect, TLS, send, wait or read) and timings reached so far.",
+        "Truncated bodies are flagged with who closed the stream and bytes received; `--diagnose` lists them.",
+        "`query --id` places server `Server-Timing` beside httpmon timings, and HAR exports keep TLS state.",
       ],
     },
     commands: {
@@ -130,7 +130,11 @@ export default defineProduct({
           },
           {
             title: "Does it still check certificates?",
-            body: "Yes. Because httpmon terminates TLS, it verifies each server’s real certificate on the command’s behalf; a failure returns `502` with `tls_verify` while still recording the upstream certificate chain (`cert_sans`, validity dates and missing intermediates). `--insecure-upstream` turns that off; use it only against hosts you control.",
+            body: "Yes. httpmon terminates TLS and verifies each upstream certificate on the command’s behalf.",
+            steps: [
+              "A verification failure returns `502` (`tls_verify`) while recording the upstream chain, SANs and validity dates.",
+              "`--insecure-upstream` disables verification—use it only against hosts you control.",
+            ],
             asOf: "v5.1.0",
           },
           {
@@ -173,9 +177,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v5.2.0",
       items: [
-        "失败的请求会标出失败在哪个阶段（DNS、建连、TLS、发送、等待或读取），以及到那一步为止的耗时。TLS 握手卡住、服务器一直不应答和端口被拒，一眼就能分清。",
-        "中途断掉的正文会标为被截断，写明是谁断开的、收到了多少字节；以前服务器中途重置的下载看起来像完整的 `200`。`--diagnose` 会单独列出这类正文。",
-        "`query --id` 把服务器自己报的 `Server-Timing` 和 httpmon 的分阶段耗时并排显示，以前录下的会话也一样；导出的 HAR 带上每次交换的 TLS 状态。",
+        "失败请求精确标出卡在 DNS、建连、TLS、发送、等待或读取哪一阶段及耗时。",
+        "中途截断的正文会标明断开方和已收字节数，`--diagnose` 可单独列出。",
+        "`query --id` 并排显示服务端 `Server-Timing`，导出 HAR 保留 TLS 状态。",
       ],
     },
     commands: {
@@ -256,7 +260,11 @@ export default defineProduct({
           },
           {
             title: "它还会校验证书吗？",
-            body: "会。httpmon 终止了 TLS，所以由它代替命令校验服务器的真实证书；校验失败返回 `502` 与 `tls_verify`，同时记下上游证书链、SAN 与有效期。`--insecure-upstream` 会关掉校验，只在自己管理的主机上用。",
+            body: "会。httpmon 终止 TLS 后，会代替命令校验上游服务器的真实证书。",
+            steps: [
+              "校验失败返回 `502`（`tls_verify`），同时记下上游证书链、SAN 与有效期。",
+              "`--insecure-upstream` 可关闭校验，仅限自己控制的主机。",
+            ],
             asOf: "v5.1.0",
           },
           {

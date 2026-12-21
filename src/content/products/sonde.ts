@@ -50,10 +50,9 @@ export default defineProduct({
       version: "v40.0.0",
       written: "2026-12-19",
       items: [
-        "A run’s head gives one verdict on what limits it; when every request failed, it says why instead, such as a store never reached or AccessDenied, and names the next step.",
-        "A trial no longer says a read survived when the SDK gave up on it: it counts the reads given up and says how many attempts to allow.",
-        "Runs recorded in the app are held to the program’s runs before, as `sonde run`’s are, and the program a Run started ends if the app is killed or crashes.",
-        "A middle click on a run in the runs list opens it in its own window; on Windows 11 the sidebar and toolbar show the window’s Mica, and controls take the system’s accent colour.",
+        "Each run opens with one bottleneck verdict, or the exact root failure and next step when all requests fail.",
+        "Fault trials now count SDK-abandoned reads instead of marking them survived.",
+        "App runs compare against prior runs just like `sonde run`, and middle-clicking opens a run in its own window.",
       ],
     },
     visual: {
@@ -90,7 +89,7 @@ export default defineProduct({
     ],
     commands: {
       title: "Get started",
-      sub: "GitHub Releases has terminal binaries for Linux, macOS and Windows, and the desktop app as a macOS .dmg, a Linux tarball and a Windows zip. On Linux the binary needs glibc 2.35 or later, or the static build the script picks.",
+      sub: "GitHub Releases ships CLI and desktop builds for macOS, Linux and Windows (the script picks a static build below glibc 2.35).",
       items: [
         {
           comment: "Install the terminal binary (Linux, macOS)",
@@ -197,10 +196,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v40.0.0",
       items: [
-        "运行的开头对受限于什么只给一个结论；所有请求都失败时，改为说明原因（比如连不到存储，或 AccessDenied），并写出下一步。",
-        "SDK 放弃了某次读取时，试验不再说它“存活”，而是数出放弃了几次读取，并给出应允许的尝试次数。",
-        "在应用里录制的运行，和 `sonde run` 一样承接同一程序上一次运行的结论；应用被杀死或崩溃时，它的“运行”启动的程序也随之结束。",
-        "在运行列表里用鼠标中键点一个运行，会在单独的窗口里打开它；在 Windows 11 上，侧栏和工具栏透出窗口的 Mica 材质，控件使用系统的强调色。",
+        "每次运行开头直接给出唯一瓶颈结论；全部请求失败时直指根因和下一步。",
+        "故障试运行不再把 SDK 放弃的读取算作存活，而是列出放弃次数。",
+        "桌面端运行同样自动对比历史基线，中键可在独立窗口打开运行详情。",
       ],
     },
     visual: {
@@ -237,7 +235,7 @@ export default defineProduct({
     ],
     commands: {
       title: "开始使用",
-      sub: "GitHub Releases 页面有 Linux、macOS 和 Windows 的终端版，桌面应用则有 macOS 的 .dmg、Linux 的压缩包和 Windows 的 zip。Linux 上的二进制需要 glibc 2.35 或更新版本，不满足时用静态版，安装脚本会自动选它。",
+      sub: "GitHub Releases 提供 macOS、Linux 与 Windows 的终端版和桌面版（glibc 低于 2.35 时脚本自动选静态版）。",
       items: [
         {
           comment: "安装终端版（Linux、macOS）",

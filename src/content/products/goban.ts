@@ -39,10 +39,9 @@ export default defineProduct({
       version: "v5.0.0",
       written: "2026-12-14",
       items: [
-        "When you try moves on the board during a review, a line under the explanation reads each new position, such as “Black clearly ahead · open four ready”; exporting the SGF then keeps your trial line as a variation.",
-        "Under Renju, hovering over one of Black’s forbidden points lights up the two lines that make it forbidden, and reviewing a Renju game no longer fails.",
-        "A VCF puzzle now runs to the win: after each correct four the opponent plays its only block, and you go on until you make five. A new “Fork” puzzle type joins, “Forbidden” grows to 20 puzzles, and 176 come built in.",
-        "Hard and Extreme read deeper and now find wins built from threes as well as fours, and Extreme searches wider than Hard; the in-game Hint always plays at Hard’s strength.",
+        "Board trials during review show live position readings and export into SGF as variations.",
+        "Hovering a Renju forbidden point highlights the two lines making it illegal, and Renju reviews work reliably.",
+        "VCF puzzles now play through to five in a row (176 total with new Fork and 20 Forbidden puzzles), and Hard/Extreme search deeper.",
       ],
     },
     visual: {
@@ -86,7 +85,7 @@ export default defineProduct({
         items: [
           {
             title: "Three rule sets",
-            body: "Freestyle; swap2, a balanced opening; or Renju, where Black has forbidden moves. You choose on the “New game” card, and it applies when you press “Start”.",
+            body: "Freestyle, swap2 balanced openings, or Renju with Black forbidden moves.",
           },
           {
             title: "Four computer levels",
@@ -159,10 +158,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v5.0.0",
       items: [
-        "复盘时在盘上试下，每落一手，解释下方都会多一行判读，比如“黑明显占优 · 可冲活四”；这时导出 SGF，试下的分支会写成变着。",
-        "连珠规则下，悬停在黑棋的禁手点上，棋盘会高亮构成禁手的那两条线；连珠对局的复盘也不再出错。",
-        "VCF 题要把连杀走完：每走对一步冲四，对手自动挡上唯一的防点，你接着走，直到成五。题型里新增“做杀”，“禁手”题增至 20 道，内置题共 176 道。",
-        "困难和极限算得更深，除了连续冲四，也能算出带活三的连杀，极限的搜索比困难更宽；对局中的“提示”一律按困难档的棋力给出。",
+        "复盘时盘上试下即时给出局面判读，导出 SGF 自动保留试下变着。",
+        "连珠悬停禁手点时高亮构成禁手的两条线，并修复连珠复盘。",
+        "VCF 题需连杀到底（内置题增至 176 道，含做杀与 20 道禁手题），困难与极限算得更深。",
       ],
     },
     visual: {
@@ -205,7 +203,7 @@ export default defineProduct({
         items: [
           {
             title: "三套规则",
-            body: "自由式；平衡开局的 swap2；或黑棋有禁手的连珠。在“新局”卡片里选，按“开始”时生效。",
+            body: "自由式、平衡开局的 swap2，或黑棋带禁手的连珠。",
           },
           { title: "四档电脑", body: "从入门到极限。困难与极限默认每局轮流执黑白，“再来一局”沿用你的设置。" },
           {

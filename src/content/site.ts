@@ -60,14 +60,14 @@ export const about: { person: Partial<Record<Locale, AboutPerson>> } = {
   person: {
     en: {
       paragraphs: [
-        "I’m hxddh, and I make all the software here on my own: tools for object storage and coding agents, a desktop PDF reader, a few browser extensions, three board games, a Sudoku notebook for Android, and a small harbour-town game for macOS.",
+        "I’m hxddh. I build and maintain every tool on this shelf on my own—local-first software for storage, coding agents, everyday reading and board games, without accounts, subscriptions or telemetry.",
         "I like reading, good food and digital gadgets. What I love most is making interesting things, and this site is where they live.",
         "Most of the code is on GitHub. The privacy page says plainly what each tool touches on your machine and on the network; they update often, and the releases page shows what shipped and when.",
       ],
     },
     zh: {
       paragraphs: [
-        "我是 hxddh，这里的软件都是我一个人做的：对象存储和编码 Agent 的工具，一款桌面 PDF 阅读器，几个浏览器扩展，三款棋类游戏，一本 Android 上的数独本，还有一款 macOS 上的海港小镇游戏。",
+        "我是 hxddh，这个产品架上的软件都由我一个人开发和维护：围绕对象存储、编码 Agent、日常阅读和棋类游戏的本地工具，不建账号、不做订阅、不埋遥测。",
         "我喜欢读书，喜欢美食，也喜欢数码产品。最热爱的，是做出有趣的东西；这个网站就是它们待的地方。",
         "大部分代码放在 GitHub 上。隐私页写清楚了每个工具在你的电脑上、在网络上碰了什么。它们更新得很勤，发布页上能看到每次发布的版本和日期。",
       ],
