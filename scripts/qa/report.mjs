@@ -50,10 +50,11 @@ export function failureReasons(result) {
   if (!isAsset && !isAuxCheck && !isPrivacy && result.leadLines > (result.viewport === "mobile" ? 5 : 4)) {
     reasons.push(`lead wraps to ${result.leadLines} lines`);
   }
-  // About, Releases, Privacy and Kits heroes carry no actions; Home carries two
-  // (primary browse/explore and secondary agent hub, design v9).
-  const isAbout = ["home", "about", "releases", "privacy", "kits", "kit"].includes(route?.kind);
-  const ctaLimit = route?.kind === "home" ? 2 : 0;
+  // About's hero has no actions (its links are text), nor do the Releases and
+  // Privacy index pages, whose hero only names the list. Home has one: the
+  // link to About (design v8).
+  const isAbout = ["home", "about", "releases", "privacy"].includes(route?.kind);
+  const ctaLimit = route?.kind === "home" ? 1 : 0;
   if (!isAsset && !isAuxCheck && isAbout && result.heroCtaCount > ctaLimit) {
     reasons.push(`about hero should have at most ${ctaLimit} CTAs, got ${result.heroCtaCount}`);
   }

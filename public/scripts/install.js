@@ -1,26 +1,10 @@
-// The hero's install line: auto-selects the command matching the reader's OS
-// and enables interactive platform tabs when multiple install lines exist.
-// Without JS, the first install line shows; Get started below lists all commands.
+// The hero's install line: of the product's install commands, show the first
+// whose platforms include the reader's system (or that names none). Without
+// this script the first one shows; a system none fits hides the line, and
+// Get started below still lists every command.
 (function () {
   var box = document.querySelector("[data-install]");
   if (!box) return;
-  var items = Array.prototype.slice.call(box.querySelectorAll(".quick-install-item"));
-  if (!items.length) return;
-
-  var tabsWrap = box.querySelector("[data-install-tabs]");
-  var tabs = tabsWrap ? Array.prototype.slice.call(tabsWrap.querySelectorAll("[data-install-tab]")) : [];
-
-  function activate(index) {
-    items.forEach(function (item, idx) {
-      item.hidden = idx !== index;
-    });
-    tabs.forEach(function (tab, idx) {
-      var active = idx === index;
-      tab.setAttribute("aria-selected", active ? "true" : "false");
-      tab.tabIndex = active ? 0 : -1;
-    });
-  }
-
   var data = navigator.userAgentData;
   var name = ((data && data.platform) || navigator.platform || "").toLowerCase();
   var ua = navigator.userAgent.toLowerCase();
@@ -36,30 +20,15 @@
           : /linux/.test(name)
             ? "linux"
             : "";
-
-  var matched = -1;
-  if (system) {
-    items.forEach(function (item, idx) {
-      if (matched !== -1) return;
-      var on = item.getAttribute("data-install-on");
-      if (!on || on.split(" ").indexOf(system) !== -1) matched = idx;
-    });
-  }
-
-  if (tabs.length > 1 && tabsWrap) {
-    tabsWrap.hidden = false;
-    activate(matched !== -1 ? matched : 0);
-    tabs.forEach(function (tab, idx) {
-      tab.addEventListener("click", function () {
-        activate(idx);
-      });
-    });
-  } else if (system) {
-    if (matched !== -1) {
-      activate(matched);
-      box.hidden = false;
-    } else {
-      box.hidden = true;
-    }
-  }
+  if (!system) return;
+  var items = box.querySelectorAll(".quick-install-item");
+  var chosen = null;
+  items.forEach(function (item) {
+    var on = item.getAttribute("data-install-on");
+    if (!chosen && (!on || on.split(" ").indexOf(system) !== -1)) chosen = item;
+  });
+  items.forEach(function (item) {
+    item.hidden = item !== chosen;
+  });
+  box.hidden = !chosen;
 })();

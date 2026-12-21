@@ -16,10 +16,6 @@ export type CatalogItem = {
   facts: ProductFacts;
   /** A command-line tool: Home names its kind on the card. */
   cli: boolean;
-  /** True when the product exposes an MCP server, JSON CLI output or agent skills. */
-  agent: boolean;
-  /** Short badge for the first agent interface, e.g. "MCP" / "JSON" / "Skill". */
-  agentTag?: string;
 };
 
 /** Products that work together, in order, each with its step. `current` marks this page. */
@@ -28,8 +24,6 @@ export type Family = {
   title: string;
   members: Array<{ slug: string; name: string; href: string; icon: string; role: string; current: boolean }>;
 };
-
-const agentTagMap = { mcp: "MCP", json: "JSON", skill: "Skill" } as const;
 
 export const catalogItem = (product: Product, locale: Locale): CatalogItem => ({
   slug: product.slug,
@@ -40,8 +34,6 @@ export const catalogItem = (product: Product, locale: Locale): CatalogItem => ({
   icon: product.icon,
   facts: productFacts(product, locale),
   cli: isCommandLine(product.type),
-  agent: Boolean(product.agentAccess?.length),
-  agentTag: product.agentAccess?.[0] ? agentTagMap[product.agentAccess[0].kind] : undefined,
 });
 
 export function familyFor(slug: string, locale: Locale): Family | undefined {
