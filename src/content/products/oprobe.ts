@@ -135,7 +135,11 @@ export default defineProduct({
         items: [
           {
             title: "Which storage services does it work with?",
-            body: "The common ones are built in: S3, GCS, Azure Blob, OSS, COS, OBS, B2 and WebDAV, plus the local file system, memory and the lab. A build from source with `--features all-services` adds the rest.",
+            body: "The common ones are built in: S3, GCS, Azure Blob, OSS, COS, OBS, B2 and WebDAV, plus the local file system, memory and the lab.",
+            steps: [
+              "Build from source with `--features all-services` to add the remaining OpenDAL services.",
+              "oprobe profiles Apache OpenDAL operators; to record arbitrary SDKs or CLI tools against S3, use sonde.",
+            ],
             asOf: "v11.0.0",
           },
           {
@@ -273,7 +277,11 @@ export default defineProduct({
         items: [
           {
             title: "支持哪些存储服务？",
-            body: "常见的都已内置：S3、GCS、Azure Blob、OSS、COS、OBS、B2 和 WebDAV，还有本地文件系统、内存和实验室。从源码构建时加 `--features all-services` 就包含其余的服务。",
+            body: "常见的都已内置：S3、GCS、Azure Blob、OSS、COS、OBS、B2 和 WebDAV，还有本地文件系统、内存和实验室。",
+            steps: [
+              "从源码构建时加 `--features all-services` 即可包含其余 OpenDAL 服务。",
+              "oprobe 专门剖析 Apache OpenDAL 的 operator；想录制任意 SDK 或命令行对 S3 的流量，用 sonde。",
+            ],
             asOf: "v11.0.0",
           },
           {

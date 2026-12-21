@@ -2,16 +2,18 @@
 import { headingText } from "../../lib/heading";
 import Prose from "./Prose.astro";
 import type { Commands } from "../../content/schema";
+import type { ProductAgentEntry } from "../../lib/pages/product";
 
 interface Props {
   commands: Commands;
+  agentEntry?: ProductAgentEntry;
   copyLabel: string;
   copiedLabel: string;
   failedLabel: string;
   outputLabel: string;
 }
 
-const { commands, copyLabel, copiedLabel, failedLabel, outputLabel } = Astro.props;
+const { commands, agentEntry, copyLabel, copiedLabel, failedLabel, outputLabel } = Astro.props;
 const { items } = commands;
 ---
 
@@ -56,6 +58,32 @@ const { items } = commands;
           </li>
         ))}
       </ol>
+    )}
+    {agentEntry && (
+      <div class="command-agent">
+        <h3 class="command-agent-title">{agentEntry.heading}</h3>
+        <p class="command-comment">
+          <Prose text={agentEntry.comment} />
+        </p>
+        <div class="command-line">
+          <code class="command-code" tabindex="0" set:text={agentEntry.command} />
+          <button
+            class="copy-button"
+            type="button"
+            data-copy={agentEntry.command}
+            data-copy-label={copyLabel}
+            data-copied-label={copiedLabel}
+            data-failed-label={failedLabel}
+            aria-live="polite"
+            hidden
+          >
+            {copyLabel}
+          </button>
+        </div>
+        <a class="link-text agent-md-link" href={agentEntry.markdownHref}>
+          {agentEntry.markdownLabel}
+        </a>
+      </div>
     )}
   </div>
 </section>

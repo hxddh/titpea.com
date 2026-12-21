@@ -153,6 +153,34 @@ const { model } = Astro.props;
         </li>
       ))}
     </ul>
+    {model.jobs.mcpSetup && (
+      <details class="jobs-setup">
+        <summary>{model.jobs.mcpSetup.summary}</summary>
+        <div class="jobs-setup-body">
+          <p class="jobs-setup-note">
+            {model.jobs.mcpSetup.note}{" "}
+            <a class="link-text" href="/llms.txt">
+              {model.jobs.mcpSetup.llmsLink}
+            </a>
+          </p>
+          <div class="jobs-setup-code-wrap">
+            <pre class="jobs-setup-code" tabindex="0"><code set:text={model.jobs.mcpSetup.command} /></pre>
+            <button
+              class="jobs-copy-button"
+              type="button"
+              data-copy={model.jobs.mcpSetup.command}
+              data-copy-label={model.jobs.mcpSetup.copy.copy}
+              data-copied-label={model.jobs.mcpSetup.copy.copied}
+              data-failed-label={model.jobs.mcpSetup.copy.failed}
+              aria-live="polite"
+              hidden
+            >
+              {model.jobs.mcpSetup.copy.copy}
+            </button>
+          </div>
+        </div>
+      </details>
+    )}
   </section>
 
   {/* Everything, by line, as cards: icon, name, one line of value, platforms,
@@ -183,7 +211,7 @@ const { model } = Astro.props;
         </h3>
         <ul class="index-cards" aria-labelledby={`line-${group.line}-title`}>
           {group.items.map((item) => (
-            <li data-line={item.line}>
+            <li data-line={item.line} data-agent={item.agent ? "true" : undefined}>
               <a class="index-card" href={item.href}>
                 <img class="icon-plate" src={item.icon} alt="" width="48" height="48" loading="lazy" />
                 <strong class="index-name">{item.name}</strong>
@@ -194,6 +222,7 @@ const { model } = Astro.props;
                   {item.facts.platforms.map((platform) => (
                     <span>{platform}</span>
                   ))}
+                  {item.agentTag && <span>{item.agentTag}</span>}
                   {item.facts.version && (
                     <span class="tag-version" data-visual-live>
                       {item.facts.version}
@@ -210,5 +239,6 @@ const { model } = Astro.props;
   <Fragment slot="scripts">
     <script is:inline src="/scripts/filter.js" defer></script>
     <script is:inline src="/scripts/gallery.js" defer></script>
+    <script is:inline src="/scripts/copy.js" defer></script>
   </Fragment>
 </SiteLayout>

@@ -64,11 +64,18 @@ export type HomePageModel = {
         }>;
       }>;
     };
+    mcpSetup?: {
+      summary: string;
+      note: string;
+      command: string;
+      llmsLink: string;
+      copy: { copy: string; copied: string; failed: string };
+    };
   };
   /** The index: every product by line, in site order, the picks included, with filters. */
   more: {
     title: string;
-    /** One chip per line, and All: the groups below are the lines. */
+    /** One chip per line, All, and Agent-ready: the groups below are the lines. */
     filters: { label: string; options: Array<{ key: string; label: string }> };
     groups: Array<{ line: Line; label: string; items: CatalogItem[] }>;
   };
@@ -82,6 +89,12 @@ export function homePage(locale: Locale): HomePageModel {
   const alternatePath = pathFor(otherLocale(locale));
   const featured = products.filter((product) => product.featured).sort((a, b) => a.featured!.order - b.featured!.order);
   const bySlug = (slug: string) => products.find((product) => product.slug === slug)!;
+  const mcpCommands = products.flatMap((product) => {
+    const mcp = product.agentAccess?.find((access) => access.kind === "mcp" && access.command);
+    if (!mcp?.command) return [];
+    const name = product.slug === "storage-agent-workbench" ? "storage-agent" : product.slug;
+    return [`claude mcp add ${name} -- ${mcp.command}`];
+  });
   return {
     kind: "home",
     locale,
@@ -164,6 +177,16 @@ export function homePage(locale: Locale): HomePageModel {
           })),
         })),
       },
+      mcpSetup:
+        mcpCommands.length > 0
+          ? {
+              summary: copy.jobsMcpSetup.summary,
+              note: copy.jobsMcpSetup.note,
+              command: mcpCommands.join("\n"),
+              llmsLink: copy.jobsMcpSetup.llmsLink,
+              copy: { copy: copy.copy, copied: copy.copied, failed: copy.copyFailed },
+            }
+          : undefined,
     },
     more: {
       title: copy.moreToolsTitle,
@@ -172,6 +195,7 @@ export function homePage(locale: Locale): HomePageModel {
         options: [
           { key: "all", label: copy.allLabel },
           ...lines.map((line) => ({ key: line, label: copy.groups[line] })),
+          { key: "agent", label: copy.agentFilter },
         ],
       },
       groups: lines.map((line) => {

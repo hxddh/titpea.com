@@ -134,6 +134,17 @@ type Ui = {
   /** The footer's link to /llms.txt, and how an agent reaches a product (`agentAccess`). */
   forAgents: string;
   agentKinds: Record<AgentAccess["kind"], string>;
+  agentFilter: string;
+  agentShortTags: Record<AgentAccess["kind"], string>;
+  jobsMcpSetup: { summary: string; note: string; llmsLink: string };
+  productAgent: {
+    heading: string;
+    mcpComment: string;
+    cliComment: string;
+    mdComment: string;
+    mdLink: string;
+  };
+  installTabs: { label: string; anyOs: string };
   /** Field names in a product's Markdown page (/<slug>.md), for agents and readers without the page. */
   markdown: {
     kind: string;
@@ -295,6 +306,21 @@ export const ui: Record<Locale, Ui> = {
     },
     forAgents: "For agents (llms.txt)",
     agentKinds: { mcp: "MCP server", json: "JSON output", skill: "Agent skills" },
+    agentFilter: "MCP & JSON",
+    agentShortTags: { mcp: "MCP", json: "JSON", skill: "Skill" },
+    jobsMcpSetup: {
+      summary: "Connect the local MCP servers to a coding agent",
+      note: "Registers every local MCP server in this catalog with Claude Code.",
+      llmsLink: "Read /llms.txt",
+    },
+    productAgent: {
+      heading: "For coding agents",
+      mcpComment: "Register the local MCP server in Claude Code",
+      cliComment: "Fetch this page as Markdown ({kind}: `{command}`)",
+      mdComment: "Fetch this page as Markdown ({kind})",
+      mdLink: "Markdown version (.md)",
+    },
+    installTabs: { label: "Install command by platform", anyOs: "Any OS" },
     markdown: {
       kind: "Kind",
       platforms: "Platforms",
@@ -455,6 +481,21 @@ export const ui: Record<Locale, Ui> = {
     },
     forAgents: "给 Agent（llms.txt）",
     agentKinds: { mcp: "MCP 服务器", json: "JSON 输出", skill: "Agent 技能" },
+    agentFilter: "支持 Agent",
+    agentShortTags: { mcp: "MCP", json: "JSON", skill: "技能" },
+    jobsMcpSetup: {
+      summary: "一键接入全部本地 MCP 服务器",
+      note: "将本目录中的本地 MCP 服务器注册到 Claude Code。",
+      llmsLink: "查看 /llms.txt",
+    },
+    productAgent: {
+      heading: "给编码 Agent 用",
+      mcpComment: "在 Claude Code 中注册本地 MCP 服务器",
+      cliComment: "读取本页 Markdown（{kind}：`{command}`）",
+      mdComment: "读取本页 Markdown（{kind}）",
+      mdLink: "Markdown 版（.md）",
+    },
+    installTabs: { label: "按系统切换安装命令", anyOs: "全平台" },
     markdown: {
       kind: "类型",
       platforms: "平台",
