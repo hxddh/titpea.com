@@ -2,6 +2,9 @@
 import { headingText } from "../../lib/heading";
 import Prose from "./Prose.astro";
 import ChessPuzzleDemo from "./demos/ChessPuzzleDemo.astro";
+import CorecutLayoutDemo from "./demos/CorecutLayoutDemo.astro";
+import SondeTraceDemo from "./demos/SondeTraceDemo.astro";
+import StorageDiffDemo from "./demos/StorageDiffDemo.astro";
 import type { DemoSection } from "../../content/schema";
 
 interface Props {
@@ -22,5 +25,8 @@ const { demo } = section;
   </header>
   <div class="section-body">
     {demo.kind === "chessPuzzle" && <ChessPuzzleDemo demo={demo} caption={section.caption} />}
+    {demo.kind === "storageDiff" && <StorageDiffDemo demo={demo} caption={section.caption} />}
+    {demo.kind === "corecutLayout" && <CorecutLayoutDemo demo={demo} caption={section.caption} />}
+    {demo.kind === "sondeTrace" && <SondeTraceDemo demo={demo} caption={section.caption} />}
   </div>
 </section>

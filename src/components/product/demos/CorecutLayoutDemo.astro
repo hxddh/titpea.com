@@ -1,0 +1,98 @@
+---
+import type { CorecutLayoutDemo } from "../../../content/schema";
+
+interface Props {
+  demo: CorecutLayoutDemo;
+  caption: string;
+}
+
+const { demo, caption } = Astro.props;
+---
+
+<figure class="demo-figure">
+  <div class="sd-stage cc-stage" data-corecut-demo role="group" aria-label={demo.label}>
+    <div class="sd-bar cc-bar">
+      <div class="sd-tabs" role="tablist" aria-label={demo.label}>
+        {demo.datasets.map((dataset, index) => (
+          <button
+            type="button"
+            role="tab"
+            class="sd-tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            data-cc-tab={dataset.id}
+          >
+            {dataset.tab}
+          </button>
+        ))}
+      </div>
+      <div class="sd-tabs cc-modes" role="group" aria-label={demo.modePlan}>
+        <button type="button" class="sd-tab" aria-pressed="true" data-cc-mode="before">
+          {demo.modeInspect}
+        </button>
+        <button type="button" class="sd-tab" aria-pressed="false" data-cc-mode="after">
+          {demo.modePlan}
+        </button>
+      </div>
+    </div>
+
+    {demo.datasets.map((dataset, index) => (
+      <div class="cc-pane" data-cc-pane={dataset.id} hidden={index > 0}>
+        <div class="cc-head">
+          <code class="cc-path">{dataset.path}</code>
+          <span class="cc-format">{dataset.format}</span>
+        </div>
+
+        {(["before", "after"] as const).map((state) => {
+          const snap = dataset[state];
+          return (
+            <div class="cc-view" data-cc-state={state} hidden={state === "after"}>
+              <dl class="cc-metrics">
+                <div class="cc-metric">
+                  <dt>{demo.metricFiles}</dt>
+                  <dd>{snap.files}</dd>
+                </div>
+                <div class="cc-metric">
+                  <dt>{demo.metricAvg}</dt>
+                  <dd>{snap.avgSize}</dd>
+                </div>
+                <div class="cc-metric">
+                  <dt>{demo.metricAmp}</dt>
+                  <dd class={state === "after" ? "cc-good" : "cc-warn"}>{snap.readAmp}</dd>
+                </div>
+              </dl>
+
+              <div class="cc-bars-wrap">
+                <span class="cc-bars-label">{demo.distributionLabel}</span>
+                <svg class="cc-bars-svg" viewBox="0 0 360 64" width="360" height="64" aria-hidden="true">
+                  {snap.bars.map((val, idx) => {
+                    const clamped = Math.max(4, Math.min(56, Math.round((val / 100) * 56)));
+                    const x = 6 + idx * 29;
+                    const y = 60 - clamped;
+                    return (
+                      <rect
+                        class={state === "after" ? "cc-bar-fill is-after" : "cc-bar-fill"}
+                        x={x}
+                        y={y}
+                        width="22"
+                        height={clamped}
+                        rx="3"
+                      />
+                    );
+                  })}
+                </svg>
+              </div>
+
+              <p class="cc-finding">{snap.finding}</p>
+            </div>
+          );
+        })}
+
+        <pre class="cc-cmd" tabindex="0"><code>$ {dataset.command}</code></pre>
+      </div>
+    ))}
+  </div>
+  <figcaption class="figure-note">{caption}</figcaption>
+</figure>
+
+<script is:inline src="/scripts/demo-corecut.js" defer></script>

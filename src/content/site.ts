@@ -210,6 +210,53 @@ type Ui = {
       };
     };
   };
+  /** Product page v9: agent connect block, OS install tabs, and workflow kit back-link. */
+  productV9: {
+    agentConnect: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      kindsLabel: string;
+      markdownLabel: string;
+      llmsLabel: string;
+      snippetMcp: string;
+      snippetCli: string;
+    };
+    installTabsLabel: string;
+    installAllLabel: string;
+    kitBackLink: Record<FamilyId, string>;
+  };
+  /** Dedicated workflow kit pages (/kits/s3-triage/, /kits/coding-agents/). */
+  kits: {
+    navLabel: string;
+    eyebrow: string;
+    metaTitle: string;
+    description: string;
+    headline: string;
+    lead: string;
+    openKit: string;
+    stepsTitle: string;
+    handoffsTitle: string;
+    agentSetupTitle: string;
+    agentSetupLead: string;
+    allToolsTitle: string;
+    markdownTwin: string;
+    items: Record<
+      FamilyId,
+      {
+        slug: string;
+        title: string;
+        metaTitle: string;
+        description: string;
+        headline: string;
+        lead: string;
+        whenTitle: string;
+        whenPoints: string[];
+        setupLabel: string;
+        setupCode: string;
+      }
+    >;
+  };
   /** Field names in a product's Markdown page (/<slug>.md), for agents and readers without the page. */
   markdown: {
     kind: string;
@@ -535,6 +582,79 @@ export const ui: Record<Locale, Ui> = {
       windows: "Windows: if SmartScreen stops it, choose “More info”, then “Run anyway”.",
     },
     moreIn: "Also in {line}",
+    productV9: {
+      agentConnect: {
+        eyebrow: "For coding agents",
+        title: "Drive {title} from your agent",
+        lead: "Connect directly from Claude Code, Codex, Cursor or any MCP/CLI agent, or fetch the Markdown twin generated from this page.",
+        kindsLabel: "Agent interfaces",
+        markdownLabel: "Read Markdown twin",
+        llmsLabel: "Browse /llms.txt",
+        snippetMcp: "MCP setup",
+        snippetCli: "Agent entry",
+      },
+      installTabsLabel: "Install method by platform",
+      installAllLabel: "Any OS",
+      kitBackLink: {
+        s3: "Open the S3 Triage Kit",
+        agents: "Open the Coding-Agent Cockpit Kit",
+      },
+    },
+    kits: {
+      navLabel: "Kits",
+      eyebrow: "Workflow kits",
+      metaTitle: "Workflow Kits — Titpea",
+      description:
+        "Focused local tools composed into repeatable pipelines for S3 storage triage and coding-agent workflows.",
+      headline: "Small tools that hand work on",
+      lead: "Each tool does one clear job locally and writes plain files (Parquet, traces, Markdown) the next tool reads directly.",
+      openKit: "Open kit guide",
+      stepsTitle: "Tools in order",
+      handoffsTitle: "File handoffs",
+      agentSetupTitle: "Wire the kit into your agent",
+      agentSetupLead:
+        "Register the MCP servers or fetch the Markdown twins so your coding agent drives the same local pipeline.",
+      allToolsTitle: "Every tool in this kit",
+      markdownTwin: "Markdown twin",
+      items: {
+        s3: {
+          slug: "s3-triage",
+          title: "S3 Triage Kit",
+          metaTitle: "S3 Triage Kit — Titpea",
+          description:
+            "List huge buckets into Parquet, inspect lakehouse layouts, trace S3 traffic, prove OpenDAL fixes and approve changes safely.",
+          headline: "From slow S3 buckets to proven fixes",
+          lead: "Eight local tools that share Parquet datasets, trace files and MCP interfaces—never handing AWS credentials to a hosted service.",
+          whenTitle: "Built for three recurring jobs",
+          whenPoints: [
+            "Audit multi-million-object buckets in seconds with s3-turbo-list, then query and fix issues through Storage Agent's approval diff.",
+            "Record what any SDK or app actually sends to S3 with sonde or httpmon, and prove OpenDAL layer tuning with oprobe.",
+            "Inspect Parquet, Iceberg, Delta and Lance layout health with Corecut before committing to a rewrite.",
+          ],
+          setupLabel: "Claude Code · MCP + index",
+          setupCode:
+            "# Register the local storage MCP servers\nclaude mcp add storage-agent -- storage-agent --mcp\nclaude mcp add corecut -- corecut mcp\nclaude mcp add httpmon -- httpmon mcp\n\n# Inspect full machine-readable catalog\ncurl -s https://titpea.com/llms.txt",
+        },
+        agents: {
+          slug: "coding-agents",
+          title: "Coding-Agent Cockpit",
+          metaTitle: "Coding-Agent Cockpit Kit — Titpea",
+          description:
+            "Watch nine coding agents from one menu-bar lamp, read Markdown diffs live, run scheduled research and pull HN briefings.",
+          headline: "Run several coding agents without losing track",
+          lead: "Four calm local tools for watching permission prompts, reading what agents write, and feeding structured briefings back into your terminal.",
+          whenTitle: "Built for parallel agent sessions",
+          whenPoints: [
+            "Keep Pulse in the macOS menu bar so one quiet status lamp tells you which agent is waiting for approval.",
+            "Open Readout on your plan and draft Markdown files to track exact changes since your last read.",
+            "Use pressrun and Agent Radar to keep hourly Hacker News briefings and scheduled research inside local Markdown.",
+          ],
+          setupLabel: "MCP + Markdown pipeline",
+          setupCode:
+            "# Add pressrun's local MCP server for HN field reports\nclaude mcp add pressrun -- pressrun mcp\n\n# Read agent tool specs directly as Markdown\ncurl -s https://titpea.com/pulse.md\ncurl -s https://titpea.com/readout.md",
+        },
+      },
+    },
   },
   zh: {
     primaryLabel: "主导航",
@@ -785,5 +905,74 @@ export const ui: Record<Locale, Ui> = {
       windows: "Windows：如果 SmartScreen 拦下，点“更多信息”，再点“仍要运行”。",
     },
     moreIn: "{line}类的其他产品",
+    productV9: {
+      agentConnect: {
+        eyebrow: "给编码 Agent 接入",
+        title: "让 Agent 直接调用 {title}",
+        lead: "可直接在 Claude Code、Codex、Cursor 或其他支持 MCP/命令行的 Agent 中接入，也可读取本页生成的 Markdown 镜像。",
+        kindsLabel: "Agent 接口方式",
+        markdownLabel: "读取 Markdown 镜像",
+        llmsLabel: "查看 /llms.txt",
+        snippetMcp: "MCP 配置",
+        snippetCli: "Agent 入口",
+      },
+      installTabsLabel: "按系统切换安装命令",
+      installAllLabel: "全平台",
+      kitBackLink: {
+        s3: "查看 S3 排障套件指南",
+        agents: "查看编码 Agent 驾驶舱指南",
+      },
+    },
+    kits: {
+      navLabel: "套件",
+      eyebrow: "工作流套件",
+      metaTitle: "工作流套件 — Titpea",
+      description: "把专注的本地小工具按步骤串联起来，完成 S3 存储排障与多编码 Agent 协同工作。",
+      headline: "彼此交接的小工具组合",
+      lead: "每款工具都在本机专心做好一步，并写出 Parquet、追踪记录或 Markdown，交由下一步直接读取。",
+      openKit: "查看套件指南",
+      stepsTitle: "按步骤使用",
+      handoffsTitle: "文件交接链路",
+      agentSetupTitle: "一键接入编码 Agent",
+      agentSetupLead: "注册本地 MCP 服务器或读取各工具的 Markdown 镜像，让 Agent 沿同一条本地链路协作。",
+      allToolsTitle: "套件内的全部工具",
+      markdownTwin: "Markdown 镜像",
+      items: {
+        s3: {
+          slug: "s3-triage",
+          title: "S3 排障套件",
+          metaTitle: "S3 排障套件 — Titpea",
+          description: "并行列桶为 Parquet、体检湖仓布局、录下真实 S3 请求、验证 OpenDAL 改动并经人工审批安全变更。",
+          headline: "从慢桶排查到已验证的修复",
+          lead: "八款本地工具通过 Parquet、追踪文件与 MCP 衔接，全程不把云端凭证交给任何托管服务。",
+          whenTitle: "覆盖三类高频排障任务",
+          whenPoints: [
+            "用 s3-turbo-list 秒级并行列出数百万对象，再交给 Storage Agent 在人工审阅差异后安全修改。",
+            "用 sonde 或 httpmon 录下程序实际发往 S3 的每次请求，再用 oprobe 对 OpenDAL 调优做 A/B 实测验证。",
+            "用 Corecut 体检 Parquet、Iceberg、Delta 与 Lance 布局健康度，在重写前看清读写放大。",
+          ],
+          setupLabel: "Claude Code · MCP 与索引",
+          setupCode:
+            "# 注册本地存储 MCP 服务器\nclaude mcp add storage-agent -- storage-agent --mcp\nclaude mcp add corecut -- corecut mcp\nclaude mcp add httpmon -- httpmon mcp\n\n# 读取全站机器可读索引\ncurl -s https://titpea.com/llms.txt",
+        },
+        agents: {
+          slug: "coding-agents",
+          title: "编码 Agent 驾驶舱",
+          metaTitle: "编码 Agent 驾驶舱 — Titpea",
+          description: "用一盏菜单栏状态灯盯住九款编码 Agent，实时对比 Markdown 改动，并自动汇总定时调研与 HN 晨报。",
+          headline: "并行运行多个 Agent 也不丢上下文",
+          lead: "四款克制的本地工具：盯住等待审批的会话、看清刚写出的改动，并把结构化简报交回终端。",
+          whenTitle: "适合多会话并行开发",
+          whenPoints: [
+            "把 Pulse 留在 macOS 菜单栏，一盏安静的状态灯就能看出哪一个 Agent 正在等你批准。",
+            "用 Readout 打开计划书和文档，实时高亮自你上次阅读以来新增与改动的内容。",
+            "用 pressrun 与 Agent Radar 把每小时更新的 Hacker News 晨报和定时调研写进本地 Markdown。",
+          ],
+          setupLabel: "MCP 与 Markdown 链路",
+          setupCode:
+            "# 添加 pressrun 本地 MCP 服务器\nclaude mcp add pressrun -- pressrun mcp\n\n# 直接以 Markdown 读取工具文档\ncurl -s https://titpea.com/zh/pulse.md\ncurl -s https://titpea.com/zh/readout.md",
+        },
+      },
+    },
   },
 };

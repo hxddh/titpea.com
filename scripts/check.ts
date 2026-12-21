@@ -252,6 +252,13 @@ function visibleStrings(value: unknown, key = ""): string[] {
       "from",
       "to",
       "san",
+      "operation",
+      "op",
+      "diffDel",
+      "diffAdd",
+      "rawJson",
+      "key",
+      "path",
     ].includes(key)
       ? []
       : [value];
@@ -365,15 +372,18 @@ const shape = (copy: ProductCopy) =>
     sections: copy.sections.map((section) => [
       section.kind,
       section.id,
-      "items" in section ? section.items.length : 0,
+      "items" in section ? section.items.length : "rows" in section ? section.rows.length : 0,
       section.kind === "faq" ? section.items.map((item) => item.steps?.length ?? 0) : [],
     ]),
-    // A demo runs the same thing in both languages: the same position and line.
-    demos: copy.sections.flatMap((section) =>
-      section.kind !== "demo"
-        ? []
-        : [[section.demo.kind, section.demo.fen, ...section.demo.line.map((move) => move.from + move.to)]],
-    ),
+    // A demo runs the same thing in both languages: the same position, scenarios or trace rows.
+    demos: copy.sections.flatMap((section) => {
+      if (section.kind !== "demo") return [];
+      const { demo } = section;
+      if (demo.kind === "chessPuzzle") return [[demo.kind, demo.fen, ...demo.line.map((move) => move.from + move.to)]];
+      if (demo.kind === "storageDiff") return [[demo.kind, ...demo.scenarios.map((s) => s.id)]];
+      if (demo.kind === "corecutLayout") return [[demo.kind, ...demo.datasets.map((d) => d.id)]];
+      return [[demo.kind, ...demo.rows.map((r) => `${r.id}:${r.op}`)]];
+    }),
     showcases: copy.showcases?.map((showcase) => ("kind" in showcase ? showcase.kind : "image")) ?? [],
     commands: copy.commands?.items.map((item) => [item.command, item.install?.on ?? (item.install ? "any" : "")]) ?? [],
     visual: copy.visual.kind,

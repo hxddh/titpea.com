@@ -5,7 +5,7 @@ import { products } from "../../content/products";
 import { about, site } from "../../content/site";
 import { type Locale } from "../../content/schema";
 
-export type CurrentPage = "home" | "about" | "releases" | "privacy" | (string & {});
+export type CurrentPage = "home" | "about" | "releases" | "privacy" | "kits" | (string & {});
 
 // A field that one language has must exist in the other: the two pages
 // differ in words, never in what they show.

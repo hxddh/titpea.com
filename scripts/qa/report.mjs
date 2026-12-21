@@ -50,9 +50,9 @@ export function failureReasons(result) {
   if (!isAsset && !isAuxCheck && !isPrivacy && result.leadLines > (result.viewport === "mobile" ? 5 : 4)) {
     reasons.push(`lead wraps to ${result.leadLines} lines`);
   }
-  // About, Releases and Privacy heroes carry no actions; Home carries two
+  // About, Releases, Privacy and Kits heroes carry no actions; Home carries two
   // (primary browse/explore and secondary agent hub, design v9).
-  const isAbout = ["home", "about", "releases", "privacy"].includes(route?.kind);
+  const isAbout = ["home", "about", "releases", "privacy", "kits", "kit"].includes(route?.kind);
   const ctaLimit = route?.kind === "home" ? 2 : 0;
   if (!isAsset && !isAuxCheck && isAbout && result.heroCtaCount > ctaLimit) {
     reasons.push(`about hero should have at most ${ctaLimit} CTAs, got ${result.heroCtaCount}`);

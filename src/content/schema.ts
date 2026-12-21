@@ -198,6 +198,117 @@ export type BilingualDemo = {
   translationLabel: string;
 };
 
+/**
+ * Interactive Storage Agent approval-gated diff walkthrough
+ * (public/scripts/demo-storage-agent.js).
+ */
+export type StorageDiffDemo = {
+  kind: "storageDiff";
+  label: string;
+  scenarios: Array<{
+    id: string;
+    tab: string;
+    operation: string;
+    target: string;
+    prompt: string;
+    snapshot: string;
+    trace: Array<{ op: string; detail: string; tone?: "muted" | "warn" | "danger" }>;
+    diffDel: string[];
+    diffAdd: string[];
+    rawJson: string;
+  }>;
+  statusPending: string;
+  statusApplied: string;
+  statusRolledBack: string;
+  approve: string;
+  rollback: string;
+  inspectRaw: string;
+  backToDiff: string;
+  logWaiting: string;
+  logApplied: string;
+  logRolledBack: string;
+};
+
+/**
+ * Interactive Corecut lakehouse layout & rewrite planner walkthrough
+ * (public/scripts/demo-corecut.js).
+ */
+export type CorecutLayoutDemo = {
+  kind: "corecutLayout";
+  label: string;
+  datasets: Array<{
+    id: string;
+    tab: string;
+    format: string;
+    path: string;
+    before: {
+      files: string;
+      avgSize: string;
+      readAmp: string;
+      finding: string;
+      bars: number[];
+    };
+    after: {
+      files: string;
+      avgSize: string;
+      readAmp: string;
+      finding: string;
+      bars: number[];
+    };
+    command: string;
+  }>;
+  modeInspect: string;
+  modePlan: string;
+  metricFiles: string;
+  metricAvg: string;
+  metricAmp: string;
+  distributionLabel: string;
+};
+
+/**
+ * Interactive sonde S3 request timeline waterfall
+ * (public/scripts/demo-sonde.js).
+ */
+export type SondeTraceDemo = {
+  kind: "sondeTrace";
+  label: string;
+  command: string;
+  summary: string;
+  filterAll: string;
+  inspectorTitle: string;
+  colOp: string;
+  colKey: string;
+  colTiming: string;
+  rows: Array<{
+    id: string;
+    op: "GetObject" | "PutObject" | "ListObjectsV2";
+    key: string;
+    startMs: number;
+    durationMs: number;
+    totalMs: number;
+    bytes: string;
+    status: string;
+    note: string;
+  }>;
+};
+
+/** Honest comparison rows explaining when this tool fits vs when to reach for another. */
+export type FitRow = {
+  scenario: string;
+  fit: string;
+  alternative: string;
+  link?: Link;
+};
+
+export type FitSection = {
+  kind: "fit";
+  id: string;
+  label: string;
+  sub?: string;
+  columns: [string, string, string];
+  rows: FitRow[];
+};
+
 /** A live demo of the product's core mechanic, captioned with what it is. */
 export type DemoSection = {
   kind: "demo";
@@ -206,10 +317,10 @@ export type DemoSection = {
   body: string;
   /** Says what the demo is, for example a working copy, or where its data comes from. */
   caption: string;
-  demo: ChessPuzzleDemo;
+  demo: ChessPuzzleDemo | StorageDiffDemo | CorecutLayoutDemo | SondeTraceDemo;
 };
 
-export type Section = (CardsSection | FaqSection | DemoSection) & SectionNav;
+export type Section = (CardsSection | FitSection | FaqSection | DemoSection) & SectionNav;
 
 /* ---------- The product object ---------- */
 

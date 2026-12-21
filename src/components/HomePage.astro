@@ -657,9 +657,14 @@ const chessInitial: Record<string, string> = {
     <div class="h-cols-2">
       {model.jobs.families.map((family) => (
         <div class="h-card jobs-family">
-          <h3 class="index-title" id={`jobs-${family.id}`}>
-            {family.title}
-          </h3>
+          <div class="h-between">
+            <h3 class="index-title" id={`jobs-${family.id}`}>
+              {family.title}
+            </h3>
+            <a class="h-accent velocity-all" href={family.kitHref}>
+              {family.kitLabel} →
+            </a>
+          </div>
           <ul class="jobs-rows" aria-labelledby={`jobs-${family.id}`}>
             {family.rows.map((row) => (
               <li>

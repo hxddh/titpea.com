@@ -92,6 +92,8 @@ export type HomePageModel = {
     families: Array<{
       id: FamilyId;
       title: string;
+      kitHref: string;
+      kitLabel: string;
       rows: Array<{ role: string; name: string; href: string; icon: string }>;
     }>;
     handoffs: {
@@ -286,6 +288,8 @@ export function homePage(locale: Locale): HomePageModel {
       families: (Object.keys(familyMembers) as FamilyId[]).map((id) => ({
         id,
         title: copy.families[id].title,
+        kitHref: pathFor(locale, `kits/${copy.kits.items[id].slug}`),
+        kitLabel: copy.kits.openKit,
         rows: familyMembers[id].map((slug) => ({
           role: copy.families[id].roles[slug],
           name: bySlug(slug)[locale].title,

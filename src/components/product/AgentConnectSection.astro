@@ -1,0 +1,56 @@
+---
+import type { ProductAgentConnect } from "../../lib/pages/product";
+
+interface Props {
+  connect: ProductAgentConnect;
+  copyLabel: string;
+  copiedLabel: string;
+  failedLabel: string;
+}
+
+const { connect, copyLabel, copiedLabel, failedLabel } = Astro.props;
+---
+
+<section
+  id="agent"
+  class="shell page-section product-section agent-connect-section"
+  aria-labelledby="agent-connect-title"
+>
+  <div class="agent-connect-grid">
+    <div class="agent-connect-copy">
+      <p class="eyebrow agent-connect-eyebrow">{connect.eyebrow}</p>
+      <h2 id="agent-connect-title" class="agent-connect-title">
+        {connect.title}
+      </h2>
+      <p class="agent-connect-lead">{connect.lead}</p>
+      <ul class="agent-connect-tags" aria-label={connect.kindsLabel}>
+        {connect.kinds.map((kind) => (
+          <li>{kind}</li>
+        ))}
+      </ul>
+      <div class="agent-connect-links">
+        <a href={connect.markdownHref}>{connect.markdownLabel} →</a>
+        <a href="/llms.txt">{connect.llmsLabel} →</a>
+      </div>
+    </div>
+
+    <div class="agent-connect-term">
+      <div class="agent-connect-term-head">
+        <span class="agent-connect-term-label">{connect.snippetLabel}</span>
+        <button
+          class="agent-connect-copy-btn"
+          type="button"
+          data-copy={connect.snippet}
+          data-copy-label={copyLabel}
+          data-copied-label={copiedLabel}
+          data-failed-label={failedLabel}
+          aria-live="polite"
+          hidden
+        >
+          {copyLabel}
+        </button>
+      </div>
+      <pre class="agent-connect-code" tabindex="0"><code>{connect.snippet}</code></pre>
+    </div>
+  </div>
+</section>
