@@ -27,29 +27,29 @@
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v40.0.0",
-    "published": "2026-12-17",
+    "version": "v41.0.0",
+    "published": "2026-12-21",
     "history": [
+      { "version": "v41.0.0", "published": "2026-12-21", "title": "sonde 41.0.0" },
       { "version": "v40.0.0", "published": "2026-12-17", "title": "sonde 40.0.0" },
       { "version": "v39.0.0", "published": "2026-12-16", "title": "sonde 39.0.0" },
       { "version": "v38.0.0", "published": "2026-12-16", "title": "sonde 38.0.0" },
-      { "version": "v37.0.0", "published": "2026-12-13", "title": "sonde 37.0.0" },
-      { "version": "v36.0.0", "published": "2026-12-11", "title": "sonde 36.0.0" }
+      { "version": "v37.0.0", "published": "2026-12-13", "title": "sonde 37.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v40.0.0" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v41.0.0" }
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
-    "version": "v11.1.0",
-    "published": "2026-12-17",
+    "version": "v11.2.0",
+    "published": "2026-12-21",
     "history": [
+      { "version": "v11.2.0", "published": "2026-12-21", "title": "oprobe 11.2.0" },
       { "version": "v11.1.0", "published": "2026-12-17", "title": "oprobe 11.1.0" },
       { "version": "v11.0.0", "published": "2026-12-14", "title": "oprobe 11.0.0" },
       { "version": "v10.1.0", "published": "2026-12-10", "title": "oprobe 10.1.0" },
-      { "version": "v10.0.0", "published": "2026-12-10", "title": "oprobe 10.0.0" },
-      { "version": "v9.12.0", "published": "2026-12-03", "title": "oprobe 9.12.0" }
+      { "version": "v10.0.0", "published": "2026-12-10", "title": "oprobe 10.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v11.1.0" }
+    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v11.2.0" }
   },
   "corecut": {
     "repo": "hxddh/corecut",
