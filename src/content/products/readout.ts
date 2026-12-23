@@ -8,7 +8,6 @@ export default defineProduct({
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/readout",
-  featured: { order: 3 },
   icon: "/assets/icons/readout.webp",
   og: "/assets/og-readout.png",
   schema: {

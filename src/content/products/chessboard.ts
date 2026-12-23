@@ -26,8 +26,8 @@ export default defineProduct({
   platforms: [{ id: "macos", min: "13.3" }, { id: "windows" }],
   license: "GPL-3.0-or-later",
   firstOpen: { macos: "once" },
-  featured: { order: 2 },
   repo: "hxddh/chessboard",
+  featured: { order: 2, frame: "window" },
   icon: "/assets/icons/chessboard.webp",
   og: "/assets/og-chessboard.png",
   schema: {

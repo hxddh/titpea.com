@@ -2,27 +2,29 @@
 @layer tokens, base, chrome, components, demos, templates, locale, identity;
 
 @layer templates {
-  /* Product pages (ProductPage.astro), design v8: a centred hero on soft
-   colour washes (the icon, the name, the claim, the lede, the actions), the
-   capture on a tile of the product's colour, a band of figures; then a
-   gallery, the features as cards, Get started and the FAQ. */
-  .product-hero {
+  /* Product pages (ProductPage.astro): a hero on the product's own ground,
+   its capture hanging over the ground's edge; then each showcase large; then
+   one list: what it does, how to start, questions, its neighbours. */
+
+  /* The ground runs up behind the site's capsule (76px tall with its margins). */
+  .product-hero-ground {
+    margin-top: -76px;
+    padding: clamp(136px, 13vw, 190px) 0 calc(var(--hero-hang) + clamp(44px, 5vw, 72px));
+    background: var(--scene);
     text-align: center;
   }
 
   .product-hero .app-icon {
     display: block;
-    width: 112px;
-    height: 112px;
-    margin: 0 auto 20px;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 18px;
   }
 
   .product-hero .eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 0.5em;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
+    color: var(--ink-2);
+    font-weight: 500;
   }
 
   .product-hero .eyebrow strong {
@@ -32,37 +34,57 @@
 
   .product-hero .eyebrow strong::after {
     content: "·";
-    margin-left: 0.5em;
-    color: var(--faint);
+    margin-inline: 0.5em;
   }
 
   .product-hero .display {
-    max-width: 14em;
-    margin-inline: auto;
     font-size: var(--title-product);
-    line-height: 1.05;
-  }
-
-  .product-hero .lead {
-    margin-inline: auto;
+    line-height: 1.04;
   }
 
   .product-hero .actions {
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     margin-top: 34px;
   }
 
-  /* An unnotarized build: a quiet note under the actions. Open, it is the
-   one step per system. */
-  /* The install line: a command panel like Get started's, under the actions. */
+  /* The facts, on one line: where it runs, its network use, its licence. */
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 22px;
+    margin: 18px 0 0;
+    padding: 0;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    list-style: none;
+  }
+
+  .hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+
+  .hero-facts a {
+    position: relative;
+    color: inherit;
+  }
+
+  .hero-facts a::before {
+    content: "";
+    position: absolute;
+    inset: -10px -4px;
+  }
+
+  /* The install line, under the actions. */
   .quick-install {
-    max-width: 820px;
-    margin: 28px auto 0;
+    max-width: 760px;
+    margin: 30px auto 0;
     text-align: left;
   }
 
-  /* One step down, so a typical install line fits on one line at full width. */
   .quick-install .command-code {
     font-size: var(--text-meta);
   }
@@ -75,7 +97,6 @@
     padding: 3px;
     border-radius: var(--radius-pill);
     background: var(--code-bg);
-    box-shadow: inset 0 0 0 1px var(--line);
   }
 
   .quick-install-tabs[hidden] {
@@ -86,8 +107,8 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
-    padding: 0 14px;
+    min-height: 34px;
+    padding: 0 16px;
     border: 0;
     border-radius: var(--radius-pill);
     color: var(--ink-2);
@@ -95,18 +116,17 @@
     font: inherit;
     font-size: var(--text-meta);
     font-weight: 500;
-    letter-spacing: -0.01em;
     cursor: pointer;
     transition:
       background-color 0.15s ease,
       color 0.15s ease;
   }
 
-  /* 44px hit area around the 32px segment. */
+  /* 44px hit area around the 34px segment. */
   .quick-install-tab::before {
     content: "";
     position: absolute;
-    inset: -6px 0;
+    inset: -5px 0;
   }
 
   .quick-install-tab:hover {
@@ -114,9 +134,8 @@
   }
 
   .quick-install-tab[aria-selected="true"] {
-    color: var(--ink);
-    background: var(--glass-strong);
-    box-shadow: var(--shadow-glass);
+    color: var(--on-accent);
+    background: var(--accent-fill);
   }
 
   .quick-install-label {
@@ -126,12 +145,13 @@
     text-align: center;
   }
 
+  /* An unsigned build's one step per system, a disclosure. */
   .first-open {
-    max-width: 34em;
-    margin: 16px auto 0;
+    max-width: 38em;
+    margin: 6px auto 0;
     color: var(--muted);
     font-size: var(--text-meta);
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .first-open summary {
@@ -139,7 +159,6 @@
     align-items: center;
     gap: 6px;
     min-height: 44px;
-    margin-block: -10px;
     list-style: none;
     cursor: pointer;
   }
@@ -150,7 +169,6 @@
 
   .first-open summary::after {
     content: "›";
-    color: var(--faint);
     transition: transform 0.2s ease;
   }
 
@@ -159,165 +177,163 @@
   }
 
   .first-open summary:hover {
-    color: var(--ink-2);
+    color: var(--ink);
   }
 
   .first-open ul {
     display: grid;
     gap: 6px;
-    margin: 12px 0 0;
+    margin: 4px 0 0;
     padding: 14px 18px;
     border-radius: 14px;
-    background: var(--surface-sunk);
-    color: var(--ink-2);
+    background: var(--code-bg);
     list-style: none;
     text-align: left;
   }
 
+  /* The product itself, over the ground's edge. */
   .hero-figure {
-    margin-top: 56px;
+    width: min(var(--wide), 100% - 32px);
+    margin: calc(-1 * var(--hero-hang)) auto 0;
   }
 
-  .hero-figure figure {
-    margin-block: 0;
+  .hero-figure[data-portrait] {
+    max-width: 380px;
   }
 
-  .hero-figure .figure-note {
-    margin-top: 16px;
+  .hero-figure > figure {
+    margin: 0;
   }
 
-  /* The band of figures: each a fact, a few words under it. */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 64px;
-    margin-bottom: 0;
-    list-style: none;
+  /* A demo, a mock or a terminal keeps its product scale. */
+  .hero-figure .hero-object {
+    max-width: 860px;
+    margin-inline: auto;
+    border-radius: var(--radius-window);
+    background: var(--surface);
+    box-shadow: var(--shadow-shot);
   }
 
-  .stats[data-count="3"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .stats[data-count="2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stat {
-    min-width: 0;
-    padding: 8px 6px;
+  /* A live demo draws its own window: it stands on the ground without a frame. */
+  .hero-figure .hero-object:has(.hero-demo) {
+    background: none;
+    box-shadow: none;
     text-align: center;
   }
 
-  .stat a {
-    display: block;
-    color: inherit;
-    text-decoration: none;
+  /* A showcase: what it shows and why, then the picture whole. */
+  .showcase {
+    margin-top: var(--section-y);
   }
 
-  .stat b {
-    display: block;
-    color: var(--ink);
-    font-size: var(--text-stat);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    overflow-wrap: anywhere;
+  .showcase-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 12px 48px;
+    margin-bottom: 40px;
   }
 
-  /* Tabular figures only on the version: in Inter they also widen the hyphen. */
-  .stat[data-tone="version"] b {
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* A word, not a number: a step and a notch down (so "Chrome 138+" fits a
-   third of the shell in either language), on one line, its foot on the
-   numbers' line. */
-  .stat[data-long] {
-    font-size: var(--text-heading);
-  }
-
-  .stat[data-long] b {
-    padding-top: calc(var(--text-stat) - 0.9 * var(--text-heading));
-    font-size: 0.9em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  /* Narrow columns (four across here; every band at 900px and below): every
-   figure steps down to the heading size, and a long phrase steps down further
-   and may wrap, so it never runs past its column or into the next one. The
-   900px rule repeats these three, whatever the band's count. */
-  .stats[data-count="4"] .stat {
-    font-size: var(--text-heading);
-  }
-
-  .stats[data-count="4"] .stat b {
-    padding-top: 0;
-    font-size: 1em;
-  }
-
-  .stats[data-count="4"] .stat[data-long] b {
-    padding-top: 0.28em;
-    font-size: 0.68em;
-    line-height: 1.08;
-    white-space: normal;
-    text-wrap: balance;
-  }
-
-  @media (max-width: 900px) {
-    .stats .stat {
-      font-size: var(--text-heading);
-    }
-
-    .stats .stat b {
-      padding-top: 0;
-      font-size: 1em;
-    }
-
-    .stats .stat[data-long] b {
-      padding-top: 0.28em;
-      font-size: 0.68em;
-      line-height: 1.08;
-      white-space: normal;
-      text-wrap: balance;
-    }
-  }
-
-  .stat span {
-    display: block;
-    margin-top: 12px;
+  .showcase-head p {
+    max-width: 36em;
+    margin: 0;
     color: var(--ink-2);
-    font-size: var(--text-small);
-    letter-spacing: -0.01em;
-    text-wrap: balance;
+    line-height: 1.6;
   }
 
-  .stat a:hover span {
-    color: var(--link);
+  .showcase figure {
+    margin: 0;
   }
 
-  /* A demo, mock or terminal on its tile: more air above and below than a
-   window needs, so the object does not crowd the tile's edge. */
-  .hero-object {
-    padding-block: 6%;
-  }
-
-  /* The object keeps its product scale (820px), centred on its tile. */
-  .hero-visual-frame {
-    max-width: 820px;
+  .showcase-picture {
+    width: min(var(--wide), 100% - 32px);
     margin-inline: auto;
   }
 
-  .hero-visual-frame > :not(.hero-demo) {
-    box-shadow: var(--shadow-shot);
+  /* A chart is content, not a picture: the text's width. */
+  .showcase-picture[data-chart] {
+    width: 100%;
+    max-width: calc(var(--shell) + 2 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  /* Phone screens and popups stand on the product's ground, whole. */
+  .showcase-tall {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 16px;
+    width: min(1400px, 100% - 32px);
+    margin: var(--section-y) auto 0;
+  }
+
+  .showcase-tall .scene {
+    margin: 0;
+  }
+
+  .showcase-tall .scene-text p {
+    max-width: 34em;
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  .showcase-tall .scene-title {
+    margin: 0;
+    font-size: var(--text-scene);
+    line-height: 1.14;
+  }
+
+  .showcase-tall .figure-note {
+    justify-content: flex-start;
+    margin: 0;
+    text-align: left;
+  }
+
+  .showcase-tall .shot {
+    width: min(340px, 100% - 52px);
+    margin: auto auto clamp(32px, 4vw, 56px);
+  }
+
+  .showcase-tall[data-count="1"] .scene {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .showcase-tall[data-count="1"] .scene-text {
+    flex: 0 0 50%;
+  }
+
+  .showcase-tall[data-count="1"] .shot {
+    margin-block: clamp(32px, 4vw, 56px);
+  }
+
+  /* Features: a claim and what stands behind it, two across. */
+  .feature-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 48px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature-points h3 {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.45;
+  }
+
+  .feature-points p {
+    margin: 4px 0 0;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.6;
   }
 
   /* Commands: what a reader types first, each with a copy button. */
   .command-list {
     display: grid;
-    gap: 18px;
+    gap: 26px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -330,7 +346,7 @@
 
   .command-comment {
     margin: 0 0 8px;
-    color: var(--muted);
+    color: var(--ink-2);
     font-size: var(--text-small);
   }
 
@@ -348,7 +364,6 @@
     padding: 18px 92px 18px 20px;
     border-radius: 16px;
     background: var(--code-bg);
-    box-shadow: inset 0 0 0 1px var(--line);
     font-family: var(--mono);
     font-size: var(--text-small);
     line-height: 1.6;
@@ -370,21 +385,17 @@
     padding: 0 14px;
     border: 0;
     border-radius: var(--radius-pill);
-    color: var(--ink);
-    background: var(--surface);
-    box-shadow: inset 0 0 0 1px var(--line);
-    font-family: var(--mono);
+    color: var(--on-accent);
+    background: var(--accent-fill);
+    font: inherit;
     font-size: var(--text-meta);
+    font-weight: 500;
     transform: translateY(-50%);
     cursor: pointer;
   }
 
   .copy-button[hidden] {
     display: none;
-  }
-
-  .copy-button[data-state="copied"] {
-    color: var(--link);
   }
 
   .command-agent {
@@ -412,59 +423,17 @@
     scroll-margin-top: var(--section-index-desktop-scroll-margin);
   }
 
-  /* Larger points span the shell, so their heading takes the shell's edge too. */
-  .features-section:has(.feature-points) .section-head {
-    max-width: none;
-    margin-inline: 0;
-  }
-
-  /* Feature cards (design v8): soft grey cards, three across; two across
-   when the count would leave one alone. */
-  .feature-points {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .feature-points:is([data-count="1"], [data-count="2"], [data-count="4"]) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: calc(var(--narrow) + 200px);
-    margin-inline: auto;
-  }
-
-  .feature-points li {
-    display: grid;
-    align-content: start;
-    gap: 8px;
-    padding: 26px 26px 28px;
-    border-radius: var(--radius-card);
-    background: var(--paper-raised);
-  }
-
-  .feature-points h3 {
-    margin: 0;
-    color: var(--ink);
-    font-size: var(--text-heading-s);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-
-  .feature-points p {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: var(--text-small);
-    line-height: 1.5;
-    letter-spacing: -0.01em;
-    text-wrap: pretty;
-  }
-
   /* FAQ: an accordion on hairlines, the first answer open. */
+  .faq-list {
+    margin-block: -16px;
+  }
+
   .faq-item {
     border-bottom: 1px solid var(--line);
+  }
+
+  .faq-item:last-child {
+    border-bottom: 0;
   }
 
   .faq-item summary {
@@ -472,9 +441,9 @@
     min-height: 44px;
     padding: 16px 32px 16px 0;
     font-size: var(--text-body);
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
     list-style: none;
     cursor: pointer;
   }
@@ -507,8 +476,7 @@
     margin: -4px 0 0;
     padding: 0 0 20px;
     color: var(--ink-2);
-    font-size: var(--text-small);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   .faq-answer p {
@@ -525,33 +493,8 @@
     list-style: none;
   }
 
-  /* A measured showcase: a report card on the product-colour tile, one linear
-     scale from zero, the exact value beside every bar. The product's row is
-     the dark one. */
-  .g-card[data-chart] .g-tile {
-    aspect-ratio: auto;
-  }
-
-  .g-card[data-chart] .g-tile > * {
-    width: min(760px, 100%);
-  }
-
-  .benchmark-panel {
-    padding: 30px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    background: var(--paper-raised);
-  }
-
-  /* The chart's title and explanation are part of the report card, not a
-     gallery caption under the tile. */
-  .benchmark-panel .g-caption {
-    max-width: none;
-    margin-top: 22px;
-    padding: 18px 0 0;
-    border-top: 1px solid var(--line);
-  }
-
+  /* A measured showcase: one linear scale from zero, the exact value beside
+     every bar. The product's row is the dark one. */
   .benchmark-chart {
     margin: 0;
   }
@@ -613,7 +556,7 @@
   }
 
   .benchmark-row[data-fast] .benchmark-fill {
-    fill: var(--ink);
+    fill: var(--scene);
   }
 
   .benchmark-row dd span {
@@ -702,108 +645,9 @@
   }
 
   @media (max-width: 640px) {
-    .g-card[data-chart] .g-tile {
-      padding: 14px;
-    }
-
-    .benchmark-panel {
-      padding: 20px;
-    }
-
     .benchmark-row {
       grid-template-columns: minmax(0, 1fr);
       gap: 4px;
-    }
-  }
-
-  /* The page's end (design v8): the family's tools, or other products of
-   the same line, as small grey cards like Home's, under a quiet label. */
-  .related-section .closing-label,
-  .family-section .closing-label {
-    margin: 0 0 16px;
-    color: var(--ink-2);
-    font-family: var(--sans);
-    font-size: var(--text-small);
-    font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: -0.01em;
-  }
-
-  :is(.related-list, .family-section .tool-links) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  :is(.related-list a, .family-section .tool-links :is(a, span.tool-link)) {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    align-items: center;
-    gap: 2px 14px;
-    height: 100%;
-    min-height: 44px;
-    padding: 18px 20px;
-    border-radius: var(--radius-card);
-    color: var(--ink);
-    background: var(--paper-raised);
-    text-decoration: none;
-    transition: transform 0.25s ease;
-  }
-
-  :is(.related-list a, .family-section .tool-links a):hover {
-    transform: translateY(-2px);
-  }
-
-  :is(.related-list a, .family-section .tool-links a):hover :is(strong, span:first-of-type) {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-
-  :is(.related-list, .family-section .tool-links) img {
-    grid-row: span 2;
-    width: 40px;
-    height: 40px;
-  }
-
-  .related-copy {
-    display: contents;
-  }
-
-  :is(.related-list, .family-section .tool-links) strong,
-  .family-section .tool-links span:not(.tool-link) {
-    align-self: end;
-    font-size: var(--text-small);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .related-copy span,
-  .family-section .tool-links small {
-    align-self: start;
-    color: var(--ink-2);
-    font-size: var(--text-meta);
-    line-height: 1.45;
-  }
-
-  /* The page you are on, among its family: marked, not a link. */
-  .family-section .tool-links span.tool-link[aria-current] {
-    box-shadow: inset 0 0 0 1.5px var(--accent-fill);
-  }
-
-  @media (max-width: 900px) {
-    :is(.related-list, .family-section .tool-links) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 640px) {
-    :is(.related-list, .family-section .tool-links) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
     }
   }
 
@@ -860,26 +704,26 @@
     border-radius: 16px;
     color: var(--ink);
     background: var(--code-bg);
-    box-shadow: inset 0 0 0 1px var(--line);
     font-family: var(--mono);
     font-size: var(--text-meta);
     line-height: 1.6;
   }
 
   @media (max-width: 900px) {
-    .feature-points {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .product-section {
       scroll-margin-top: var(--section-index-mobile-scroll-margin);
+    }
+
+    .showcase-head {
+      grid-template-columns: minmax(0, 1fr);
+      margin-bottom: 28px;
     }
   }
 
   @media (max-width: 640px) {
     .product-hero .app-icon {
-      width: 88px;
-      height: 88px;
+      width: 76px;
+      height: 76px;
     }
 
     .product-hero .actions .button {
@@ -887,26 +731,17 @@
       max-width: 360px;
     }
 
-    .hero-figure {
-      margin-top: 40px;
-    }
-
-    .stats,
-    .stats[data-count] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 32px 12px;
-      margin-top: 40px;
-    }
-
-    .feature-points,
-    .feature-points:is([data-count="1"], [data-count="2"], [data-count="4"]) {
+    .feature-points {
       grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
+      gap: 24px;
     }
 
-    .feature-points li {
-      padding: 18px 18px 20px;
-      border-radius: 18px;
+    .showcase-tall[data-count="1"] .scene {
+      flex-direction: column;
+    }
+
+    .showcase-tall[data-count="1"] .shot {
+      margin-top: 0;
     }
 
     /* The button under the command, never over it. */
@@ -917,8 +752,6 @@
     .copy-button {
       position: static;
       margin-top: 8px;
-      background: var(--code-bg);
-      box-shadow: none;
       transform: none;
     }
 
@@ -930,9 +763,7 @@
   @media (prefers-reduced-motion: reduce) {
     .quick-install-tab,
     .first-open summary::after,
-    .faq-item summary::after,
-    .related-list a,
-    .family-section .tool-links :is(a, span.tool-link) {
+    .faq-item summary::after {
       transition: none;
     }
   }

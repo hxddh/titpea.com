@@ -8,7 +8,7 @@
 
   .demo-figure {
     max-width: 560px;
-    margin: 48px auto 0;
+    margin: 0 auto;
   }
 
   .demo-figure[hidden],
@@ -48,13 +48,6 @@
   }
 
   /* Play / Pause for the looping demos, like the showcase recordings. */
-  .demo-controls {
-    display: flex;
-    justify-content: center;
-    margin-top: 16px;
-  }
-
-  .demo-toggle,
   .pulse-toggle {
     position: relative;
     min-height: 32px;
@@ -72,22 +65,13 @@
   }
 
   /* 44px to touch, 32px to see. */
-  .demo-toggle::before,
   .pulse-toggle::before {
     content: "";
     position: absolute;
     inset: -6px;
   }
 
-  html:not(.js) .demo-toggle,
-  html:not(.js) .pulse-toggle,
-  html:not(.js) .demo-controls {
+  html:not(.js) .pulse-toggle {
     display: none;
-  }
-
-  @media (max-width: 640px) {
-    .demo-figure {
-      margin-top: 32px;
-    }
   }
 }

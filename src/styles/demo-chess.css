@@ -50,7 +50,7 @@
 
   .chess-square:focus-visible {
     z-index: 2;
-    outline: 3px solid var(--accent);
+    outline: 3px solid var(--app-accent);
     outline-offset: -3px;
     border-radius: 0;
   }
@@ -152,7 +152,7 @@
     border: 0;
     border-radius: var(--radius-pill);
     background: var(--code-bg);
-    color: var(--link);
+    color: var(--app-link);
     font: inherit;
     font-size: var(--text-small);
     font-weight: 600;

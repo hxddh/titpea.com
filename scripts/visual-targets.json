@@ -9,7 +9,7 @@
       "path": "/",
       "viewport": "desktop",
       "state": "section",
-      "section": "jobs-title"
+      "section": "handoffs-title"
     },
     {
       "path": "/zh/",
@@ -20,7 +20,7 @@
       "path": "/zh/",
       "viewport": "mobile",
       "state": "section",
-      "section": "jobs-title"
+      "section": "handoffs-title"
     },
     {
       "path": "/storage-agent-workbench/",

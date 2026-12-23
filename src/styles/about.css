@@ -2,24 +2,21 @@
 @layer tokens, base, chrome, components, demos, templates, locale, identity;
 
 @layer templates {
-  /* About (AboutPage.astro): the claim, the owner's words beside how to reach
-   them, then every tool as its icon and name. */
+  /* About (AboutPage.astro): the claim, then the owner's words beside the
+   portrait and how to reach them. */
   .about-portrait {
-    display: block;
     width: 112px;
     height: 112px;
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     border-radius: 50%;
     object-fit: cover;
   }
 
-  /* The owner's words fill the reading column, so they sit centred under
-   the centred title. */
   .about-body {
-    max-width: none;
     color: var(--ink);
-    font-size: var(--text-body);
+    font-size: var(--text-lede);
     line-height: 1.6;
+    letter-spacing: -0.012em;
   }
 
   .about-body p {
@@ -31,19 +28,18 @@
   }
 
   .about-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 24px;
-    margin: 4px 0 0;
+    display: grid;
+    justify-items: start;
+    margin: 0;
   }
 
-  /* The analytics disclosure: one quiet line under the links. */
+  /* The analytics disclosure: one quiet line under the words. */
   .about-analytics {
     max-width: 60ch;
-    margin: 4px 0 0;
-    text-wrap: pretty;
+    margin: 40px 0 0;
     color: var(--muted);
     font-size: var(--text-meta);
+    text-wrap: pretty;
   }
 
   /* Chinese wraps between phrases, never inside a word ("统 / 计"). */

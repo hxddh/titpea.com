@@ -93,7 +93,7 @@ export type BenchmarkGroup = {
 /**
  * A small measured comparison. The bars share one linear scale from zero
  * within each group, so a much faster tool really is a much shorter bar; the
- * exact values sit beside them. The gallery's title, line and caption carry
+ * exact values sit beside them. The showcase's title, line and caption carry
  * the takeaway and the test conditions.
  */
 export type BenchmarkChart = {
@@ -315,8 +315,8 @@ export type MenuBarRow = {
 export type VisualKind = Visual["kind"];
 
 /**
- * A capture after the hero: a compact head over the full frame, on a tile of
- * the product's colour. `asOf` names the release it shows.
+ * A capture after the hero: its claim and one line, then the picture whole
+ * (a tall one on the product's scene). `asOf` names the release it shows.
  */
 export type ImageShowcase = Image &
   AsOf & {
@@ -340,9 +340,8 @@ export type ImageShowcase = Image &
   };
 
 /**
- * A measured comparison after the hero, on the same product-colour tile: a
- * report card that holds the chart's title, line and caption with the bars
- * and values (ShowcaseGallery.astro).
+ * A measured comparison after the hero: bars and values under the claim
+ * and its line (Showcases.astro).
  */
 export type ChartShowcase = AsOf & {
   kind: "chart";
@@ -487,12 +486,19 @@ export type Product = {
    */
   price?: "unannounced";
   /**
-   * The featured products (two to five) lead Home in Selected work, each with
-   * its hero screenshot, that screenshot's caption and the release it shows.
+   * The products with a scene on Home (four to eight): the product's headline
+   * on its own ground, beside a picture cropped to its telling part. The
+   * product's page shows the capture whole.
    */
   featured?: {
-    /** Row order on Home, from 1. */
+    /** Order on Home, from 1. */
     order: number;
+    /** Across the page; otherwise half of it. Halves come in pairs. */
+    wide?: true;
+    /** How the picture sits (home.css): a window, its close-up, a phone, a popup, or key art to the edge. */
+    frame: "window" | "close" | "phone" | "popup" | "art";
+    /** The picture per language; omitted, the hero screenshot. A caption is required when it is not a plain capture. */
+    image?: Record<Locale, { src: string; width: number; height: number; caption?: string } & AsOf>;
   };
   /**
    * App icon: hero, local nav, catalog, About, 404, share image. Required

@@ -83,7 +83,7 @@ const failures = (
           return box.width > 0 && box.height > 0 && getComputedStyle(element).visibility !== "hidden";
         };
         const problems = [];
-        for (const element of document.querySelectorAll(".feature-points p, .faq-answer, .index-text")) {
+        for (const element of document.querySelectorAll(".feature-points p, .faq-answer, .row-text")) {
           if (!visible(element)) continue;
           const [a, b] = [luminance(getComputedStyle(element).color), luminance(background(element))];
           const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
@@ -96,7 +96,7 @@ const failures = (
           const element = walker.currentNode.parentElement;
           if (!walker.currentNode.textContent.trim() || seen.has(element)) continue;
           seen.add(element);
-          if (element.closest(".hero-visual-frame, svg, .sr-only, .skip-link") || !visible(element)) continue;
+          if (element.closest(".hero-object, svg, .sr-only, .skip-link") || !visible(element)) continue;
           const size = Number.parseFloat(getComputedStyle(element).fontSize);
           if (size < 12.9) problems.push(`${size}px text: "${element.textContent.trim().slice(0, 40)}"`);
         }

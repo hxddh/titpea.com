@@ -109,48 +109,10 @@ export function insertIntoIndex(indexSource, order, slug, line) {
     .replace(`\n${entryLine}\n`, `\n${entryLine}\n  ${name},\n`);
 }
 
-/**
- * Insert `make(indent)` lines into every run of lines whose key matches
- * `pattern` (group 1 = indent, group 2 = slug), before the first slug that
- * sorts after `slug`, or after the run.
- */
-function insertSorted(source, pattern, slug, make, runLength = 1) {
-  const rows = source.split("\n");
-  const out = [];
-  let index = 0;
-  while (index < rows.length) {
-    const match = rows[index].match(pattern);
-    if (!match) {
-      out.push(rows[index]);
-      index += 1;
-      continue;
-    }
-    let inserted = false;
-    while (index < rows.length) {
-      const row = rows[index].match(pattern);
-      if (!row) break;
-      if (!inserted && row[2] > slug) {
-        out.push(...make(row[1]));
-        inserted = true;
-      }
-      out.push(...rows.slice(index, index + runLength));
-      index += runLength;
-    }
-    if (!inserted) out.push(...make(match[1]));
-  }
-  return out.join("\n");
-}
-
+/** The product's scene (its ground and text colour), in alphabetical order among the others. */
 export function insertTokens(tokensSource, slug) {
-  if (tokensSource.includes(`--tint-${slug}:`)) throw new Error(`tokens.css already has --tint-${slug}`);
-  let css = insertSorted(
-    tokensSource,
-    /^(\s*)--tint-([\w-]+):/,
-    slug,
-    (indent) => [`${indent}--tint-${slug}: #8e8e93; /* ${MARKER}: sample the icon's colour */`],
-    1,
-  );
-  const rows = css.split("\n");
+  if (tokensSource.includes(`[data-product="${slug}"]`)) throw new Error(`tokens.css already has ${slug}`);
+  const rows = tokensSource.split("\n");
   // The rules sit inside @layer tokens, indented: match any indent and keep it.
   const heads = rows
     .map((row, index) => {
@@ -162,7 +124,8 @@ export function insertTokens(tokensSource, slug) {
   const indent = heads[0].indent;
   const block = [
     `${indent}[data-product="${slug}"] {`,
-    `${indent}  --product-tint: var(--tint-${slug});`,
+    `${indent}  --scene: #55555c; /* ${MARKER}: the product's ground, from its icon or screen */`,
+    `${indent}  --on-scene: #ffffff; /* ${MARKER}: text that reads on it, 7:1 */`,
     `${indent}}`,
   ];
   const next = heads.find((row) => row.slug > slug);

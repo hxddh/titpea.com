@@ -91,17 +91,8 @@ type Ui = {
   copyFailed: string;
   /** Labels of the product page's spec sheet. */
   spec: { label: string; source: string };
-  /** The hero's band of figures (design v8). Each figure is a fact from the
-   catalog; these are only the words under it. */
-  stats: {
-    platforms: string;
-    license: string;
-    networkNone: string;
-    networkOnRequest: { figure: string; caption: string };
-    networkAutomatic: { figure: string; caption: string };
-    version: string;
-  };
-  gallery: { label: string; previous: string; next: string };
+  /** A product hero's network fact, by level; it links to the Privacy page's row. */
+  networkFacts: Record<PrivacySummary["network"], string>;
   /** The release a capture shows: "Captured at v15.0.0". Said once under the
    hero, and under a showcase only when its release differs. `{version}` is filled in. */
   capturedAt: string;
@@ -114,7 +105,6 @@ type Ui = {
   privacy: string;
   groups: Record<Line, string>;
   // Home
-  productIndex: string;
   homeMetaTitle: string;
   homeTitle: string;
   homeDescription: string;
@@ -123,10 +113,8 @@ type Ui = {
   moreToolsTitle: string;
   /** A family's title and one line; `roles` is each member's step, by slug. */
   families: Record<FamilyId, { title: string; roles: Record<string, string> }>;
-  aboutMore: string;
   /** Home's router: each family's members by the step they take (`families`), then the handoffs. */
   jobsTitle: string;
-  jobsLead: string;
   handoffsTitle: string;
   /** `{format}` is the file one step hands the next. */
   handoff: string;
@@ -134,7 +122,6 @@ type Ui = {
   /** The footer's link to /llms.txt, and how an agent reaches a product (`agentAccess`). */
   forAgents: string;
   agentKinds: Record<AgentAccess["kind"], string>;
-  agentFilter: string;
   agentShortTags: Record<AgentAccess["kind"], string>;
   jobsMcpSetup: { summary: string; note: string; llmsLink: string };
   productAgent: {
@@ -192,9 +179,6 @@ type Ui = {
   privacyLevels: Record<PrivacySummary["network"], string>;
   // Catalog vocabulary: one word for each platform and kind, everywhere.
   products: string;
-  allLabel: string;
-  /** Names the category chips on Home for assistive tech. */
-  filterLabel: string;
   /** Labels a platform tag; `{min}` is the oldest supported version. */
   platforms: Record<"macos" | "windows" | "linux" | "chrome" | "android", { name: string; min: string }>;
   /** What kind of thing it is, by product type. */
@@ -229,15 +213,11 @@ export const ui: Record<Locale, Ui> = {
       label: "Specifications",
       source: "Source",
     },
-    stats: {
-      platforms: "platforms",
-      license: "open-source licence",
-      networkNone: "network connections",
-      networkOnRequest: { figure: "Opt-in", caption: "online only when you ask" },
-      networkAutomatic: { figure: "Online", caption: "connects on its own, see Privacy" },
-      version: "latest release",
+    networkFacts: {
+      none: "Never goes online",
+      onRequest: "Online only when you ask",
+      automatic: "Connects on its own",
     },
-    gallery: { label: "Screenshots", previous: "Previous", next: "Next" },
     capturedAt: "Captured at {version}",
     pauseVideo: "Pause",
     commandOutput: "Show real output",
@@ -252,7 +232,6 @@ export const ui: Record<Locale, Ui> = {
       everyday: "Everyday",
       games: "Games",
     },
-    productIndex: "One developer",
     homeMetaTitle: "Titpea — Small software by hxddh",
     homeTitle: "Small software, made with care.",
     homeDescription: "Small software by one developer, hxddh: object storage, coding agents, Chrome extensions, games.",
@@ -283,9 +262,7 @@ export const ui: Record<Locale, Ui> = {
         },
       },
     },
-    aboutMore: "About hxddh",
     jobsTitle: "Start from the job",
-    jobsLead: "The storage and agent tools, each by the step it takes.",
     handoffsTitle: "Tools that hand work on",
     handoff: "hands on {format}",
     workflows: {
@@ -306,7 +283,6 @@ export const ui: Record<Locale, Ui> = {
     },
     forAgents: "For agents (llms.txt)",
     agentKinds: { mcp: "MCP server", json: "JSON output", skill: "Agent skills" },
-    agentFilter: "MCP & JSON",
     agentShortTags: { mcp: "MCP", json: "JSON", skill: "Skill" },
     jobsMcpSetup: {
       summary: "Connect the local MCP servers to a coding agent",
@@ -363,8 +339,6 @@ export const ui: Record<Locale, Ui> = {
     privacyColumns: { tool: "Tool", network: "Network", stays: "Where data stays" },
     privacyLevels: { none: "None", onRequest: "Only when you ask", automatic: "Automatic" },
     products: "Products",
-    allLabel: "All",
-    filterLabel: "Show",
     platforms: {
       macos: { name: "macOS", min: "macOS {min}+" },
       windows: { name: "Windows", min: "Windows {min}+" },
@@ -404,15 +378,7 @@ export const ui: Record<Locale, Ui> = {
     copied: "已复制",
     copyFailed: "已选中，请手动复制",
     spec: { label: "规格", source: "源码" },
-    stats: {
-      platforms: "个平台",
-      license: "开源许可",
-      networkNone: "次联网",
-      networkOnRequest: { figure: "按需", caption: "只在你要求时联网" },
-      networkAutomatic: { figure: "联网", caption: "会自动联网，详见隐私页" },
-      version: "最新版本",
-    },
-    gallery: { label: "截图", previous: "上一张", next: "下一张" },
+    networkFacts: { none: "从不联网", onRequest: "只在你要求时联网", automatic: "会自动联网" },
     capturedAt: "截自 {version}",
     pauseVideo: "暂停",
     commandOutput: "查看实际输出",
@@ -427,7 +393,6 @@ export const ui: Record<Locale, Ui> = {
       everyday: "日常",
       games: "游戏",
     },
-    productIndex: "一个人开发",
     homeMetaTitle: "Titpea — hxddh 的小软件",
     homeTitle: "认真做的小软件",
     homeDescription: "hxddh 一个人开发的小软件：对象存储、编码 Agent、Chrome 扩展、游戏。",
@@ -458,9 +423,7 @@ export const ui: Record<Locale, Ui> = {
         },
       },
     },
-    aboutMore: "关于 hxddh",
     jobsTitle: "从要做的事开始",
-    jobsLead: "存储和 Agent 两套工具，按各自负责的那一步排列。",
     handoffsTitle: "前后衔接的工具",
     handoff: "交出 {format}",
     workflows: {
@@ -481,7 +444,6 @@ export const ui: Record<Locale, Ui> = {
     },
     forAgents: "给 Agent（llms.txt）",
     agentKinds: { mcp: "MCP 服务器", json: "JSON 输出", skill: "Agent 技能" },
-    agentFilter: "支持 Agent",
     agentShortTags: { mcp: "MCP", json: "JSON", skill: "技能" },
     jobsMcpSetup: {
       summary: "一键接入全部本地 MCP 服务器",
@@ -534,8 +496,6 @@ export const ui: Record<Locale, Ui> = {
     privacyColumns: { tool: "工具", network: "联网", stays: "数据留在哪里" },
     privacyLevels: { none: "不联网", onRequest: "只在你要求时", automatic: "自动" },
     products: "产品",
-    allLabel: "全部",
-    filterLabel: "显示",
     platforms: {
       macos: { name: "macOS", min: "macOS {min}+" },
       windows: { name: "Windows", min: "Windows {min}+" },

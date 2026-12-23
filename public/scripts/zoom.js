@@ -1,7 +1,7 @@
 // Screenshot zoom: each product screenshot becomes a button that opens the
 // full image in a modal dialog. Esc, the close button, or a click closes it.
 (function () {
-  var shots = document.querySelectorAll(".product-screenshot-visual img, .show-shot img, .show-figure img");
+  var shots = document.querySelectorAll(".show-hero img, .show-shot img, .show-figure img");
   if (!shots.length || typeof HTMLDialogElement !== "function") return;
   var zh = document.documentElement.lang.indexOf("zh") === 0;
   var dialog;

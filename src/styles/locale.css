@@ -31,7 +31,7 @@
   :lang(zh) .prose,
   :lang(zh) .about-body,
   :lang(zh) .feature-points p,
-  :lang(zh) .index-text,
+  :lang(zh) .row-text,
   :lang(zh) .faq-answer {
     line-height: 1.75;
     letter-spacing: 0;
@@ -42,7 +42,7 @@
   /* Short Chinese text: never a one-character last line (pretty), but no
    balancing either: balance halves a line and breaks inside words
    (「工具不/变」, 「下/载」). */
-  :lang(zh) :is(.feature-points p, .index-text, .sub, .shot-caption, .pick-text) {
+  :lang(zh) :is(.feature-points p, .row-text, .sub, .shot-caption) {
     text-wrap: pretty;
   }
 

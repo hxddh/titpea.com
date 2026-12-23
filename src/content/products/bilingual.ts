@@ -6,6 +6,14 @@ export default defineProduct({
   type: "extension",
   platforms: [{ id: "chrome", min: "138" }],
   version: "v4.0.0",
+  featured: {
+    order: 6,
+    frame: "close",
+    image: {
+      en: { src: "/assets/bilingual-lookup-en.webp", width: 2560, height: 1448, asOf: "v4.0.0" },
+      zh: { src: "/assets/bilingual-lookup-zh.webp", width: 2560, height: 1448, asOf: "v4.0.0" },
+    },
+  },
   icon: "/assets/icons/bilingual.webp",
   og: "/assets/og-bilingual.png",
   schema: {

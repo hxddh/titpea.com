@@ -1,123 +1,21 @@
 @layer templates {
-  /* The page language every page shares (DESIGN.md, "Page shape"):
-   text in one centred reading column, pictures across the whole shell on the
-   product's own colour; a section's heading and its line above its content;
-   lists on hairlines, not panels. The two columns remain for pages whose rows
-   pair a label with content (About, Releases, Privacy). */
+  /* The page language every page shares (DESIGN.md, v10): a large centred
+   title, full-width scenes in the products' own colours, and one list: its
+   title in the left column, its rows in the right one, a hairline above. */
 
-  /* No page keeps two columns. What was the margin (a label, a
-   link, a fact) stacks above its content in the one centred reading column,
-   so About, Releases and Privacy share the product pages' axis. */
-  .cols {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 20px;
-    max-width: var(--narrow);
-    margin-inline: auto;
-  }
-
-  .cols-margin,
-  .cols-main,
-  .cols-full {
-    grid-column: 1 / -1;
-    min-width: 0;
-  }
-
-  /* A page's first explanation comes before its facts. */
-  :is(.home-hero, .about-hero, .product-hero) .cols-main {
-    order: -1;
-  }
-
-  /* Their titles open centred, as on Home and the product pages; the reading
-   column below keeps its text left-aligned. */
-  .about-hero {
+  /* Heroes */
+  .home-hero,
+  .about-hero,
+  .page-hero {
+    padding-top: clamp(64px, 8vw, 116px);
     text-align: center;
   }
 
-  .about-hero .display {
-    margin-inline: auto;
-  }
-
-  .about-hero .lead {
-    margin-inline: auto;
-  }
-
-  .about-hero :is(.about-body, .cols-margin:has(.about-links), .about-analytics) {
-    text-align: left;
-  }
-
-  /* On About, the label over the links only repeated the title. */
-  .about-hero .cols-margin:has(.about-links) > .fact {
-    display: none;
-  }
-
-  /* Sections are parted by space alone; .rule only marks where one starts. */
-  .rule {
-    padding-top: 0;
-  }
-
-  /* A page opens on its title, close to the header, so the first screen
-   reaches the product. */
-  .home-hero,
-  .about-hero,
-  .product-hero,
-  .page-hero {
-    padding-top: 72px;
-  }
-
-  /* Positioned, so a section paints over the title's washes above it. */
-  .page-section {
-    position: relative;
-    padding-top: 120px;
-  }
-
-  /* Three soft washes behind every page's title; on a product
-   page the first takes the product's colour (tokens.css). Decoration only:
-   the text keeps its contrast on the bare page. */
-  :is(.home-hero, .product-hero, .about-hero, .page-hero) {
-    position: relative;
-    isolation: isolate;
-  }
-
-  :is(.home-hero, .product-hero, .about-hero, .page-hero)::before {
-    content: "";
-    position: absolute;
-    /* The window's width, not the hero's: a hero inside the shell would cut
-     the washes off in a straight edge. */
-    inset: -160px calc(50% - 50vw) auto;
-    z-index: -1;
-    height: 1000px;
-    background: var(--wash);
-    pointer-events: none;
-  }
-
-  /* A list that follows a title, and a list's own panel: one soft grey
-   surface with rounded corners, its rows on hairlines inside. */
-  .about-hero + .page-section {
-    padding-top: 72px;
-  }
-
-  .list-panel {
-    padding: 4px 28px;
-    border-radius: var(--radius-card);
-    background: var(--paper-raised);
-  }
-
-  .list-panel > :last-child {
-    border-bottom: 0;
-  }
-
-  /* The footer's own margin parts the last section from it. */
-  .page-end {
-    padding-bottom: 0;
-  }
-
-  /* The title. */
   .display {
-    max-width: 15em;
-    margin: 0 0 20px;
+    max-width: 13em;
+    margin: 0 auto 22px;
     font-size: var(--title-display);
-    line-height: 1.04;
+    line-height: 1.02;
     text-wrap: balance;
   }
 
@@ -125,43 +23,148 @@
     display: block;
   }
 
-  /* Every section heading. */
-  .heading {
-    margin: 0;
-    font-size: var(--text-heading);
-    font-weight: 700;
-    line-height: 1.07;
-    text-wrap: balance;
-  }
-
-  /* A section opens on its heading and one line, centred above its content
-   (design v8). */
-  .section-head {
-    max-width: 46em;
-    margin: 0 auto 56px;
-    text-align: center;
-  }
-
-  .section-head .sub {
-    max-width: 40em;
-    margin: 16px auto 0;
-    font-size: var(--text-heading-s);
-  }
-
-  .section-head > .heading + .fact {
-    margin-top: 8px;
-  }
-
-  /* Text content (lists, answers, commands) holds one width under its
-   heading, so every right edge on the page lines up. */
-  .section-body {
-    max-width: var(--narrow);
+  .lead {
     margin-inline: auto;
   }
 
-  /* A fact: a version, a date, a licence, a count, a figure's label. Small,
-   quiet, in the reading face with tabular figures; mono is kept for what is
-   typed (commands, code, a repository's path). */
+  /* Sections are parted by space alone. */
+  .page-section {
+    padding-top: var(--section-y);
+  }
+
+  .heading {
+    margin: 0;
+    font-size: var(--text-heading);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .heading + .set {
+    margin-top: 44px;
+  }
+
+  /* The one list. */
+  .set {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+    gap: 20px 48px;
+    padding-block: 44px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Inside .shell the hairline runs the text's width, not the gutters'. */
+  .set.shell {
+    width: calc(100% - 2 * var(--gutter));
+    max-width: var(--shell);
+    padding-inline: 0;
+  }
+
+  .sets {
+    margin-top: var(--section-y);
+  }
+
+  .set-head {
+    position: sticky;
+    top: 92px;
+    align-self: start;
+  }
+
+  .set-title {
+    margin: 0;
+    font-size: var(--text-title);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .set-head .sub {
+    max-width: 22em;
+    margin-top: 10px;
+    font-size: var(--text-small);
+    line-height: 1.55;
+  }
+
+  .set-body {
+    min-width: 0;
+  }
+
+  /* A row of the list: icon, name and line, facts at the right. */
+  .rows {
+    margin: -13px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 18px;
+    min-height: 74px;
+    margin-inline: -14px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  a.row:hover {
+    background: var(--paper-raised);
+    text-decoration: none;
+  }
+
+  .row img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .row strong {
+    display: block;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .row-text {
+    display: block;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .row-meta {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    color: var(--muted);
+    font-size: var(--text-meta);
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  /* The page you are on, among its family: marked, not a link. */
+  .row[aria-current] {
+    background: var(--paper-raised);
+  }
+
+  /* A scene: a product's own ground, with its text and its picture. */
+  .scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-scene);
+    background: var(--scene);
+  }
+
+  .scene-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(26px, 3vw, 44px);
+  }
+
+  /* A fact: a version, a date, a count, a figure's label. */
   .fact {
     margin: 0;
     color: var(--muted);
@@ -170,11 +173,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .cols-margin > .heading + .fact {
-    margin-top: 8px;
-  }
-
-  /* A link that stands alone: underlined ink, the site colour on hover. */
+  /* A link that stands alone. */
   .textlink {
     display: inline-flex;
     align-items: center;
@@ -182,45 +181,14 @@
     min-height: 44px;
     color: var(--ink);
     font-weight: 500;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: var(--link-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.26em;
   }
 
   .textlink:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-  }
-
-  .textlink::after {
-    content: "→";
-    color: var(--muted);
-    transition: transform 0.2s ease;
-  }
-
-  .textlink:hover::after {
-    transform: translateX(2px);
-  }
-
-  /* Beside the primary action, the second one is an outlined button. */
-  .actions .textlink {
-    padding: 0 20px;
-    border-radius: var(--radius-pill);
-    box-shadow: inset 0 0 0 1px var(--soft-line);
-    transition: background-color 0.2s ease;
-  }
-
-  .actions .textlink:hover {
-    background: var(--row-hover);
-    text-decoration: none;
-  }
-
-  .actions .textlink::after {
-    content: none;
-  }
-
-  .actions .button.large + .textlink {
-    min-height: 50px;
-    padding: 0 24px;
+    text-decoration-color: currentColor;
   }
 
   .button-version {
@@ -228,90 +196,21 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Under a figure: its number and the release it was captured at, then what
-   the reader cannot see in it. */
+  /* Under a picture: what the reader cannot see in it, and its release. */
   .figure-note {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px 20px;
-    max-width: var(--narrow);
-    margin: 22px auto 0;
+    gap: 2px 20px;
+    max-width: 60ch;
+    margin: 18px auto 0;
+    color: var(--muted);
+    font-size: var(--text-meta);
+    line-height: 1.55;
     text-align: center;
-    color: var(--muted);
-    font-size: var(--text-meta);
-    line-height: 1.5;
   }
 
-  .figure-note a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-block: -12px;
-    color: var(--ink-2);
-  }
-
-  /* A name with its icon, in a list of tools. */
-  .tool-links {
-    display: grid;
-    gap: 2px;
-    margin: 12px 0 4px;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tool-links :is(a, span.tool-link) {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    color: var(--ink);
-  }
-
-  .tool-links [aria-current] {
-    font-weight: 600;
-  }
-
-  .tool-links small {
-    color: var(--muted);
-    font-size: var(--text-meta);
-  }
-
-  /* Facts beside a name (platform, licence, version, network): one quiet
-   line of text, parted by thin dots, never boxed. The separator ends an item,
-   so a wrapped line never starts with one; gaps, not markup whitespace, set
-   the spacing. Versions are mono. */
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    row-gap: 2px;
-    color: var(--muted);
-    font-size: var(--text-meta);
-    line-height: 1.5;
-  }
-
-  :where(.tags) {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tags > * {
-    white-space: nowrap;
-  }
-
-  .tags > *:not(:last-child)::after {
-    content: "·";
-    margin-inline: 0.6em;
-    color: var(--faint);
-  }
-
-  /* Tabular figures only on the version: in Inter they also widen the
-   hyphen, which split "Apache-2.0" and "S3-compatible". */
-  .tag-version,
-  .tags > [data-tone="version"] {
-    color: var(--ink-2);
+  .tag-version {
     font-family: var(--mono);
     font-variant-numeric: tabular-nums;
   }
@@ -323,7 +222,6 @@
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     border-radius: 6px;
-    /* Ink, not the surrounding muted grey: 4.5:1 on the code chip. */
     color: var(--ink);
     background: var(--code-bg);
     font-size: 0.88em;
@@ -334,238 +232,47 @@
     white-space: nowrap;
   }
 
-  /* The tile: a capture whole on a soft field of the product's colour, the
-   App Store's way of showing a window (design v8). */
-  .g-tile {
-    display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-    place-items: center;
-    padding: 5%;
-    overflow: hidden;
-    border-radius: var(--radius-tile);
-    background: var(--tile-fill);
-    box-shadow: var(--tile-edge);
-  }
-
-  /* The capture whole, centred, with equal margins: it fills the width, or,
-   when it is taller than the tile's opening (data-fit="height"), the height. */
-  .g-tile > * {
-    display: block;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .g-tile[data-fit="height"] > * {
-    width: auto;
-    height: 100%;
-  }
-
-  .g-tile .shot {
-    padding: 0;
-    border-radius: var(--radius-window);
-    background: none;
-    box-shadow: var(--shadow-tile-shot);
-  }
-
-  .g-tile .shot img {
-    border-radius: 0;
-  }
-
-  /* zoom.js wraps a capture in a button; the button joins the height chain,
-   or the capture would fall back to the tile's width and overflow it. */
-  .g-tile[data-fit="height"] .shot :is(img, video, .zoom-trigger) {
-    width: auto;
-    height: 100%;
-  }
-
-  /* A tall capture in a tile of its own height (the hero): about its real width. */
-  .g-tile[data-portrait]:not([data-fit]) > * {
-    width: auto;
-    max-width: min(380px, 100%);
-  }
-
-  /* The gallery (ShowcaseGallery.astro, Home's picks): the first card on
-   the shell's edge, the row running off the right to say there is more. */
-  .gallery {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gallery-inset);
-    scrollbar-width: none;
-  }
-
-  .gallery::-webkit-scrollbar {
-    display: none;
-  }
-
-  .gallery:focus-visible {
-    outline: none;
-  }
-
-  .gallery:focus-visible .g-tile {
-    box-shadow: 0 0 0 2px var(--accent);
-  }
-
-  .g-track {
-    display: flex;
-    gap: 20px;
-    width: max-content;
-    margin: 0;
-    padding: 4px var(--gallery-inset) 8px;
-    list-style: none;
-  }
-
-  .g-card {
-    width: min(860px, 84vw);
-    scroll-snap-align: start;
-  }
-
-  .g-card figure {
-    margin: 0;
-  }
-
-  .g-card .g-tile {
-    aspect-ratio: 16 / 10.5;
-  }
-
-  /* One showcase: the whole shell, no row. */
-  .gallery-section[data-count="1"] .g-track {
-    width: auto;
-    max-width: calc(var(--shell) + 2 * var(--gutter));
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-  }
-
-  .gallery-section[data-count="1"] .g-card {
-    width: 100%;
-  }
-
-  .g-caption {
-    max-width: 56ch;
-    padding: 18px 6px 0;
-  }
-
-  /* 600 where it is plain text (Home's picks, a <strong>); as a gallery
-   item's h2 on a product page it takes the headings' 700 (identity.css). */
-  .g-title {
-    margin: 0;
-    font-family: var(--sans);
-    font-size: var(--text-heading-s);
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-  }
-
-  .g-caption > p {
-    margin: 4px 0 0;
-    color: var(--ink-2);
-    font-size: var(--text-small);
-    line-height: 1.47;
-    text-wrap: pretty;
-  }
-
-  .g-caption .figure-note {
-    justify-content: flex-start;
-    margin: 8px 0 0;
-    text-align: left;
-  }
-
-  .g-paddles {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 22px;
-  }
-
-  .g-paddles[hidden] {
-    display: none;
-  }
-
-  .g-paddle {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: var(--radius-pill);
-    color: var(--ink);
-    background: var(--code-bg);
-    cursor: pointer;
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s ease;
-  }
-
-  .g-paddle:active {
-    transform: scale(0.94);
-  }
-
-  .g-paddle:disabled {
-    opacity: 0.35;
-    cursor: default;
-  }
-
-  .g-paddle svg {
-    width: 15px;
-    height: 15px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  @media (hover: none) {
-    .g-paddles {
-      display: none;
-    }
-  }
-
   @media (max-width: 900px) {
-    .cols-margin,
-    .cols-main {
-      grid-column: 1 / -1;
+    .set {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 34px;
     }
 
-    .page-section {
-      padding-top: 88px;
+    .set-head {
+      position: static;
+    }
+
+    .set-head .sub {
+      max-width: var(--measure);
     }
   }
 
   @media (max-width: 640px) {
-    .home-hero,
-    .about-hero,
-    .product-hero,
-    .page-hero {
-      padding-top: 48px;
-    }
-
     .display {
       margin-bottom: 16px;
     }
 
-    .section-head {
-      margin-bottom: 36px;
+    .row {
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 0 14px;
     }
 
-    .shot {
-      border-radius: 10px;
+    .row img {
+      width: 44px;
+      height: 44px;
     }
 
-    .g-tile {
-      border-radius: 20px;
+    .row-meta {
+      display: none;
     }
 
-    .list-panel {
-      padding-inline: 18px;
-      border-radius: 18px;
+    .scene {
+      border-radius: 22px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .textlink::after,
-    .actions .textlink,
-    .g-paddle {
+    .row {
       transition: none;
     }
   }

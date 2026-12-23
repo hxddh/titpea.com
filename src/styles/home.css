@@ -2,268 +2,260 @@
 @layer tokens, base, chrome, components, demos, templates, locale, identity;
 
 @layer templates {
-  /* Home (HomePage.astro), design v8: a centred title on soft washes; the
-   picks as a gallery of tiles; then every product as a card, by line, with a
-   segmented control. */
-  .home-hero {
-    text-align: center;
-  }
-
-  .home-hero .display {
-    margin-inline: auto;
-  }
-
-  .home-hero .lead {
-    margin-inline: auto;
-  }
-
-  .home-hero .actions {
+  /* Home (HomePage.astro): the shelf of every product's icon, six scenes, the
+   tools that hand a file on, then everything by line. */
+  .shelf {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    margin-top: 28px;
+    gap: var(--shelf-gap);
+    margin: clamp(48px, 5.6vw, 82px) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  /* A pick: the tile, then the icon, name and eyebrow, then the claim. */
-  .pick a {
+  .shelf li {
+    width: calc((100% - 10 * var(--shelf-gap)) / 11);
+  }
+
+  .shelf a {
     display: block;
+    border-radius: var(--icon-radius);
+    transition:
+      transform 0.45s var(--ease),
+      opacity 0.3s ease;
+  }
+
+  .shelf img {
+    width: 100%;
+    height: auto;
+  }
+
+  .shelf-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 24px 0 0;
+    color: var(--ink-2);
+    font-size: var(--text-body);
+  }
+
+  .shelf-caption a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .shelf-caption strong {
+    margin-inline-end: 0.6em;
     color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (hover: hover) {
+    .shelf a:hover {
+      transform: translateY(-8px);
+    }
+
+    .shelf:has(a:hover) a:not(:hover) {
+      opacity: 0.42;
+    }
+  }
+
+  /* The scenes */
+  .scenes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: min(1400px, 100% - 32px);
+    margin: clamp(56px, 7vw, 104px) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .scenes .scene {
+    height: clamp(480px, 44vw, 640px);
     text-decoration: none;
   }
 
-  .pick-tile {
-    transition: transform 0.35s ease;
+  .scenes [data-wide] {
+    grid-column: 1 / -1;
   }
 
-  .pick a:hover .pick-tile {
-    transform: translateY(-2px);
+  .scenes [data-wide] .scene {
+    flex-direction: row;
+    height: clamp(440px, 42vw, 600px);
   }
 
-  .pick .g-caption {
-    display: grid;
-    gap: 6px;
+  .scenes [data-wide] .scene-text {
+    flex: 0 0 39%;
+    justify-content: flex-end;
   }
 
-  .pick-ident {
+  .scene-name {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 4px 10px;
+    gap: 10px;
+    color: var(--ink-2);
+    font-weight: 500;
   }
 
-  .pick-ident img {
+  .scene-name img {
     width: 28px;
     height: 28px;
   }
 
-  .pick-eyebrow {
-    color: var(--muted);
-    font-size: var(--text-small);
-  }
-
-  .pick a:hover .g-title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-
-  .pick-text {
-    color: var(--ink-2);
-    font-size: var(--text-small);
-    line-height: 1.47;
-    text-wrap: pretty;
-  }
-
-  /* The segmented control: one line at a time. */
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: max-content;
-    max-width: 100%;
-    margin: -24px auto 48px;
-    padding: 3px;
-    border-radius: var(--radius-pill);
-    background: var(--code-bg);
-    box-shadow: inset 0 0 0 1px var(--line);
-  }
-
-  .filters[hidden] {
-    display: none;
-  }
-
-  .chip {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: var(--radius-pill);
-    color: var(--ink-2);
-    background: transparent;
-    font: inherit;
-    font-size: var(--text-small);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
-  }
-
-  /* 44px hit area around the 36px segment. */
-  .chip::before {
-    content: "";
-    position: absolute;
-    inset: -4px 0;
-  }
-
-  .chip:hover {
-    color: var(--ink);
-  }
-
-  .chip[aria-pressed="true"] {
-    color: var(--ink);
-    background: var(--glass-strong);
-    box-shadow: var(--shadow-glass);
-  }
-
-  /* The index: each line's label, then its products as cards. Only between
-   groups that show, so a filtered list starts at the top. */
-  /* The router: each kit's tools by the step they take, as rows on a grey
-   panel; then the tools that hand a file to the next, one card each. */
-  .jobs,
-  .handoffs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .jobs-family,
-  .handoff {
-    padding: 22px 24px;
-    border-radius: var(--radius-card);
-    background: var(--paper-raised);
-  }
-
-  .jobs-rows {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .jobs-rows li + li {
-    border-top: 1px solid var(--line);
-  }
-
-  .jobs-rows a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 48px;
-    padding-block: 8px;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .jobs-role {
-    min-width: 0;
-    line-height: 1.35;
-  }
-
-  .jobs-tool {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink-2);
-    font-size: var(--text-small);
+  .scene-title {
+    font-size: var(--text-scene);
     font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
 
-  .jobs-rows a:hover .jobs-role,
-  .handoff-steps a:hover strong {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+  :lang(zh) .scene-title {
+    font-synthesis: none;
+    line-height: 1.24;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
-  .jobs + .handoffs-title {
-    margin-top: 56px;
+  .scene-picture {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .scene-picture img {
+    position: absolute;
+    top: 6%;
+    left: 8%;
+    width: 142%;
+    max-width: none;
+    border-radius: 14px;
+    box-shadow: var(--shadow-shot);
+    transition: transform 0.9s var(--ease);
+  }
+
+  [data-wide] .scene-picture img {
+    top: 12%;
+    left: 4%;
+    width: 128%;
+  }
+
+  /* How a picture sits: a window's close-up, a phone, a popup, or key art
+   that fills its side of the scene to the edge. */
+  [data-frame="close"] .scene-picture img {
+    left: 8%;
+    width: 190%;
+  }
+
+  [data-frame="phone"] .scene-picture img {
+    left: 19%;
+    width: 62%;
+    border-radius: 26px;
+  }
+
+  [data-frame="popup"] .scene-picture img {
+    left: 16%;
+    width: 68%;
+    border-radius: 20px;
+  }
+
+  [data-frame="art"] .scene-picture img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 60% 50%;
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .scene:hover .scene-picture img {
+      transform: translateY(-6px);
+    }
+
+    [data-frame="art"] .scene:hover .scene-picture img {
+      transform: scale(1.02);
+    }
+  }
+
+  /* The tools that hand a file on: one tool, the format, the next. */
+  .handoffs {
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .handoff {
+    padding-block: 26px;
+    border-top: 1px solid var(--line);
   }
 
   .handoff-name {
     display: block;
-    margin-bottom: 12px;
-    font-size: var(--text-heading-s);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: var(--text-small);
+    font-weight: 500;
   }
 
   .handoff-steps {
-    display: grid;
+    display: flex;
+    align-items: center;
+    gap: 20px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .handoff-steps > li {
-    display: grid;
-    gap: 2px;
+    flex: 1;
+    min-width: 0;
   }
 
-  .handoff-steps a {
-    display: inline-flex;
+  .handoff-steps > .handoff-format {
+    display: flex;
+    flex: none;
     align-items: center;
-    justify-self: start;
-    gap: 10px;
-    min-height: 44px;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .handoff-text {
-    color: var(--ink-2);
-    font-size: var(--text-small);
-    line-height: 1.47;
-    text-wrap: pretty;
-  }
-
-  /* What one step hands the next: a file format, on the line between. */
-  .handoff-format {
-    justify-self: start;
-    margin-block: 12px 4px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: var(--paper);
-    box-shadow: inset 0 0 0 1px var(--line);
-    color: var(--ink-2);
+    gap: 12px;
+    color: var(--muted);
     font-size: var(--text-meta);
   }
 
-  .handoff-format code {
-    color: var(--ink);
-    font-family: var(--mono);
+  .handoff-format::before,
+  .handoff-format::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--soft-line);
   }
 
-  .handoff-format::before {
-    content: "↓ " / "";
+  .handoff .row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    margin-inline: 0;
+    padding-inline: 14px;
   }
 
+  .handoff-steps > li:first-child .row {
+    margin-left: -14px;
+  }
+
+  /* The coding-agent setup, a disclosure under the handoffs. */
   .jobs-setup {
-    margin-top: 24px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
   }
 
   .jobs-setup summary {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: space-between;
     min-height: 44px;
-    color: var(--link);
-    font-size: var(--text-small);
+    font-weight: 500;
     list-style: none;
     cursor: pointer;
   }
@@ -273,43 +265,35 @@
   }
 
   .jobs-setup summary::after {
-    content: "›";
-    transition: transform 0.2s ease;
+    content: "+";
+    color: var(--muted);
+    font-size: var(--text-title);
+    font-weight: 300;
   }
 
   .jobs-setup[open] summary::after {
-    transform: rotate(90deg);
-  }
-
-  .jobs-setup-body {
-    margin-top: 10px;
-    padding: 20px 24px;
-    border-radius: var(--radius-card);
-    background: var(--paper-raised);
+    content: "–";
   }
 
   .jobs-setup-note {
-    margin: 0 0 12px;
+    max-width: var(--measure);
+    margin: 4px 0 16px;
     color: var(--ink-2);
-    font-size: var(--text-small);
-    line-height: 1.5;
   }
 
   .jobs-setup-code-wrap {
     position: relative;
+    margin-bottom: 14px;
   }
 
   .jobs-setup-code {
     margin: 0;
-    padding: 16px 96px 16px 20px;
+    padding: 18px 110px 18px 20px;
     overflow-x: auto;
     border-radius: 16px;
-    color: var(--ink);
-    background: var(--code-bg);
-    box-shadow: inset 0 0 0 1px var(--line);
-    font-family: var(--mono);
-    font-size: var(--text-meta);
-    line-height: 1.65;
+    background: var(--paper-raised);
+    font-size: var(--text-small);
+    line-height: 1.7;
   }
 
   .jobs-copy-button {
@@ -317,15 +301,15 @@
     top: 10px;
     right: 10px;
     min-width: 64px;
-    min-height: 40px;
-    padding: 0 14px;
+    min-height: 44px;
+    padding: 0 16px;
     border: 0;
     border-radius: var(--radius-pill);
-    color: var(--ink);
-    background: var(--paper);
-    box-shadow: inset 0 0 0 1px var(--line);
-    font-family: var(--mono);
+    color: var(--on-accent);
+    background: var(--accent-fill);
+    font: inherit;
     font-size: var(--text-meta);
+    font-weight: 500;
     cursor: pointer;
   }
 
@@ -333,153 +317,66 @@
     display: none;
   }
 
-  .jobs-copy-button[data-state="copied"] {
-    color: var(--link);
-  }
-
   @media (max-width: 900px) {
-    .jobs,
-    .handoffs {
-      grid-template-columns: minmax(0, 1fr);
+    .handoff-steps {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .handoff-steps > li:first-child .row,
+    .handoff .row {
+      margin-inline: -14px;
+    }
+
+    .handoff-steps > .handoff-format {
+      padding-left: 66px;
+    }
+
+    .handoff-format::before {
+      display: none;
     }
   }
 
-  @media (max-width: 640px) {
-    .jobs-family,
-    .handoff,
-    .jobs-setup-body {
-      padding: 16px 18px;
-      border-radius: 18px;
+  @media (max-width: 760px) {
+    .shelf li {
+      width: calc((100% - 5 * var(--shelf-gap)) / 6);
+    }
+
+    .scenes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .scenes .scene,
+    .scenes [data-wide] .scene {
+      flex-direction: column;
+      height: 500px;
+    }
+
+    .scenes [data-wide] .scene-text {
+      flex: none;
+    }
+
+    [data-wide]:not([data-frame="art"]) .scene-picture img {
+      top: 4%;
+      left: 8%;
+      width: 170%;
     }
 
     .jobs-setup-code {
-      padding-right: 20px;
+      padding: 18px 20px 68px;
     }
 
     .jobs-copy-button {
-      position: static;
-      margin-top: 8px;
-      background: var(--code-bg);
-      box-shadow: none;
-    }
-  }
-
-  .index-group:not([hidden]) ~ .index-group:not([hidden]) {
-    margin-top: 56px;
-  }
-
-  .index-group[hidden] {
-    display: none;
-  }
-
-  .index-title {
-    margin: 0 0 16px;
-    color: var(--ink-2);
-    font-family: var(--sans);
-    font-size: var(--text-small);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .index-cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .index-card {
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 6px;
-    height: 100%;
-    padding: 24px 24px 22px;
-    border-radius: var(--radius-card);
-    color: var(--ink);
-    background: var(--paper-raised);
-    text-decoration: none;
-    transition: transform 0.25s ease;
-  }
-
-  .index-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .index-card img {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 10px;
-  }
-
-  .index-name {
-    font-size: var(--text-heading-s);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-
-  .index-card:hover .index-name {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-
-  .index-text {
-    color: var(--ink-2);
-    font-size: var(--text-small);
-    line-height: 1.47;
-    text-wrap: pretty;
-  }
-
-  .index-meta {
-    margin-top: 12px;
-  }
-
-  @media (max-width: 900px) {
-    .index-cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 640px) {
-    .index-cards {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .index-card {
-      padding: 18px 18px 20px;
-      border-radius: 18px;
-    }
-
-    .filters {
-      margin-top: -12px;
-      margin-bottom: 32px;
-    }
-
-    /* One line on a phone: the segments scroll rather than wrap. */
-    .filters {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .filters::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      flex: 0 0 auto;
-      padding: 0 11px;
+      top: auto;
+      bottom: 10px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pick-tile,
-    .index-card,
-    .jobs-setup summary::after {
+    .shelf a,
+    .scene-picture img {
       transition: none;
     }
   }

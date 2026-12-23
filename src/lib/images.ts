@@ -12,18 +12,8 @@ export function srcsetFor(src: string, width: number): string | undefined {
   return [...variants.map(({ path, variantWidth }) => `${path} ${variantWidth}w`), `${src} ${width}w`].join(", ");
 }
 
-/** A capture across the whole width never renders wider than the 1120px shell. */
-export const screenshotSizes = "(max-width: 1164px) calc(100vw - 44px), 1120px";
+/** A capture across the page: never wider than --wide (1320px). */
+export const wideShotSizes = "(max-width: 1352px) calc(100vw - 32px), 1320px";
 
-/** A capture in the main column: two thirds of the shell on desktop, the whole width below 900px. */
-/** One of two showcases side by side: half the shell, the whole width on phones. */
-/** A gallery card: min(860px, 84vw), less the tile's inset. */
-export const galleryShotSizes = "(max-width: 1024px) 80vw, 820px";
-
-/** A tall hero capture (a side panel) renders at most 380px wide (product.css). */
+/** A tall capture (a phone, a popup, a side panel) renders at most 380px wide. */
 export const portraitShotSizes = "380px";
-
-/** A gallery tile is 16:10.5 with 5% margins, so its opening is about 1.62:1.
- * A capture narrower than that fills the opening's height, not its width. */
-export const tileFit = (width: number, height: number): "height" | undefined =>
-  width / height < 1.62 ? "height" : undefined;

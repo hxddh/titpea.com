@@ -1,54 +1,58 @@
 @layer tokens {
-  /* Design tokens. One language shared by every page: a quiet canvas, ink
-   for every control, glass chrome, the product's own colour as the paper
-   under its capture, and shadows reserved for product photographs. */
+  /* Design tokens (DESIGN.md, v10). The site is black and white; every product
+   brings its own colour, one ground and one text colour, and wears it on Home
+   and on its own page. */
   :root {
-    color-scheme: light;
+    /* Both themes in one declaration each: light-dark() follows color-scheme,
+     which the header toggle sets through data-theme. */
+    color-scheme: light dark;
     --section-index-sticky-top: 0px;
     --section-index-desktop-scroll-margin: 56px;
     --section-index-mobile-scroll-margin: 56px;
 
-    /* Canvas and text */
-    --paper: #fbfbfd;
-    --paper-raised: #f5f5f7;
-    --ink: #1d1d1f;
-    --muted: #6e6e73;
-    /* Reading text (card bodies, answers): 10:1, where --muted is for labels. */
-    --ink-2: #515154;
-    --label: #6e6e73;
-    --faint: #86868b;
+    /* Canvas and text: the site itself is black and white. Colour comes only
+     from the products (scenes, below) and their pictures. */
+    --paper: light-dark(#ffffff, #0b0b0d);
+    --paper-raised: light-dark(#f5f5f6, #17171a);
+    --ink: light-dark(#141417, #f3f3f5);
+    --muted: light-dark(#68686f, #9c9ca4);
+    /* Reading text (list bodies, answers): 7:1, where --muted is for labels. */
+    --ink-2: light-dark(#505057, #b9b9c0);
+    --label: light-dark(#68686f, #9c9ca4);
+    --faint: light-dark(#8a8a91, #70707a);
 
     /* Lines */
-    --line: rgba(0, 0, 0, 0.08);
-    --soft-line: rgba(0, 0, 0, 0.13);
-    --code-bg: rgba(0, 0, 0, 0.035);
+    --line: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1));
+    --soft-line: light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.15));
+    --code-bg: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.06));
 
-    /* One voice for every control: the primary action is filled with blue,
-     links are blue (underlined inside running text), and so is the focus ring. */
-    --accent: #0071e3;
-    --link: #0066cc;
-    --accent-fill: #0071e3;
-    --accent-fill-hover: #0066cc;
-    --on-accent: #ffffff;
-    --link-underline: rgba(0, 0, 0, 0.3);
+    /* One voice for every control: ink. On a product's scene the same names
+     take that scene's text colour (.on-scene, below). */
+    --accent: var(--ink);
+    --link: var(--ink);
+    --accent-fill: var(--ink);
+    --accent-fill-hover: light-dark(#000000, #ffffff);
+    --on-accent: var(--paper);
+    --link-underline: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.36));
+    /* Controls inside a live demo or mock are the app's own, so they keep an
+     app's blue. */
+    --app-accent: #0071e3;
+    --app-link: light-dark(#0066cc, #2997ff);
+    --app-on-accent: #ffffff;
 
     /* Glass chrome */
-    --glass: rgba(255, 255, 255, 0.66);
-    --glass-strong: rgba(255, 255, 255, 0.82);
-    --glass-edge: rgba(255, 255, 255, 0.85);
-    --glass-shade: rgba(0, 0, 0, 0.06);
+    --glass-strong: light-dark(rgba(255, 255, 255, 0.82), rgba(28, 28, 30, 0.94));
+    --glass-shade: light-dark(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.6));
     --glass-blur: saturate(180%) blur(24px);
 
     /* Shadows */
     /* Two depths only: a photograph resting on the page, and a panel above it. */
-    --shadow-shot: 0 40px 90px -30px rgba(20, 30, 60, 0.35), 0 12px 30px -12px rgba(20, 30, 60, 0.18);
-    /* A window on a tile: lifted a little, its edge drawn, no long drop. */
-    --shadow-tile-shot:
-      0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(20, 30, 60, 0.06), 0 18px 40px -16px rgba(20, 30, 60, 0.28);
-    --tile-edge: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
-    --shadow-panel: 0 18px 50px -24px rgba(20, 30, 60, 0.28);
-    --shadow-glass: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px var(--line), 0 8px 24px -12px var(--glass-shade);
-    --zoom-backdrop: rgba(251, 251, 253, 0.82);
+    --shadow-shot:
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)),
+      0 40px 90px -36px light-dark(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.8));
+    --shadow-panel: 0 18px 50px -24px light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+    --shadow-glass: inset 0 0 0 1px var(--line), 0 10px 30px -14px var(--glass-shade);
+    --zoom-backdrop: light-dark(rgba(255, 255, 255, 0.86), rgba(11, 11, 13, 0.86));
     /* Per-card stagger for scroll reveal; public/scripts/reveal.js sets it inline. */
     --reveal-delay: 0ms;
     /* Hairline around app icons, so dark tiles keep their edge on a black canvas. */
@@ -57,24 +61,20 @@
      soft shadow (no ring of its own), so official artwork and site-drawn
      tiles read as one family and dark tiles keep their edge on a dark canvas.
      Three shadow depths by icon size (large ≥ 60px, medium 44–59px, small). */
-    --plate-edge: rgba(0, 0, 0, 0.07);
-    --plate-drop: rgba(20, 30, 60, 0.28);
+    --plate-edge: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.14));
+    --plate-drop: light-dark(rgba(20, 30, 60, 0.28), rgba(0, 0, 0, 0.85));
     --plate-s: 0 0 0 1px var(--plate-edge), 0 4px 10px -4px var(--plate-drop);
-    --button-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    --app-knob: inset 0 1px 0 rgba(255, 255, 255, 0.25);
     /* The theme toggle's half-filled disc (chrome.css): the left half in the text colour. */
     --glyph-half-fill: inset 5.5px 0 currentColor;
-    /* Titles and headings: the one sans, bold and tight (identity.css). */
+    /* Titles and headings: the one sans, semibold and tight (identity.css). */
     --display-face: var(--sans);
-    /* A capture stands on the page in both themes: no grey pad around a light
-     window on the dark canvas (its hairline keeps the edge). Never dimmed. */
-    --stage: transparent;
-    --stage-pad: 0px;
 
     /* Semantic data colors: reference (baseline) and caution (outlier). */
-    --data-ref: #16805c;
-    --data-ref-ink: #126547;
-    --data-caution: #c27a17;
-    --data-alert: #b42318;
+    --data-ref: light-dark(#16805c, #36b386);
+    --data-ref-ink: light-dark(#126547, #5fd0a6);
+    --data-caution: light-dark(#c27a17, #e3a44f);
+    --data-alert: light-dark(#b42318, #ff7b72);
 
     /* Demo board: Chessboard's classic squares and marks (src/web/js/board.js),
      the same in both themes, as the board is in the app. */
@@ -100,80 +100,56 @@
     --text-meta: 13px;
     --text-small: 15px;
     --text-body: 17px;
-    --text-lede: clamp(1.1875rem, 2.2vw, 1.5rem);
+    --text-lede: clamp(1.1875rem, 1.7vw, 1.4375rem);
     --text-heading-s: 19px;
-    --text-heading: clamp(2.125rem, 5vw, 3.5rem);
-    --title-display: clamp(2.75rem, 7.4vw, 5.25rem);
+    --text-heading: clamp(1.875rem, 3.6vw, 3rem);
+    /* A claim on one of Home's scenes. */
+    --text-scene: clamp(1.75rem, 2.9vw, 2.625rem);
+    /* A list's title, in the left column beside its rows. */
+    --text-title: 24px;
+    --title-display: clamp(2.75rem, 6.6vw, 5.75rem);
     /* A product page's title is a sentence, not a slogan: one step smaller. */
-    --title-product: clamp(2.5rem, 5.6vw, 4.5rem);
+    --title-product: clamp(2.5rem, 5.6vw, 4.75rem);
     /* Reading measure: about 66 Latin characters (34em for Chinese, locale.css). */
     --measure: 66ch;
 
     /* Geometry */
-    --radius-shot: 12px;
+    --radius-shot: 16px;
     /* A capture's window, and the pill. */
-    --radius-window: 14px;
+    --radius-window: 16px;
     --radius-pill: 999px;
-    /* The two rounded surfaces: a card (features, panels) and a tile (the
-     coloured ground a capture stands on). */
+    /* The two rounded surfaces: a card (features, panels) and a scene (the
+     coloured ground a picture stands on). */
     --radius-card: 22px;
-    --radius-tile: 28px;
-    /* The stats band's figures. */
-    --text-stat: clamp(2.5rem, 5.4vw, 4rem);
-    /* The soft colour wash behind a hero: three blurred lights. A product page
-     tints the first with its own colour. */
-    --wash-1: rgba(0, 113, 227, 0.1);
-    --wash-2: rgba(255, 55, 95, 0.07);
-    --wash-3: rgba(52, 199, 89, 0.07);
-    --shell: 1120px;
+    --radius-scene: 28px;
+    --shell: 1200px;
+    /* A picture may run wider than the text it belongs to. */
+    --wide: 1320px;
+    /* How far a hero's capture hangs below its scene. */
+    --hero-hang: clamp(90px, 16vw, 240px);
+    /* Between the icons on Home's shelf. */
+    --shelf-gap: clamp(12px, 2vw, 26px);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     --narrow: 680px;
     --gutter: 22px;
-    /* A gallery's first card lines up with the shell's edge. */
-    --gallery-inset: max(var(--gutter), calc((100vw - var(--shell)) / 2));
-    --section-y: 128px;
+    --section-y: clamp(88px, 11vw, 168px);
     /* A surface above the paper: panels that hold a list (the index, the spec
      sheet, the FAQ) and Home's picks. */
-    --surface: #ffffff;
-    --row-hover: rgba(0, 0, 0, 0.03);
+    --surface: light-dark(#ffffff, #1c1c1e);
+    --row-hover: light-dark(rgba(0, 0, 0, 0.03), rgba(255, 255, 255, 0.04));
     /* A sunk panel for terminal lines and the
      first-open guide. Hairlines, not shadows, draw every edge. */
-    --surface-sunk: #f5f5f7;
+    --surface-sunk: var(--paper-raised);
     /* Reading rhythm: body text at 1.7, a 66ch measure. */
     --leading-body: 1.7;
-    --selection: rgba(0, 113, 227, 0.16);
-
-    /* Product colors, sampled from each product's icon (npm run assets:icons
-     does not write these; re-sample by hand when an icon changes). tint is
-     decoration only (washes, tiles, icon plates). A product page maps its
-     colour to --product-tint. */
-    --tint-agent-radar: #28b868;
-    --tint-bilingual: #e88828;
-    --tint-chessboard: #c87828;
-    --tint-corecut: #28c4ae;
-    --tint-douban-movie-rating: #389858;
-    --tint-easier-bookmarks: #3858d8;
-    --tint-goban: #d8a878;
-    --tint-goban-studio: #e6b971;
-    --tint-httpmon: #38b8e8;
-    --tint-lenslet: #4a8fd0;
-    --tint-oprobe: #c8f04a;
-    --tint-pagewise: #5868d8;
-    --tint-paper-sudoku: #d97a5e;
-    --tint-pressrun: #d8314f;
-    --tint-pulse: #34c759;
-    --tint-readout: #6fa4ff;
-    --tint-s3-turbo-list: #f89848;
-    --tint-sonde: #2357be;
-    --tint-storage-agent-workbench: #5878e8;
-    --tint-storageops: #189888;
-    --tint-world-clock: #18a858;
-    --tint-world-machine: #e8a858;
+    --selection: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.22));
   }
 
   /* The page title's one size step, per language and screen: Chinese titles
    run taller and narrower (nine characters fit a phone line). */
   html:lang(zh) {
-    --title-display: clamp(2.5rem, 6.4vw, 4.75rem);
+    --title-display: clamp(2.5rem, 5.8vw, 5rem);
+    --title-product: clamp(2.375rem, 5vw, 4.25rem);
   }
 
   @media (max-width: 640px) {
@@ -194,243 +170,130 @@
     --sans:
       -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter Latin", "Segoe UI", "Helvetica Neue",
       "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-    --display-face: var(--sans);
   }
 
-  /* Dark theme. Applied when the OS prefers dark (unless the visitor forced
-   light) or when data-theme="dark" is set by the header toggle. The two
-   selectors share the same declarations; keep them in sync. */
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --paper: #000000;
-    --paper-raised: #0d0d0f;
-    --tint-agent-radar: #42d684;
-    --tint-bilingual: #e98c30;
-    --tint-chessboard: #d98c40;
-    --tint-corecut: #5eead4;
-    --tint-douban-movie-rating: #57c17b;
-    --tint-easier-bookmarks: #3f5ed9;
-    --tint-goban: #d8a878;
-    --tint-goban-studio: #e6b971;
-    --tint-httpmon: #38b8e8;
-    --tint-lenslet: #8cbcf0;
-    --tint-oprobe: #c8f04a;
-    --tint-pagewise: #5868d8;
-    --tint-paper-sudoku: #d98a6e;
-    --tint-pressrun: #f4607a;
-    --tint-pulse: #34c759;
-    --tint-readout: #6fa4ff;
-    --tint-s3-turbo-list: #f5984b;
-    --tint-sonde: #2357be;
-    --tint-storage-agent-workbench: #5878e8;
-    --tint-storageops: #39e0cb;
-    --tint-world-clock: #36e283;
-    --tint-world-machine: #e8a858;
-    --ink: #f5f5f7;
-    --muted: #a1a1a6;
-    --ink-2: #c7c7cc;
-    --label: #a1a1a6;
-    --faint: #6e6e73;
-    --line: rgba(255, 255, 255, 0.1);
-    --soft-line: rgba(255, 255, 255, 0.15);
-    --code-bg: rgba(255, 255, 255, 0.06);
-    --accent: #0a84ff;
-    --link: #2997ff;
-    --accent-fill: #0071e3;
-    --accent-fill-hover: #0066cc;
-    --on-accent: #ffffff;
-    --link-underline: rgba(255, 255, 255, 0.36);
-    --glass: rgba(30, 30, 32, 0.6);
-    --glass-strong: rgba(28, 28, 30, 0.94);
-    --glass-edge: rgba(255, 255, 255, 0.14);
-    --glass-shade: rgba(0, 0, 0, 0.4);
-    --shadow-shot: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 12px 30px -12px rgba(0, 0, 0, 0.6);
-    --shadow-tile-shot: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
-    --tile-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-    --shadow-panel: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
-    --plate-edge: rgba(255, 255, 255, 0.14);
-    --plate-drop: rgba(0, 0, 0, 0.85);
-    --zoom-backdrop: rgba(0, 0, 0, 0.82);
-    --data-ref: #36b386;
-    --data-ref-ink: #5fd0a6;
-    --data-caution: #e3a44f;
-    --data-alert: #ff7b72;
-    --surface: #1c1c1e;
-    --row-hover: rgba(255, 255, 255, 0.04);
-    --surface-sunk: #0d0d0f;
-    --selection: rgba(10, 132, 255, 0.3);
-    --wash-1: rgba(10, 132, 255, 0.16);
-    --wash-2: rgba(255, 55, 95, 0.1);
-    --wash-3: rgba(48, 209, 88, 0.08);
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --paper: #000000;
-      --paper-raised: #0d0d0f;
-      --tint-agent-radar: #42d684;
-      --tint-bilingual: #e98c30;
-      --tint-chessboard: #d98c40;
-      --tint-corecut: #5eead4;
-      --tint-douban-movie-rating: #57c17b;
-      --tint-easier-bookmarks: #3f5ed9;
-      --tint-goban: #d8a878;
-      --tint-goban-studio: #e6b971;
-      --tint-httpmon: #38b8e8;
-      --tint-lenslet: #8cbcf0;
-      --tint-oprobe: #c8f04a;
-      --tint-pagewise: #5868d8;
-      --tint-paper-sudoku: #d98a6e;
-      --tint-pressrun: #f4607a;
-      --tint-pulse: #34c759;
-      --tint-readout: #6fa4ff;
-      --tint-s3-turbo-list: #f5984b;
-      --tint-sonde: #2357be;
-      --tint-storage-agent-workbench: #5878e8;
-      --tint-storageops: #39e0cb;
-      --tint-world-clock: #36e283;
-      --tint-world-machine: #e8a858;
-      --ink: #f5f5f7;
-      --muted: #a1a1a6;
-      --ink-2: #c7c7cc;
-      --label: #a1a1a6;
-      --faint: #6e6e73;
-      --line: rgba(255, 255, 255, 0.1);
-      --soft-line: rgba(255, 255, 255, 0.15);
-      --code-bg: rgba(255, 255, 255, 0.06);
-      --accent: #0a84ff;
-      --link: #2997ff;
-      --accent-fill: #0071e3;
-      --accent-fill-hover: #0066cc;
-      --on-accent: #ffffff;
-      --link-underline: rgba(255, 255, 255, 0.36);
-      --glass: rgba(30, 30, 32, 0.6);
-      --glass-strong: rgba(28, 28, 30, 0.94);
-      --glass-edge: rgba(255, 255, 255, 0.14);
-      --glass-shade: rgba(0, 0, 0, 0.4);
-      --shadow-shot: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 12px 30px -12px rgba(0, 0, 0, 0.6);
-      --shadow-tile-shot: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
-      --tile-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-      --shadow-panel: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
-      --plate-edge: rgba(255, 255, 255, 0.14);
-      --plate-drop: rgba(0, 0, 0, 0.85);
-      --zoom-backdrop: rgba(0, 0, 0, 0.82);
-      --data-ref: #36b386;
-      --data-ref-ink: #5fd0a6;
-      --data-caution: #e3a44f;
-      --data-alert: #ff7b72;
-      --surface: #1c1c1e;
-      --row-hover: rgba(255, 255, 255, 0.04);
-      --surface-sunk: #0d0d0f;
-      --selection: rgba(10, 132, 255, 0.3);
-      --wash-1: rgba(10, 132, 255, 0.16);
-      --wash-2: rgba(255, 55, 95, 0.1);
-      --wash-3: rgba(48, 209, 88, 0.08);
-    }
-  }
-
-  /* Each product page wears its own tint ([data-product], set on the body by
-   SiteLayout), used for the hero wash and tile fill. Every control
-   stays blue. */
+  /* Scenes: each product's ground, taken from its icon or its own screen, and
+   the text colour that reads on it. The same in both themes. npm run check
+   holds every pair at 7:1 and its softer text (--on-scene-2) at 4.5:1. */
   [data-product="agent-radar"] {
-    --product-tint: var(--tint-agent-radar);
+    --scene: #0b3b2b;
+    --on-scene: #ffffff;
   }
   [data-product="bilingual"] {
-    --product-tint: var(--tint-bilingual);
+    --scene: #f3dcb9;
+    --on-scene: #3a2408;
   }
   [data-product="chessboard"] {
-    --product-tint: var(--tint-chessboard);
+    --scene: #3b2a1c;
+    --on-scene: #ffffff;
   }
   [data-product="corecut"] {
-    --product-tint: var(--tint-corecut);
+    --scene: #0d4a48;
+    --on-scene: #ffffff;
   }
   [data-product="douban-movie-rating"] {
-    --product-tint: var(--tint-douban-movie-rating);
+    --scene: #1f5c34;
+    --on-scene: #ffffff;
   }
   [data-product="easier-bookmarks"] {
-    --product-tint: var(--tint-easier-bookmarks);
+    --scene: #2b46c0;
+    --on-scene: #ffffff;
   }
   [data-product="goban"] {
-    --product-tint: var(--tint-goban);
+    --scene: #dcbd92;
+    --on-scene: #2b1a0a;
   }
   [data-product="goban-studio"] {
-    --product-tint: var(--tint-goban-studio);
+    --scene: #ecdcc0;
+    --on-scene: #33240f;
   }
   [data-product="httpmon"] {
-    --product-tint: var(--tint-httpmon);
+    --scene: #0a4263;
+    --on-scene: #ffffff;
   }
   [data-product="lenslet"] {
-    --product-tint: var(--tint-lenslet);
+    --scene: #1a1d4a;
+    --on-scene: #ffffff;
   }
   [data-product="oprobe"] {
-    --product-tint: var(--tint-oprobe);
+    --scene: #d3f06e;
+    --on-scene: #1f2a05;
   }
   [data-product="pagewise"] {
-    --product-tint: var(--tint-pagewise);
+    --scene: #dcdffb;
+    --on-scene: #1d2260;
   }
   [data-product="paper-sudoku"] {
-    --product-tint: var(--tint-paper-sudoku);
+    --scene: #efe7da;
+    --on-scene: #3d1f1c;
   }
   [data-product="pressrun"] {
-    --product-tint: var(--tint-pressrun);
+    --scene: #7a1230;
+    --on-scene: #ffffff;
   }
   [data-product="pulse"] {
-    --product-tint: var(--tint-pulse);
+    --scene: #d9f2e0;
+    --on-scene: #0f3319;
   }
   [data-product="readout"] {
-    --product-tint: var(--tint-readout);
+    --scene: #dbe7fb;
+    --on-scene: #14274d;
   }
   [data-product="s3-turbo-list"] {
-    --product-tint: var(--tint-s3-turbo-list);
+    --scene: #8f3a0a;
+    --on-scene: #ffffff;
   }
   [data-product="sonde"] {
-    --product-tint: var(--tint-sonde);
+    --scene: #14387f;
+    --on-scene: #ffffff;
   }
   [data-product="storage-agent-workbench"] {
-    --product-tint: var(--tint-storage-agent-workbench);
+    --scene: #1c1b17;
+    --on-scene: #f3f0e6;
   }
   [data-product="storageops"] {
-    --product-tint: var(--tint-storageops);
+    --scene: #cdebe4;
+    --on-scene: #0b3631;
   }
   [data-product="world-clock"] {
-    --product-tint: var(--tint-world-clock);
+    --scene: #0f4a2c;
+    --on-scene: #ffffff;
   }
   [data-product="world-machine"] {
-    --product-tint: var(--tint-world-machine);
+    --scene: #285f67;
+    --on-scene: #ffffff;
   }
 
-  /* A product page's first light is its own colour. */
-  body[data-product] {
-    --wash-1: color-mix(in srgb, var(--product-tint) 22%, transparent);
-  }
-
-  /* The two gradients the site draws, set here so light, dark and
-   each product's colour stay in step. They are recomputed on any element that
-   names a product, so a tile on Home takes that product's colour.
-   --wash: three soft fields behind a hero. --tile-fill: the field a capture
-   sits on. */
-  :root,
-  [data-product] {
-    --wash:
-      radial-gradient(40% 36% at 22% 42%, var(--wash-1), transparent 70%),
-      radial-gradient(38% 34% at 80% 36%, var(--wash-2), transparent 70%),
-      radial-gradient(44% 38% at 55% 78%, var(--wash-3), transparent 72%);
-    /* One even field of the product's colour, lighter at the top left:
-     a tint of the paper, never a fade to grey. */
-    --tile-fill:
-      radial-gradient(
-        120% 100% at 0% 0%,
-        color-mix(in srgb, var(--product-tint, var(--accent-fill)) 22%, transparent),
-        transparent 65%
-      ),
-      color-mix(in srgb, var(--product-tint, var(--accent-fill)) 9%, var(--paper-raised));
-  }
-
-  /* Phones: sections sit closer together. */
-  @media (max-width: 640px) {
-    :root {
-      --section-y: 88px;
-    }
+  /* Text and controls standing on a scene: the page's own names, remapped, so
+   a button, a link or a command line needs no second rule. */
+  .on-scene {
+    --on-scene-2: color-mix(in srgb, var(--on-scene) 84%, var(--scene));
+    --ink: var(--on-scene);
+    --ink-2: var(--on-scene-2);
+    --muted: var(--on-scene-2);
+    --label: var(--on-scene-2);
+    --faint: var(--on-scene-2);
+    --paper: var(--scene);
+    --line: color-mix(in srgb, var(--on-scene) 16%, transparent);
+    --soft-line: color-mix(in srgb, var(--on-scene) 30%, transparent);
+    --code-bg: color-mix(in srgb, var(--on-scene) 7%, transparent);
+    --row-hover: color-mix(in srgb, var(--on-scene) 12%, transparent);
+    --surface: transparent;
+    --surface-sunk: var(--code-bg);
+    --accent: var(--on-scene);
+    --link: var(--on-scene);
+    --accent-fill: var(--on-scene);
+    --accent-fill-hover: var(--on-scene-2);
+    --on-accent: var(--scene);
+    --link-underline: var(--soft-line);
+    color: var(--on-scene);
   }
 }

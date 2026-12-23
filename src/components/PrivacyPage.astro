@@ -17,59 +17,53 @@ const { columns } = model;
 ---
 
 <SiteLayout seo={model.seo} current={model.current} locale={model.locale} language={model.language}>
-  <section class="shell about-hero privacy-index-hero">
+  <section class="shell about-hero">
     <h1 class="display">{model.hero.title}</h1>
-    <div class="cols rule">
-      <div class="cols-margin">{model.analytics && <p class="privacy-site-note">{model.analytics}</p>}</div>
-      <div class="cols-main about-copy">
-        <p class="lead">{model.hero.lead}</p>
-      </div>
-    </div>
+    <p class="lead">{model.hero.lead}</p>
+    {model.analytics && <p class="privacy-site-note">{model.analytics}</p>}
   </section>
 
-  <section class="shell page-section page-end privacy-index" aria-label={model.hero.title}>
-    <div class="rule list-panel privacy-panel">
-      <table class="privacy-table">
-        <thead>
-          <tr>
-            <th scope="col">{columns.tool}</th>
-            <th scope="col">{columns.network}</th>
-            <th scope="col">{columns.stays}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {model.rows.map((row) => (
-            <tr id={row.slug}>
-              <th scope="row">
-                <a class="privacy-tool" href={row.href}>
-                  <img src={row.icon} alt="" width="32" height="32" loading="lazy" />
-                  <span>{row.name}</span>
+  <section class="shell sets" aria-label={model.hero.title}>
+    <table class="privacy-table">
+      <thead>
+        <tr>
+          <th scope="col">{columns.tool}</th>
+          <th scope="col">{columns.network}</th>
+          <th scope="col">{columns.stays}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {model.rows.map((row) => (
+          <tr id={row.slug}>
+            <th scope="row">
+              <a class="privacy-tool" href={row.href}>
+                <img src={row.icon} alt="" width="44" height="44" loading="lazy" />
+                <span>{row.name}</span>
+              </a>
+            </th>
+            <td data-label={columns.network}>
+              <span class="privacy-level" data-level={row.privacy.network}>
+                {row.privacy.level}
+              </span>
+              <span class="privacy-note">
+                <Prose text={row.privacy.networkNote} />
+              </span>
+            </td>
+            <td data-label={columns.stays}>
+              <Prose text={row.privacy.stays} />
+              {row.privacy.policy && (
+                <a
+                  class="textlink privacy-policy-link"
+                  href={row.privacy.policy.href}
+                  rel={/^https?:/.test(row.privacy.policy.href) ? "noreferrer" : undefined}
+                >
+                  {row.privacy.policy.label}
                 </a>
-              </th>
-              <td data-label={columns.network}>
-                <span class="privacy-level" data-level={row.privacy.network}>
-                  {row.privacy.level}
-                </span>
-                <span class="privacy-note">
-                  <Prose text={row.privacy.networkNote} />
-                </span>
-              </td>
-              <td data-label={columns.stays}>
-                <Prose text={row.privacy.stays} />
-                {row.privacy.policy && (
-                  <a
-                    class="textlink privacy-policy-link"
-                    href={row.privacy.policy.href}
-                    rel={/^https?:/.test(row.privacy.policy.href) ? "noreferrer" : undefined}
-                  >
-                    {row.privacy.policy.label}
-                  </a>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   </section>
 </SiteLayout>

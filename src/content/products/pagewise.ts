@@ -12,7 +12,6 @@ export default defineProduct({
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/pagewise",
-  featured: { order: 5 },
   icon: "/assets/icons/pagewise.webp",
   og: "/assets/og-pagewise.png",
   schema: {

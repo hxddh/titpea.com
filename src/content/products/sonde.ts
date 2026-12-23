@@ -15,7 +15,6 @@ export default defineProduct({
   platforms: [{ id: "macos" }, { id: "windows" }, { id: "linux" }],
   license: "Apache-2.0",
   repo: "hxddh/sonde",
-  featured: { order: 1 },
   icon: "/assets/icons/sonde.webp",
   agentAccess: [{ kind: "json", command: "show -f json" }],
   og: "/assets/og-sonde.png",

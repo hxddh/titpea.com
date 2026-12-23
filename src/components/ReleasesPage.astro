@@ -5,7 +5,6 @@
 // Under each, up to four earlier releases, tag and date only.
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { headingText } from "../lib/heading";
-import "../styles/release-list.css";
 import "../styles/releases.css";
 import Prose from "./product/Prose.astro";
 import type { ReleasesPageModel } from "../lib/pages";
@@ -18,38 +17,29 @@ const { model } = Astro.props;
 ---
 
 <SiteLayout seo={model.seo} current={model.current} locale={model.locale} language={model.language}>
-  <section class="shell about-hero releases-hero">
+  <section class="shell about-hero">
     <h1 class="display">{model.hero.title}</h1>
-    <div class="cols rule">
-      <div class="cols-margin">
-        <a class="textlink" href={model.feed.href}>
-          {model.feed.label}
-        </a>
-      </div>
-      <div class="cols-main about-copy">
-        <p class="lead">{model.hero.lead}</p>
-      </div>
-    </div>
+    <p class="lead">{model.hero.lead}</p>
+    <a class="textlink" href={model.feed.href}>
+      {model.feed.label}
+    </a>
   </section>
 
-  <section class="shell page-section releases-timeline" aria-label={model.hero.title}>
-    <div class="cols">
-      <ol class="cols-main release-feed list-panel" data-visual-live>
-        {model.items.map((item) => (
-          <li class="release-entry">
+  <section class="shell sets" aria-label={model.hero.title}>
+    <ol class="release-feed" data-visual-live>
+      {model.items.map((item) => (
+        <li class="set release-entry">
+          <div class="set-head">
             <a class="release-entry-product" href={item.href}>
-              <img src={item.icon} alt="" width="40" height="40" loading="lazy" />
-              <strong>{item.name}</strong>
+              <img src={item.icon} alt="" width="44" height="44" loading="lazy" />
+              {item.name}
             </a>
-            <div class="release-entry-meta">
-              <p class="release-entry-tag">
-                <span class="release-version">{item.version}</span>
-                {item.released && <time datetime={item.published}>{item.released}</time>}
-              </p>
-              <a class="release-entry-notes" href={item.notesUrl} rel="noreferrer">
-                {model.notesLabel}
-              </a>
-            </div>
+            <p class="release-entry-tag">
+              <span class="release-version">{item.version}</span>
+              {item.released && <time datetime={item.published}>{item.released}</time>}
+            </p>
+          </div>
+          <div class="set-body">
             {item.summary && (
               <p class="release-entry-summary">
                 <Prose text={item.summary} />
@@ -64,44 +54,45 @@ const { model } = Astro.props;
                 ))}
               </ul>
             )}
-            {item.earlier.length > 0 && (
-              <p class="release-entry-earlier">
-                <span class="release-entry-earlier-label">{model.earlierLabel}</span>
-                {item.earlier.map((entry) => (
-                  <span class="release-entry-earlier-item">
-                    <span class="release-version">{entry.version}</span>
-                    {entry.released && <time datetime={entry.published}>{entry.released}</time>}
-                  </span>
-                ))}
-              </p>
-            )}
-          </li>
-        ))}
-      </ol>
-    </div>
+            <div class="release-entry-foot">
+              <a class="textlink" href={item.notesUrl} rel="noreferrer">
+                {model.notesLabel}
+              </a>
+              {item.earlier.length > 0 && (
+                <p class="release-entry-earlier">
+                  <span>{model.earlierLabel}</span>
+                  {item.earlier.map((entry) => (
+                    <span class="release-entry-earlier-item">
+                      <span class="release-version">{entry.version}</span>
+                      {entry.released && <time datetime={entry.published}>{entry.released}</time>}
+                    </span>
+                  ))}
+                </p>
+              )}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <section class="shell page-section page-end releases-undated" aria-labelledby="undated-title">
-    <div class="cols rule">
-      <header class="cols-margin">
-        <h2 class="heading" id="undated-title">
-          {headingText(model.undated.title)}
-        </h2>
-        <p class="sub">{model.undated.sub}</p>
-      </header>
-      <ul class="cols-main release-list list-panel">
-        {model.undated.items.map((item) => (
-          <li>
-            <a href={item.href}>
-              <img src={item.icon} alt="" width="36" height="36" loading="lazy" />
-              <span class="release-main">
-                <strong>{item.name}</strong>
-              </span>
-              <span class="release-meta">{item.version && <span class="release-version">{item.version}</span>}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+  <section class="shell set" aria-labelledby="undated-title">
+    <header class="set-head">
+      <h2 class="set-title" id="undated-title">
+        {headingText(model.undated.title)}
+      </h2>
+      <p class="sub">{model.undated.sub}</p>
+    </header>
+    <ul class="set-body rows">
+      {model.undated.items.map((item) => (
+        <li>
+          <a class="row" href={item.href}>
+            <img class="icon-plate" src={item.icon} alt="" width="48" height="48" loading="lazy" />
+            <strong>{item.name}</strong>
+            <span class="row-meta">{item.version && <span class="tag-version">{item.version}</span>}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 </SiteLayout>
