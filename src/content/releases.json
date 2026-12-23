@@ -92,16 +92,16 @@
   "lenslet": {
     "repo": "hxddh/lenslet",
     "tagPrefix": "lenslet-",
-    "version": "v21.0.0",
-    "published": "2026-12-06",
+    "version": "v22.0.0",
+    "published": "2026-12-23",
     "history": [
+      { "version": "v22.0.0", "published": "2026-12-23", "title": "Lenslet 22.0.0" },
       { "version": "v21.0.0", "published": "2026-12-06", "title": "Lenslet 21.0.0" },
       { "version": "v20.0.1", "published": "2026-12-05", "title": "Lenslet 20.0.1" },
       { "version": "v20.0.0", "published": "2026-12-02", "title": "Lenslet 20.0.0" },
-      { "version": "v19.0.0", "published": "2026-11-29", "title": "Lenslet 19.0.0" },
-      { "version": "v18.3.0", "published": "2026-11-29", "title": "Lenslet 18.3.0" }
+      { "version": "v19.0.0", "published": "2026-11-29", "title": "Lenslet 19.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v21.0.0" }
+    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v22.0.0" }
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
@@ -183,16 +183,16 @@
   },
   "goban": {
     "repo": "hxddh/goban",
-    "version": "v7.0.0",
+    "version": "v7.0.1",
     "published": "2026-12-23",
     "history": [
+      { "version": "v7.0.1", "published": "2026-12-23", "title": "v7.0.1" },
       { "version": "v7.0.0", "published": "2026-12-23", "title": "v7.0.0" },
       { "version": "v6.0.0", "published": "2026-12-23", "title": "v6.0.0" },
       { "version": "v5.0.0", "published": "2026-12-13", "title": "v5.0.0" },
-      { "version": "v4.0.0", "published": "2026-12-13", "title": "v4.0.0" },
-      { "version": "v3.4.0", "published": "2026-12-05", "title": "v3.4.0" }
+      { "version": "v4.0.0", "published": "2026-12-13", "title": "v4.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v7.0.0" }
+    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v7.0.1" }
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",
