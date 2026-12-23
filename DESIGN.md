@@ -82,7 +82,7 @@ Each opens on its centred title, then lists. **About**: `{count} tools, made by 
 | Title           | `--title-display`  | 44–92px | the title of Home, About, Releases and Privacy |
 
 - Only these steps may set a page's font size (`em` allowed). Product mocks keep their app's sizes, never under 12px.
-- **One sans**: Inter with its optical-size axis (titles take the display cut by themselves) for Latin, the system CJK face for Chinese. Titles and headings 600, tightly tracked in English (−0.045em titles, −0.035em headings); Chinese 600 with no tracking and never a synthesised bold.
+- **One sans**: SF Pro on Apple systems, Inter with its optical-size axis everywhere else (both take a tighter display cut at title sizes by themselves), the system CJK face for Chinese. Judge tracking with the webfont loaded: a machine with its own Inter installed as the system font shows the wider text cut. Titles and headings 600, tracked in English (−0.028em titles, −0.024em headings); Chinese 600 with no tracking and never a synthesised bold.
 - **Mono** for what is typed and for versions. Tabular figures only on versions: in Inter they also widen hyphens.
 
 ## Colour and depth

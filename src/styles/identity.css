@@ -27,10 +27,11 @@
     font-optical-sizing: auto;
   }
 
-  /* Display lines: the system sans, semibold and tight, in Inter's display cut. */
+  /* Display lines: semibold. SF Pro and Inter both tighten at display sizes by
+     themselves (optical size), so the tracking only finishes the job. */
   html:lang(en) :is(.display, main h1) {
     font-weight: 600;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.028em;
   }
 
   /* Section headings: the same voice, one size down. */
@@ -40,11 +41,11 @@
   }
 
   html:lang(en) :is(.heading, main h2) {
-    letter-spacing: -0.035em;
+    letter-spacing: -0.024em;
   }
 
   html:lang(en) .set-title {
-    letter-spacing: -0.025em;
+    letter-spacing: -0.018em;
   }
 
   .brand {
