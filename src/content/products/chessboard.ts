@@ -74,7 +74,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v24.0.0",
+      asOf: "v32.0.0",
     },
     showcases: [
       {
@@ -82,7 +82,7 @@ export default defineProduct({
         alt: "Chessboard after a Stockfish review of a 17-move game: a one-line summary and the win-chance curve, stepping through six key moments with the moves 1500-rated players choose under the engine line, then the full report with each side's accuracy",
         width: 2446,
         height: 1536,
-        asOf: "v24.0.0",
+        asOf: "v32.0.0",
         // Recorded from the app's own review (scripts/record-board-demos.mjs).
         video: { mp4: "/assets/chessboard-review-en.mp4", webm: "/assets/chessboard-review-en.webm" },
         title: "The review starts with key moments.",
@@ -214,7 +214,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v24.0.0",
+      asOf: "v32.0.0",
     },
     showcases: [
       {
@@ -222,7 +222,7 @@ export default defineProduct({
         alt: "Chessboard 用 Stockfish 复盘完一局 17 回合的棋：一句总结和胜率曲线，逐个翻看六个关键时刻，引擎线下列着 1500 分棋手常走的几步，再展开写着双方精准度的完整报告",
         width: 2446,
         height: 1536,
-        asOf: "v24.0.0",
+        asOf: "v32.0.0",
         video: { mp4: "/assets/chessboard-review-zh.mp4", webm: "/assets/chessboard-review-zh.webm" },
         title: "复盘先看关键时刻",
         body: "引擎把整局过一遍，给出一句总结、胜率曲线，以及能再试一次的局面。",

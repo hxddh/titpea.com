@@ -1,14 +1,15 @@
 # App icons
 
 Every product needs an icon; `npm run check` fails without one. `npm run assets:icons`
-renders each source here to `public/assets/icons/<slug>.webp` (208 px, clipped to the
+renders each source here to `public/assets/icons/<slug>.webp` (512 px, clipped to the
 site tile, radius 22.5%). Official PNGs are first cropped to their opaque tile, so
 store-style artwork with a transparent margin and drop shadow fills the tile like the rest.
 World Clock's mark is a disc, so its green is carried to the tile's corners (`grounds` in the script).
 
 | Product                       | Source                                                                                                                           | Kind                                                                                 |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| PageWise, World Machine       | their repositories (already in `public/assets/icons/`)                                                                           | official                                                                             |
+| PageWise                      | `pagewise.svg`, the app repository's `app-icon.svg` (48.0.0)                                                                     | official                                                                             |
+| World Machine                 | `world-machine-official.png`, the app repository's `apps/world-machine-desktop/macos/icon.png` (1.1.0)                           | official                                                                             |
 | Goban                         | `goban-official.png`, the app repository's `assets/icon.png` (5.0.0)                                                             | official                                                                             |
 | sonde                         | `sonde-official.png`, the app repository's `app/assets/icon-fill.png` (42.0.0)                                                   | official                                                                             |
 | Storage Agent                 | `storage-agent-workbench-official.png`, from the app repository's `build/icon.png` (24.0.0 and later)                            | official                                                                             |
