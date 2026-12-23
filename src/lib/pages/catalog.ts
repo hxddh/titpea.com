@@ -1,7 +1,7 @@
 // Catalog items (Home, menus, related products) and families (product pages).
 import { products } from "../../content/products";
 import { familyMembers, familyOf, ui } from "../../content/site";
-import { isCommandLine, type FamilyId, type Line, type Locale, type Product } from "../../content/schema";
+import { type FamilyId, type Line, type Locale, type Product } from "../../content/schema";
 import { pathFor } from "./shared";
 import { productFacts, type ProductFacts } from "./facts";
 
@@ -14,12 +14,8 @@ export type CatalogItem = {
   text: string;
   icon: string;
   facts: ProductFacts;
-  /** A command-line tool: Home names its kind on the card. */
-  cli: boolean;
   /** Exposes an MCP server, structured JSON output or agent skills. */
   agent: boolean;
-  /** Short quiet tag for the card's meta line (MCP / JSON / Skill). */
-  agentTag?: string;
 };
 
 /** Products that work together, in order, each with its step. `current` marks this page. */
@@ -30,7 +26,6 @@ export type Family = {
 };
 
 export const catalogItem = (product: Product, locale: Locale): CatalogItem => {
-  const firstAgent = product.agentAccess?.[0];
   return {
     slug: product.slug,
     line: product.line,
@@ -39,9 +34,7 @@ export const catalogItem = (product: Product, locale: Locale): CatalogItem => {
     text: product[locale].summary,
     icon: product.icon,
     facts: productFacts(product, locale),
-    cli: isCommandLine(product.type),
-    agent: Boolean(firstAgent),
-    agentTag: firstAgent ? ui[locale].agentShortTags[firstAgent.kind] : undefined,
+    agent: Boolean(product.agentAccess?.length),
   };
 };
 

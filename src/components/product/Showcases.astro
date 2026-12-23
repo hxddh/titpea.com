@@ -16,16 +16,25 @@ interface Props {
 const { showcases, labels, pauseLabel, playLabel } = Astro.props;
 // Each showcase has the page to itself: its claim, one line, the picture
 // whole. Tall captures (a phone, a popup) that follow one another share a row,
-// each on the product's own ground.
+// each on the product's own ground; so does a close-up (a 4:3 detail of a
+// window), alone, because at full width its type would be twice the page's.
 type Entry = { showcase: Showcase; label?: string };
 const isTall = (showcase: Showcase): showcase is ImageShowcase =>
   showcase.kind !== "chart" && showcase.height > showcase.width;
+const isClose = (showcase: Showcase): showcase is ImageShowcase =>
+  showcase.kind !== "chart" &&
+  !showcase.video &&
+  showcase.width <= 2048 &&
+  showcase.width >= showcase.height &&
+  showcase.width / showcase.height < 1.35;
+const closeShotSizes = "(max-width: 652px) calc(100vw - 84px), 600px";
 const blocks: Array<{ tall: boolean; entries: Entry[] }> = [];
 showcases.forEach((showcase, index) => {
   const entry = { showcase, label: labels[index] };
   const last = blocks.at(-1);
-  if (isTall(showcase) && last?.tall) last.entries.push(entry);
-  else blocks.push({ tall: isTall(showcase), entries: [entry] });
+  const joins = isTall(showcase) && last?.tall && last.entries.every((other) => isTall(other.showcase));
+  if (joins) last.entries.push(entry);
+  else blocks.push({ tall: isTall(showcase) || isClose(showcase), entries: [entry] });
 });
 ---
 
@@ -48,16 +57,29 @@ showcases.forEach((showcase, index) => {
                 </div>
               )}
             </figcaption>
-            <div class="shot show-shot">
+            <div class="shot show-shot" data-close={isClose(image) ? "" : undefined}>
               <img
                 src={image.src}
                 srcset={srcsetFor(image.src, image.width)}
-                sizes={portraitShotSizes}
+                sizes={isClose(image) ? closeShotSizes : portraitShotSizes}
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
                 loading="lazy"
+                data-appearance={image.dark ? "light" : undefined}
               />
+              {image.dark && (
+                <img
+                  src={image.dark.src}
+                  srcset={srcsetFor(image.dark.src, image.dark.width)}
+                  sizes={isClose(image) ? closeShotSizes : portraitShotSizes}
+                  alt={image.alt}
+                  width={image.dark.width}
+                  height={image.dark.height}
+                  loading="lazy"
+                  data-appearance="dark"
+                />
+              )}
             </div>
           </figure>
         );
@@ -94,20 +116,10 @@ showcases.forEach((showcase, index) => {
                   <source src={showcase.video.mp4} type="video/mp4" />
                   {showcase.video.webm && <source src={showcase.video.webm} type="video/webm" />}
                 </video>
-                <button
-                  class="video-toggle"
-                  type="button"
-                  hidden
-                  data-video-toggle
-                  data-pause-label={pauseLabel}
-                  data-play-label={playLabel}
-                >
-                  {pauseLabel}
-                </button>
               </div>
             </div>
           ) : (
-            <div class="showcase-picture">
+            <div class="showcase-picture" data-square={showcase.width / showcase.height < 1.35 ? "" : undefined}>
               <div class="shot show-shot">
                 <img
                   src={showcase.src}
@@ -134,10 +146,22 @@ showcases.forEach((showcase, index) => {
               </div>
             </div>
           )}
-          {(label || showcase.caption) && (
+          {(label || showcase.caption || (showcase.kind !== "chart" && showcase.video)) && (
             <figcaption class="figure-note">
               {showcase.caption && <span>{showcase.caption}</span>}
               {label && <span>{label}</span>}
+              {showcase.kind !== "chart" && showcase.video && (
+                <button
+                  class="video-toggle"
+                  type="button"
+                  hidden
+                  data-video-toggle
+                  data-pause-label={pauseLabel}
+                  data-play-label={playLabel}
+                >
+                  {pauseLabel}
+                </button>
+              )}
             </figcaption>
           )}
         </figure>

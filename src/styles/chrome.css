@@ -46,6 +46,38 @@
     box-shadow: var(--shadow-glass);
   }
 
+  /* Over a product's ground the capsule is an outline in the product's own
+   text colour: glass there turns to mud. It scrolls away with the ground. */
+  body[data-product] .site-header-bar {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-scene) 24%, transparent);
+  }
+
+  body[data-product]
+    :is(
+      .brand,
+      .nav > a,
+      .nav-dropdown > summary,
+      .site-header-bar > .language-switch,
+      .site-header-bar > .theme-toggle
+    ) {
+    color: var(--on-scene);
+    outline-color: var(--on-scene);
+  }
+
+  body[data-product]
+    :is(
+      .nav > a:hover,
+      .nav-dropdown > summary:hover,
+      .nav-dropdown[open] > summary,
+      .site-header-bar > .language-switch:hover,
+      .site-header-bar > .theme-toggle:hover
+    ) {
+    background: color-mix(in srgb, var(--on-scene) 12%, transparent);
+  }
+
   /* The wordmark: "Titpea" in the sans, beside the three-tile mark (the mark
    is also the favicon, so it stays). Weight and tracking: identity.css. */
   .brand {

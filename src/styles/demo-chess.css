@@ -5,8 +5,8 @@
   /* Chess puzzle (public/scripts/demo-chess.js), loaded where it plays. */
 
   .chess-frame {
-    max-width: 520px;
-    margin: 0 auto;
+    max-width: 560px;
+    margin: 0;
   }
 
   .chess-board {
@@ -179,5 +179,15 @@
     .chess-reset {
       transition: none;
     }
+  }
+
+  /* On the list's column, like every row beside it. */
+  .demo-chess {
+    margin: 0;
+  }
+
+  .demo-chess .shot-caption {
+    margin: 14px 0 0;
+    text-align: left;
   }
 }

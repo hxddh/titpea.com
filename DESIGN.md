@@ -13,19 +13,19 @@ History: v6 each thing said once → v7 the catalog as the single source of fact
 
 ## One source per fact
 
-| Fact                                | Lives in                                                        | Read by                                                 |
-| ----------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
-| Name, summary, eyebrow, copy        | `products/<slug>.ts` (`en`, `zh`)                               | every page, menus, footer, share images                 |
-| Line, type, platforms, licence      | `products/<slug>.ts` (product level)                            | the hero's facts line, Home's index, structured data    |
-| Version and date                    | `releases.json` (GitHub or PyPI, synced), else `version`        | `versionOf()`: hero, Home, Releases, feed, sitemap      |
-| What changed                        | `releaseHighlights` for exactly the current tag, both languages | Releases, feed; none when stale (never raw GitHub text) |
-| First-open step for unsigned builds | `firstOpen` (product) + `ui.firstOpen` (wording)                | the note under the download                             |
-| Network level, where data stays     | `privacy`                                                       | the hero's facts line, the Privacy index                |
-| Platform and kind words             | `ui.platforms`, `ui.kinds`, `ui.networkFacts`                   | everywhere a fact appears                               |
-| Install command and where it works  | `commands.items[].install` (`on`: platforms)                    | the hero's install line, Markdown page, `catalog.json`  |
-| Scene: ground and text colour       | `tokens.css`, `[data-product]` (`--scene`, `--on-scene`)        | Home, the product page, the share image                 |
-| How an agent drives it              | `agentAccess` (a command quoted verbatim from the copy)         | `/llms.txt`, Markdown page, `catalog.json`              |
-| Which tool takes which step         | `familyMembers` + `ui.families` roles; `workflows` (handoffs)   | Home's handoffs, family endings, `/llms.txt`            |
+| Fact                                | Lives in                                                       | Read by                                                                                                  |
+| ----------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Name, summary, eyebrow, copy        | `products/<slug>.ts` (`en`, `zh`)                              | every page, menus, footer, share images                                                                  |
+| Line, type, platforms, licence      | `products/<slug>.ts` (product level)                           | the hero's facts line, Home's index, structured data                                                     |
+| Version and date                    | `releases.json` (GitHub or PyPI, synced), else `version`       | `versionOf()`: hero, Home, Releases, feed, sitemap                                                       |
+| What changed                        | `releaseHighlights` with the tag they describe, both languages | Releases (under their own tag when it is an earlier one), feed (current tag only); never raw GitHub text |
+| First-open step for unsigned builds | `firstOpen` (product) + `ui.firstOpen` (wording)               | the note under the download                                                                              |
+| Network level, where data stays     | `privacy`                                                      | the hero's facts line, the Privacy index                                                                 |
+| Platform and kind words             | `ui.platforms`, `ui.kinds`, `ui.networkFacts`                  | everywhere a fact appears                                                                                |
+| Install command and where it works  | `commands.items[].install` (`on`: platforms)                   | the hero's install line, Markdown page, `catalog.json`                                                   |
+| Scene: ground and text colour       | `tokens.css`, `[data-product]` (`--scene`, `--on-scene`)       | Home, the product page, the share image                                                                  |
+| How an agent drives it              | `agentAccess` (a command quoted verbatim from the copy)        | `/llms.txt`, Markdown page, `catalog.json`                                                               |
+| Which tool takes which step         | `familyMembers` + `ui.families` roles; `workflows` (handoffs)  | Home's handoffs, family endings, `/llms.txt`                                                             |
 
 Copy never contains a version, a platform list or a licence: those are facts the page adds. `npm run check` fails on `{version}`, on a product with both a synced and a written version, on highlights in one language only, and warns while highlights describe an older tag.
 
@@ -39,15 +39,15 @@ Copy never contains a version, a platform list or a licence: those are facts the
 
 ### Home
 
-Title, lede, then **the shelf**: every product's icon, eleven to a row (six on phones); pointing at one lifts it, dims the rest and names it on the line below, which otherwise links to About. Then **the scenes** (`featured`, four to eight, half-width ones in pairs): icon, name, the product's headline, and a picture cropped to its telling part. Home alone may crop a capture; a scene says the release its picture shows when that is not the current one, and says so when it is not a plain capture. Then **the handoffs**: one tool, the format on the line, the next; only real input and output. Then **everything**, by line, as list rows: icon, name, summary, platforms and version at the right.
+Title, lede, then **the shelf**: every product's icon, eleven to a row (six on phones); pointing at one lifts it, dims the rest and names it on the line below, which otherwise links to About. Then **the scenes** (`featured`, four to eight, half-width ones in pairs): icon, name, the product's headline, and a picture. One composition for all: name, claim, then the picture centred under them in a window that runs off the scene's lower edge, pictures of a pair starting level. The window (`frame`) shows the telling part, cut where the app itself has an edge; key art fills its scene instead, with the text on its sky. Home alone may crop a capture; a scene says the release its picture shows when that is not the current one, and says so when it is not a plain capture. Then **the handoffs**: one list entry each, a line running from icon to icon with the format on it; only real input and output, and last the commands that connect the MCP servers. Then **everything**, by line, as list rows: icon, name over summary, version over platforms at the right.
 
 ### Product pages
 
 In order, both languages identical in structure:
 
-1. **Hero**, centred on the product's ground, which runs up behind the capsule: icon (88px), name · eyebrow, `h1`, lede, the primary action (the text colour filled, carrying the version when it downloads one) and an outlined second one; **one facts line** (platforms, network use linking to its Privacy row, licence, the version and the source when no action gives them); the install line where the README has one (`install.js` picks the reader's system); the first-open disclosure for unsigned builds.
+1. **Hero**, centred on the product's ground, which runs up behind the capsule: icon (88px), name and eyebrow, `h1`, lede, the primary action (the text colour filled, carrying the version when it downloads one) and an outlined second one; **one facts line** (platforms, network use linking to its Privacy row, licence, the version and the source when no action gives them); the install line where the README has one (`install.js` picks the reader's system); the first-open disclosure for unsigned builds.
 2. **The product itself** hangs over the ground's lower edge: the capture whole, or a demo, mock or terminal at product scale; under it what it shows, and `Captured at v…` only when that release is not the current one.
-3. **Showcases**, one after another, never a carousel: heading at the left, its line at the right, the capture whole across the page. Tall captures (a phone, a popup) stand on the product's scene, two to a row. A chart takes the text's width.
+3. **Showcases**, one after another, never a carousel: heading and its line centred like the hero, the capture whole across the page (a squarer window at 1080px). Tall captures (a phone, a popup) stand on the product's scene, two to a row; a close-up stands there alone with its words beside it, near the size the app draws it. A recording's Pause sits on the line under it, never over the app. A chart takes the text's width.
 4. **The lists**: a live demo where there is one, features (a claim and what stands behind it, two across, one to six, never padded), Get started (commands verbatim from the README, each with Copy), at most three questions (the first open), then the family's tools with their steps or up to three products of the same line.
 
 ### For agents
@@ -56,7 +56,7 @@ Every product page has a Markdown twin at its path plus `.md` (`/sonde.md`, `/zh
 
 ### About, Releases, Privacy
 
-Each opens on its centred title, then lists. **About**: `{count} tools, made by one person.`, the owner's own paragraphs beside the links, the analytics disclosure. **Releases**: every product with a synced release, newest first: product, tag and date at the left; highlights, the notes link and four earlier tags at the right; then the products without synced releases. **Privacy**: one table from each product's `privacy`, on hairlines.
+Each opens on its centred title, then lists. **About**: `{count} tools, made by one person.`, the owner's own paragraphs, the links, the analytics disclosure. **Releases**: every product with a synced release, newest first: product, tag and date at the left; highlights, the notes link and four earlier tags at the right; then the products without synced releases. **Privacy**: one table from each product's `privacy`, on hairlines.
 
 ## Voice
 
@@ -83,13 +83,13 @@ Each opens on its centred title, then lists. **About**: `{count} tools, made by 
 
 - Only these steps may set a page's font size (`em` allowed). Product mocks keep their app's sizes, never under 12px.
 - **One sans**: SF Pro on Apple systems, Inter with its optical-size axis everywhere else (both take a tighter display cut at title sizes by themselves), the system CJK face for Chinese. Judge tracking with the webfont loaded: a machine with its own Inter installed as the system font shows the wider text cut. Titles and headings 600, tracked in English (−0.028em titles, −0.024em headings); Chinese 600 with no tracking and never a synthesised bold.
-- **Mono** for what is typed and for versions. Tabular figures only on versions: in Inter they also widen hyphens.
+- **Mono** (SF Mono or Menlo; Geist Mono elsewhere) only for what is typed: commands, code, terminals. Versions are sans with tabular figures; nothing else takes them, since in Inter they also widen hyphens.
 
 ## Colour and depth
 
 - Tokens only, in `tokens.css`, each theme pair in one `light-dark()`: `--paper` (#ffffff; #0b0b0d), `--paper-raised`, `--ink`, `--ink-2` (reading text, 7:1), `--muted`, `--line`. Controls are ink; on a scene they take its text colour. There is no site accent. Controls inside a demo or mock belong to the app and keep `--app-accent`.
 - **Scenes** are the same in both themes. Take the ground from the product's icon or its own screen, dark enough for white text or light enough for a deep tint of itself. `npm run check` holds text on it to 7:1 and the softer text to 4.5:1. Two neighbours on Home never share a hue.
-- No gradients, washes or glow. Two shadows: `--shadow-shot` under a picture, `--shadow-panel` under a menu. Radii: 28px scenes, 16px captures and rows, pills for buttons and capsules. Glass only on the two capsules.
+- No gradients, washes or glow. Two shadows: `--shadow-shot` under a picture, `--shadow-panel` under a menu. Radii: 28px scenes, 16px captures and rows, pills for buttons and capsules. Glass only on the two capsules; over a product's ground the header's is an outline in the scene's text colour.
 - On its own page a capture is never cropped, padded with chrome or dimmed. No floating badges, emoji or decorative icons on headings. Dark mode is first-class.
 
 ## Interaction

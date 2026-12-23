@@ -22,6 +22,10 @@
   }
 
   .product-hero .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 10px;
     margin-bottom: 18px;
     color: var(--ink-2);
     font-weight: 500;
@@ -32,14 +36,13 @@
     font-weight: 600;
   }
 
-  .product-hero .eyebrow strong::after {
-    content: "·";
-    margin-inline: 0.5em;
-  }
-
   .product-hero .display {
     font-size: var(--title-product);
     line-height: 1.04;
+  }
+
+  .product-hero .lead {
+    max-width: 38em;
   }
 
   .product-hero .actions {
@@ -53,8 +56,8 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0 22px;
-    margin: 18px 0 0;
+    gap: 0 24px;
+    margin: 20px 0 0;
     padding: 0;
     color: var(--ink-2);
     font-size: var(--text-small);
@@ -148,7 +151,7 @@
   /* An unsigned build's one step per system, a disclosure. */
   .first-open {
     max-width: 38em;
-    margin: 6px auto 0;
+    margin: -4px auto 0;
     color: var(--muted);
     font-size: var(--text-meta);
     line-height: 1.55;
@@ -207,7 +210,7 @@
 
   /* A demo, a mock or a terminal keeps its product scale. */
   .hero-figure .hero-object {
-    max-width: 860px;
+    max-width: 780px;
     margin-inline: auto;
     border-radius: var(--radius-window);
     background: var(--surface);
@@ -221,24 +224,29 @@
     text-align: center;
   }
 
-  /* A showcase: what it shows and why, then the picture whole. */
+  /* A showcase: what it shows and why, centred like the hero, then the picture
+   whole. */
   .showcase {
     margin-top: var(--section-y);
   }
 
   .showcase-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-    gap: 12px 48px;
-    margin-bottom: 40px;
+    margin-bottom: clamp(32px, 3.4vw, 48px);
+    text-align: center;
   }
 
   .showcase-head p {
-    max-width: 36em;
-    margin: 0;
+    max-width: 38em;
+    margin: 14px auto 0;
     color: var(--ink-2);
     line-height: 1.6;
+    text-wrap: balance;
+  }
+
+  /* Chinese wraps between phrases, as in the lede (locale.css). */
+  :lang(zh) .showcase-head p {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   .showcase figure {
@@ -250,14 +258,20 @@
     margin-inline: auto;
   }
 
+  /* A squarer window would run taller than the screen at full width. */
+  .showcase-picture[data-square] {
+    max-width: 1080px;
+  }
+
   /* A chart is content, not a picture: the text's width. */
   .showcase-picture[data-chart] {
     width: 100%;
-    max-width: calc(var(--shell) + 2 * var(--gutter));
+    max-width: calc(960px + 2 * var(--gutter));
     padding-inline: var(--gutter);
   }
 
-  /* Phone screens and popups stand on the product's ground, whole. */
+  /* Phone screens, popups and close-ups stand on the product's ground, whole,
+   at about the size the app draws them. */
   .showcase-tall {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
@@ -283,10 +297,14 @@
     line-height: 1.14;
   }
 
+  .showcase-tall .scene-text {
+    align-items: center;
+    padding: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 44px) clamp(28px, 3vw, 44px);
+    text-align: center;
+  }
+
   .showcase-tall .figure-note {
-    justify-content: flex-start;
     margin: 0;
-    text-align: left;
   }
 
   .showcase-tall .shot {
@@ -299,8 +317,21 @@
     align-items: center;
   }
 
+  /* One alone: its words beside it. */
   .showcase-tall[data-count="1"] .scene-text {
-    flex: 0 0 50%;
+    flex: 0 0 46%;
+    align-items: flex-start;
+    padding-left: clamp(28px, 6vw, 92px);
+    text-align: left;
+  }
+
+  .showcase-tall[data-count="1"] .figure-note {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .showcase-tall .shot[data-close] {
+    width: min(600px, 100% - 52px);
   }
 
   .showcase-tall[data-count="1"] .shot {
@@ -384,14 +415,19 @@
     min-height: 44px;
     padding: 0 14px;
     border: 0;
-    border-radius: var(--radius-pill);
-    color: var(--on-accent);
-    background: var(--accent-fill);
+    border-radius: 12px;
+    color: var(--ink-2);
+    background: transparent;
     font: inherit;
     font-size: var(--text-meta);
     font-weight: 500;
     transform: translateY(-50%);
     cursor: pointer;
+  }
+
+  .copy-button:hover {
+    color: var(--ink);
+    background: var(--row-hover);
   }
 
   .copy-button[hidden] {
@@ -456,7 +492,7 @@
     content: "";
     position: absolute;
     top: 50%;
-    right: 8px;
+    right: 3px;
     width: 8px;
     height: 8px;
     margin-top: -6px;
@@ -500,33 +536,37 @@
   }
 
   .benchmark-group + .benchmark-group {
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
+    margin-top: 44px;
   }
 
-  .benchmark-label {
+  .benchmark-label,
+  .benchmark-resources-title {
     margin: 0;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: var(--text-meta);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 600;
     line-height: 1.4;
   }
 
   .benchmark-chart dl {
     display: grid;
-    gap: 12px;
-    margin: 14px 0 0;
+    margin: 6px 0 0;
   }
 
-  .benchmark-row {
+  /* Bars and figures share one first column. */
+  .benchmark-row,
+  .benchmark-resource {
     display: grid;
-    grid-template-columns: 7.5em minmax(0, 1fr);
+    grid-template-columns: 9.5rem minmax(0, 1fr);
     align-items: center;
-    gap: 14px;
+    gap: 16px;
+    min-height: 44px;
   }
 
-  .benchmark-row dt {
+  .benchmark-row dt,
+  .benchmark-resource dt {
     color: var(--ink-2);
     font-family: var(--mono);
     font-size: var(--text-meta);
@@ -535,16 +575,17 @@
 
   .benchmark-row dd {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 4.2em;
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
     align-items: center;
-    gap: 10px;
+    gap: 16px;
     margin: 0;
   }
 
   .benchmark-row svg {
     display: block;
     width: 100%;
-    height: 10px;
+    height: 8px;
+    border-radius: var(--radius-pill);
   }
 
   .benchmark-track {
@@ -552,11 +593,11 @@
   }
 
   .benchmark-fill {
-    fill: var(--muted);
+    fill: var(--faint);
   }
 
   .benchmark-row[data-fast] .benchmark-fill {
-    fill: var(--scene);
+    fill: var(--ink);
   }
 
   .benchmark-row dd span {
@@ -567,48 +608,28 @@
     text-align: right;
   }
 
-  .benchmark-row[data-fast] dd span {
+  .benchmark-row[data-fast] :is(dt, dd span),
+  .benchmark-resource[data-fast] dt {
     color: var(--ink);
     font-weight: 600;
   }
 
   .benchmark-resources {
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-  }
-
-  .benchmark-resources-title {
-    margin: 0 0 12px;
-    color: var(--ink);
-    font-size: var(--text-small);
-    font-weight: 600;
-    line-height: 1.4;
-    text-wrap: pretty;
-  }
-
-  .benchmark-resource-list {
-    display: grid;
-    gap: 14px;
-    margin: 0;
+    margin-top: 44px;
   }
 
   .benchmark-resource {
-    display: grid;
-    gap: 6px;
+    padding-block: 10px;
   }
 
-  .benchmark-resource dt {
-    color: var(--ink-2);
-    font-family: var(--mono);
-    font-size: var(--text-meta);
-    line-height: 1.3;
+  .benchmark-resource + .benchmark-resource {
+    border-top: 1px solid var(--line);
   }
 
   .benchmark-resource dd {
     display: grid;
-    grid-template-columns: 1.2fr 0.9fr 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
     margin: 0;
   }
 
@@ -621,7 +642,7 @@
   .benchmark-resource dd strong {
     color: var(--ink-2);
     font-size: var(--text-small);
-    font-weight: 600;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     line-height: 1.3;
   }
@@ -634,54 +655,49 @@
 
   .benchmark-resource[data-fast] dd strong {
     color: var(--ink);
+    font-weight: 600;
   }
 
   .benchmark-note {
-    margin: 14px 0 0;
+    margin: 10px 0 0;
     color: var(--muted);
     font-size: var(--text-meta);
-    line-height: 1.45;
+    line-height: 1.5;
     text-wrap: pretty;
   }
 
   @media (max-width: 640px) {
-    .benchmark-row {
+    .benchmark-row,
+    .benchmark-resource {
       grid-template-columns: minmax(0, 1fr);
-      gap: 4px;
+      gap: 6px;
+      padding-block: 8px;
     }
   }
 
   /* Showcase recording (public/scripts/video.js). */
-  .show-video {
-    position: relative;
-  }
-
   .show-video video {
     display: block;
     width: 100%;
     height: auto;
   }
 
+  /* Its control, on the line under the picture, never over the app. */
   .video-toggle {
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    min-height: 32px;
-    padding: 0 14px;
+    position: relative;
+    padding: 0;
     border: 0;
-    border-radius: var(--radius-pill);
     color: var(--ink);
-    background: var(--glass-strong);
-    box-shadow: var(--shadow-glass);
+    background: none;
     font: inherit;
-    font-size: var(--text-meta);
+    font-weight: 500;
     cursor: pointer;
   }
 
   .video-toggle::before {
     content: "";
     position: absolute;
-    inset: -6px;
+    inset: -12px;
   }
 
   .command-output {
@@ -713,11 +729,6 @@
     .product-section {
       scroll-margin-top: var(--section-index-mobile-scroll-margin);
     }
-
-    .showcase-head {
-      grid-template-columns: minmax(0, 1fr);
-      margin-bottom: 28px;
-    }
   }
 
   @media (max-width: 640px) {
@@ -736,8 +747,29 @@
       gap: 24px;
     }
 
+    /* A claim of twelve characters keeps one line on a phone. */
+    .showcase-tall .scene-title {
+      font-size: var(--text-title);
+    }
+
+    .showcase-tall .scene-text,
+    .showcase-tall[data-count="1"] .scene-text {
+      padding-inline: 16px;
+    }
+
     .showcase-tall[data-count="1"] .scene {
       flex-direction: column;
+    }
+
+    .showcase-tall[data-count="1"] .scene-text {
+      flex: none;
+      align-items: center;
+      text-align: center;
+    }
+
+    .showcase-tall[data-count="1"] .figure-note {
+      justify-content: center;
+      text-align: center;
     }
 
     .showcase-tall[data-count="1"] .shot {

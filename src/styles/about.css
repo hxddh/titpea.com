@@ -3,7 +3,7 @@
 
 @layer templates {
   /* About (AboutPage.astro): the claim, then the owner's words beside the
-   portrait and how to reach them. */
+   portrait, and how to reach them. */
   .about-portrait {
     width: 112px;
     height: 112px;
@@ -28,15 +28,16 @@
   }
 
   .about-links {
-    display: grid;
-    justify-items: start;
-    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin: 20px 0 0;
   }
 
   /* The analytics disclosure: one quiet line under the words. */
   .about-analytics {
-    max-width: 60ch;
-    margin: 40px 0 0;
+    max-width: 42em;
+    margin: 32px 0 0;
     color: var(--muted);
     font-size: var(--text-meta);
     text-wrap: pretty;

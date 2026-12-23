@@ -487,7 +487,7 @@ export type Product = {
   price?: "unannounced";
   /**
    * The products with a scene on Home (four to eight): the product's headline
-   * on its own ground, beside a picture cropped to its telling part. The
+   * on its own ground, over a picture cropped to its telling part. The
    * product's page shows the capture whole.
    */
   featured?: {
@@ -495,8 +495,8 @@ export type Product = {
     order: number;
     /** Across the page; otherwise half of it. Halves come in pairs. */
     wide?: true;
-    /** How the picture sits (home.css): a window, its close-up, a phone, a popup, or key art to the edge. */
-    frame: "window" | "close" | "phone" | "popup" | "art";
+    /** How the picture sits (home.css): a whole window, a chess board, a page in a browser, a phone, a popup, or key art to the edge. */
+    frame: "window" | "board" | "page" | "phone" | "popup" | "art";
     /** The picture per language; omitted, the hero screenshot. A caption is required when it is not a plain capture. */
     image?: Record<Locale, { src: string; width: number; height: number; caption?: string } & AsOf>;
   };

@@ -63,7 +63,14 @@
     }
   }
 
-  /* The scenes */
+  /* One line on a wide screen. */
+  .home-hero .lead {
+    max-width: 42em;
+  }
+
+  /* The scenes: one composition. The name, the claim, then the product in a
+   window centred under them, running off the scene's lower edge. A window
+   shows the part that tells, cut where the app itself has an edge. */
   .scenes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -75,7 +82,9 @@
   }
 
   .scenes .scene {
-    height: clamp(480px, 44vw, 640px);
+    align-items: center;
+    height: clamp(500px, 46vw, 660px);
+    text-align: center;
     text-decoration: none;
   }
 
@@ -84,19 +93,20 @@
   }
 
   .scenes [data-wide] .scene {
-    flex-direction: row;
-    height: clamp(440px, 42vw, 600px);
+    height: clamp(500px, 53vw, 760px);
   }
 
-  .scenes [data-wide] .scene-text {
-    flex: 0 0 39%;
-    justify-content: flex-end;
+  .scenes .scene-text {
+    align-items: center;
+    padding: clamp(30px, 3.4vw, 48px) 24px clamp(26px, 2.8vw, 40px);
   }
 
   .scene-name {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 2px 10px;
     color: var(--ink-2);
     font-weight: 500;
   }
@@ -106,12 +116,22 @@
     height: 28px;
   }
 
+  /* What the picture is, or its release, when that needs saying. */
+  .scene-note {
+    font-size: var(--text-meta);
+    font-weight: 400;
+  }
+
   .scene-title {
     font-size: var(--text-scene);
     font-weight: 600;
     line-height: 1.12;
     letter-spacing: -0.024em;
     text-wrap: balance;
+  }
+
+  [data-wide] .scene-title {
+    max-width: 24em;
   }
 
   :lang(zh) .scene-title {
@@ -124,166 +144,111 @@
   .scene-picture {
     position: relative;
     flex: 1;
+    width: 84%;
     min-height: 0;
+    /* Below the scene's edge, so the hover lift never shows its end. */
+    margin-bottom: -12px;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    box-shadow: var(--shadow-shot);
+    transition: transform 0.7s var(--ease);
   }
 
   .scene-picture img {
     position: absolute;
-    top: 6%;
-    left: 8%;
-    width: 142%;
-    max-width: none;
-    border-radius: 14px;
-    box-shadow: var(--shadow-shot);
-    transition: transform 0.9s var(--ease);
-  }
-
-  [data-wide] .scene-picture img {
-    top: 12%;
-    left: 4%;
-    width: 128%;
-  }
-
-  /* How a picture sits: a window's close-up, a phone, a popup, or key art
-   that fills its side of the scene to the edge. */
-  [data-frame="close"] .scene-picture img {
-    left: 8%;
-    width: 190%;
-  }
-
-  [data-frame="phone"] .scene-picture img {
-    left: 19%;
-    width: 62%;
-    border-radius: 26px;
-  }
-
-  [data-frame="popup"] .scene-picture img {
-    left: 16%;
-    width: 68%;
-    border-radius: 20px;
-  }
-
-  [data-frame="art"] .scene-picture img {
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
+    max-width: none;
+  }
+
+  [data-wide] .scene-picture {
+    width: 80%;
+  }
+
+  /* Chessboard: the board and its player's bar, without the side columns. */
+  [data-frame="board"] .scene-picture img {
+    left: -9.1%;
+    width: 175.7%;
+  }
+
+  /* A page in a browser: its text column, cut in the margin beside it. */
+  [data-frame="page"] .scene-picture img {
+    width: 176%;
+  }
+
+  [data-frame="phone"] .scene-picture {
+    width: 56%;
+    max-width: 380px;
+    border-radius: 30px 30px 0 0;
+  }
+
+  [data-frame="popup"] .scene-picture {
+    width: 66%;
+    max-width: 460px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  /* Key art: the whole scene is the picture, and the text stands on its sky. */
+  [data-frame="art"] .scene-text {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-frame="art"] .scene-picture {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    margin: 0;
     border-radius: 0;
-    object-fit: cover;
-    object-position: 60% 50%;
     box-shadow: none;
   }
 
+  [data-frame="art"] .scene-picture img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+
   @media (hover: hover) {
-    .scene:hover .scene-picture img {
+    .scene:hover .scene-picture {
       transform: translateY(-6px);
     }
 
-    [data-frame="art"] .scene:hover .scene-picture img {
-      transform: scale(1.02);
+    [data-frame="art"] .scene:hover .scene-picture {
+      transform: scale(1.015);
     }
   }
 
-  /* The tools that hand a file on: one tool, the format, the next. */
-  .handoffs {
-    margin: 40px 0 0;
-    padding: 0;
-    list-style: none;
+  /* The tools that hand a file on: a line runs from one icon to the next, the
+   format they share written on it. */
+  .handoffs .rows {
+    margin-bottom: -13px;
   }
 
-  .handoff {
-    padding-block: 26px;
-    border-top: 1px solid var(--line);
-  }
-
-  .handoff-name {
-    display: block;
-    margin-bottom: 6px;
-    color: var(--muted);
-    font-size: var(--text-small);
-    font-weight: 500;
-  }
-
-  .handoff-steps {
+  .handoff-format {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .handoff-steps > li {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .handoff-steps > .handoff-format {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 12px;
+    min-height: 30px;
+    padding-left: 66px;
     color: var(--muted);
     font-size: var(--text-meta);
   }
 
-  .handoff-format::before,
-  .handoff-format::after {
+  .handoff-format::before {
     content: "";
-    width: 28px;
-    height: 1px;
+    position: absolute;
+    top: -9px;
+    bottom: -9px;
+    left: 24px;
+    width: 1px;
     background: var(--soft-line);
   }
 
-  .handoff .row {
-    grid-template-columns: 48px minmax(0, 1fr);
-    margin-inline: 0;
-    padding-inline: 14px;
-  }
-
-  .handoff-steps > li:first-child .row {
-    margin-left: -14px;
-  }
-
-  /* The coding-agent setup, a disclosure under the handoffs. */
-  .jobs-setup {
-    padding-block: 14px;
-    border-top: 1px solid var(--line);
-  }
-
-  .jobs-setup summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 44px;
-    font-weight: 500;
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .jobs-setup summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .jobs-setup summary::after {
-    content: "+";
-    color: var(--muted);
-    font-size: var(--text-title);
-    font-weight: 300;
-  }
-
-  .jobs-setup[open] summary::after {
-    content: "–";
-  }
-
-  .jobs-setup-note {
-    max-width: var(--measure);
-    margin: 4px 0 16px;
-    color: var(--ink-2);
-  }
-
+  /* The coding-agent setup, one more entry of the same list. */
   .jobs-setup-code-wrap {
     position: relative;
-    margin-bottom: 14px;
   }
 
   .jobs-setup-code {
@@ -305,36 +270,27 @@
     padding: 0 16px;
     border: 0;
     border-radius: var(--radius-pill);
-    color: var(--on-accent);
-    background: var(--accent-fill);
+    color: var(--ink-2);
+    background: transparent;
     font: inherit;
     font-size: var(--text-meta);
     font-weight: 500;
     cursor: pointer;
   }
 
+  .jobs-copy-button:hover {
+    color: var(--ink);
+    background: var(--row-hover);
+  }
+
   .jobs-copy-button[hidden] {
     display: none;
   }
 
-  @media (max-width: 900px) {
-    .handoff-steps {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-    }
-
-    .handoff-steps > li:first-child .row,
-    .handoff .row {
-      margin-inline: -14px;
-    }
-
-    .handoff-steps > .handoff-format {
-      padding-left: 66px;
-    }
-
-    .handoff-format::before {
-      display: none;
+  /* Half a tablet is a tall scene: the popup widens to reach its edge. */
+  @media (max-width: 1000px) {
+    [data-frame="popup"] .scene-picture {
+      width: 88%;
     }
   }
 
@@ -350,18 +306,54 @@
 
     .scenes .scene,
     .scenes [data-wide] .scene {
-      flex-direction: column;
       height: 500px;
     }
 
-    .scenes [data-wide] .scene-text {
-      flex: none;
+    /* These pictures are wide for their height: the scene ends where they do. */
+    .scenes :is([data-frame="board"], [data-frame="page"], [data-frame="popup"]) .scene {
+      height: 420px;
     }
 
-    [data-wide]:not([data-frame="art"]) .scene-picture img {
-      top: 4%;
-      left: 8%;
-      width: 170%;
+    [data-frame="page"] .scene-picture img {
+      width: 186%;
+    }
+
+    .scene-picture,
+    [data-wide] .scene-picture {
+      width: 86%;
+    }
+
+    /* A whole window is too small to read here: its left part. */
+    [data-frame="window"] .scene-picture img {
+      width: 190%;
+    }
+
+    [data-frame="phone"] .scene-picture {
+      width: 68%;
+    }
+
+    [data-frame="popup"] .scene-picture {
+      width: 90%;
+    }
+
+    /* More sky than the picture has, so it fades into the scene's own. */
+    [data-frame="art"] .scene-picture {
+      top: 110px;
+      width: auto;
+    }
+
+    [data-frame="art"] .scene-picture img {
+      object-position: 66% 100%;
+      -webkit-mask-image: linear-gradient(transparent, #000 60px);
+      mask-image: linear-gradient(transparent, #000 60px);
+    }
+
+    .handoff-format {
+      padding-left: 58px;
+    }
+
+    .handoff-format::before {
+      left: 22px;
     }
 
     .jobs-setup-code {
@@ -376,7 +368,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .shelf a,
-    .scene-picture img {
+    .scene-picture {
       transition: none;
     }
   }

@@ -121,7 +121,7 @@ export function homePage(locale: Locale): HomePageModel {
         const { wide = false, frame, image: own } = product.featured!;
         const visual = product[locale].visual;
         const hero =
-          visual.kind === "screenshot" ? { ...visual.image, asOf: visual.asOf, caption: visual.caption } : undefined;
+          visual.kind === "screenshot" ? { ...visual.image, asOf: visual.asOf, caption: undefined } : undefined;
         const image = own?.[locale] ?? hero;
         if (!image) throw new Error(`${product.slug}: a scene needs an image where the hero is not a screenshot`);
         const stale = image.asOf && image.asOf !== versionOf(product.slug);

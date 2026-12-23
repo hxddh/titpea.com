@@ -106,7 +106,7 @@
   }
 
   .privacy-site-note {
-    max-width: 60ch;
+    max-width: 42em;
     margin: 20px auto 0;
     text-align: center;
     color: var(--muted);

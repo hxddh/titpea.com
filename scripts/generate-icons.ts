@@ -17,10 +17,32 @@ const mask = Buffer.from(
 );
 
 /**
- * Artwork that is not a tile gets one: its own ground, carried to the tile's
- * corners, so no plate shows through them.
+ * Artwork rounds its corners its own way (a circle, a squircle), so beside the
+ * site's radius a sliver of nothing would show. Each row's outermost solid
+ * pixels run on to the tile's edges, and the site's mask cuts one shape.
  */
-const grounds: Record<string, string> = { "world-clock": "#1faa5c" };
+async function toSquare(image: Buffer) {
+  const { data, info } = await sharp(image).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const solid = (x: number, y: number) => data[(y * width + x) * 4 + 3] >= 250;
+  const under = Buffer.from(data);
+  for (let y = 0; y < height; y += 1) {
+    let left = 0;
+    let right = width - 1;
+    while (left < width && !solid(left, y)) left += 1;
+    while (right >= 0 && !solid(right, y)) right -= 1;
+    if (left > right) continue;
+    // A few pixels in, past the edge's own highlight.
+    const from = (x: number) => (y * width + Math.min(Math.max(x, 0), width - 1)) * 4;
+    for (let x = 0; x < left; x += 1) data.copy(under, (y * width + x) * 4, from(left + 4), from(left + 4) + 4);
+    for (let x = right + 1; x < width; x += 1)
+      data.copy(under, (y * width + x) * 4, from(right - 4), from(right - 4) + 4);
+  }
+  return sharp(under, { raw: { width, height, channels: 4 } })
+    .composite([{ input: image }])
+    .png()
+    .toBuffer();
+}
 
 /**
  * Store-style artwork pads its tile with transparent margin and a drop
@@ -54,8 +76,7 @@ for (const file of fs.readdirSync(source).sort()) {
   const input = path.join(source, file);
   const image = sharp(input, { density: 72 });
   if (file.endsWith(".png")) image.extract(await opaqueTile(input));
-  if (grounds[slug]) image.flatten({ background: grounds[slug] });
-  const resized = await image.resize(size, size).png().toBuffer();
+  const resized = await toSquare(await image.resize(size, size).png().toBuffer());
   const out = path.join(target, `${slug}.webp`);
   await sharp(resized)
     .composite([{ input: mask, blend: "dest-in" }])
