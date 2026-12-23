@@ -4,7 +4,8 @@ Every product needs an icon; `npm run check` fails without one. `npm run assets:
 renders each source here to `public/assets/icons/<slug>.webp` (512 px, clipped to the
 site tile, radius 22.5%). Official PNGs are first cropped to their opaque tile, so
 store-style artwork with a transparent margin and drop shadow fills the tile like the rest.
-World Clock's mark is a disc, so its green is carried to the tile's corners (`grounds` in the script).
+Artwork with corners of its own shape (World Clock's disc, the macOS squircles) runs on to the tile's
+corners first, so every icon ends on the same curve.
 
 | Product                       | Source                                                                                                                           | Kind                                                                                 |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |

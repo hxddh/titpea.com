@@ -10,13 +10,14 @@ interface Props {
 }
 
 const { model } = Astro.props;
-// Scenes crop their picture (home.css), so it renders wider than its box.
+// How wide each frame draws its whole picture; a window shows part of it (home.css).
 const sceneSizes = {
-  window: "(max-width: 760px) 140vw, 980px",
-  close: "(max-width: 760px) 190vw, 1310px",
-  phone: "(max-width: 760px) 60vw, 430px",
-  popup: "(max-width: 760px) 66vw, 470px",
-  art: "(max-width: 760px) 100vw, 1100px",
+  window: "(max-width: 760px) 165vw, 1120px",
+  board: "(max-width: 760px) 152vw, 1030px",
+  page: "(max-width: 760px) 152vw, 1030px",
+  phone: "(max-width: 760px) 63vw, 380px",
+  popup: "(max-width: 760px) 84vw, 460px",
+  art: "(max-width: 760px) 180vw, 1400px",
 };
 const setup = model.jobs.mcpSetup;
 ---
@@ -63,9 +64,9 @@ const setup = model.jobs.mcpSetup;
               <span class="scene-name">
                 <img class="icon-plate" src={item.icon} alt="" width="28" height="28" loading="lazy" />
                 {item.name}
+                {item.notes.length > 0 && <span class="scene-note">{item.notes.join(" · ")}</span>}
               </span>
               <strong class="scene-title">{headingText(item.headline)}</strong>
-              {item.notes.length > 0 && <span class="fact">{item.notes.join(" · ")}</span>}
             </span>
             <span class="scene-picture">
               <img
@@ -90,11 +91,13 @@ const setup = model.jobs.mcpSetup;
     <h2 class="heading" id="handoffs-title">
       {headingText(model.jobs.handoffs.title)}
     </h2>
-    <ul class="handoffs">
+    <div class="handoffs">
       {model.jobs.handoffs.items.map((item) => (
-        <li class="handoff">
-          <strong class="handoff-name">{item.title}</strong>
-          <ol class="handoff-steps">
+        <div class="set">
+          <div class="set-head">
+            <h3 class="set-title">{item.title}</h3>
+          </div>
+          <ol class="set-body rows">
             {item.steps.map((step) => (
               <>
                 <li>
@@ -110,32 +113,34 @@ const setup = model.jobs.mcpSetup;
               </>
             ))}
           </ol>
-        </li>
-      ))}
-    </ul>
-    {setup && (
-      <details class="jobs-setup">
-        <summary>{setup.summary}</summary>
-        <p class="jobs-setup-note">
-          {setup.note} <a href="/llms.txt">{setup.llmsLink}</a>
-        </p>
-        <div class="jobs-setup-code-wrap">
-          <pre class="jobs-setup-code" tabindex="0"><code set:text={setup.command} /></pre>
-          <button
-            class="jobs-copy-button"
-            type="button"
-            data-copy={setup.command}
-            data-copy-label={setup.copy.copy}
-            data-copied-label={setup.copy.copied}
-            data-failed-label={setup.copy.failed}
-            aria-live="polite"
-            hidden
-          >
-            {setup.copy.copy}
-          </button>
         </div>
-      </details>
-    )}
+      ))}
+      {setup && (
+        <div class="set">
+          <div class="set-head">
+            <h3 class="set-title">{setup.summary}</h3>
+            <p class="sub">
+              {setup.note} <a href="/llms.txt">{setup.llmsLink}</a>
+            </p>
+          </div>
+          <div class="set-body jobs-setup-code-wrap">
+            <pre class="jobs-setup-code" tabindex="0"><code set:text={setup.command} /></pre>
+            <button
+              class="jobs-copy-button"
+              type="button"
+              data-copy={setup.command}
+              data-copy-label={setup.copy.copy}
+              data-copied-label={setup.copy.copied}
+              data-failed-label={setup.copy.failed}
+              aria-live="polite"
+              hidden
+            >
+              {setup.copy.copy}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   </section>
 
   {/* Everything, by line. */}
@@ -160,15 +165,13 @@ const setup = model.jobs.mcpSetup;
                   <span class="row-text">{item.text}</span>
                 </span>
                 <span class="row-meta">
-                  {/* The kind only where no platform says it: a command-line tool. */}
-                  <span>
-                    {[item.cli && item.facts.kind, ...item.facts.platforms, item.agentTag].filter(Boolean).join(" · ")}
-                  </span>
                   {item.facts.version && (
                     <span class="tag-version" data-visual-live>
                       {item.facts.version}
                     </span>
                   )}
+                  {/* Where it runs; its kind, for a tool no platform names. */}
+                  <span>{(item.facts.platforms.length > 0 ? item.facts.platforms : [item.facts.kind]).join(", ")}</span>
                 </span>
               </a>
             </li>

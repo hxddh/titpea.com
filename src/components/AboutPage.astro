@@ -12,7 +12,7 @@ const { model } = Astro.props;
 ---
 
 <SiteLayout seo={model.seo} current={model.current} locale={model.locale} language={model.language}>
-  {/* The claim, then the owner's own words beside how to reach them. */}
+  {/* The claim, then the owner's own words and how to reach them. */}
   <section class="shell about-hero">
     <h1 class="display">{model.hero.title}</h1>
   </section>
@@ -27,15 +27,7 @@ const { model } = Astro.props;
           height={model.person.portrait.height}
         />
       )}
-      <p class="fact">{model.hero.eyebrow}</p>
-      <p class="about-links">
-        {model.links.map((link) => (
-          <a class="textlink" href={link.href} rel="noreferrer">
-            {link.label}
-          </a>
-        ))}
-        <Email class="textlink" label={model.emailLabel} />
-      </p>
+      <h2 class="set-title">{model.hero.eyebrow}</h2>
     </div>
     <div class="set-body">
       {model.person && (
@@ -45,6 +37,14 @@ const { model } = Astro.props;
           ))}
         </div>
       )}
+      <p class="about-links">
+        {model.links.map((link) => (
+          <a class="textlink" href={link.href} rel="noreferrer">
+            {link.label}
+          </a>
+        ))}
+        <Email class="textlink" label={model.emailLabel} />
+      </p>
       {model.analytics && <p class="about-analytics">{model.analytics}</p>}
     </div>
   </section>

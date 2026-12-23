@@ -10,54 +10,73 @@
     list-style: none;
   }
 
+  /* Icon, then the name over its tag and date. */
+  .release-entry .set-head {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 0 18px;
+    align-content: center;
+  }
+
   .release-entry-product {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 44px;
+    display: contents;
     color: var(--ink);
-    font-weight: 600;
-    letter-spacing: -0.01em;
   }
 
   .release-entry-product img {
-    width: 44px;
-    height: 44px;
+    grid-row: 1 / span 2;
+    width: 48px;
+    height: 48px;
+  }
+
+  .release-entry-product strong {
+    align-self: end;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
   }
 
   .release-entry-tag {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 12px;
-    margin: 8px 0 0 58px;
+    gap: 0 10px;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+  }
+
+  .release-version {
+    color: var(--ink-2);
+  }
+
+  /* The earlier tag the lines below describe. */
+  .release-entry-of {
+    margin: 0 0 6px;
     color: var(--muted);
     font-size: var(--text-meta);
     font-variant-numeric: tabular-nums;
   }
 
-  .release-version {
-    color: var(--ink-2);
-    font-family: var(--mono);
-    font-variant-numeric: tabular-nums;
-  }
-
   .release-entry-summary {
     margin: 0;
-    padding-top: 9px;
-    font-size: var(--text-heading-s);
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: -0.012em;
+    font-weight: 600;
+    line-height: 1.5;
   }
 
   .release-entry-items {
     display: grid;
     gap: 8px;
-    margin: 12px 0 0;
+    margin: 0;
     padding: 0;
     color: var(--ink-2);
     line-height: 1.6;
     list-style: none;
+  }
+
+  .release-entry-summary + .release-entry-items {
+    margin-top: 8px;
   }
 
   /* The notes link, then earlier tags on one quiet line. */
@@ -66,14 +85,14 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0 28px;
-    margin-top: 8px;
+    margin-block: 6px -10px;
     font-size: var(--text-small);
   }
 
   .release-entry-earlier {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 18px;
+    gap: 2px 14px;
     margin: 0;
     color: var(--muted);
     font-size: var(--text-meta);
@@ -81,29 +100,23 @@
     line-height: 1.5;
   }
 
-  /* Each earlier release is one unit, its tag and then its date. */
   .release-entry-earlier-item {
     white-space: nowrap;
   }
 
-  .release-entry-earlier-item time {
-    margin-left: 0.45em;
+  /* Undated tools: a name and its version, on one line at every width. */
+  .release-undated .row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .release-undated .row-meta {
+    display: grid;
   }
 
   @media (max-width: 900px) {
     .release-entry {
-      gap: 8px;
-    }
-
-    .release-entry-tag {
-      margin-top: -6px;
-    }
-  }
-
-  @media (max-width: 640px) {
-    /* Phones keep the two most recent earlier releases. */
-    .release-entry-earlier-item:nth-of-type(n + 4) {
-      display: none;
+      gap: 16px;
     }
   }
 }

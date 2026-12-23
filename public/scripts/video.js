@@ -7,7 +7,7 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   videos.forEach(function (video) {
-    var toggle = video.parentElement.querySelector("[data-video-toggle]");
+    var toggle = video.closest("figure").querySelector("[data-video-toggle]");
     var userPaused = reduced;
 
     function label() {

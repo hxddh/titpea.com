@@ -68,12 +68,6 @@
     word-break: keep-all;
   }
 
-  /* A full-width comma inside a title leaves a hole a character wide
-   (「换台机器， 接着聊」): titles set their punctuation half-width. */
-  html:lang(zh) :is(.display, main h1) {
-    font-feature-settings: "halt";
-  }
-
   html:lang(zh) :is(.heading, main h2) {
     font-weight: 600;
     font-synthesis: none;

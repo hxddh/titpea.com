@@ -39,7 +39,7 @@
     text-wrap: balance;
   }
 
-  .heading + .set {
+  .heading + :is(.set, .handoffs) {
     margin-top: 44px;
   }
 
@@ -97,7 +97,7 @@
   .row {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr) auto;
-    align-items: center;
+    align-items: start;
     gap: 0 18px;
     min-height: 74px;
     margin-inline: -14px;
@@ -132,14 +132,20 @@
     text-wrap: pretty;
   }
 
+  /* Two lines at the right, level with the name and the line under it. */
   .row-meta {
     display: grid;
     justify-items: end;
-    gap: 2px;
+    gap: 4px;
     color: var(--muted);
     font-size: var(--text-meta);
     line-height: 1.5;
     text-align: right;
+  }
+
+  .row-meta .tag-version {
+    color: var(--ink-2);
+    font-size: var(--text-small);
   }
 
   /* The page you are on, among its family: marked, not a link. */
@@ -202,7 +208,8 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 2px 20px;
-    max-width: 60ch;
+    width: fit-content;
+    max-width: min(60ch, 100% - 2 * var(--gutter));
     margin: 18px auto 0;
     color: var(--muted);
     font-size: var(--text-meta);
@@ -211,7 +218,6 @@
   }
 
   .tag-version {
-    font-family: var(--mono);
     font-variant-numeric: tabular-nums;
   }
 

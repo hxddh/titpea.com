@@ -4,6 +4,10 @@
 @layer templates {
   /* The hand-written pages: each product's privacy policy, and the 404. */
 
+  main:has(.notfound-products) .lead {
+    margin-inline: 0;
+  }
+
   .notfound-products {
     max-width: var(--narrow);
     margin: 56px 0 0;

@@ -122,9 +122,9 @@
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    padding: 12px 18px;
+    padding: 14px 24px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .httpmon-terminal-bar,
@@ -140,7 +140,7 @@
   .terminal-brief-brief {
     display: grid;
     gap: 7px;
-    padding: 16px 18px;
+    padding: 20px 24px;
     border-bottom: 1px solid var(--line);
   }
 
@@ -150,7 +150,7 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 7px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .httpmon-terminal-command strong,
@@ -159,7 +159,7 @@
   .terminal-brief-command strong,
   .terminal-brief-brief strong {
     color: var(--ink);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     line-height: 1.45;
   }
@@ -169,7 +169,7 @@
   .terminal-brief-files span,
   .terminal-brief-brief span {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.04em;
   }
@@ -178,14 +178,14 @@
   .httpmon-terminal-response p {
     margin: 0;
     color: var(--ink-2);
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
   }
 
   .httpmon-terminal-response code {
     overflow: hidden;
     color: var(--ink);
-    font-size: 12px;
+    font-size: 13px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -200,7 +200,7 @@
 
   .terminal-brief-files code {
     color: var(--ink);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .terminal-brief-brief {
@@ -232,10 +232,10 @@
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding: 14px 18px;
+    padding: 16px 24px;
     font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
+    font-size: 13px;
+    letter-spacing: 0;
   }
 
   .pulse-menubar-bar {
@@ -248,7 +248,7 @@
     align-items: center;
     gap: 8px;
     color: var(--ink);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
   }
 
@@ -260,7 +260,7 @@
   .pulse-menubar-header {
     display: grid;
     gap: 4px;
-    padding: 18px 18px 14px;
+    padding: 20px 24px 16px;
     border-bottom: 1px solid var(--soft-line);
   }
 
@@ -273,13 +273,13 @@
   .pulse-menubar-header span {
     color: var(--muted);
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .pulse-menubar-section {
     display: grid;
     gap: 10px;
-    padding: 14px 18px;
+    padding: 16px 24px;
     border-bottom: 1px solid var(--soft-line);
   }
 
@@ -287,9 +287,9 @@
     margin: 0;
     color: var(--label);
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
   }
 
   .pulse-menubar-section ul {
@@ -310,7 +310,7 @@
   .pulse-row strong {
     display: block;
     color: var(--ink);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.35;
   }
 
@@ -318,7 +318,7 @@
     margin: 3px 0 0;
     color: var(--muted);
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.45;
   }
 
@@ -328,9 +328,9 @@
     border-radius: 0;
     padding: 4px 0;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
     font-style: normal;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
   }
 
   .pulse-lamp {
@@ -349,7 +349,7 @@
 
   .pulse-menubar-foot {
     color: var(--label);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   /* Narrow screens: product visuals keep their box but shed padding, and

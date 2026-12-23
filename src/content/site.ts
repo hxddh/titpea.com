@@ -122,7 +122,6 @@ type Ui = {
   /** The footer's link to /llms.txt, and how an agent reaches a product (`agentAccess`). */
   forAgents: string;
   agentKinds: Record<AgentAccess["kind"], string>;
-  agentShortTags: Record<AgentAccess["kind"], string>;
   jobsMcpSetup: { summary: string; note: string; llmsLink: string };
   productAgent: {
     heading: string;
@@ -283,7 +282,6 @@ export const ui: Record<Locale, Ui> = {
     },
     forAgents: "For agents (llms.txt)",
     agentKinds: { mcp: "MCP server", json: "JSON output", skill: "Agent skills" },
-    agentShortTags: { mcp: "MCP", json: "JSON", skill: "Skill" },
     jobsMcpSetup: {
       summary: "Connect the local MCP servers to a coding agent",
       note: "Registers every local MCP server in this catalog with Claude Code.",
@@ -444,7 +442,6 @@ export const ui: Record<Locale, Ui> = {
     },
     forAgents: "给 Agent（llms.txt）",
     agentKinds: { mcp: "MCP 服务器", json: "JSON 输出", skill: "Agent 技能" },
-    agentShortTags: { mcp: "MCP", json: "JSON", skill: "技能" },
     jobsMcpSetup: {
       summary: "一键接入全部本地 MCP 服务器",
       note: "将本目录中的本地 MCP 服务器注册到 Claude Code。",

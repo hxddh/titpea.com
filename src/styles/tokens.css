@@ -48,8 +48,9 @@
     /* Shadows */
     /* Two depths only: a photograph resting on the page, and a panel above it. */
     --shadow-shot:
-      0 0 0 1px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)),
-      0 40px 90px -36px light-dark(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.8));
+      0 0 0 1px light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.12)),
+      0 2px 6px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.3)),
+      0 24px 48px -20px light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
     --shadow-panel: 0 18px 50px -24px light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
     --shadow-glass: inset 0 0 0 1px var(--line), 0 10px 30px -14px var(--glass-shade);
     --zoom-backdrop: light-dark(rgba(255, 255, 255, 0.86), rgba(11, 11, 13, 0.86));
@@ -92,7 +93,7 @@
     --sans:
       -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Segoe UI", "Helvetica Neue",
       "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, "Geist Mono", Consolas, monospace;
     /* The type scale (DESIGN.md, "Type"): the only font sizes a page
      stylesheet may use (npm run check). Product mocks (visuals.css, demo-*.css)
      draw an app's own interface and keep its sizes.
@@ -270,6 +271,13 @@
   [data-product="world-machine"] {
     --scene: #285f67;
     --on-scene: #ffffff;
+  }
+
+  /* World Machine's key art on Home fills its scene: the sky's own colour runs
+   on above it, and the text stands on the sky in a dark ink (6:1 or more). */
+  [data-frame="art"] .on-scene {
+    --scene: #8f9dbf;
+    --on-scene: #0e1f27;
   }
 
   /* Text and controls standing on a scene: the page's own names, remapped, so

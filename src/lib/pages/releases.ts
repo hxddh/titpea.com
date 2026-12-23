@@ -17,11 +17,13 @@ export type ReleaseItem = {
   /** A hand-written one-line summary (releaseHighlights) for this tag, or none. */
   summary?: string;
   /**
-   * What changed, from the product's hand-written highlights for exactly this
-   * tag, in both languages or neither. A tag without them shows its date and
-   * a link to its notes, never lines quoted raw from GitHub.
+   * What changed, from the product's hand-written highlights, in both languages
+   * or neither. Until a new tag has its own, the last ones stand under the tag
+   * they describe (`itemsVersion`), never lines quoted raw from GitHub.
    */
   items: string[];
+  /** The earlier release `summary` and `items` describe, when the current one has none yet. */
+  itemsVersion?: string;
   /** The release's full notes on GitHub. */
   notesUrl: string;
   /** Up to four releases before this one, newest first: tag and date only. */
@@ -35,9 +37,9 @@ export function releaseItems(locale: Locale): ReleaseItem[] {
     .sort((a, b) => (releaseTags[b.slug]?.published ?? "").localeCompare(releaseTags[a.slug]?.published ?? ""))
     .map((product) => {
       const release = releaseTags[product.slug];
-      const current = currentHighlights(product, locale);
-      const items = current?.items.slice(0, 4) ?? [];
-      const summary = current?.summary;
+      const highlights = product[locale].releaseHighlights;
+      const items = highlights?.items.slice(0, 4) ?? [];
+      const summary = highlights?.summary;
       return {
         name: product[locale].title,
         href: pathFor(locale, product.slug),
@@ -47,6 +49,7 @@ export function releaseItems(locale: Locale): ReleaseItem[] {
         published: release.published,
         summary,
         items,
+        itemsVersion: highlights && highlights.version !== release.version ? highlights.version : undefined,
         notesUrl: notesUrlOf(product.slug),
         earlier: (release.history ?? [])
           .filter((entry) => entry.version !== release.version)

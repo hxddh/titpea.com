@@ -1,8 +1,8 @@
 ---
 // Every product's latest release, newest first, from releases.json. What
-// changed comes only from the product's own highlights for exactly that tag,
-// in both languages; without them the entry is its tag, date and notes link.
-// Under each, up to four earlier releases, tag and date only.
+// changed comes only from the product's own highlights; when they describe an
+// earlier tag than the current one, they say which. Then the notes link and up
+// to four earlier tags.
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { headingText } from "../lib/heading";
 import "../styles/releases.css";
@@ -31,8 +31,8 @@ const { model } = Astro.props;
         <li class="set release-entry">
           <div class="set-head">
             <a class="release-entry-product" href={item.href}>
-              <img src={item.icon} alt="" width="44" height="44" loading="lazy" />
-              {item.name}
+              <img src={item.icon} alt="" width="48" height="48" loading="lazy" />
+              <strong>{item.name}</strong>
             </a>
             <p class="release-entry-tag">
               <span class="release-version">{item.version}</span>
@@ -40,6 +40,9 @@ const { model } = Astro.props;
             </p>
           </div>
           <div class="set-body">
+            {item.itemsVersion && (item.summary || item.items.length > 0) && (
+              <p class="release-entry-of">{item.itemsVersion}</p>
+            )}
             {item.summary && (
               <p class="release-entry-summary">
                 <Prose text={item.summary} />
@@ -62,10 +65,7 @@ const { model } = Astro.props;
                 <p class="release-entry-earlier">
                   <span>{model.earlierLabel}</span>
                   {item.earlier.map((entry) => (
-                    <span class="release-entry-earlier-item">
-                      <span class="release-version">{entry.version}</span>
-                      {entry.released && <time datetime={entry.published}>{entry.released}</time>}
-                    </span>
+                    <span class="release-entry-earlier-item">{entry.version}</span>
                   ))}
                 </p>
               )}
@@ -83,7 +83,7 @@ const { model } = Astro.props;
       </h2>
       <p class="sub">{model.undated.sub}</p>
     </header>
-    <ul class="set-body rows">
+    <ul class="set-body rows release-undated">
       {model.undated.items.map((item) => (
         <li>
           <a class="row" href={item.href}>
