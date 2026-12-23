@@ -47,12 +47,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v11.1.0",
-      written: "2026-12-19",
+      version: "v12.0.0",
+      written: "2026-12-23",
       items: [
-        "Client saturation triggers only under real CPU load or large scheduling lag, keeping storage findings visible.",
-        "Every prove run prints the exact next check or save command.",
-        "Waterfalls mark upload ack, server time start and `Retry-After` waits; macOS gains a Dock menu and Linux gains F11.",
+        "Record what a production app asked for, without object keys, and run it again with `oprobe run --replay`.",
+        "`oprobe prove` can prove a fix on that replay, and refuses one that did not match the recording.",
+        "A cap on requests in flight is no longer reported as another limit with high confidence.",
       ],
     },
     visual: {
@@ -189,11 +189,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v11.1.0",
+      version: "v12.0.0",
       items: [
-        "仅在 CPU 接近占满或调度延迟偏大时判定客户端饱和，不再掩盖存储问题。",
-        "每次 prove 结束后直接打印下一步验证或保存命令。",
-        "瀑布条标出上传确认、服务端耗时起点与 `Retry-After`；macOS 新增程序坞菜单，Linux 支持 F11。",
+        "可以记录生产应用实际发出的操作（不含对象键），再用 `oprobe run --replay` 重放。",
+        "`oprobe prove` 可以在重放的负载上证明修复；与录制不符的重放会被拒绝。",
+        "在途请求数上限不再被高置信度地误判成别的限制。",
       ],
     },
     visual: {

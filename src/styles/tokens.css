@@ -23,9 +23,8 @@
     --soft-line: rgba(0, 0, 0, 0.13);
     --code-bg: rgba(0, 0, 0, 0.035);
 
-    /* One voice for every control: the primary action is filled with ink and
-     links are ink (underlined inside running text). Blue stays only on the
-     focus ring, where it has to stand apart from everything else. */
+    /* One voice for every control: the primary action is filled with blue,
+     links are blue (underlined inside running text), and so is the focus ring. */
     --accent: #0071e3;
     --link: #0066cc;
     --accent-fill: #0071e3;
@@ -94,14 +93,10 @@
       -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Segoe UI", "Helvetica Neue",
       "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    /* The type scale (design v5): seven steps, the only font sizes a page
+    /* The type scale (DESIGN.md, "Type"): the only font sizes a page
      stylesheet may use (npm run check). Product mocks (visuals.css, demo-*.css)
      draw an app's own interface and keep its sizes.
-     13 labels, facts, captions: the floor
-     15 secondary text: catalog lines, captions, UI
-     17 reading text: bodies, answers, lists
-     19-21 the lede · 21 a group's heading · 26-32 a section's heading
-     40-64 the page title (Chinese and phone values below) */
+     Chinese and phone values of the titles are below. */
     --text-meta: 13px;
     --text-small: 15px;
     --text-body: 17px;
@@ -116,10 +111,10 @@
 
     /* Geometry */
     --radius-shot: 12px;
-    /* Two radii: media 12 and the pill. */
+    /* A capture's window, and the pill. */
     --radius-window: 14px;
     --radius-pill: 999px;
-    /* Omni's two rounded surfaces: a card (features, panels) and a tile (the
+    /* The two rounded surfaces: a card (features, panels) and a tile (the
      coloured ground a capture stands on). */
     --radius-card: 22px;
     --radius-tile: 28px;
@@ -140,7 +135,7 @@
      sheet, the FAQ) and Home's picks. */
     --surface: #ffffff;
     --row-hover: rgba(0, 0, 0, 0.03);
-    /* Editorial surface (design v7): a sunk panel for terminal lines and the
+    /* A sunk panel for terminal lines and the
      first-open guide. Hairlines, not shadows, draw every edge. */
     --surface-sunk: #f5f5f7;
     /* Reading rhythm: body text at 1.7, a 66ch measure. */
@@ -336,8 +331,8 @@
   }
 
   /* Each product page wears its own tint ([data-product], set on the body by
-   SiteLayout), used for the hero wash, tile fill and icon plate. Every
-   control stays ink. */
+   SiteLayout), used for the hero wash and tile fill. Every control
+   stays blue. */
   [data-product="agent-radar"] {
     --product-tint: var(--tint-agent-radar);
   }
@@ -410,7 +405,7 @@
     --wash-1: color-mix(in srgb, var(--product-tint) 22%, transparent);
   }
 
-  /* The two gradients the site draws (design v8), set here so light, dark and
+  /* The two gradients the site draws, set here so light, dark and
    each product's colour stay in step. They are recomputed on any element that
    names a product, so a tile on Home takes that product's colour.
    --wash: three soft fields behind a hero. --tile-fill: the field a capture

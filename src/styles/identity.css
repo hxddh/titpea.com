@@ -28,7 +28,7 @@
     font-optical-sizing: auto;
   }
 
-  /* Display lines (v8, after Omni): the system sans, bold and tight. */
+  /* Display lines: the system sans, bold and tight. */
   html:lang(en) :is(.display, main h1) {
     font-weight: 700;
     letter-spacing: -0.035em;

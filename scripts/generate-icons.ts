@@ -17,6 +17,12 @@ const mask = Buffer.from(
 );
 
 /**
+ * Artwork that is not a tile gets one: its own ground, carried to the tile's
+ * corners, so no plate shows through them.
+ */
+const grounds: Record<string, string> = { "world-clock": "#1faa5c" };
+
+/**
  * Store-style artwork pads its tile with transparent margin and a drop
  * shadow (Chrome extension icons use about 75% of the canvas). Crop to the
  * opaque tile so every icon fills the site tile at the same size.
@@ -48,6 +54,7 @@ for (const file of fs.readdirSync(source).sort()) {
   const input = path.join(source, file);
   const image = sharp(input, { density: 72 });
   if (file.endsWith(".png")) image.extract(await opaqueTile(input));
+  if (grounds[slug]) image.flatten({ background: grounds[slug] });
   const resized = await image.resize(size, size).png().toBuffer();
   const out = path.join(target, `${slug}.webp`);
   await sharp(resized)

@@ -51,12 +51,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v31.0.0",
-      written: "2026-12-21",
+      version: "v32.0.0",
+      written: "2026-12-23",
       items: [
-        "Local games record move clocks (`[%clk]`), so reviews separate time trouble from long-thought blunders.",
-        "Weekly focus tracks motif and phase trends, the daily plan shows its length in minutes, and Me diagnoses jump straight to practice.",
-        "Guess the move can pause at key moments only, classic notes play clickable variations, and 2000–2250 opponents use Maia-1900.",
+        "Placement, puzzles and games share one starting level, shown as a range until it is sure.",
+        "The coach takes up one moment a game: replay it first, and it asks again a few days later.",
+        "The four easiest opponents now make the mistakes people make, at about the same strength.",
       ],
     },
     privacy: {
@@ -192,11 +192,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v31.0.0",
+      version: "v32.0.0",
       items: [
-        "本机对局每步记录用时（`[%clk]`），复盘区分时间紧张与长考失误。",
-        "“本周重点”按母题和阶段标出进退，今日计划标明时长，“我的”页诊断可直达练习。",
-        "名局猜着支持仅停在关键时刻、注释着法可点击演练，2000–2250 档改用 Maia-1900。",
+        "定级、谜题和对局共用一个起点；没下准之前，水平写成一段范围。",
+        "教练每盘只讲一件事：先请你重走那一步，过几天再来问。",
+        "最弱的四位对手改为更常犯人会犯的错，棋力和原来相近。",
       ],
     },
     privacy: {

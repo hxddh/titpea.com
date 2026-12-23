@@ -1,11 +1,11 @@
 @layer templates {
-  /* The page language every page shares (DESIGN.md, "Page Shape", design v4.1):
+  /* The page language every page shares (DESIGN.md, "Page shape"):
    text in one centred reading column, pictures across the whole shell on the
    product's own colour; a section's heading and its line above its content;
    lists on hairlines, not panels. The two columns remain for pages whose rows
    pair a label with content (About, Releases, Privacy). */
 
-  /* Design v5: no page keeps two columns. What was the margin (a label, a
+  /* No page keeps two columns. What was the margin (a label, a
    link, a fact) stacks above its content in the one centred reading column,
    so About, Releases and Privacy share the product pages' axis. */
   .cols {
@@ -56,8 +56,8 @@
     padding-top: 0;
   }
 
-  /* A page opens on its title (design v5: closer to the header, so the first
-   screen reaches the product). */
+  /* A page opens on its title, close to the header, so the first screen
+   reaches the product. */
   .home-hero,
   .about-hero,
   .product-hero,
@@ -71,7 +71,7 @@
     padding-top: 120px;
   }
 
-  /* Three soft washes behind every page's title (design v8); on a product
+  /* Three soft washes behind every page's title; on a product
    page the first takes the product's colour (tokens.css). Decoration only:
    the text keeps its contrast on the bare page. */
   :is(.home-hero, .product-hero, .about-hero, .page-hero) {
@@ -82,7 +82,9 @@
   :is(.home-hero, .product-hero, .about-hero, .page-hero)::before {
     content: "";
     position: absolute;
-    inset: -160px 0 auto;
+    /* The window's width, not the hero's: a hero inside the shell would cut
+     the washes off in a straight edge. */
+    inset: -160px calc(50% - 50vw) auto;
     z-index: -1;
     height: 1000px;
     background: var(--wash);

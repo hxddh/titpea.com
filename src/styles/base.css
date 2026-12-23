@@ -42,7 +42,7 @@
   }
 
   /* Links inside running text carry a quiet underline: colour alone does not
-   mark them, now that links are ink. */
+   mark them. */
   main :is(p, dd, td) > a:not(.button),
   main .faq-steps li > a,
   .prose a {
@@ -169,7 +169,7 @@
     margin-bottom: 1em;
   }
 
-  /* Buttons. .button.primary is the filled ink control; a second action is a
+  /* Buttons. .button.primary is the filled blue control; a second action is a
    text link (.textlink). Both keep a 44px hit area. */
   .actions {
     display: flex;

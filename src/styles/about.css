@@ -14,7 +14,7 @@
   }
 
   /* The owner's words fill the reading column, so they sit centred under
-   the centred title (design v5.1). */
+   the centred title. */
   .about-body {
     max-width: none;
     color: var(--ink);
