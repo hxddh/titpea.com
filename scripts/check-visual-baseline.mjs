@@ -54,7 +54,10 @@ async function changedPixelRatio(actualPath, expectedPath) {
 }
 
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;
-const browser = await chromium.launch({ headless: true, executablePath });
+// Grey text everywhere: whether Chromium smooths a page's text per colour channel
+// turns on the machine's font settings and on the page's layers (a blurred
+// header switches it off), which is not a change to the page.
+const browser = await chromium.launch({ headless: true, executablePath, args: ["--disable-lcd-text"] });
 for (const target of baseline.targets) {
   // Reduced motion: scroll reveal and smooth scrolling never race a capture.
   const page = await browser.newPage({
