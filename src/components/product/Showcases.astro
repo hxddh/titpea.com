@@ -1,0 +1,147 @@
+---
+import { headingText } from "../../lib/heading";
+import BenchmarkChart from "./BenchmarkChart.astro";
+import Prose from "./Prose.astro";
+import type { ImageShowcase, Showcase } from "../../content/schema";
+import { portraitShotSizes, srcsetFor, wideShotSizes } from "../../lib/images";
+
+interface Props {
+  showcases: Showcase[];
+  /** Per showcase: the release it was captured at, when it differs from the last one said. */
+  labels: Array<string | undefined>;
+  pauseLabel: string;
+  playLabel: string;
+}
+
+const { showcases, labels, pauseLabel, playLabel } = Astro.props;
+// Each showcase has the page to itself: its claim, one line, the picture
+// whole. Tall captures (a phone, a popup) that follow one another share a row,
+// each on the product's own ground.
+type Entry = { showcase: Showcase; label?: string };
+const isTall = (showcase: Showcase): showcase is ImageShowcase =>
+  showcase.kind !== "chart" && showcase.height > showcase.width;
+const blocks: Array<{ tall: boolean; entries: Entry[] }> = [];
+showcases.forEach((showcase, index) => {
+  const entry = { showcase, label: labels[index] };
+  const last = blocks.at(-1);
+  if (isTall(showcase) && last?.tall) last.entries.push(entry);
+  else blocks.push({ tall: isTall(showcase), entries: [entry] });
+});
+---
+
+{blocks.map((block) =>
+  block.tall ? (
+    <section class="showcase-tall product-section" data-count={block.entries.length} data-showcase>
+      {block.entries.map(({ showcase, label }) => {
+        const image = showcase as ImageShowcase;
+        return (
+          <figure class="scene on-scene">
+            <figcaption class="scene-text">
+              <h2 class="scene-title">{headingText(image.title)}</h2>
+              <p>
+                <Prose text={image.body} />
+              </p>
+              {(label || image.caption) && (
+                <div class="figure-note">
+                  {image.caption && <span>{image.caption}</span>}
+                  {label && <span>{label}</span>}
+                </div>
+              )}
+            </figcaption>
+            <div class="shot show-shot">
+              <img
+                src={image.src}
+                srcset={srcsetFor(image.src, image.width)}
+                sizes={portraitShotSizes}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+              />
+            </div>
+          </figure>
+        );
+      })}
+    </section>
+  ) : (
+    block.entries.map(({ showcase, label }) => (
+      <section class="showcase product-section" data-showcase>
+        <header class="shell showcase-head">
+          <h2 class="heading">{headingText(showcase.title)}</h2>
+          <p>
+            <Prose text={showcase.body} />
+          </p>
+        </header>
+        <figure>
+          {showcase.kind === "chart" ? (
+            <div class="showcase-picture" data-chart>
+              <BenchmarkChart chart={showcase.chart} />
+            </div>
+          ) : showcase.video ? (
+            <div class="showcase-picture">
+              <div class="shot show-shot show-video">
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster={showcase.src}
+                  width={showcase.width}
+                  height={showcase.height}
+                  aria-label={showcase.alt}
+                  data-autoplay
+                >
+                  <source src={showcase.video.mp4} type="video/mp4" />
+                  {showcase.video.webm && <source src={showcase.video.webm} type="video/webm" />}
+                </video>
+                <button
+                  class="video-toggle"
+                  type="button"
+                  hidden
+                  data-video-toggle
+                  data-pause-label={pauseLabel}
+                  data-play-label={playLabel}
+                >
+                  {pauseLabel}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div class="showcase-picture">
+              <div class="shot show-shot">
+                <img
+                  src={showcase.src}
+                  srcset={srcsetFor(showcase.src, showcase.width)}
+                  sizes={wideShotSizes}
+                  alt={showcase.alt}
+                  width={showcase.width}
+                  height={showcase.height}
+                  loading="lazy"
+                  data-appearance={showcase.dark ? "light" : undefined}
+                />
+                {showcase.dark && (
+                  <img
+                    src={showcase.dark.src}
+                    srcset={srcsetFor(showcase.dark.src, showcase.dark.width)}
+                    sizes={wideShotSizes}
+                    alt={showcase.alt}
+                    width={showcase.dark.width}
+                    height={showcase.dark.height}
+                    loading="lazy"
+                    data-appearance="dark"
+                  />
+                )}
+              </div>
+            </div>
+          )}
+          {(label || showcase.caption) && (
+            <figcaption class="figure-note">
+              {showcase.caption && <span>{showcase.caption}</span>}
+              {label && <span>{label}</span>}
+            </figcaption>
+          )}
+        </figure>
+      </section>
+    ))
+  ),
+)}

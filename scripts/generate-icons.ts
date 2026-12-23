@@ -2,7 +2,7 @@
 // clipped to the site's tile. Sources live in design/icons:
 //   <slug>.svg            — site-designed icon (1024×1024 tile)
 //   <slug>-official.png   — the product's own icon, masked to the same tile
-// Writes public/assets/icons/<slug>.webp at 208px (2× the largest use).
+// Writes public/assets/icons/<slug>.webp at 512px (the shelf and the heroes at 2× and 3×).
 //   npm run assets:icons
 import fs from "node:fs";
 import path from "node:path";
@@ -10,11 +10,17 @@ import sharp from "sharp";
 
 const source = "design/icons";
 const target = "public/assets/icons";
-const size = 208;
+const size = 512;
 const radius = Math.round(size * 0.225);
 const mask = Buffer.from(
   `<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}"/></svg>`,
 );
+
+/**
+ * Artwork that is not a tile gets one: its own ground, carried to the tile's
+ * corners, so no plate shows through them.
+ */
+const grounds: Record<string, string> = { "world-clock": "#1faa5c" };
 
 /**
  * Store-style artwork pads its tile with transparent margin and a drop
@@ -48,6 +54,7 @@ for (const file of fs.readdirSync(source).sort()) {
   const input = path.join(source, file);
   const image = sharp(input, { density: 72 });
   if (file.endsWith(".png")) image.extract(await opaqueTile(input));
+  if (grounds[slug]) image.flatten({ background: grounds[slug] });
   const resized = await image.resize(size, size).png().toBuffer();
   const out = path.join(target, `${slug}.webp`);
   await sharp(resized)

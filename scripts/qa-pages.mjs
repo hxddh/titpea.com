@@ -9,7 +9,7 @@ import { loadChromium, prepareOutputDir } from "./qa/browser.mjs";
 import { checkMobileMenu } from "./qa/navigationChecks.mjs";
 import { printQaReport } from "./qa/report.mjs";
 import { checkRoute } from "./qa/routeMetrics.mjs";
-import { checkNarrowRoute, narrowViewport } from "./qa/cellChecks.mjs";
+import { checkNarrowRoute, narrowViewport } from "./qa/narrowChecks.mjs";
 import { runSectionIndexTask, sectionIndexTasks } from "./qa/sectionIndexChecks.mjs";
 import { privacyRoutes } from "./privacy-routes.mjs";
 
@@ -40,7 +40,7 @@ const mobile = viewports.find((viewport) => viewport.name === "mobile");
 const tasks = [
   ...viewports.flatMap((viewport) => routes.map((route) => ({ kind: "route", viewport, route }))),
   { kind: "menu", viewport: mobile },
-  // The narrowest phone, for product pages: their stats band is the densest row.
+  // The narrowest phone, for product pages: their facts line and commands are the densest rows.
   ...routes
     .filter((route) => route.kind === "product")
     .map((route) => ({ kind: "narrow", viewport: narrowViewport, route })),

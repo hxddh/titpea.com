@@ -26,8 +26,8 @@ export default defineProduct({
   platforms: [{ id: "macos", min: "13.3" }, { id: "windows" }],
   license: "GPL-3.0-or-later",
   firstOpen: { macos: "once" },
-  featured: { order: 2 },
   repo: "hxddh/chessboard",
+  featured: { order: 2, frame: "window" },
   icon: "/assets/icons/chessboard.webp",
   og: "/assets/og-chessboard.png",
   schema: {
@@ -51,12 +51,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v31.0.0",
-      written: "2026-12-21",
+      version: "v32.0.0",
+      written: "2026-12-23",
       items: [
-        "Local games record move clocks (`[%clk]`), so reviews separate time trouble from long-thought blunders.",
-        "Weekly focus tracks motif and phase trends, the daily plan shows its length in minutes, and Me diagnoses jump straight to practice.",
-        "Guess the move can pause at key moments only, classic notes play clickable variations, and 2000–2250 opponents use Maia-1900.",
+        "Placement, puzzles and games share one starting level, shown as a range until it is sure.",
+        "The coach takes up one moment a game: replay it first, and it asks again a few days later.",
+        "The four easiest opponents now make the mistakes people make, at about the same strength.",
       ],
     },
     privacy: {
@@ -74,7 +74,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v24.0.0",
+      asOf: "v32.0.0",
     },
     showcases: [
       {
@@ -82,7 +82,7 @@ export default defineProduct({
         alt: "Chessboard after a Stockfish review of a 17-move game: a one-line summary and the win-chance curve, stepping through six key moments with the moves 1500-rated players choose under the engine line, then the full report with each side's accuracy",
         width: 2446,
         height: 1536,
-        asOf: "v24.0.0",
+        asOf: "v32.0.0",
         // Recorded from the app's own review (scripts/record-board-demos.mjs).
         video: { mp4: "/assets/chessboard-review-en.mp4", webm: "/assets/chessboard-review-en.webm" },
         title: "The review starts with key moments.",
@@ -192,11 +192,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v31.0.0",
+      version: "v32.0.0",
       items: [
-        "本机对局每步记录用时（`[%clk]`），复盘区分时间紧张与长考失误。",
-        "“本周重点”按母题和阶段标出进退，今日计划标明时长，“我的”页诊断可直达练习。",
-        "名局猜着支持仅停在关键时刻、注释着法可点击演练，2000–2250 档改用 Maia-1900。",
+        "定级、谜题和对局共用一个起点；没下准之前，水平写成一段范围。",
+        "教练每盘只讲一件事：先请你重走那一步，过几天再来问。",
+        "最弱的四位对手改为更常犯人会犯的错，棋力和原来相近。",
       ],
     },
     privacy: {
@@ -214,7 +214,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v24.0.0",
+      asOf: "v32.0.0",
     },
     showcases: [
       {
@@ -222,7 +222,7 @@ export default defineProduct({
         alt: "Chessboard 用 Stockfish 复盘完一局 17 回合的棋：一句总结和胜率曲线，逐个翻看六个关键时刻，引擎线下列着 1500 分棋手常走的几步，再展开写着双方精准度的完整报告",
         width: 2446,
         height: 1536,
-        asOf: "v24.0.0",
+        asOf: "v32.0.0",
         video: { mp4: "/assets/chessboard-review-zh.mp4", webm: "/assets/chessboard-review-zh.webm" },
         title: "复盘先看关键时刻",
         body: "引擎把整局过一遍，给出一句总结、胜率曲线，以及能再试一次的局面。",

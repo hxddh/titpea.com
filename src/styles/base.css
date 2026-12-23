@@ -42,9 +42,9 @@
   }
 
   /* Links inside running text carry a quiet underline: colour alone does not
-   mark them, now that links are ink. */
+   mark them. */
   main :is(p, dd, td) > a:not(.button),
-  main .faq-steps li > a,
+  main :is(.faq-steps li, .hero-facts li) > a,
   .prose a {
     text-decoration: underline;
     text-decoration-color: var(--link-underline);
@@ -53,7 +53,7 @@
   }
 
   main :is(p, dd, td) > a:not(.button):hover,
-  main .faq-steps li > a:hover,
+  main :is(.faq-steps li, .hero-facts li) > a:hover,
   .prose a:hover {
     text-decoration-color: currentColor;
   }
@@ -79,7 +79,7 @@
 
   /* A section the local nav moved focus to (section-index.ts): its heading
    already shows where you are, so no ring around the whole section. */
-  .page-section[tabindex="-1"]:focus-visible {
+  .product-section[tabindex="-1"]:focus-visible {
     outline: none;
   }
 
@@ -139,14 +139,14 @@
     letter-spacing: -0.01em;
   }
 
-  /* The lede: the page's first explanation, large and soft (design v8). */
+  /* The lede: the page's first explanation, large and soft. */
   .lead {
-    max-width: 34ch;
+    max-width: 34em;
     margin: 0;
     color: var(--ink-2);
     font-size: var(--text-lede);
-    line-height: 1.35;
-    letter-spacing: -0.02em;
+    line-height: 1.45;
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
 
@@ -169,8 +169,8 @@
     margin-bottom: 1em;
   }
 
-  /* Buttons. .button.primary is the filled ink control; a second action is a
-   text link (.textlink). Both keep a 44px hit area. */
+  /* Buttons. .button.primary is filled with ink, or with the scene's text
+   colour on a scene; .button.ghost is the outlined second action. */
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -206,7 +206,6 @@
   .button.primary {
     color: var(--on-accent);
     background: var(--accent-fill);
-    box-shadow: var(--button-highlight);
   }
 
   .button.primary:hover {
@@ -220,37 +219,24 @@
   }
 
   .button.ghost {
-    padding: 0 18px;
     color: var(--link);
-  }
-
-  .button.ghost::after {
-    content: "›";
-    font-size: 1.15em;
-    line-height: 1;
+    box-shadow: inset 0 0 0 1px var(--soft-line);
   }
 
   .button.ghost:hover {
-    text-decoration: underline;
+    background: var(--row-hover);
   }
 
   /* Photographs of the product: rounded, lifted, full captured frame. */
-  /* In dark mode the photograph sits on a grey stage (--stage, --stage-pad),
-   so a light window does not glare against the near-black page. */
   .shot {
     overflow: hidden;
     margin: 0;
-    padding: var(--stage-pad);
     border-radius: var(--radius-shot);
-    background: var(--stage, var(--paper-raised));
-    box-shadow:
-      var(--shadow-shot),
-      0 0 0 1px var(--line);
+    box-shadow: var(--shadow-shot);
   }
 
   .shot img {
     width: 100%;
-    border-radius: calc(var(--radius-shot) - var(--stage-pad) / 2);
   }
 
   /* A capture with a dark twin (Showcase.dark) shows the one that matches the
@@ -437,7 +423,7 @@
     transform: none;
     transition:
       opacity 0.7s ease var(--reveal-delay),
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay);
+      transform 0.7s var(--ease) var(--reveal-delay);
   }
 
   /* On phones the zoomed screenshot keeps a readable width and pans sideways. */

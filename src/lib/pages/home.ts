@@ -1,7 +1,7 @@
-// Home: hero, the picks, the router (each kit by step, then the handoffs), then every product by line.
+// Home: the title and the shelf, the scenes, the handoffs, then every product by line.
 import { products } from "../../content/products";
-import { absoluteUrl, familyMembers, site, ui, workflows } from "../../content/site";
-import { lines, type FamilyId, type Line, type Locale } from "../../content/schema";
+import { absoluteUrl, site, ui, workflows } from "../../content/site";
+import { lines, type Line, type Locale, type Product } from "../../content/schema";
 import { otherLocale, pathFor, versionOf } from "./shared";
 import { type PageLanguageLink, type PageSeo, buildSeo, languageLink } from "./seo";
 import { type CatalogItem, catalogItem } from "./catalog";
@@ -15,52 +15,44 @@ export type HomePageModel = {
   seo: PageSeo;
   language: PageLanguageLink;
   hero: {
-    eyebrow: string;
     title: string;
     /** The title in pieces that never wrap inside ("|" in the copy). */
     titleParts: string[];
     lead: string;
+    /** Every product, for the shelf of icons; its caption names the one pointed at. */
+    shelf: CatalogItem[];
     about: { label: string; href: string };
   };
-  /** The picks: featured products, each with a capture, its claim and its latest tag. */
-  featured: {
-    title: string;
-    items: Array<
-      CatalogItem & {
-        eyebrow: string;
-        headline: string;
-        image: { src: string; width: number; height: number };
-        /** The hero's own caption, so a pick that is not a plain capture says so here too. */
-        caption?: string;
-        /** The release the capture shows, when it is not the current one. */
-        captured?: string;
-      }
-    >;
-  };
-  /**
-   * The router: each family's members by the step they take (`ui.families`),
-   * then the workflows whose tools hand a file to the next.
-   */
-  jobs: {
-    title: string;
-    lead: string;
-    families: Array<{
-      id: FamilyId;
-      title: string;
-      rows: Array<{ role: string; name: string; href: string; icon: string }>;
+  /** The scenes: featured products, each its headline and a cropped picture on its own ground. */
+  scenes: {
+    label: string;
+    items: Array<{
+      slug: string;
+      name: string;
+      href: string;
+      icon: string;
+      headline: string;
+      wide: boolean;
+      frame: NonNullable<Product["featured"]>["frame"];
+      image: { src: string; width: number; height: number };
+      /** What the picture is, when it is not a plain capture, and the release it shows, when not the current one. */
+      notes: string[];
     }>;
+  };
+  /** The workflows whose tools hand a file to the next, and the coding-agent setup. */
+  jobs: {
     handoffs: {
       title: string;
       items: Array<{
         id: string;
         title: string;
-        /** `hands` is the line before the next step, split around the format it names. */
+        /** `hands` is the format the next step reads. */
         steps: Array<{
           name: string;
           href: string;
           icon: string;
           text: string;
-          hands?: { before: string; format: string; after: string };
+          hands?: string;
         }>;
       }>;
     };
@@ -72,14 +64,8 @@ export type HomePageModel = {
       copy: { copy: string; copied: string; failed: string };
     };
   };
-  /** The index: every product by line, in site order, the picks included, with filters. */
-  more: {
-    title: string;
-    /** One chip per line, All, and Agent-ready: the groups below are the lines. */
-    filters: { label: string; options: Array<{ key: string; label: string }> };
-    groups: Array<{ line: Line; label: string; items: CatalogItem[] }>;
-  };
-  gallery: { previous: string; next: string };
+  /** The index: every product by line, in site order. */
+  more: { title: string; groups: Array<{ line: Line; label: string; items: CatalogItem[] }> };
   expectedText: string[];
 };
 
@@ -120,43 +106,41 @@ export function homePage(locale: Locale): HomePageModel {
     }),
     language: languageLink(locale, alternatePath),
     hero: {
-      eyebrow: copy.productIndex,
       title: copy.homeTitle.replaceAll("|", ""),
       titleParts: copy.homeTitle.split("|"),
       lead: copy.homeLead,
-      about: { label: copy.aboutMore, href: pathFor(locale, "about") },
+      shelf: products.map((product) => catalogItem(product, locale)),
+      about: {
+        label: copy.aboutHeadline.replace("{count}", String(products.length)).replace(/\.$/, ""),
+        href: pathFor(locale, "about"),
+      },
     },
-    featured: {
-      title: copy.featuredTitle,
+    scenes: {
+      label: copy.featuredTitle,
       items: featured.map((product) => {
+        const { wide = false, frame, image: own } = product.featured!;
         const visual = product[locale].visual;
-        if (visual.kind !== "screenshot")
-          throw new Error(`${product.slug}: a featured product leads with a screenshot`);
-        const version = versionOf(product.slug);
+        const hero =
+          visual.kind === "screenshot" ? { ...visual.image, asOf: visual.asOf, caption: visual.caption } : undefined;
+        const image = own?.[locale] ?? hero;
+        if (!image) throw new Error(`${product.slug}: a scene needs an image where the hero is not a screenshot`);
+        const stale = image.asOf && image.asOf !== versionOf(product.slug);
         return {
-          ...catalogItem(product, locale),
-          eyebrow: product[locale].eyebrow,
+          slug: product.slug,
+          name: product[locale].title,
+          href: pathFor(locale, product.slug),
+          icon: product.icon,
           headline: product[locale].headline,
-          image: visual.image,
-          caption: visual.caption,
-          captured:
-            visual.asOf && visual.asOf !== version ? copy.capturedAt.replace("{version}", visual.asOf) : undefined,
+          wide,
+          frame,
+          image: { src: image.src, width: image.width, height: image.height },
+          notes: [image.caption, stale ? copy.capturedAt.replace("{version}", image.asOf!) : undefined].filter(
+            (note): note is string => Boolean(note),
+          ),
         };
       }),
     },
     jobs: {
-      title: copy.jobsTitle,
-      lead: copy.jobsLead,
-      families: (Object.keys(familyMembers) as FamilyId[]).map((id) => ({
-        id,
-        title: copy.families[id].title,
-        rows: familyMembers[id].map((slug) => ({
-          role: copy.families[id].roles[slug],
-          name: bySlug(slug)[locale].title,
-          href: pathFor(locale, slug),
-          icon: bySlug(slug).icon,
-        })),
-      })),
       handoffs: {
         title: copy.handoffsTitle,
         items: workflows.map((workflow) => ({
@@ -167,13 +151,7 @@ export function homePage(locale: Locale): HomePageModel {
             href: pathFor(locale, step.slug),
             icon: bySlug(step.slug).icon,
             text: copy.workflows[workflow.id].steps[index],
-            hands: step.hands
-              ? {
-                  before: copy.handoff.split("{format}")[0],
-                  format: step.hands,
-                  after: copy.handoff.split("{format}")[1] ?? "",
-                }
-              : undefined,
+            hands: step.hands,
           })),
         })),
       },
@@ -190,14 +168,6 @@ export function homePage(locale: Locale): HomePageModel {
     },
     more: {
       title: copy.moreToolsTitle,
-      filters: {
-        label: copy.filterLabel,
-        options: [
-          { key: "all", label: copy.allLabel },
-          ...lines.map((line) => ({ key: line, label: copy.groups[line] })),
-          { key: "agent", label: copy.agentFilter },
-        ],
-      },
       groups: lines.map((line) => {
         const items = products
           .filter((product) => product.line === line)
@@ -209,7 +179,6 @@ export function homePage(locale: Locale): HomePageModel {
         };
       }),
     },
-    gallery: { previous: copy.gallery.previous, next: copy.gallery.next },
-    expectedText: [copy.homeLead, copy.featuredTitle, copy.jobsTitle, copy.groups.storage],
+    expectedText: [copy.homeLead, copy.handoffsTitle, copy.groups.storage],
   };
 }

@@ -12,7 +12,6 @@ export default defineProduct({
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/pagewise",
-  featured: { order: 5 },
   icon: "/assets/icons/pagewise.webp",
   og: "/assets/og-pagewise.png",
   schema: {
@@ -55,23 +54,23 @@ export default defineProduct({
       label: "PageWise",
       image: {
         src: "/assets/pagewise-analysis.webp",
-        alt: "PageWise with the assistant panel closed: a question asked from the small bar at the foot of the page, and three answer cards in the page margin beside page 1, each marked Verified.",
+        alt: "PageWise reading a two-page equipment agreement with the assistant panel closed: two answer cards in the margin, one beside the scope and one beside the $320,000 total, each marked Verified, and the small bar for questions at the foot of the page.",
         width: 2560,
         height: 1600,
       },
-      caption: "Illustration: answers in the margin beside page 1, each marked verified.",
-      asOf: "v25.0.0",
+      caption: "Illustration: a sample agreement and a scripted answer, checked against the page.",
+      asOf: "v48.0.0",
     },
     showcases: [
       {
         src: "/assets/pagewise-search-en.webp",
-        width: 2048,
-        height: 1536,
-        alt: "PageWise searching a PDF for “byte miss ratio”: “This document, 4 matches”, each snippet labelled with its page, p. 1, p. 1 and p. 2, over the dimmed page",
+        width: 2560,
+        height: 1600,
+        alt: "PageWise searching the agreement for “warranty”: “This document, 5 matches”, each snippet labelled with its page, over the page",
         title: "Search the whole document.",
         body: "Every match names its page; search runs on your computer, with no model.",
-        caption: "A sample PDF; the paper is fictional.",
-        asOf: "v24.0.0",
+        caption: "The sample agreement that comes with PageWise.",
+        asOf: "v48.0.0",
       },
       {
         kind: "chart",
@@ -225,12 +224,12 @@ export default defineProduct({
       label: "PageWise",
       image: {
         src: "/assets/pagewise-analysis.webp",
-        alt: "PageWise 收起助手面板后：在页面底部的小输入条里提问，三张回答卡片显示在第 1 页旁的页边，均标为已核对（界面为英文）。",
+        alt: "PageWise 打开一份两页的设备采购协议，助手面板已收起：两张回答卡片显示在页边，分别对着供货范围和 320,000 美元总价，均标为已核对；页面底部是提问的小输入条（界面为英文）。",
         width: 2560,
         height: 1600,
       },
-      caption: "示意图：第 1 页旁页边的回答卡片，都标为已核对；界面为英文。",
-      asOf: "v25.0.0",
+      caption: "示意图：示例协议与预设的回答，引用已与原文核对；界面为英文。",
+      asOf: "v48.0.0",
     },
     showcases: [
       {

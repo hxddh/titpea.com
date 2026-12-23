@@ -15,7 +15,6 @@ export default defineProduct({
   platforms: [{ id: "macos" }, { id: "windows" }, { id: "linux" }],
   license: "Apache-2.0",
   repo: "hxddh/sonde",
-  featured: { order: 1 },
   icon: "/assets/icons/sonde.webp",
   agentAccess: [{ kind: "json", command: "show -f json" }],
   og: "/assets/og-sonde.png",
@@ -47,12 +46,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v40.0.0",
-      written: "2026-12-19",
+      version: "v42.0.0",
+      written: "2026-12-23",
       items: [
-        "Each run opens with one bottleneck verdict, or the exact root failure and next step when all requests fail.",
-        "Fault trials now count SDK-abandoned reads instead of marking them survived.",
-        "App runs compare against prior runs just like `sonde run`, and middle-clicking opens a run in its own window.",
+        "`--trial=crash` kills your program just after a write and runs it again; `--trial=two-copies` runs two at once, and both check the data left.",
+        "A run that leaves fewer objects is now unclear, never better.",
+        "sonde’s own accuracy on programs with known mistakes is published with every version.",
       ],
     },
     visual: {
@@ -194,11 +193,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v40.0.0",
+      version: "v42.0.0",
       items: [
-        "每次运行开头直接给出唯一瓶颈结论；全部请求失败时直指根因和下一步。",
-        "故障试运行不再把 SDK 放弃的读取算作存活，而是列出放弃次数。",
-        "桌面端运行同样自动对比历史基线，中键可在独立窗口打开运行详情。",
+        "`--trial=crash` 在一次写入后杀掉程序再重新运行，`--trial=two-copies` 让两个副本同时运行，两者都会核对留下的数据。",
+        "留下的对象变少的运行改判为“不明确”，不再算“更好”。",
+        "sonde 对一组已知错误的程序答得准不准，随每个版本公布。",
       ],
     },
     visual: {

@@ -131,7 +131,10 @@ async function captureChessboard(browser, lang) {
 
 async function main() {
   await fs.mkdir(outDir, { recursive: true });
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined,
+  });
   // `--only goban` or `--only chessboard` captures one app.
   const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : undefined;
   for (const lang of ["en", "zh"]) {

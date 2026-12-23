@@ -10,11 +10,11 @@ interface Props {
 const { section } = Astro.props;
 ---
 
-<section id={section.id} class="shell page-section product-section features-section">
-  <header class="section-head">
-    <h2 class="heading">{headingText(section.label)}</h2>
+<section id={section.id} class="shell set product-section features-section">
+  <header class="set-head">
+    <h2 class="set-title">{headingText(section.label)}</h2>
   </header>
-  <ul class="feature-points" data-count={section.items.length}>
+  <ul class="set-body feature-points">
     {section.items.map((item) => (
       <li>
         <h3>{item.title}</h3>

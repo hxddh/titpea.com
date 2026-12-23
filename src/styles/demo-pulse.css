@@ -89,9 +89,9 @@
   }
 
   .pulse-action-chip.is-primary {
-    border-color: var(--accent-fill);
-    background: var(--accent-fill);
-    color: var(--on-accent);
+    border-color: var(--app-accent);
+    background: var(--app-accent);
+    color: var(--app-on-accent);
   }
 
   .pulse-menubar-glance .pulse-lamp {

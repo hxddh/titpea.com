@@ -8,6 +8,20 @@ export default defineProduct({
   license: "Apache-2.0",
   firstOpen: { macos: "once" },
   repo: "hxddh/world-machine",
+  featured: {
+    order: 1,
+    wide: true,
+    frame: "art",
+    image: {
+      en: {
+        src: "/assets/world-machine-harbour.webp",
+        width: 2880,
+        height: 1620,
+        caption: "Key art, drawn by the game",
+      },
+      zh: { src: "/assets/world-machine-harbour.webp", width: 2880, height: 1620, caption: "主视觉，由游戏自己画出" },
+    },
+  },
   icon: "/assets/icons/world-machine.webp",
   og: "/assets/og-world-machine.png",
   schema: {

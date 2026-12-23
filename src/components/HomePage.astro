@@ -2,7 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/home.css";
 import { headingText } from "../lib/heading";
-import { galleryShotSizes, srcsetFor, tileFit } from "../lib/images";
+import { srcsetFor } from "../lib/images";
 import type { HomePageModel } from "../lib/pages";
 
 interface Props {
@@ -10,6 +10,15 @@ interface Props {
 }
 
 const { model } = Astro.props;
+// Scenes crop their picture (home.css), so it renders wider than its box.
+const sceneSizes = {
+  window: "(max-width: 760px) 140vw, 980px",
+  close: "(max-width: 760px) 190vw, 1310px",
+  phone: "(max-width: 760px) 60vw, 430px",
+  popup: "(max-width: 760px) 66vw, 470px",
+  art: "(max-width: 760px) 100vw, 1100px",
+};
+const setup = model.jobs.mcpSetup;
 ---
 
 <SiteLayout
@@ -19,210 +28,142 @@ const { model } = Astro.props;
   language={model.language}
   markdown="/llms.txt"
 >
+  {/* The title over the shelf: every product's icon, and under it the name and
+      line of the one pointed at (shelf.js). */}
   <section class="home-hero">
     <div class="shell">
-      <p class="eyebrow">{model.hero.eyebrow}</p>
       <h1 class="display">
         {model.hero.titleParts.map((part) => (
           <span class="display-line">{part}</span>
         ))}
       </h1>
       <p class="lead">{model.hero.lead}</p>
-      <div class="actions">
-        <a class="button ghost large" href={model.hero.about.href}>
-          {model.hero.about.label}
-        </a>
-      </div>
-    </div>
-  </section>
-
-  {/* The picks, as a gallery: each product's real window on a tile of its own
-      colour, its name and claim under it. */}
-  <section class="page-section picks-section gallery-section">
-    <header class="shell section-head">
-      <h2 class="heading" id="picks-title">
-        {headingText(model.featured.title)}
-      </h2>
-    </header>
-    <div class="gallery" tabindex="0" role="region" aria-labelledby="picks-title" data-gallery>
-      <ul class="g-track">
-        {model.featured.items.map((item, index) => (
-          <li class="g-card pick" data-product={item.slug}>
-            <a href={item.href}>
-              <span class="g-tile pick-tile" data-fit={tileFit(item.image.width, item.image.height)}>
-                <span class="shot">
-                  <img
-                    src={item.image.src}
-                    srcset={srcsetFor(item.image.src, item.image.width)}
-                    sizes={galleryShotSizes}
-                    alt=""
-                    width={item.image.width}
-                    height={item.image.height}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    fetchpriority={index === 0 ? "high" : undefined}
-                    decoding="async"
-                  />
-                </span>
-              </span>
-              <span class="g-caption">
-                <span class="pick-ident">
-                  <img class="icon-plate" src={item.icon} alt="" width="28" height="28" loading="lazy" />
-                  <strong class="g-title">{item.name}</strong>
-                  <span class="pick-eyebrow">{item.eyebrow}</span>
-                </span>
-                <span class="pick-text">{item.headline}</span>
-                {(item.caption || item.captured) && (
-                  <span class="fact">{[item.caption, item.captured].filter(Boolean).join(" · ")}</span>
-                )}
-              </span>
+      <ul class="shelf" data-shelf>
+        {model.hero.shelf.map((item) => (
+          <li>
+            <a href={item.href} data-name={item.name} data-text={item.text}>
+              <img class="icon-plate" src={item.icon} alt={item.name} width="96" height="96" />
             </a>
           </li>
         ))}
       </ul>
-    </div>
-    <div class="shell g-paddles" data-gallery-paddles hidden>
-      <button class="g-paddle" type="button" data-gallery-prev aria-label={model.gallery.previous}>
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M10 3 5 8l5 5" />
-        </svg>
-      </button>
-      <button class="g-paddle" type="button" data-gallery-next aria-label={model.gallery.next}>
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="m6 3 5 5-5 5" />
-        </svg>
-      </button>
+      <p class="shelf-caption" data-shelf-caption>
+        <a href={model.hero.about.href}>{model.hero.about.label}</a>
+      </p>
     </div>
   </section>
 
-  {/* The router: the two kits, each tool by the step it takes, then the tools
-      that hand a file on to the next. Every word is from site.ts. */}
-  <section class="shell page-section jobs-section" aria-labelledby="jobs-title">
-    <header class="section-head">
-      <h2 class="heading" id="jobs-title">
-        {headingText(model.jobs.title)}
-      </h2>
-      <p class="sub">{model.jobs.lead}</p>
-    </header>
-    <div class="jobs">
-      {model.jobs.families.map((family) => (
-        <div class="jobs-family">
-          <h3 class="index-title" id={`jobs-${family.id}`}>
-            {family.title}
-          </h3>
-          <ul class="jobs-rows" aria-labelledby={`jobs-${family.id}`}>
-            {family.rows.map((row) => (
-              <li>
-                <a href={row.href}>
-                  <span class="jobs-role">{row.role}</span>
-                  <span class="jobs-tool">
-                    <img class="icon-plate" src={row.icon} alt="" width="24" height="24" loading="lazy" />
-                    {row.name}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+  {/* Six products, each on its own ground, its picture cropped to what tells. */}
+  <section aria-label={model.scenes.label}>
+    <ul class="scenes">
+      {model.scenes.items.map((item, index) => (
+        <li data-wide={item.wide ? "" : undefined} data-frame={item.frame}>
+          <a class="scene on-scene" data-product={item.slug} href={item.href}>
+            <span class="scene-text">
+              <span class="scene-name">
+                <img class="icon-plate" src={item.icon} alt="" width="28" height="28" loading="lazy" />
+                {item.name}
+              </span>
+              <strong class="scene-title">{headingText(item.headline)}</strong>
+              {item.notes.length > 0 && <span class="fact">{item.notes.join(" · ")}</span>}
+            </span>
+            <span class="scene-picture">
+              <img
+                src={item.image.src}
+                srcset={srcsetFor(item.image.src, item.image.width)}
+                sizes={sceneSizes[item.frame]}
+                alt=""
+                width={item.image.width}
+                height={item.image.height}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </span>
+          </a>
+        </li>
       ))}
-    </div>
-    <h3 class="index-title handoffs-title" id="handoffs-title">
-      {model.jobs.handoffs.title}
-    </h3>
-    <ul class="handoffs" aria-labelledby="handoffs-title">
+    </ul>
+  </section>
+
+  {/* The tools that hand a file to the next, the format on the line between. */}
+  <section class="shell page-section" aria-labelledby="handoffs-title">
+    <h2 class="heading" id="handoffs-title">
+      {headingText(model.jobs.handoffs.title)}
+    </h2>
+    <ul class="handoffs">
       {model.jobs.handoffs.items.map((item) => (
         <li class="handoff">
           <strong class="handoff-name">{item.title}</strong>
           <ol class="handoff-steps">
             {item.steps.map((step) => (
-              <li>
-                <a href={step.href}>
-                  <img class="icon-plate" src={step.icon} alt="" width="28" height="28" loading="lazy" />
-                  <strong>{step.name}</strong>
-                </a>
-                <span class="handoff-text">{step.text}</span>
-                {step.hands && (
-                  <span class="handoff-format">
-                    {step.hands.before}
-                    <code>{step.hands.format}</code>
-                    {step.hands.after}
-                  </span>
-                )}
-              </li>
+              <>
+                <li>
+                  <a class="row" href={step.href}>
+                    <img class="icon-plate" src={step.icon} alt="" width="48" height="48" loading="lazy" />
+                    <span>
+                      <strong>{step.name}</strong>
+                      <span class="row-text">{step.text}</span>
+                    </span>
+                  </a>
+                </li>
+                {step.hands && <li class="handoff-format">{step.hands}</li>}
+              </>
             ))}
           </ol>
         </li>
       ))}
     </ul>
-    {model.jobs.mcpSetup && (
+    {setup && (
       <details class="jobs-setup">
-        <summary>{model.jobs.mcpSetup.summary}</summary>
-        <div class="jobs-setup-body">
-          <p class="jobs-setup-note">
-            {model.jobs.mcpSetup.note}{" "}
-            <a class="link-text" href="/llms.txt">
-              {model.jobs.mcpSetup.llmsLink}
-            </a>
-          </p>
-          <div class="jobs-setup-code-wrap">
-            <pre class="jobs-setup-code" tabindex="0"><code set:text={model.jobs.mcpSetup.command} /></pre>
-            <button
-              class="jobs-copy-button"
-              type="button"
-              data-copy={model.jobs.mcpSetup.command}
-              data-copy-label={model.jobs.mcpSetup.copy.copy}
-              data-copied-label={model.jobs.mcpSetup.copy.copied}
-              data-failed-label={model.jobs.mcpSetup.copy.failed}
-              aria-live="polite"
-              hidden
-            >
-              {model.jobs.mcpSetup.copy.copy}
-            </button>
-          </div>
+        <summary>{setup.summary}</summary>
+        <p class="jobs-setup-note">
+          {setup.note} <a href="/llms.txt">{setup.llmsLink}</a>
+        </p>
+        <div class="jobs-setup-code-wrap">
+          <pre class="jobs-setup-code" tabindex="0"><code set:text={setup.command} /></pre>
+          <button
+            class="jobs-copy-button"
+            type="button"
+            data-copy={setup.command}
+            data-copy-label={setup.copy.copy}
+            data-copied-label={setup.copy.copied}
+            data-failed-label={setup.copy.failed}
+            aria-live="polite"
+            hidden
+          >
+            {setup.copy.copy}
+          </button>
         </div>
       </details>
     )}
   </section>
 
-  {/* Everything, by line, as cards: icon, name, one line of value, platforms,
-      version. The segmented control is wired by public/scripts/filter.js;
-      without scripts it stays hidden and every line shows. */}
-  <section class="shell page-section page-end index-section" id="tools" aria-labelledby="index-title">
-    <header class="section-head">
-      <h2 class="heading" id="index-title">
-        {headingText(model.more.title)}
-      </h2>
-    </header>
-    <div class="filters" role="group" aria-label={model.more.filters.label} data-filters hidden>
-      {model.more.filters.options.map((option) => (
-        <button
-          type="button"
-          class="chip"
-          data-filter-line={option.key}
-          aria-pressed={option.key === "all" ? "true" : "false"}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
+  {/* Everything, by line. */}
+  <section class="shell page-section" id="tools" aria-labelledby="index-title">
+    <h2 class="heading" id="index-title">
+      {headingText(model.more.title)}
+    </h2>
     {model.more.groups.map((group) => (
-      <div class="index-group" data-line={group.line}>
-        <h3 class="index-title" id={`line-${group.line}-title`}>
-          {group.label}
-        </h3>
-        <ul class="index-cards" aria-labelledby={`line-${group.line}-title`}>
+      <div class="set">
+        <div class="set-head">
+          <h3 class="set-title" id={`line-${group.line}-title`}>
+            {group.label}
+          </h3>
+        </div>
+        <ul class="set-body rows" aria-labelledby={`line-${group.line}-title`}>
           {group.items.map((item) => (
-            <li data-line={item.line} data-agent={item.agent ? "true" : undefined}>
-              <a class="index-card" href={item.href}>
+            <li>
+              <a class="row" href={item.href}>
                 <img class="icon-plate" src={item.icon} alt="" width="48" height="48" loading="lazy" />
-                <strong class="index-name">{item.name}</strong>
-                <span class="index-text">{item.text}</span>
-                <span class="index-meta tags">
+                <span>
+                  <strong>{item.name}</strong>
+                  <span class="row-text">{item.text}</span>
+                </span>
+                <span class="row-meta">
                   {/* The kind only where no platform says it: a command-line tool. */}
-                  {item.cli && <span>{item.facts.kind}</span>}
-                  {item.facts.platforms.map((platform) => (
-                    <span>{platform}</span>
-                  ))}
-                  {item.agentTag && <span>{item.agentTag}</span>}
+                  <span>
+                    {[item.cli && item.facts.kind, ...item.facts.platforms, item.agentTag].filter(Boolean).join(" · ")}
+                  </span>
                   {item.facts.version && (
                     <span class="tag-version" data-visual-live>
                       {item.facts.version}
@@ -237,8 +178,7 @@ const { model } = Astro.props;
     ))}
   </section>
   <Fragment slot="scripts">
-    <script is:inline src="/scripts/filter.js" defer></script>
-    <script is:inline src="/scripts/gallery.js" defer></script>
+    <script is:inline src="/scripts/shelf.js" defer></script>
     <script is:inline src="/scripts/copy.js" defer></script>
   </Fragment>
 </SiteLayout>

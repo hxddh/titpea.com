@@ -39,13 +39,27 @@ for (const product of products) {
   }
 }
 const featuredCount = products.filter((product) => product.featured).length;
-if (featuredCount < 2 || featuredCount > 5) fail("two to five products lead Home as featured");
+if (featuredCount < 4 || featuredCount > 8) fail("four to eight products have a scene on Home (featured)");
 const featuredOrder = products.flatMap((product) => (product.featured ? [product.featured.order] : [])).sort();
 if (featuredOrder.some((order, index) => order !== index + 1)) fail("featured rows are ordered 1..N without gaps");
 for (const product of products) {
-  if (product.featured && locales.some((locale) => product[locale].visual.kind !== "screenshot")) {
-    fail(`${product.slug}: a featured product leads with a screenshot in both locales (Home shows it)`);
+  if (
+    product.featured &&
+    !product.featured.image &&
+    locales.some((locale) => product[locale].visual.kind !== "screenshot")
+  ) {
+    fail(`${product.slug}: featured without an image, and its hero is not a screenshot`);
   }
+}
+{
+  // Home sets the half-width scenes two to a row.
+  const scenes = products.filter((product) => product.featured).sort((a, b) => a.featured!.order - b.featured!.order);
+  let halves = 0;
+  for (const { featured } of scenes) {
+    if (!featured!.wide) halves += 1;
+    else if (halves % 2) fail("Home: a half-width scene stands alone before a wide one");
+  }
+  if (halves % 2) fail("Home: the last half-width scene stands alone");
 }
 
 /* ---------- Families ---------- */
@@ -616,46 +630,42 @@ for (const product of products) {
 
 const tokens = read("src/styles/tokens.css");
 
-// Each product page wears its own tint colour (DESIGN.md): --tint-<slug> in
-// the light :root, in both dark blocks (the toggle and the OS preference), and
-// the [data-product] rule that maps it to --product-tint.
-function cssBlock(css: string, selector: string): string | undefined {
-  const start = css.indexOf(`${selector} {`);
-  if (start === -1) return undefined;
-  let depth = 0;
-  for (let index = css.indexOf("{", start); index < css.length; index += 1) {
-    if (css[index] === "{") depth += 1;
-    if (css[index] === "}" && --depth === 0) return css.slice(start, index + 1);
-  }
-  return undefined;
-}
-const darkMedia = cssBlock(tokens, "@media (prefers-color-scheme: dark)");
-const colorBlocks: Array<[string, string | undefined]> = [
-  ["light :root", cssBlock(tokens, ":root")],
-  [':root[data-theme="dark"]', cssBlock(tokens, ':root[data-theme="dark"]')],
-  ["prefers-color-scheme: dark", darkMedia && cssBlock(darkMedia, ':root:not([data-theme="light"])')],
-];
-for (const [name, block] of colorBlocks) if (!block) fail(`tokens.css: cannot find the ${name} block`);
+// Each product wears its own ground and text colour (DESIGN.md, "Scenes"):
+// reading text on it holds 7:1, the softer text (84% of it) 4.5:1.
+const luminance = (rgb: number[]) => {
+  const [r, g, b] = rgb.map((value) => {
+    const channel = value / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: number[], b: number[]) => {
+  const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (high + 0.05) / (low + 0.05);
+};
+const rgbOf = (hex: string) => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
 for (const product of products) {
-  for (const [name, block] of colorBlocks) {
-    if (!block) continue;
-    const token = `--tint-${product.slug}`;
-    if (!new RegExp(`${token}:\\s*[^;]+;`).test(block)) fail(`tokens.css: ${token} is missing in the ${name} block`);
+  const pair = tokens.match(
+    new RegExp(`\\[data-product="${product.slug}"\\] \\{\\s*--scene: (#[0-9a-f]{6});[^}]*?--on-scene: (#[0-9a-f]{6});`),
+  );
+  if (!pair) {
+    fail(`tokens.css: [data-product="${product.slug}"] must set --scene and --on-scene as #rrggbb`);
+    continue;
   }
-  const mapping = cssBlock(tokens, `[data-product="${product.slug}"]`);
-  if (!mapping?.includes(`--product-tint: var(--tint-${product.slug})`)) {
-    fail(`tokens.css: [data-product="${product.slug}"] must map --product-tint to --tint-${product.slug}`);
-  }
+  const [ground, text] = [rgbOf(pair[1]), rgbOf(pair[2])];
+  const soft = text.map((value, index) => value * 0.84 + ground[index] * 0.16);
+  if (contrast(ground, text) < 7) fail(`tokens.css: ${product.slug}: --on-scene is under 7:1 on --scene`);
+  if (contrast(ground, soft) < 4.5) fail(`tokens.css: ${product.slug}: softer text is under 4.5:1 on --scene`);
 }
 // The browser's toolbar colour (<meta name="theme-color">) is the page paper:
 // SiteLayout writes one tag per scheme and theme.js copies the matching one for
 // a manual choice, so these two values must stay --paper's.
 {
   const layout = read("src/layouts/SiteLayout.astro");
-  const paperOf = (block: string | undefined) => block?.match(/--paper:\s*(#[0-9a-f]{3,8})\s*;/i)?.[1];
-  for (const [scheme, block] of [
-    ["light", colorBlocks[0][1]],
-    ["dark", colorBlocks[1][1]],
+  const papers = tokens.match(/--paper:\s*light-dark\((#[0-9a-f]{3,8}),\s*(#[0-9a-f]{3,8})\)/i);
+  for (const [scheme, paper] of [
+    ["light", papers?.[1]],
+    ["dark", papers?.[2]],
   ] as const) {
     const meta = layout.match(
       new RegExp(
@@ -663,7 +673,6 @@ for (const product of products) {
         "i",
       ),
     )?.[1];
-    const paper = paperOf(block);
     if (!meta) fail(`SiteLayout.astro: missing <meta name="theme-color"> for prefers-color-scheme: ${scheme}`);
     else if (!paper || norm(meta) !== norm(paper)) {
       fail(`SiteLayout.astro: theme-color ${meta} (${scheme}) is not tokens.css --paper ${paper ?? "(not found)"}`);
@@ -698,7 +707,8 @@ const typeTokens = new Set([
   "--text-heading",
   "--title-display",
   "--title-product",
-  "--text-stat",
+  "--text-title",
+  "--text-scene",
 ]);
 for (const file of styleFiles.filter((file) => !/\/(tokens|visuals|demo(-[a-z-]+)?)\.css$/.test(file))) {
   read(file)
@@ -719,7 +729,7 @@ for (const token of typeTokens) {
 // DESIGN.md is read before every change: it stays short enough to be read.
 if (fs.statSync("DESIGN.md").size > 15 * 1024) fail("DESIGN.md is over 15 KB: say less, or move detail to a check");
 
-// Depth is a token decision: page styles may use shadow, blur, and the wash
+// Depth is a token decision: page styles may use shadow and blur
 // only through tokens, so light and dark stay in step.
 for (const file of styleFiles.filter((file) => file !== "src/styles/tokens.css")) {
   const lines = read(file).split("\n");
@@ -731,7 +741,7 @@ for (const file of styleFiles.filter((file) => file !== "src/styles/tokens.css")
       if (/rgba?\(|#[0-9a-f]{3,8}\b/i.test(value)) fail(`${file}:${index + 1}: raw color in ${declaration[1]}`);
     }
     if (/(linear|radial|conic)-gradient/.test(line) && !/mask-image|#000/.test(line)) {
-      fail(`${file}:${index + 1}: gradient in a page stylesheet (use --wash or --tile-fill from tokens.css)`);
+      fail(`${file}:${index + 1}: gradient in a page stylesheet (grounds are flat, design v10)`);
     }
   });
 }

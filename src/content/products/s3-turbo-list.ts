@@ -36,12 +36,12 @@ export default defineProduct({
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
     releaseHighlights: {
-      version: "v4.1.0",
-      written: "2026-12-21",
+      version: "v4.2.0",
+      written: "2026-12-23",
       items: [
-        "`--no-sign-request` lists, diffs and checks public buckets without credentials.",
-        "Honours `AWS_CA_BUNDLE` / profile `ca_bundle` strictly and retries custom endpoints with path-style addressing.",
-        "Lists S3 Express One Zone directory buckets automatically and declares sorted Parquet key order for DuckDB and Polars.",
+        "Linux binaries are static and no longer depend on glibc, so they run on Amazon Linux 2023, RHEL 9, Ubuntu 22.04 and Debian 12.",
+        "S3 Express directory buckets are listed by subdirectory in parallel, and an interrupted listing continues with `--resume`.",
+        "A custom endpoint behind a reverse proxy falls back to path-style addressing when the proxy, not S3, answers.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -210,11 +210,11 @@ export default defineProduct({
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
     },
     releaseHighlights: {
-      version: "v4.1.0",
+      version: "v4.2.0",
       items: [
-        "`--no-sign-request` 支持不带凭据列举、对比和检查公开桶。",
-        "严格遵循 `AWS_CA_BUNDLE` / `ca_bundle` 证书，自定义端点自动回退 path-style 重试。",
-        "自动列举 S3 Express One Zone 目录桶，并为排序后的 Parquet 声明 key 顺序供 DuckDB、Polars 裁剪。",
+        "Linux 二进制改为静态链接，不再依赖 glibc，可在 Amazon Linux 2023、RHEL 9、Ubuntu 22.04 和 Debian 12 上运行。",
+        "S3 Express 目录桶按子目录并行列举，中断后可用 `--resume` 继续。",
+        "自定义端点前有反向代理、且应答来自代理而非 S3 时，自动改用 path-style 重试。",
       ],
     },
     stack: ["Rust", "S3 兼容"],

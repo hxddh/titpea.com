@@ -10,11 +10,11 @@ interface Props {
 const { section } = Astro.props;
 ---
 
-<section id={section.id} class="shell page-section product-section faq-section">
-  <header class="section-head">
-    <h2 class="heading">{headingText(section.label)}</h2>
+<section id={section.id} class="shell set product-section faq-section">
+  <header class="set-head">
+    <h2 class="set-title">{headingText(section.label)}</h2>
   </header>
-  <div class="section-body faq-list">
+  <div class="set-body faq-list">
     {/* An accordion on hairlines, the first answer open. A long answer is a
         sentence or two, then its steps or facts as a list. */}
     {section.items.map((item, index) => (

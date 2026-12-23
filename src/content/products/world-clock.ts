@@ -6,6 +6,14 @@ export default defineProduct({
   type: "extension",
   platforms: [{ id: "chrome", min: "123" }],
   version: "v9.0.0",
+  featured: {
+    order: 5,
+    frame: "popup",
+    image: {
+      en: { src: "/assets/world-clock-scroll-en.webp", width: 1020, height: 1107 },
+      zh: { src: "/assets/world-clock-scroll-zh.webp", width: 1020, height: 1107 },
+    },
+  },
   icon: "/assets/icons/world-clock.webp",
   og: "/assets/og-world-clock.png",
   schema: {

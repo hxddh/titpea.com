@@ -15,7 +15,15 @@ export default defineProduct({
   license: "Apache-2.0",
   firstOpen: { macos: "once", windows: true },
   repo: "hxddh/corecut",
-  featured: { order: 4 },
+  featured: {
+    order: 4,
+    wide: true,
+    frame: "window",
+    image: {
+      en: { src: "/assets/corecut-zones-en.webp", width: 2640, height: 1720, asOf: "v3.1.0" },
+      zh: { src: "/assets/corecut-zones-zh.webp", width: 2640, height: 1720, asOf: "v3.1.0" },
+    },
+  },
   icon: "/assets/icons/corecut.webp",
   agentAccess: [{ kind: "mcp", command: "corecut mcp" }],
   og: "/assets/og-corecut.png",

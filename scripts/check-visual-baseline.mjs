@@ -108,11 +108,11 @@ for (const target of baseline.targets) {
     // The first showcase just under the top: the layout that varies most by
     // template (wide window captures, phone captures, text beside a picture).
     await page.evaluate(() => {
-      const showcase = document.querySelector(".gallery-section");
+      const showcase = document.querySelector("[data-showcase]");
       if (showcase)
         window.scrollTo(0, Math.max(0, Math.round(showcase.getBoundingClientRect().top + window.scrollY - 24)));
     });
-    await page.locator(".gallery-section .g-card img").first().waitFor({ state: "visible" });
+    await page.locator("[data-showcase] img").first().waitFor({ state: "visible" });
     await page.waitForTimeout(250);
   }
   if (target.state === "faq") {

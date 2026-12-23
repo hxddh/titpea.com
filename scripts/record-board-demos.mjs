@@ -201,7 +201,10 @@ async function recordChessboard(browser, lang) {
   );
 }
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined,
+});
 try {
   // `--only goban` or `--only chessboard` records one app. Chessboard needs its
   // bundle built first (npm run build in its checkout).

@@ -15,7 +15,7 @@ interface Props {
   pageClass?: string;
   /** True on product pages, which pin a product local nav instead of the site header. */
   localNav?: boolean;
-  /** Product pages take their product's color pair, and games their warmer canvas (tokens.css). */
+  /** Product pages wear their product's ground and text colour (tokens.css). */
   product?: { slug: string; line: string };
   /** Stylesheets only this page needs, beyond the bundled ones (a product page's live demos). */
   styles?: string[];
@@ -53,8 +53,8 @@ const footerLinks: Array<{ label: string; href: string }> = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Before theme.js, which copies a stored theme's colour from them at once. */}
-    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
     <script is:inline src="/scripts/theme.js"></script>
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={seo.description} />

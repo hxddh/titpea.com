@@ -13,14 +13,12 @@ const { section } = Astro.props;
 const { demo } = section;
 ---
 
-<section id={section.id} class="shell page-section product-section demo-section">
-  <header class="section-head">
-    <h2 class="heading">{headingText(section.title)}</h2>
+<section id={section.id} class="shell set product-section demo-section">
+  <header class="set-head">
+    <h2 class="set-title">{headingText(section.title)}</h2>
     <p class="sub">
       <Prose text={section.body} />
     </p>
   </header>
-  <div class="section-body">
-    {demo.kind === "chessPuzzle" && <ChessPuzzleDemo demo={demo} caption={section.caption} />}
-  </div>
+  <div class="set-body">{demo.kind === "chessPuzzle" && <ChessPuzzleDemo demo={demo} caption={section.caption} />}</div>
 </section>

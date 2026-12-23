@@ -18,6 +18,7 @@ export default defineProduct({
   version: "v14.0",
   // The store listing plans a paid app; no price is set yet.
   price: "unannounced",
+  featured: { order: 3, frame: "phone" },
   icon: "/assets/icons/paper-sudoku.webp",
   og: "/assets/og-paper-sudoku.png",
   schema: {

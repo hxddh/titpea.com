@@ -10,7 +10,6 @@
    inside the layer. */
   :where(
     .app-icon,
-    .release-list img,
     .release-entry-product img,
     .notfound-products img,
     .product-section-index-name img,
@@ -28,20 +27,25 @@
     font-optical-sizing: auto;
   }
 
-  /* Display lines (v8, after Omni): the system sans, bold and tight. */
+  /* Display lines: semibold. SF Pro and Inter both tighten at display sizes by
+     themselves (optical size), so the tracking only finishes the job. */
   html:lang(en) :is(.display, main h1) {
-    font-weight: 700;
-    letter-spacing: -0.035em;
+    font-weight: 600;
+    letter-spacing: -0.028em;
   }
 
   /* Section headings: the same voice, one size down. */
   :is(.heading, main h2) {
     font-family: var(--display-face);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   html:lang(en) :is(.heading, main h2) {
-    letter-spacing: -0.03em;
+    letter-spacing: -0.024em;
+  }
+
+  html:lang(en) .set-title {
+    letter-spacing: -0.018em;
   }
 
   .brand {
@@ -54,11 +58,11 @@
     background: var(--selection);
   }
 
-  /* Chinese display lines: the system face's own bold (PingFang, YaHei and
+  /* Chinese display lines: the system face's own semibold (PingFang, YaHei and
    the like), never a synthesised one, and no negative tracking, which
    crowds CJK. */
   html:lang(zh) :is(.display, main h1) {
-    font-weight: 700;
+    font-weight: 600;
     font-synthesis: none;
     letter-spacing: 0;
     word-break: keep-all;
@@ -71,7 +75,7 @@
   }
 
   html:lang(zh) :is(.heading, main h2) {
-    font-weight: 700;
+    font-weight: 600;
     font-synthesis: none;
     letter-spacing: 0;
     word-break: keep-all;
@@ -82,7 +86,7 @@
   .button.primary.is-soon,
   .button.primary.is-soon:hover {
     color: var(--ink-2);
-    background: var(--paper-raised);
+    background: var(--code-bg);
     box-shadow: none;
     cursor: default;
   }

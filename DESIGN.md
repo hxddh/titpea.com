@@ -1,8 +1,8 @@
-# Titpea Design Principles (v8)
+# Titpea Design Principles (v10)
 
-Titpea is one developer's shelf of software. Since v8 it reads like a product launch page in the Apple manner: cool white paper, heavy tight sans titles, a floating glass capsule for navigation, soft colour washes behind each title, captures shown whole on rounded tiles of the product's own colour, and big figures for the facts. Every fact about a product is still written once, as data, and every page reads it from there.
+Titpea is one developer's shelf of software, and every piece on it brings its own world. The site itself is black and white: large tight titles, one glass capsule, hairlines. Colour belongs to the products: each has one flat ground and one text colour (its **scene**), worn on Home, on its own page and on its share image. Every fact about a product is still written once, as data, and every page reads it from there.
 
-History: v2 launch page → v4 one centred column → v6 each thing said once → v7 the catalog as the single source of facts, the Products menu, Home's index with filters → **v8 (November 2026)**: the visual language of a modern product page (capsule nav, washes, tiles, stats band, gallery, cards), replacing v7.2's serif-on-warm-paper. The owner chose it; change it in a pull request, never straight on `main`.
+History: v6 each thing said once → v7 the catalog as the single source of facts → v8 washes, grey tiles, a stats band, one blue button on every page → v9 reverted (it added, all at once) → **v10 (December 2026)**: v8's washes, tiles, grey cards, gallery, figures and blue gone; scenes and one list in their place. The owner chose it; change it in a pull request, never straight on `main`.
 
 ## When rules compete
 
@@ -16,41 +16,39 @@ History: v2 launch page → v4 one centred column → v6 each thing said once �
 | Fact                                | Lives in                                                        | Read by                                                 |
 | ----------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
 | Name, summary, eyebrow, copy        | `products/<slug>.ts` (`en`, `zh`)                               | every page, menus, footer, share images                 |
-| Line, type, platforms, licence      | `products/<slug>.ts` (product level)                            | the stats band, Home cards and filter, structured data  |
+| Line, type, platforms, licence      | `products/<slug>.ts` (product level)                            | the hero's facts line, Home's index, structured data    |
 | Version and date                    | `releases.json` (GitHub or PyPI, synced), else `version`        | `versionOf()`: hero, Home, Releases, feed, sitemap      |
 | What changed                        | `releaseHighlights` for exactly the current tag, both languages | Releases, feed; none when stale (never raw GitHub text) |
 | First-open step for unsigned builds | `firstOpen` (product) + `ui.firstOpen` (wording)                | the note under the download                             |
-| Network level, where data stays     | `privacy`                                                       | the stats band's network figure, the Privacy index      |
-| Platform and kind words             | `ui.platforms`, `ui.kinds`; words under figures in `ui.stats`   | everywhere a fact appears                               |
+| Network level, where data stays     | `privacy`                                                       | the hero's facts line, the Privacy index                |
+| Platform and kind words             | `ui.platforms`, `ui.kinds`, `ui.networkFacts`                   | everywhere a fact appears                               |
 | Install command and where it works  | `commands.items[].install` (`on`: platforms)                    | the hero's install line, Markdown page, `catalog.json`  |
+| Scene: ground and text colour       | `tokens.css`, `[data-product]` (`--scene`, `--on-scene`)        | Home, the product page, the share image                 |
 | How an agent drives it              | `agentAccess` (a command quoted verbatim from the copy)         | `/llms.txt`, Markdown page, `catalog.json`              |
-| Which tool takes which step         | `familyMembers` + `ui.families` roles; `workflows` (handoffs)   | Home's router, family endings, `/llms.txt`              |
+| Which tool takes which step         | `familyMembers` + `ui.families` roles; `workflows` (handoffs)   | Home's handoffs, family endings, `/llms.txt`            |
 
 Copy never contains a version, a platform list or a licence: those are facts the page adds. `npm run check` fails on `{version}`, on a product with both a synced and a written version, on highlights in one language only, and warns while highlights describe an older tag.
 
 ## Page shape
 
-- **Header.** A floating glass capsule, the shell's width, 10px below the top: the mark and wordmark; `Products` (one panel: the four lines side by side, icon and name only); `Releases`, `About`, `GitHub`; language; theme. Under 900px the three page links move to the panel's foot. Product pages swap it, once it scrolls away, for the product's own capsule (icon, name, up to four section links, the blue action).
-- **Footer.** One line: copyright, then only what the header lacks (Privacy, the feed, `llms.txt` for agents, email). The email is rendered by `Email.astro` inside Cloudflare's `email_off` markers, so the edge never rewrites it; `check:dist` fails on an address outside them.
-- **Widths.** The shell is 1120px; galleries run from the shell's left edge off the right of the window. Sections are parted by 120px of space (88px on phones) and open on a centred heading and one line.
-- **Washes.** Every page title sits on three soft radial washes (`--wash`); on a product page the first takes the product's colour. Decoration only: text keeps its contrast on the bare page.
+- **Header.** One glass capsule as wide as what it holds, centred, 12px from the top: mark and wordmark; `Products` (one panel: the four lines side by side, icon and name only); `Releases`, `About`, `GitHub`; language; theme. Under 900px the three page links move to the panel's foot. Product pages swap it, once it scrolls away, for the product's own capsule (icon, name, up to four section links, the action in the product's colour).
+- **Footer.** One line: copyright, then only what the header lacks (Privacy, the feed, `llms.txt` for agents, email). `Email.astro` renders the address inside Cloudflare's `email_off` markers; `check:dist` fails on an address outside them.
+- **Widths.** Text 1200px (`--shell`), pictures 1320px (`--wide`), scenes 1400px. Sections are parted by `--section-y` (88–168px).
+- **The scene** (`.scene.on-scene`): a flat ground with 28px corners, text and a picture. `.on-scene` remaps the page's own names (`--ink`, `--accent-fill`, `--line`…) to the product's, so a button or a command line on it needs no second rule. A picture never stands inside `.on-scene` with an interface of its own to draw.
+- **The list** (`.set`): a hairline, the title in the left column (24px, it stays while its rows pass), the rows in the right one. Features, commands, questions, neighbours, Home's index, releases and About all use it. No grey cards, no panel around a list, no second pattern.
 
 ### Home
 
-Eyebrow, title, lede, one action (About). `Selected work`: the picks (`featured.order`) as a gallery, each its hero screenshot rising from the foot of a tile in its product's colour, then icon, name, eyebrow and claim, and under them the hero's own caption and the release it shows, as on its page, so an illustration never passes for a plain capture. `Start from the job`: the two kits side by side, each tool on a row by the step it takes (its family role), then `Tools that hand work on`: each workflow a card of steps, the file one step hands the next (`Parquet`, `Markdown`) on the line between. A handoff is only real input and output, each step's words a fact from that product's page; never padded. `Everything`: a segmented control (All and the four lines, wired by `filter.js`; hidden without scripts), then each line's label and its products as grey cards: icon, name, summary, a facts line (platforms; the kind only for command-line tools), version in mono.
+Title, lede, then **the shelf**: every product's icon, eleven to a row (six on phones); pointing at one lifts it, dims the rest and names it on the line below, which otherwise links to About. Then **the scenes** (`featured`, four to eight, half-width ones in pairs): icon, name, the product's headline, and a picture cropped to its telling part. Home alone may crop a capture; a scene says the release its picture shows when that is not the current one, and says so when it is not a plain capture. Then **the handoffs**: one tool, the format on the line, the next; only real input and output. Then **everything**, by line, as list rows: icon, name, summary, platforms and version at the right.
 
 ### Product pages
 
 In order, both languages identical in structure:
 
-1. **Hero**, centred: the icon (112px), the eyebrow line (name · eyebrow), the `h1`, the lede, the blue download (carrying the version) and a blue text action; where the README gives one, the install line (the first `install` command that fits the reader's system, `install.js`; the first without scripts); the first-open note (a disclosure, only for unsigned builds).
-2. **Product object**: a capture whole on a tile (`--tile-fill`, the product's colour), or a demo, mock or terminal at product scale on the same tile; captioned with what it shows, and `Captured at v…` only when that release is not the current one.
-3. **Stats band** (on phones and four across, every figure one step down and a long one wrapping inside its column; `qa:pages` fails on a figure past its cell, down to 360px): up to four figures, each a fact with a few words under it: platforms (one platform by name with its kind; several as a count with their names; a tool with none by its kind), the network level (`0` network connections, `Opt-in`, `Online`, linking to its Privacy row), the licence, the version when the button does not carry it, the source when no action opens it.
-4. **Gallery**: the showcases, each on its tile with its name and line under it; a measured comparison is a report card on the same tile with its bars, resources, title and line inside that card; paddles page it (`gallery.js`), and it scrolls by swipe or keys without them. One showcase takes the shell.
-5. **Features** as grey cards (three across; two when four or fewer would leave one alone), one to six, never padded.
-6. **Get started**: commands verbatim from the README, each in a rounded code panel with Copy and a `$` prompt.
-7. **FAQ**: at most three, an accordion on hairlines; an answer is a sentence or two, then `steps` as a list.
-8. **Ending**: a family's members with their steps, or up to three other products of the same line, as small grey cards under a quiet label (the current page outlined in blue).
+1. **Hero**, centred on the product's ground, which runs up behind the capsule: icon (88px), name · eyebrow, `h1`, lede, the primary action (the text colour filled, carrying the version when it downloads one) and an outlined second one; **one facts line** (platforms, network use linking to its Privacy row, licence, the version and the source when no action gives them); the install line where the README has one (`install.js` picks the reader's system); the first-open disclosure for unsigned builds.
+2. **The product itself** hangs over the ground's lower edge: the capture whole, or a demo, mock or terminal at product scale; under it what it shows, and `Captured at v…` only when that release is not the current one.
+3. **Showcases**, one after another, never a carousel: heading at the left, its line at the right, the capture whole across the page. Tall captures (a phone, a popup) stand on the product's scene, two to a row. A chart takes the text's width.
+4. **The lists**: a live demo where there is one, features (a claim and what stands behind it, two across, one to six, never padded), Get started (commands verbatim from the README, each with Copy), at most three questions (the first open), then the family's tools with their steps or up to three products of the same line.
 
 ### For agents
 
@@ -58,51 +56,51 @@ Every product page has a Markdown twin at its path plus `.md` (`/sonde.md`, `/zh
 
 ### About, Releases, Privacy
 
-Each opens on its title on the washes. **About**: `{count} tools, made by one person.`, the owner's own paragraphs, links, the analytics disclosure. **Releases**: every product with a synced release, newest first, in one rounded grey panel (`.list-panel`): tag, date, notes link, current highlights, four earlier tags; then the products without synced releases. **Privacy**: one table from each product's `privacy`, in the same panel.
+Each opens on its centred title, then lists. **About**: `{count} tools, made by one person.`, the owner's own paragraphs beside the links, the analytics disclosure. **Releases**: every product with a synced release, newest first: product, tag and date at the left; highlights, the notes link and four earlier tags at the right; then the products without synced releases. **Privacy**: one table from each product's `privacy`, on hairlines.
 
 ## Voice
 
 - Write like an engineer telling a peer what the tool does. Plain sentences; name a tool, service or format in full where it first appears.
 - `h1`: one sentence saying what changes for the reader. EN ≤ 52 characters with a period; ZH ≤ 24, no closing punctuation. Never a run of clipped fragments.
-- Lede: one or two sentences. Feature: a title of ≤ 6 words, a body that adds to it. FAQ answers: full sentences, steps as a list. The words under a figure: a few words, never a slogan.
+- Lede: one or two sentences. Feature: a title of ≤ 6 words, a body that adds to it. FAQ answers: full sentences, steps as a list.
 - Never drop a qualifier ("only when you ask", conditions); never add a claim the docs lack: no "fast", "seamless", "powerful", no numbers not in the data or the docs.
 - Chinese: natural Chinese, full-width punctuation, “” quotes, code in backticks. Say PR, not 拉取请求. A brand keeps one name in both languages; a product with its own Chinese name uses it.
 
 ## Type
 
-| Step            | Token              | Size    | Use                                                |
-| --------------- | ------------------ | ------- | -------------------------------------------------- |
-| Label           | `--text-meta`      | 13px    | facts lines, captions, dates, column labels        |
-| Secondary       | `--text-small`     | 15px    | card bodies, eyebrows, menus, words under a figure |
-| Reading         | `--text-body`      | 17px    | answers, lists, buttons                            |
-| Lede            | `--text-lede`      | 19–24px | the hero's lede                                    |
-| Card title      | `--text-heading-s` | 19px    | a card's or gallery item's title, a section's line |
-| Section heading | `--text-heading`   | 34–56px | each section; a word in the stats band             |
-| Figure          | `--text-stat`      | 40–64px | a number in the stats band                         |
-| Title           | `--title-display`  | 44–84px | the page title                                     |
-| Product title   | `--title-product`  | 40–72px | a product page's sentence headline                 |
+| Step            | Token              | Size    | Use                                            |
+| --------------- | ------------------ | ------- | ---------------------------------------------- |
+| Label           | `--text-meta`      | 13px    | facts, captions, dates                         |
+| Secondary       | `--text-small`     | 15px    | a row's line, feature bodies, menus            |
+| Reading         | `--text-body`      | 17px    | answers, row names, buttons                    |
+| Lead item       | `--text-heading-s` | 19px    | a release's summary                            |
+| Lede            | `--text-lede`      | 19–23px | under a title; About's words                   |
+| List title      | `--text-title`     | 24px    | the left column of a list                      |
+| Scene title     | `--text-scene`     | 28–42px | a claim on a scene                             |
+| Section heading | `--text-heading`   | 30–48px | a showcase, a section over several lists       |
+| Product title   | `--title-product`  | 40–76px | a product page's headline                      |
+| Title           | `--title-display`  | 44–92px | the title of Home, About, Releases and Privacy |
 
 - Only these steps may set a page's font size (`em` allowed). Product mocks keep their app's sizes, never under 12px.
-- **One sans** for everything: Inter (then the system face) for Latin, the system CJK face (PingFang, YaHei) for Chinese. Titles and headings bold (700) and tightly tracked in English (−0.035em titles, −0.03em headings); Chinese at 700 with no negative tracking and never a synthesised bold.
+- **One sans**: SF Pro on Apple systems, Inter with its optical-size axis everywhere else (both take a tighter display cut at title sizes by themselves), the system CJK face for Chinese. Judge tracking with the webfont loaded: a machine with its own Inter installed as the system font shows the wider text cut. Titles and headings 600, tracked in English (−0.028em titles, −0.024em headings); Chinese 600 with no tracking and never a synthesised bold.
 - **Mono** for what is typed and for versions. Tabular figures only on versions: in Inter they also widen hyphens.
-- Reading text `--ink-2` (7:1).
 
 ## Colour and depth
 
-- Tokens only, in `tokens.css`: `--paper` (#fbfbfd; dark #000), `--paper-raised` (cards, tiles, panels), `--surface` (menus), `--ink`, `--ink-2`, `--muted`, `--faint`, `--line`, `--link` (#0066cc), `--accent-fill` (#0071e3, the primary action), `--accent` (focus rings), `--wash-1..3`, product `--tint-*`.
-- Gradients only through `--wash` and `--tile-fill` (check fails on a gradient in a page stylesheet); shadows only through tokens. Radii: `--radius-tile` 28px (tiles), `--radius-card` 22px (cards, panels), `--radius-window` 14px (captures), pills for buttons and capsules.
-- **Tiles** (hero captures and objects, gallery, Home's picks) follow one rule: an even field of the product's colour (`--tile-fill`, never a fade to grey) with a faint edge (`--tile-edge`), 5% margins on every side, and the whole window centred in it, filling the opening's width or, when narrower (`tileFit`), its height, under `--shadow-tile-shot`. Captures are never cropped by the tile, padded with chrome or dimmed. Translucency (`--glass`, `--glass-blur`) only on the two capsules.
-- No glow, floating badges, emoji or decorative icons on headings. Dark mode is first-class.
+- Tokens only, in `tokens.css`, each theme pair in one `light-dark()`: `--paper` (#ffffff; #0b0b0d), `--paper-raised`, `--ink`, `--ink-2` (reading text, 7:1), `--muted`, `--line`. Controls are ink; on a scene they take its text colour. There is no site accent. Controls inside a demo or mock belong to the app and keep `--app-accent`.
+- **Scenes** are the same in both themes. Take the ground from the product's icon or its own screen, dark enough for white text or light enough for a deep tint of itself. `npm run check` holds text on it to 7:1 and the softer text to 4.5:1. Two neighbours on Home never share a hue.
+- No gradients, washes or glow. Two shadows: `--shadow-shot` under a picture, `--shadow-panel` under a menu. Radii: 28px scenes, 16px captures and rows, pills for buttons and capsules. Glass only on the two capsules.
+- On its own page a capture is never cropped, padded with chrome or dimmed. No floating badges, emoji or decorative icons on headings. Dark mode is first-class.
 
 ## Interaction
 
-Menus are `<details>` that close on outside click and Escape. The segmented control's buttons are `aria-pressed`. Galleries are focusable regions; paddles disable at either end and hide on touch screens. The local capsule marks the section in view. Copy says `Copied` / `已复制`. Captures open full size in a `<dialog>`. `prefers-reduced-motion` stops motion. No inline script or style (CSP `script-src 'self'; style-src 'self'`).
+Menus are `<details>` that close on outside click and Escape. The shelf's caption is a convenience: every icon carries its product's name. The local capsule marks the section in view. Copy says `Copied` / `已复制`. Captures open full size in a `<dialog>`. `prefers-reduced-motion` stops motion. No inline script or style (CSP `script-src 'self'; style-src 'self'`).
 
 ## Floors
 
 - Contrast 4.5:1 (3:1 for large text and UI), reading text 7:1; targets 44×44px; every image has `alt`.
 - WebP with declared size, `-900w` / `-1200w` variants. Non-product pages under 40 KB of CSS. Breakpoints 900px and 640px.
-- Share images are drawn from the page copy (`npm run assets:og`); a changed title, headline or summary needs a redraw.
+- Share images are drawn from the page copy (`npm run assets:og`); a changed title, headline, summary or scene needs a redraw.
 
 ## Review
 

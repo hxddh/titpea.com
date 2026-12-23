@@ -10,7 +10,7 @@ import { site, ui } from "../src/content/site.ts";
 import { type ImageShowcase, type Product } from "../src/content/schema.ts";
 
 /** Bump when the drawing in generate-og-images.ts changes, so every card is redrawn. */
-export const OG_GENERATOR_VERSION = 1;
+export const OG_GENERATOR_VERSION = 2;
 
 export const ogManifestPath = new URL("../design/og-manifest.json", import.meta.url);
 
@@ -23,6 +23,18 @@ export type Card = {
   body: string;
   icons?: string[];
   screenshot?: string;
+  /** The ground and the text colour on it: the product's scene, or the site's white. */
+  ground: string;
+  ink: string;
+};
+
+const tokens = fs.readFileSync(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
+const siteScene = { ground: "#ffffff", ink: "#141417" };
+const sceneOf = (slug: string) => {
+  const pair = tokens.match(
+    new RegExp(`\\[data-product="${slug}"\\] \\{\\s*--scene: (#[0-9a-f]{6});[^}]*?--on-scene: (#[0-9a-f]{6});`),
+  );
+  return pair ? { ground: pair[1], ink: pair[2] } : siteScene;
 };
 
 const heroScreenshot = (product: Product) => {
@@ -39,6 +51,7 @@ export const cards: Card[] = [
     title: ui.en.homeTitle,
     body: ui.en.homeLead,
     icons: products.flatMap((product) => (product.icon ? [product.icon] : [])),
+    ...siteScene,
   },
   {
     name: "about",
@@ -47,6 +60,7 @@ export const cards: Card[] = [
     title: ui.en.aboutHeadline.replace("{count}", String(products.length)),
     body: ui.en.aboutLead,
     icons: products.flatMap((product) => (product.icon ? [product.icon] : [])),
+    ...siteScene,
   },
   ...products.map((product) => ({
     name: product.slug,
@@ -56,6 +70,7 @@ export const cards: Card[] = [
     body: product.en.summary,
     icons: product.icon ? [product.icon] : undefined,
     screenshot: heroScreenshot(product),
+    ...sceneOf(product.slug),
   })),
 ];
 

@@ -17,16 +17,16 @@ const { commands, agentEntry, copyLabel, copiedLabel, failedLabel, outputLabel }
 const { items } = commands;
 ---
 
-<section id="start" class="shell page-section product-section commands-section">
-  <header class="section-head">
-    <h2 class="heading">{headingText(commands.title)}</h2>
+<section id="start" class="shell set product-section commands-section">
+  <header class="set-head">
+    <h2 class="set-title">{headingText(commands.title)}</h2>
     {commands.sub && (
       <p class="sub">
         <Prose text={commands.sub} />
       </p>
     )}
   </header>
-  <div class="section-body">
+  <div class="set-body">
     {items.length > 0 && (
       <ol class="command-list" data-count={items.length}>
         {items.map((item) => (

@@ -2,21 +2,6 @@
 @layer tokens, base, chrome, components, demos, templates, locale, identity;
 
 @layer components {
-  .product-screenshot-visual {
-    overflow: hidden;
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .product-screenshot-visual img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--line);
-  }
-
   .agent-manifest-visual {
     padding: 30px;
   }
@@ -34,7 +19,7 @@
     color: var(--ink);
     font-family: var(--display-face);
     font-size: clamp(1.5rem, 2.4vw, 1.75rem);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.03em;
     text-wrap: balance;
@@ -116,7 +101,7 @@
     text-align: left;
   }
 
-  /* Captured terminal output (httpmon, Agent Radar), design v5: light
+  /* Captured terminal output (httpmon, Agent Radar): light
    paper like every other picture on the page, not a black block. Ink for
    what was typed and printed, muted for labels and the frame's own words. */
   .httpmon-terminal-visual,
