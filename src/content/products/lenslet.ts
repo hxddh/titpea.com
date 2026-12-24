@@ -7,7 +7,7 @@ import { defineProduct } from "../schema";
 // lenslet-v14.0.0 (the CLI, the lock and PR comments were removed there) and
 // scripts/ and .github/workflows/release.yml for the builds. The repository
 // used to be celagent; that project stopped at v4.1.0; Lenslet's tags are
-// lenslet-v*. Picture: the repository's docs/lenslet.png at v16.0.0 (1x).
+// lenslet-v*. Picture: the repository's docs/lenslet.png at v22.0.0 (2x).
 export default defineProduct({
   slug: "lenslet",
   line: "storage",
@@ -40,12 +40,12 @@ export default defineProduct({
         "Account state is saved per project folder (readable only by you) and offered on next launch; IAM and session exports go only where you choose.",
     },
     releaseHighlights: {
-      version: "v21.0.0",
-      written: "2026-12-09",
+      version: "v22.0.0",
+      written: "2026-12-24",
       items: [
-        "API Gateway (REST v1, HTTP/WS v2) and SES (v1/v2) now run locally, linking requests straight to Lambda, DynamoDB and sent emails.",
-        "Failed Lambda runs now show their error and logs; IAM denials name the exact blocking policy.",
-        "Rewind tracks emulator-minted IDs, and Run Again diffs fixed, new and remaining failures.",
+        "The window is redrawn: a run is one page, with its calls on a strip of time and the reason it failed.",
+        "Allow and Run Again fixes the role, puts the account back as it was and runs the command again.",
+        "⌘K (Ctrl+Shift+P on Linux) finds any run, resource or action.",
       ],
     },
     visual: {
@@ -53,12 +53,12 @@ export default defineProduct({
       label: "Lenslet",
       image: {
         src: "/assets/lenslet-app-en.webp",
-        alt: "Lenslet after python upload.py: the run succeeded with 4 calls, 2 of them made by AWS; the calls tree shows an S3 PutObject, the Lambda Invoke it triggered and that function’s DynamoDB PutItem, selected, with the inspector saying AWS made the call; the terminal is below.",
-        width: 1260,
-        height: 780,
+        alt: "Lenslet after python3 checkout.py: 1 of 27 calls failed, shown on a strip of time; the chain runs from an S3 PutObject through the resize function to a DynamoDB PutItem, “resize-role may not dynamodb:PutItem”, with Allow and Run Again; the calls, that call’s details and the terminal around it.",
+        width: 2516,
+        height: 1596,
       },
-      caption: "An S3 upload, the Lambda it set off and that Lambda’s DynamoDB write.",
-      asOf: "v16.0.0",
+      caption: "A Lambda set off by an upload, denied its DynamoDB write.",
+      asOf: "v22.0.0",
     },
     commands: {
       title: "Get started",
@@ -159,11 +159,11 @@ export default defineProduct({
       stays: "账户状态按项目存为仅本人可读的文件，下次启动询问是否打开；导出内容只存到你选的位置。",
     },
     releaseHighlights: {
-      version: "v21.0.0",
+      version: "v22.0.0",
       items: [
-        "新增 API Gateway（REST v1、HTTP/WS v2）与 SES（v1/v2），本地请求与背后 Lambda、邮件同树展示。",
-        "失败的 Lambda 调用直接显示错误与日志；权限拒绝精确指出拦截策略。",
-        "“回到之前”同步回滚生成的资源 ID，“再运行一次”对比已修好、新增与剩余失败。",
+        "窗口重新设计：一次运行就是一页，调用排在时间条上，并写明失败原因。",
+        "Allow and Run Again 一次完成授权、恢复账户、重跑命令。",
+        "⌘K（Linux 上是 Ctrl+Shift+P）可以找到任何运行、资源或操作。",
       ],
     },
     visual: {
@@ -171,12 +171,12 @@ export default defineProduct({
       label: "Lenslet",
       image: {
         src: "/assets/lenslet-app-en.webp",
-        alt: "运行 python upload.py 之后的 Lenslet：这次运行成功，共 4 次调用，其中 2 次由 AWS 发起；调用树里是 S3 PutObject、它触发的 Lambda Invoke，以及那个函数的 DynamoDB PutItem（已选中），检查器写明这次调用由 AWS 发起；下方是终端。",
-        width: 1260,
-        height: 780,
+        alt: "运行 python3 checkout.py 之后的 Lenslet（英文界面）：27 次调用里 1 次失败，标在时间条上；从 S3 PutObject 经 resize 函数到 DynamoDB PutItem。它指出 resize-role 缺少写表权限，并提供 Allow and Run Again；周围是调用列表、这次调用的详情和终端。",
+        width: 2516,
+        height: 1596,
       },
-      caption: "一次 S3 上传、它触发的 Lambda，以及该函数写入 DynamoDB；界面为英文。",
-      asOf: "v16.0.0",
+      caption: "一次 S3 上传触发 Lambda，函数写 DynamoDB 时缺少权限；界面为英文。",
+      asOf: "v22.0.0",
     },
     commands: {
       title: "开始使用",

@@ -1,4 +1,5 @@
 ---
+import Title from "../Title.astro";
 import { headingText } from "../../lib/heading";
 import Prose from "./Prose.astro";
 import type { CardsSection } from "../../content/schema";
@@ -12,7 +13,9 @@ const { section } = Astro.props;
 
 <section id={section.id} class="shell set product-section features-section">
   <header class="set-head">
-    <h2 class="set-title">{headingText(section.label)}</h2>
+    <h2 class="set-title">
+      <Title text={headingText(section.label)} />
+    </h2>
   </header>
   <ul class="set-body feature-points">
     {section.items.map((item) => (

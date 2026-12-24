@@ -386,7 +386,8 @@
   }
 
   /* A long install command wraps rather than scrolling under the copy
-   button, so the reader sees all of what they will run. */
+   button, so the reader sees all of what they will run. It wraps between its
+   words and at a URL's slashes (typeset.ts). */
   .command-code {
     display: block;
     white-space: pre-wrap;
@@ -776,14 +777,26 @@
       margin-top: 0;
     }
 
-    /* The button under the command, never over it. */
+    /* One block: the button beside a short command, or on its own line under
+     a long one, never over it. */
+    .command-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 6px 6px 6px 18px;
+      border-radius: 16px;
+      background: var(--code-bg);
+    }
+
     .command-code {
-      padding-right: 20px;
+      flex: 1 1 auto;
+      padding: 10px 12px 10px 0;
+      background: none;
     }
 
     .copy-button {
       position: static;
-      margin-top: 8px;
+      margin: -6px 0 -6px auto;
       transform: none;
     }
 

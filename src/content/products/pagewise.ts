@@ -41,12 +41,12 @@ export default defineProduct({
         "Files, chats, marks and OCR text stay on your machine; API keys live in the system credential store or session memory; no telemetry.",
     },
     releaseHighlights: {
-      version: "v47.1.0",
-      written: "2026-12-21",
+      version: "v49.0.0",
+      written: "2026-12-24",
       items: [
-        "Citation checks now catch reversed profit/loss or rose/fell claims, mismatched currencies, FY years and basis points vs percent.",
-        "Scrolled pages release decoded images, high-zoom rendering stays crisp across display switches, and local-network endpoints ask once before connecting.",
-        "Follows v47.0.0: outline Tables/Definitions groups, Markdown/LaTeX copy, and auto-continuing checklists.",
+        "Every screen is redrawn to one design: neutral greys, five text sizes and your system’s own accent colour; light or dark follows the system.",
+        "The figure check notices a number that is in the passage but belongs to something else.",
+        "Search across all your documents is gone; Ctrl/⌘F searches the open one and its conversation.",
       ],
     },
     visual: {
@@ -54,12 +54,12 @@ export default defineProduct({
       label: "PageWise",
       image: {
         src: "/assets/pagewise-analysis.webp",
-        alt: "PageWise reading a two-page equipment agreement with the assistant panel closed: two answer cards in the margin, one beside the scope and one beside the $320,000 total, each marked Verified, and the small bar for questions at the foot of the page.",
+        alt: "PageWise reading a two-page equipment agreement with the assistant panel closed: two answers as notes in the margin, one beside the scope and one beside the $320,000 total, each marked Verified, and the small bar for questions at the foot of the page.",
         width: 2560,
         height: 1600,
       },
       caption: "Illustration: a sample agreement and a scripted answer, checked against the page.",
-      asOf: "v48.0.0",
+      asOf: "v49.0.0",
     },
     showcases: [
       {
@@ -70,7 +70,7 @@ export default defineProduct({
         title: "Search the whole document.",
         body: "Every match names its page; search runs on your computer, with no model.",
         caption: "The sample agreement that comes with PageWise.",
-        asOf: "v48.0.0",
+        asOf: "v49.0.0",
       },
       {
         kind: "chart",
@@ -212,35 +212,35 @@ export default defineProduct({
       stays: "文件、会话、批注与识别文字都在本机；API 密钥存在系统凭据库或当前会话内存；没有遥测。",
     },
     releaseHighlights: {
-      version: "v47.1.0",
+      version: "v49.0.0",
       items: [
-        "引用核对现可识别盈亏/涨跌反转、币种不符、财年错配及基点与百分比混淆。",
-        "滚过的页面自动释放解码内存、跨屏缩放保持清晰，连本机或局域网模型前先征询一次。",
-        "承接 v47.0.0：大纲新增表格与定义分组、复制保留 Markdown/LaTeX、长清单自动续跑。",
+        "所有界面按同一套设计重画：中性灰、五级字号、只用系统自己的强调色，深浅色跟随系统。",
+        "数字核对现能发现“原文里有这个数，但说的是另一件事”。",
+        "取消跨文档搜索；Ctrl/⌘F 搜索当前文档和它的对话。",
       ],
     },
     visual: {
       kind: "screenshot",
       label: "PageWise",
       image: {
-        src: "/assets/pagewise-analysis.webp",
-        alt: "PageWise 打开一份两页的设备采购协议，助手面板已收起：两张回答卡片显示在页边，分别对着供货范围和 320,000 美元总价，均标为已核对；页面底部是提问的小输入条（界面为英文）。",
+        src: "/assets/pagewise-analysis-zh.webp",
+        alt: "PageWise 打开一份两页的设备采购与服务协议，助手面板已收起：两条回答写在页边，分别对着供货范围和 2,240,000 元总价，均标为已核对；页面底部是提问的小输入条。",
         width: 2560,
         height: 1600,
       },
-      caption: "示意图：示例协议与预设的回答，引用已与原文核对；界面为英文。",
-      asOf: "v48.0.0",
+      caption: "示意图：示例协议与预设的回答，引用已与原文核对。",
+      asOf: "v49.0.0",
     },
     showcases: [
       {
         src: "/assets/pagewise-search-zh.webp",
-        width: 2048,
-        height: 1536,
-        alt: "PageWise 在 PDF 中搜索“违约金”：显示“本文档 9 处匹配”，每段摘录都标明页码（第 2 页、第 3 页），背后是调暗的页面",
+        width: 2560,
+        height: 1600,
+        alt: "PageWise 在协议里搜索“违约金”：显示“本文档 5 处匹配”，每段摘录标明第 2 页并高亮词语，旁边是文档第一页",
         title: "整份文档都能搜",
         body: "每处匹配都标明页码；搜索在本机进行，不需要模型。",
-        caption: "示例 PDF，内容为虚构。",
-        asOf: "v24.0.0",
+        caption: "示例协议，内容为虚构。",
+        asOf: "v49.0.0",
       },
       {
         kind: "chart",

@@ -1,0 +1,29 @@
+---
+/** One command to type, with its Copy button (copy.js). */
+import { commandHtml } from "../../lib/typeset";
+
+interface Props {
+  command: string;
+  copyLabel: string;
+  copiedLabel: string;
+  failedLabel: string;
+}
+
+const { command, copyLabel, copiedLabel, failedLabel } = Astro.props;
+---
+
+<div class="command-line">
+  <code class="command-code" tabindex="0" set:html={commandHtml(command)} />
+  <button
+    class="copy-button"
+    type="button"
+    data-copy={command}
+    data-copy-label={copyLabel}
+    data-copied-label={copiedLabel}
+    data-failed-label={failedLabel}
+    aria-live="polite"
+    hidden
+  >
+    {copyLabel}
+  </button>
+</div>

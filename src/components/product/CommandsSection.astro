@@ -1,5 +1,7 @@
 ---
+import Title from "../Title.astro";
 import { headingText } from "../../lib/heading";
+import CommandLine from "./CommandLine.astro";
 import Prose from "./Prose.astro";
 import type { Commands } from "../../content/schema";
 import type { ProductAgentEntry } from "../../lib/pages/product";
@@ -15,11 +17,14 @@ interface Props {
 
 const { commands, agentEntry, copyLabel, copiedLabel, failedLabel, outputLabel } = Astro.props;
 const { items } = commands;
+const labels = { copyLabel, copiedLabel, failedLabel };
 ---
 
 <section id="start" class="shell set product-section commands-section">
   <header class="set-head">
-    <h2 class="set-title">{headingText(commands.title)}</h2>
+    <h2 class="set-title">
+      <Title text={headingText(commands.title)} />
+    </h2>
     {commands.sub && (
       <p class="sub">
         <Prose text={commands.sub} />
@@ -34,21 +39,7 @@ const { items } = commands;
             <p class="command-comment">
               <Prose text={item.comment} />
             </p>
-            <div class="command-line">
-              <code class="command-code" tabindex="0" set:text={item.command} />
-              <button
-                class="copy-button"
-                type="button"
-                data-copy={item.command}
-                data-copy-label={copyLabel}
-                data-copied-label={copiedLabel}
-                data-failed-label={failedLabel}
-                aria-live="polite"
-                hidden
-              >
-                {copyLabel}
-              </button>
-            </div>
+            <CommandLine command={item.command} {...labels} />
             {item.capturedOutput && (
               <details class="command-output">
                 <summary>{outputLabel}</summary>
@@ -65,21 +56,7 @@ const { items } = commands;
         <p class="command-comment">
           <Prose text={agentEntry.comment} />
         </p>
-        <div class="command-line">
-          <code class="command-code" tabindex="0" set:text={agentEntry.command} />
-          <button
-            class="copy-button"
-            type="button"
-            data-copy={agentEntry.command}
-            data-copy-label={copyLabel}
-            data-copied-label={copiedLabel}
-            data-failed-label={failedLabel}
-            aria-live="polite"
-            hidden
-          >
-            {copyLabel}
-          </button>
-        </div>
+        <CommandLine command={agentEntry.command} {...labels} />
         <a class="link-text agent-md-link" href={agentEntry.markdownHref}>
           {agentEntry.markdownLabel}
         </a>
