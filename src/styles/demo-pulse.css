@@ -20,50 +20,50 @@
     text-overflow: ellipsis;
   }
 
-  /* A wait's length is red, as in the tray. */
-  .pulse-row-waiting em {
-    color: var(--data-alert);
-  }
-
-  /* Pulse 41.4+: waiting cards have a soft red wash and a sunk command block;
-   only destructive commands carry a red border. Keep min-height steady across scenes. */
+  /* Pulse 44: a wait and the first result are cards on a neutral ground;
+   colour stays on the lamp and the main button. The list keeps its height
+   from one scene to the next. */
   .pulse-menubar-visual.is-animated .pulse-menubar-section {
-    min-height: 248px;
+    min-height: 296px;
+    align-content: start;
   }
 
   .pulse-row-body {
     min-width: 0;
   }
 
-  .pulse-row.is-approval {
-    padding: 10px 12px;
-    margin: -4px -12px 2px;
+  .pulse-row.is-card {
+    padding: 12px;
+    margin: 0 -12px 2px;
     border-radius: 10px;
-    background: color-mix(in srgb, var(--data-alert) 6%, transparent);
-  }
-
-  .pulse-row.is-approval.is-danger {
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--data-alert) 50%, transparent);
-  }
-
-  .pulse-row.is-approval p {
-    margin-top: 6px;
-    padding: 5px 8px;
-    border-radius: 6px;
     background: var(--surface-sunk);
-    color: var(--ink);
   }
 
-  .pulse-row-danger {
+  .pulse-row-quote,
+  .pulse-row-facts {
     display: block;
-    margin-top: 6px;
-    color: var(--data-alert);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.35;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
   }
 
-  .pulse-row-danger[hidden],
+  .pulse-row-quote {
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  /* A request is quoted as the command it is. */
+  .pulse-row-waiting .pulse-row-quote {
+    font-family: var(--mono);
+  }
+
+  .pulse-row-facts {
+    margin-top: 4px;
+    color: var(--muted);
+  }
+
+  .pulse-row-quote[hidden],
+  .pulse-row-facts[hidden],
   .pulse-row-actions[hidden] {
     display: none;
   }
@@ -72,7 +72,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 8px;
+    margin-top: 10px;
   }
 
   .pulse-action-chip {
@@ -96,14 +96,6 @@
 
   .pulse-menubar-glance .pulse-lamp {
     margin-top: 0;
-  }
-
-  .pulse-menubar-header strong.is-running {
-    color: var(--data-ref-ink);
-  }
-
-  .pulse-menubar-header strong.is-stalled {
-    color: var(--data-caution);
   }
 
   /* Every scene keeps each row to its lines: long text truncates, as the tray does. */

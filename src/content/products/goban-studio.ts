@@ -2,14 +2,14 @@ import { defineProduct } from "../schema";
 
 // Goban Studio, the Go app (围棋 · 바둑 · 囲碁), a separate app from Goban, the
 // Gomoku game. Facts: the repo's README, .github/release-notes/v7.0.0.md
-// to v18.0.0.md, docs/plan.md and docs/strength.md, rechecked at v18.0.0; macOS 13 from the
-// README's download table. Pictures were captured at v17.0.0. The
+// to v20.0.0.md, docs/plan.md and docs/strength.md, rechecked at v20.0.0; macOS 13 from the
+// README's download table. Pictures were captured at v20.0.0. The
 // brand is not translated (docs/feasibility-zh.md §10). Pictures: the app's
 // own interface rendered by its UI test harness (scripts/ui-test.mjs) at 2x,
-// with four analysed sample games seeded as its practice-focus test does; the
-// showcase is the same session's first problem. The browser harness has no
-// KataGo, so no game or review is shown until a capture of the packaged app
-// exists.
+// with four analysed sample games seeded as its practice-focus test does. The
+// hero is a classic game from the Library, whose KataGo scores ship with the
+// app; the showcase is a problem from the day's practice. The browser harness
+// has no KataGo, so a review of one's own game is not shown.
 export default defineProduct({
   slug: "goban-studio",
   line: "games",
@@ -44,12 +44,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v19.0.0",
-      written: "2026-12-21",
+      version: "v20.0.0",
+      written: "2026-12-24",
       items: [
-        "Redrawn kaya board and slate/shell stones with soft contact shadows, plus a calm Paper board theme.",
-        "Redrawn review overlays and balance chart switching between Win % and Score, shared by PNG exports.",
-        "Drilled mistakes from your own games now surface under Practice → Problems beside the 543 curated problems.",
+        "One board that never moves and one column of words beside it: the sidebar, toolbar and cards are gone.",
+        "Problems are solved on the big board, and a grid of numbers shows the whole set.",
+        "The 20 classic games open with KataGo’s score after every move, no analysis needed.",
       ],
     },
     privacy: {
@@ -62,21 +62,21 @@ export default defineProduct({
       kind: "screenshot",
       label: "Goban Studio",
       image: {
-        src: "/assets/goban-studio-today-en.webp",
-        alt: "Goban Studio’s Today screen: a suggested 9×9 even game against about 23 kyu that works on this week’s focus, cutting, today’s practice, 0 of 6, starting with The board and the stones, and your progress: the last four weeks as dots and recent milestones.",
+        src: "/assets/goban-studio-game-en.webp",
+        alt: "The Ear-Reddening Game of 1846 open in Goban Studio: the 19×19 board at move 60, and beside it the score curve over 325 moves with moves 60, 127 and 191 marked, White ahead by about 5.5, a note on the game, and Play from here.",
         width: 2880,
         height: 1800,
       },
-      caption: "Today: a suggested game, the day’s practice and your progress, as samples.",
-      asOf: "v17.0.0",
+      caption: "One of the 20 classics, with KataGo’s score after every move.",
+      asOf: "v20.0.0",
     },
     showcases: [
       {
         src: "/assets/goban-studio-problem-en.webp",
-        alt: "A Goban Studio problem on a 19×19 board, the second of today’s six practice items, chosen for this week’s focus, cutting: Black to play and capture the marked stones, with Hint, Show answer, the difficulty and your record beside the board.",
+        alt: "A Goban Studio problem filling the board, the second of today’s six practice items, chosen for this week’s focus, cutting: White to play and capture the marked stones, with Hint, Show answer, the difficulty and your record beside it.",
         width: 2880,
         height: 1800,
-        asOf: "v17.0.0",
+        asOf: "v20.0.0",
         title: "Every answer is proved.",
         body: "The app’s solver proved the answer to each of the 543 built-in problems; older ones come back turned, mirrored or recoloured.",
       },
@@ -102,7 +102,7 @@ export default defineProduct({
           },
           {
             title: "Openings and classics",
-            body: "An offline opening book that includes the Chinese opening, and 20 classic games with their key moments.",
+            body: "An offline opening book that includes the Chinese opening, and 20 classic games scored move by move, with their key moments.",
           },
         ],
       },
@@ -156,11 +156,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v19.0.0",
+      version: "v20.0.0",
       items: [
-        "重绘榧木棋盘与那智黑/蛤碁石棋子，新增纸质棋谱风格的“素纸”棋盘。",
-        "重绘复盘标记与形势曲线（支持胜率与目差切换），导出 PNG 同步采用新棋盘。",
-        "复盘练过的实战失误归入“练习 → 题目”的实战错题，与 543 道精选题并列。",
+        "一张从不移动的棋盘，旁边一栏文字；侧栏、工具条和卡片都没有了。",
+        "做题就在大棋盘上，整套题排成一格格题号。",
+        "20 局名局打开就带 KataGo 对每一手的目差，不用再分析。",
       ],
     },
     privacy: {
@@ -172,21 +172,21 @@ export default defineProduct({
       kind: "screenshot",
       label: "Goban Studio",
       image: {
-        src: "/assets/goban-studio-today-zh.webp",
-        alt: "Goban Studio 的“今天”页面：推荐一盘 9 路分先、对约 23 级的对局，练本周重点“切断”；今天的练习 0/6，第一项是“棋盘和棋子”；下面是你的进步：最近四周的圆点和最近的里程碑。",
+        src: "/assets/goban-studio-game-zh.webp",
+        alt: "Goban Studio 打开 1846 年的耳赤之局：19 路棋盘停在第 60 手。旁边是 325 手的目差曲线，写着白领先约 5.5 目，下面是这局棋的说明和“从这里继续下”。",
         width: 2880,
         height: 1800,
       },
-      caption: "“今天”页：一盘围绕本周重点的推荐对局、今天的练习和四周的进度；对局和进度为示例。",
-      asOf: "v17.0.0",
+      caption: "20 局名局之一，每一手都带 KataGo 的目差。",
+      asOf: "v20.0.0",
     },
     showcases: [
       {
         src: "/assets/goban-studio-problem-zh.webp",
-        alt: "Goban Studio 19 路棋盘上今天练习 6 项中的第 2 项，来自本周重点“切断”：黑先，吃掉标记的棋子，棋盘旁有提示、看答案、难度和记录。",
+        alt: "Goban Studio 大棋盘上今天练习 6 项中的第 2 项，来自本周重点“切断”：黑先，吃掉标记的棋子，棋盘旁有提示、看答案、难度和记录。",
         width: 2880,
         height: 1800,
-        asOf: "v17.0.0",
+        asOf: "v20.0.0",
         title: "每个答案都经过证明",
         body: "内置 543 道题，每道的答案都由应用的求解器证明过；旧题会旋转、镜像或换色后再出现。",
       },
@@ -204,7 +204,7 @@ export default defineProduct({
             title: "棋盘、规则和让子",
             body: "9 路、13 路或 19 路；日本、中国或韩国规则；最多让九子，让子数按你的棋力建议。",
           },
-          { title: "布局库和名局", body: "离线布局库收录了中国流；另有 20 局名局，每局都标出关键时刻。" },
+          { title: "布局库和名局", body: "离线布局库收录了中国流；另有 20 局名局，每一手都有目差，并标出关键时刻。" },
         ],
       },
       {

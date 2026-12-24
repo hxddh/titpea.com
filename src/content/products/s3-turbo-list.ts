@@ -36,12 +36,12 @@ export default defineProduct({
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
     releaseHighlights: {
-      version: "v4.2.0",
-      written: "2026-12-23",
+      version: "v4.2.1",
+      written: "2026-12-24",
       items: [
-        "Linux binaries are static and no longer depend on glibc, so they run on Amazon Linux 2023, RHEL 9, Ubuntu 22.04 and Debian 12.",
-        "S3 Express directory buckets are listed by subdirectory in parallel, and an interrupted listing continues with `--resume`.",
-        "A custom endpoint behind a reverse proxy falls back to path-style addressing when the proxy, not S3, answers.",
+        "Listing sparse buckets to Parquet peaks under 80 MiB of memory instead of gigabytes.",
+        "Sparse directory trees on S3 Express take far fewer requests, and directory markers are no longer listed twice.",
+        "`--resume` reports totals for the whole listing, and writing to S3 never overwrites another run’s `_result.json`.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -210,11 +210,11 @@ export default defineProduct({
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
     },
     releaseHighlights: {
-      version: "v4.2.0",
+      version: "v4.2.1",
       items: [
-        "Linux 二进制改为静态链接，不再依赖 glibc，可在 Amazon Linux 2023、RHEL 9、Ubuntu 22.04 和 Debian 12 上运行。",
-        "S3 Express 目录桶按子目录并行列举，中断后可用 `--resume` 继续。",
-        "自定义端点前有反向代理、且应答来自代理而非 S3 时，自动改用 path-style 重试。",
+        "把稀疏的桶列成 Parquet，内存峰值从数 GiB 降到 80 MiB 以内。",
+        "S3 Express 上稀疏的目录树请求少得多，目录标记也不再重复列出。",
+        "`--resume` 报告整次列举的累计数字；写到 S3 时不会覆盖别的运行留下的 `_result.json`。",
       ],
     },
     stack: ["Rust", "S3 兼容"],

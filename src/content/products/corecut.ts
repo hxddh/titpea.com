@@ -56,12 +56,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v6.0.1",
-      written: "2026-12-19",
+      version: "v8.0.0",
+      written: "2026-12-24",
       items: [
-        "Delta Lake tables read directly from the log, counting deletion vectors and modelling 1,000+ file tables from log stats.",
-        "Wide tables with 2M column chunks open in 2 s instead of 12 s.",
-        "Ranks engine rewrites by bytes saved and payback time, and `corecut diff` pinpoints which writer or partition regressed.",
+        'Name a query with `--query "user_id = 42"` and see what it reads now and after a rewrite; with no known key there is no score.',
+        "`corecut prove` compares a table before and after a rewrite, and says for each query whether the gain arrived.",
+        "Lance figures are corrected and checked on public tables, a large vector column without an index is a finding, and `hf://` datasets can be scanned.",
       ],
     },
     visual: {
@@ -93,7 +93,7 @@ export default defineProduct({
         height: 1720,
         asOf: "v3.1.0",
         title: "Simulate a rewrite before touching data",
-        body: "Project files, row groups, bytes and four pruning stages, inspect every assumption, and copy a DuckDB, Spark, Iceberg, Trino or Lance script.",
+        body: "Project files, row groups, bytes and four pruning stages, inspect every assumption, and copy a DuckDB, Spark, Iceberg or Trino script, or a Lance maintenance script.",
       },
     ],
     commands: {
@@ -159,7 +159,7 @@ export default defineProduct({
         items: [
           {
             title: "Which table formats and catalogs are supported?",
-            body: "Corecut inspects plain and Hive-partitioned Parquet, Apache Iceberg v1–v3, Delta Lake and Lance, on local disk, S3-compatible storage and Iceberg REST catalogs.",
+            body: "Corecut inspects plain and Hive-partitioned Parquet, Apache Iceberg v1–v3, Delta Lake and Lance, on local disk, S3-compatible storage, Hugging Face and Iceberg REST catalogs.",
             steps: [
               "A directory with a `_delta_log/` is read as a Delta table from its log; `--as-parquet` reads it as plain Parquet files instead.",
               "Pass an Iceberg REST catalog table URL with a bearer token in `CORECUT_CATALOG_TOKEN` (sent only to the catalog, never stored).",
@@ -217,11 +217,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v6.0.1",
+      version: "v8.0.0",
       items: [
-        "Delta Lake 按事务日志读取，计入删除向量，并对超千文件表直接按日志统计建模。",
-        "200 万列块的超宽表打开时间从 12 秒降至 2 秒。",
-        "按每次查询省下的字节与回本周期排序重写方案，`corecut diff` 指出退化的写入方与分区。",
+        '用 `--query "user_id = 42"` 写出查询，就能看到它现在和重写后各读多少；不知道查询键时不再打分。',
+        "`corecut prove` 对比重写前后的表，逐条查询说明省下的读取有没有兑现。",
+        "Lance 的数字已更正并用公开表核对，大向量列没有索引会列为发现；还能扫描 `hf://` 数据集。",
       ],
     },
     visual: {
@@ -319,7 +319,7 @@ export default defineProduct({
         items: [
           {
             title: "支持哪些表格式和 Catalog？",
-            body: "支持普通与 Hive 分区 Parquet、Apache Iceberg v1–v3、Delta Lake 与 Lance。表可以在本地磁盘、S3 兼容存储或 Iceberg REST catalog 中。",
+            body: "支持普通与 Hive 分区 Parquet、Apache Iceberg v1–v3、Delta Lake 与 Lance。表可以在本地磁盘、S3 兼容存储、Hugging Face 或 Iceberg REST catalog 中。",
             steps: [
               "带 `_delta_log/` 的目录按 Delta 表从日志读取；加 `--as-parquet` 则当作普通 Parquet 文件读取。",
               "传入 Iceberg REST catalog 的表地址，并将令牌放在 `CORECUT_CATALOG_TOKEN` 环境变量里（仅发给 catalog，从不落盘）。",

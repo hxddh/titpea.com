@@ -254,7 +254,7 @@ export const ui: Record<Locale, Ui> = {
       agents: {
         title: "Working with agents",
         roles: {
-          pulse: "Which one needs you",
+          pulse: "What finished, who needs you",
           readout: "Read what it writes",
           "agent-radar": "Scheduled research",
           pressrun: "HN briefings and MCP reports",
@@ -414,7 +414,7 @@ export const ui: Record<Locale, Ui> = {
       agents: {
         title: "和 Agent 一起工作",
         roles: {
-          pulse: "谁需要你",
+          pulse: "谁做完了，谁在等你",
           readout: "读它写的",
           "agent-radar": "定时调研",
           pressrun: "HN 晨报与 Agent 实录",

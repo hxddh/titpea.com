@@ -51,12 +51,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v32.0.0",
-      written: "2026-12-23",
+      version: "v33.0.0",
+      written: "2026-12-24",
       items: [
-        "Placement, puzzles and games share one starting level, shown as a range until it is sure.",
-        "The coach takes up one moment a game: replay it first, and it asks again a few days later.",
-        "The four easiest opponents now make the mistakes people make, at about the same strength.",
+        "Redesigned throughout: the board and one column of text, in near-neutral light or dark, with coordinates outside the board.",
+        "A new game lists all 21 opponents at once, grouped into six bands by strength.",
+        "On Windows, unzip it into a new folder: the zips of versions 18 to 32 held test data that could replace your save.",
       ],
     },
     privacy: {
@@ -70,19 +70,19 @@ export default defineProduct({
       label: "Chessboard",
       image: {
         src: "/assets/chessboard-game-board-en.webp",
-        alt: "Chessboard in light appearance with the wood board: the rail with Today, Play, Train, Me and Settings, a finished game at move 17 of 33, the full move list from 1. e4 in the side panel, and Offer draw, Resign, Review and More below it",
+        alt: "Chessboard in light appearance with the wood board: the rail with Today, Play, Train, Me and Settings, a game in the Italian Game at move 17, White’s queen giving check on e7, the opening’s name and the move list beside the board, and Hint, Undo, Offer draw and Resign below",
         width: 2446,
         height: 1536,
       },
-      asOf: "v32.0.0",
+      asOf: "v33.0.0",
     },
     showcases: [
       {
         src: "/assets/chessboard-review-en.webp",
-        alt: "Chessboard after a Stockfish review of a 17-move game: a one-line summary and the win-chance curve, stepping through six key moments with the moves 1500-rated players choose under the engine line, then the full report with each side's accuracy",
+        alt: "Chessboard after a Stockfish review of a 17-move game: a one-line summary of the turning point, six key moments one by one with the win chance before and after, then the full report with each side's accuracy",
         width: 2446,
         height: 1536,
-        asOf: "v32.0.0",
+        asOf: "v33.0.0",
         // Recorded from the app's own review (scripts/record-board-demos.mjs).
         video: { mp4: "/assets/chessboard-review-en.mp4", webm: "/assets/chessboard-review-en.webm" },
         title: "The review starts with key moments.",
@@ -126,7 +126,7 @@ export default defineProduct({
           },
           {
             title: "Opponents that play like people",
-            body: "The twelve easiest levels use Maia, a neural network that learned from human games on Lichess.",
+            body: "The fourteen easiest levels use Maia, a neural network that learned from human games on Lichess.",
           },
           {
             title: "Endgames and classics",
@@ -192,11 +192,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v32.0.0",
+      version: "v33.0.0",
       items: [
-        "定级、谜题和对局共用一个起点；没下准之前，水平写成一段范围。",
-        "教练每盘只讲一件事：先请你重走那一步，过几天再来问。",
-        "最弱的四位对手改为更常犯人会犯的错，棋力和原来相近。",
+        "整个界面重新设计：一张棋盘加一栏文字，浅色和深色都近乎中性，坐标移到棋盘外。",
+        "新对局一次列出全部 21 位对手，按强弱分成六段。",
+        "Windows 请解压到新文件夹：18 到 32 版的压缩包带有测试数据，可能覆盖你的存档。",
       ],
     },
     privacy: {
@@ -210,19 +210,19 @@ export default defineProduct({
       label: "Chessboard",
       image: {
         src: "/assets/chessboard-game-board-zh.webp",
-        alt: "Chessboard 浅色外观、木色棋盘：左侧是今天、下棋、训练、我的与设置，棋盘停在第 17 回合（共 33 回合），侧栏列出从 1. e4 起的全部着法，下方是提和、认输、复盘与更多",
+        alt: "Chessboard 浅色外观、木色棋盘：左侧是今天、下棋、训练、我的与设置，一局意大利开局下到第 17 回合，白后在 e7 将军；棋盘旁是开局名和着法，下方是提示、悔棋、提和与认输",
         width: 2446,
         height: 1536,
       },
-      asOf: "v32.0.0",
+      asOf: "v33.0.0",
     },
     showcases: [
       {
         src: "/assets/chessboard-review-zh.webp",
-        alt: "Chessboard 用 Stockfish 复盘完一局 17 回合的棋：一句总结和胜率曲线，逐个翻看六个关键时刻，引擎线下列着 1500 分棋手常走的几步，再展开写着双方精准度的完整报告",
+        alt: "Chessboard 用 Stockfish 复盘完一局 17 回合的棋：一句话说出转折点，逐个翻看六个关键时刻和前后的胜率，再展开写着双方精准度的完整报告",
         width: 2446,
         height: 1536,
-        asOf: "v32.0.0",
+        asOf: "v33.0.0",
         video: { mp4: "/assets/chessboard-review-zh.mp4", webm: "/assets/chessboard-review-zh.webm" },
         title: "复盘先看关键时刻",
         body: "引擎把整局过一遍，给出一句总结、胜率曲线，以及能再试一次的局面。",
@@ -260,7 +260,7 @@ export default defineProduct({
         label: "从你自己的对局里练",
         items: [
           { title: "失着会再回来", body: "标了 ? 或 ?? 的着法，会在 1、3、7、21 天后再出现。" },
-          { title: "下得像人的对手", body: "最低的十二档用 Maia，一种从 Lichess 真人对局里学出来的神经网络。" },
+          { title: "下得像人的对手", body: "最低的十四档用 Maia，一种从 Lichess 真人对局里学出来的神经网络。" },
           { title: "残局与名局", body: "90 个残局和满强度的 Stockfish 下到出结果；40 局名局可以猜着走。" },
           { title: "你的开局书", body: "每方最多 5,000 条线，也可以从内置开局生成。" },
         ],

@@ -47,12 +47,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v12.0.0",
-      written: "2026-12-23",
+      version: "v13.0.0",
+      written: "2026-12-24",
       items: [
-        "Record what a production app asked for, without object keys, and run it again with `oprobe run --replay`.",
-        "`oprobe prove` can prove a fix on that replay, and refuses one that did not match the recording.",
-        "A cap on requests in flight is no longer reported as another limit with high confidence.",
+        "`oprobe show before.oprobe after.oprobe` says whether production got better, stayed the same or got worse.",
+        "`oprobe-trace` works with OpenDAL 0.58, 0.59 and 0.60, and `--by label` groups requests by names you give your work.",
+        "When the client itself stalls, oprobe records it and measures that trial again.",
       ],
     },
     visual: {
@@ -122,7 +122,7 @@ export default defineProduct({
           },
           {
             title: "Compare runs side by side",
-            body: "Set two runs or operators side by side in neutral colours—only `prove` judges a change.",
+            body: "Set two runs or operators side by side; two production traces also get a verdict: better, unchanged or worse.",
           },
         ],
       },
@@ -189,11 +189,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v12.0.0",
+      version: "v13.0.0",
       items: [
-        "可以记录生产应用实际发出的操作（不含对象键），再用 `oprobe run --replay` 重放。",
-        "`oprobe prove` 可以在重放的负载上证明修复；与录制不符的重放会被拒绝。",
-        "在途请求数上限不再被高置信度地误判成别的限制。",
+        "`oprobe show before.oprobe after.oprobe` 直接回答生产环境变好、没变还是变差。",
+        "`oprobe-trace` 支持 OpenDAL 0.58、0.59 和 0.60；`--by label` 按你给任务起的名字分组。",
+        "客户端自己卡顿时会记录下来，并重新测量那一轮。",
       ],
     },
     visual: {
@@ -263,7 +263,7 @@ export default defineProduct({
           },
           {
             title: "并排对比运行",
-            body: "将两次运行或多个 operator 并排对照，差异保持中性色——只由 `prove` 判定好坏。",
+            body: "并排对照两次运行或多个 operator；两份生产记录还会得出结论：变好、没变或变差。",
           },
         ],
       },
