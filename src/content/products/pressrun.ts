@@ -38,12 +38,12 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v0.4.3",
-      written: "2026-12-02",
+      version: "v0.5.0",
+      written: "2026-12-24",
       items: [
-        "`--watch` no longer misses a `saved.md` edit made right after `today.md`.",
-        "`hn_skeptic_audit` and `hn_recent_radar` wrap URLs with spaces or brackets in `<…>`.",
-        "Digest format changes now fail with `digest format drift` and retry instead of syncing an empty day.",
+        "`pressrun audit` now quotes comments that name the subject, first-hand experience first, and searches all of HN once as well as your archive.",
+        'Extra words narrow an ambiguous name: `pressrun audit "uv python"`.',
+        "Days missed in the past week are filled in by themselves, and a box ticked during a refresh is no longer lost.",
       ],
     },
     commands: {
@@ -97,7 +97,7 @@ export default defineProduct({
           },
           {
             title: "Field reports for agents",
-            body: "`hn_skeptic_audit` finds HN postmortems, maintainer replies and benchmark critiques for a library, service, URL or CVE.",
+            body: "`hn_skeptic_audit` quotes HN comments that name a library, service, URL or CVE, first-hand experience first.",
           },
           {
             title: "A radar of new launches",
@@ -161,11 +161,11 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v0.4.3",
+      version: "v0.5.0",
       items: [
-        "`--watch` 不再漏掉紧跟 `today.md` 之后保存的 `saved.md` 修改。",
-        "`hn_skeptic_audit` 与 `hn_recent_radar` 中含空格或括号的链接自动用 `<…>` 包裹。",
-        "Zeli 日报格式变化时改报 `digest format drift` 并重试，不再把当天记为空同步。",
+        "`pressrun audit` 现在直接引用点名谈到它的评论，亲身经历排在前面；除本地归档外，还会在全 HN 搜一次。",
+        '名字有歧义时可以加词限定：`pressrun audit "uv python"`。',
+        "过去一周漏掉的日子会自动补齐，刷新时勾选的条目也不再丢失。",
       ],
     },
     commands: {
@@ -219,7 +219,7 @@ export default defineProduct({
           },
           {
             title: "给 Agent 的踩坑核查",
-            body: "`hn_skeptic_audit` 查某个库、服务、URL 或 CVE 在 HN 上的事故复盘、维护者回应和基准测试质疑。",
+            body: "`hn_skeptic_audit` 引用 HN 上点名谈到某个库、服务、URL 或 CVE 的评论，亲身经历排在前面。",
           },
           {
             title: "新项目雷达",

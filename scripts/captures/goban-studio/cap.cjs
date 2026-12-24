@@ -54,14 +54,13 @@ module.exports = async function run(steps) {
   }
   await page.goto(origin + "/");
   await page.waitForSelector(".ob-card");
-  await page.click(".ob-card .btn.primary");
   await page.click(".choice >> nth=1");
-  // v14: every first run lands on Today, with nothing started.
+  // v20: one question, then every first run lands on Today, with nothing started.
   await page.waitForSelector(".page.today .hero .btn.primary");
   await page.waitForSelector(".ob-card", { state: "detached" });
   // "Not now" on the placement offer (v10+), as scripts/ui-test.mjs onboard() does.
   await page.keyboard.press("Control+3");
-  await page.click(".placement-offer .link");
+  await page.click(".placement-offer .btn:not(.primary)");
   await page.waitForSelector(".practice-path .path-row");
   await page.waitForFunction(
     () =>

@@ -6,8 +6,8 @@
  *
  *   git clone https://github.com/hxddh/goban /tmp/board-apps/goban
  *   git clone https://github.com/hxddh/chessboard /tmp/board-apps/chessboard
- *   git -C /tmp/board-apps/goban checkout v6.0.0
- *   git -C /tmp/board-apps/chessboard checkout v32.0.0
+ *   git -C /tmp/board-apps/goban checkout v8.0.0
+ *   git -C /tmp/board-apps/chessboard checkout v33.0.0
  *   (chessboard) npm ci && node scripts/gen-engine-src.mjs && node scripts/gen-maia-src.mjs && node scripts/bundle.mjs
  *   (gen-maia-src writes the Maia nets the app ships since 13.0, as its own scripts/sync-dist.mjs does)
  */
@@ -19,7 +19,7 @@ import path from "node:path";
 export const appsRoot = process.env.BOARD_APPS ?? "/tmp/board-apps";
 
 /** Bump these, re-check out, and re-run both scripts when a new release ships. */
-export const pinned = { goban: "v6.0.0", chessboard: "v32.0.0" };
+export const pinned = { goban: "v8.0.0", chessboard: "v33.0.0" };
 
 export function assertPinned(app) {
   const dir = path.join(appsRoot, app);
@@ -130,4 +130,26 @@ export async function pasteGoban(page, sgf) {
   await page.click("#sgf-paste");
   const confirm = page.locator("#confirm-ok");
   if (await confirm.isVisible().catch(() => false)) await confirm.click();
+}
+
+/**
+ * Goban sets its interface in the system font. A Linux capture machine has
+ * none of the ones it names, so this stands the site's own Inter in for them.
+ * The context needs `bypassCSP`.
+ */
+export async function pinGobanFont(context) {
+  const font = new URL("../public/fonts/inter-latin-opsz.2c295d99.woff2", import.meta.url);
+  const data = (await fs.readFile(font)).toString("base64");
+  await context.addInitScript((src) => {
+    const add = () => {
+      const style = document.createElement("style");
+      style.textContent =
+        `@font-face{font-family:"Pinned";font-weight:100 900;src:url(${src}) format("woff2")}` +
+        `:root{--font-num:"Pinned",sans-serif !important}` +
+        `body,button,input,select{font-family:"Pinned","Noto Sans CJK SC",sans-serif}`;
+      document.head.append(style);
+    };
+    if (document.head) add();
+    else document.addEventListener("DOMContentLoaded", add);
+  }, `data:font/woff2;base64,${data}`);
 }

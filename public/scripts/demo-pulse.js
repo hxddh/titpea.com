@@ -1,13 +1,14 @@
 // Pulse demo: the menu-bar lamp and the tray step through a few scenes and
-// loop, as Pulse 30 shows them (EXPERIENCE.md §3–4):
+// loop, as Pulse 44 shows them (EXPERIENCE.md §3–4):
 // - one lamp everywhere, shape and colour together: solid red needs you,
-//   green ring running, hollow grey your turn, dashed grey process only;
-// - the menu-bar title only while something waits: the count and the
-//   oldest wait ("1 · 4m"), the count alone under a minute;
+//   solid blue with a tick has a result, green ring running,
+//   hollow grey recent, dashed grey detected;
+// - the menu-bar title only while something waits (the count) or while more
+//   than one result is new;
 // - a new wait dims the lamp once, never a running animation (and not at
 //   all under reduced motion);
-// - the tray keeps its row order while open, and only waiting, stalled and
-//   running rows have a second line: the question, or the last step.
+// - each scene is the tray opened anew: the most pressing row is first, and
+//   a wait or the first result is a card with its words and its buttons.
 // Scenes come from data-demo-pulse; the still in the HTML is one of them
 // (data-start). It starts once on screen, pauses off screen, and never starts
 // by itself under reduced motion; Pause / Play is always there.
@@ -22,6 +23,7 @@
   var glanceTitle = root.querySelector("[data-glance-title]");
   var sentence = root.querySelector("[data-sentence]");
   var header = root.querySelector("[data-header]");
+  var counts = root.querySelector("[data-header-counts]");
   var rows = Array.prototype.map.call(root.querySelectorAll("[data-row]"), function (li) {
     return {
       li: li,
@@ -29,19 +31,20 @@
       title: li.querySelector("[data-title]"),
       meta: li.querySelector("[data-meta]"),
       chip: li.querySelector("[data-chip]"),
-      danger: li.querySelector("[data-danger]"),
+      quote: li.querySelector("[data-quote]"),
+      facts: li.querySelector("[data-facts]"),
       actions: li.querySelector("[data-actions]"),
     };
   });
-  var STATES = ["waiting", "running", "stalled", "recent", "process"];
+  var STATES = ["waiting", "done", "running", "stalled", "recent", "process"];
   function setState(el, prefix, state) {
     STATES.forEach(function (s) {
       el.classList.toggle(prefix + s, s === state);
     });
   }
-  // Each scene's time on screen, in milliseconds: a wait stays a little longer.
+  // Each scene's time on screen, in milliseconds: a card stays longer.
   var hold = function (scene) {
-    return scene.lamp === "waiting" ? 3600 : 2600;
+    return scene.rows[0].actions ? 4200 : 2600;
   };
 
   function show(i) {
@@ -53,29 +56,32 @@
     if (sentence) sentence.textContent = scene.lampSentence;
     header.textContent = scene.headerStatus;
     setState(header, "is-", scene.lamp);
+    if (counts) counts.textContent = scene.headerAgents || "";
     scene.rows.forEach(function (row, r) {
       var el = rows[r];
       if (!el) return;
       var hasActions = Array.isArray(row.actions) && row.actions.length > 0;
-      var hasDanger = Boolean(row.danger);
       setState(el.li, "pulse-row-", row.state);
       setState(el.lamp, "pulse-lamp-", row.state);
-      el.li.classList.toggle("is-approval", hasActions);
-      el.li.classList.toggle("is-danger", hasDanger);
+      el.li.classList.toggle("is-card", hasActions);
       el.title.textContent = row.title;
       if (el.meta) el.meta.textContent = row.meta || "";
       if (el.chip) el.chip.textContent = row.chip || "";
-      if (el.danger) {
-        el.danger.textContent = row.danger || "";
-        el.danger.hidden = !hasDanger;
-      }
+      [
+        [el.quote, row.quote],
+        [el.facts, row.facts],
+      ].forEach(function (line) {
+        if (!line[0]) return;
+        line[0].textContent = line[1] || "";
+        line[0].hidden = !line[1];
+      });
       if (el.actions) {
         el.actions.hidden = !hasActions;
         if (hasActions) {
           el.actions.textContent = "";
           row.actions.forEach(function (label, idx) {
             var span = document.createElement("span");
-            span.className = "pulse-action-chip" + (idx === 0 && !hasDanger ? " is-primary" : "");
+            span.className = "pulse-action-chip" + (idx === 0 ? " is-primary" : "");
             span.textContent = label;
             el.actions.appendChild(span);
           });

@@ -36,14 +36,12 @@ export default defineProduct({
       stays: "On your Mac: rendering a document sends no network request.",
     },
     releaseHighlights: {
-      version: "v6.0.0",
-      written: "2026-11-12",
-      summary:
-        "Readout 6 does less: a file opens without waiting for anything, opening one never runs anything, and only what really changed is marked.",
+      version: "v7.0.0",
+      written: "2026-12-24",
       items: [
-        "Files in a git repository open sooner the first time: Readout no longer asks git about a file before showing it.",
-        "When an agent empties a file and writes it back piece by piece, Readout marks only the parts that really changed.",
-        "A build or a package install in an agent folder no longer wakes Readout: it ignores `node_modules`, `.git` and build output there.",
+        "The line you are reading, your selection and open sections stay put while an agent rewrites the file.",
+        "The margin bar stands beside the lines that changed, not the whole block; in a table, beside the changed rows.",
+        "⌘[ and ⌘] go back and forward after a jump, and a reference such as `Differ.swift:104-106` opens in your editor.",
       ],
     },
     visual: {
@@ -66,7 +64,7 @@ export default defineProduct({
         asOf: "v6.0.0",
         alt: "An edited front matter block in a “Changes since you last read” box, with “in progress” struck through and “ready to ship” added.",
         title: "Marked until you read it.",
-        body: "New and edited blocks get a bar in the margin; on an edited block, the changed words show.",
+        body: "A bar in the margin marks the lines that changed; press D or click it to see which words.",
       },
       {
         src: "/assets/readout-tabs-en.webp",
@@ -164,12 +162,11 @@ export default defineProduct({
       stays: "在本机：渲染文档时不发出任何网络请求。",
     },
     releaseHighlights: {
-      version: "v6.0.0",
-      summary: "Readout 6 做得更少：打开文件不用等，打开时从不运行任何命令，只标出真正改过的地方。",
+      version: "v7.0.0",
       items: [
-        "Git 仓库里的文件第一次打开更快：Readout 不再先向 git 查询这个文件才显示。",
-        "Agent 清空文件、再一段段写回时，Readout 只标出真正改过的部分。",
-        "Agent 文件夹里的构建或依赖安装不再惊动 Readout：它会忽略那里的 `node_modules`、`.git` 和构建产物。",
+        "Agent 改写文件时，正在读的那一行、选中的文字和展开的段落都不动。",
+        "页边细线只标真正改过的行，不再标整段；表格里标的是改过的那几行。",
+        "跳转之后可用 ⌘[ 和 ⌘] 前进后退；`Differ.swift:104-106` 这样的位置会在编辑器里打开。",
       ],
     },
     visual: {
@@ -192,7 +189,7 @@ export default defineProduct({
         asOf: "v6.0.0",
         alt: "“Changes since you last read”框里被修改的 front matter：in progress 被划掉，改为 ready to ship。",
         title: "改动标着，读过才消",
-        body: "新增和修改的段落在页边有细线；修改过的段落直接标出改了哪几个词。",
+        body: "改过的行在页边有细线；按 D 或点一下细线，就能看到改了哪几个词。",
         caption: "界面为英文。",
       },
       {

@@ -25,6 +25,7 @@ import {
   chessboardInit,
   GOMOKU_SGF,
   pasteGoban,
+  pinGobanFont,
   serveDir,
 } from "./board-apps.mjs";
 
@@ -48,7 +49,9 @@ async function record(browser, name, root, init, act, trimStart) {
     recordVideo: { dir, size: VIEWPORT },
     locale: init.arg.lang === "en" ? "en-US" : "zh-CN",
     permissions: ["clipboard-read", "clipboard-write"],
+    bypassCSP: true,
   });
+  if (name.startsWith("goban")) await pinGobanFont(context);
   await context.addInitScript(init.script, init.arg);
   const page = await context.newPage();
   await page.goto(`${server.origin}/`, { waitUntil: "networkidle" });
@@ -66,7 +69,7 @@ async function record(browser, name, root, init, act, trimStart) {
   const raw = await video.path();
   const mp4 = path.join(outDir, `${name}.mp4`);
   const webm = path.join(outDir, `${name}.webm`);
-  const common = ["-y", "-sseof", `-${take}`, "-i", raw, "-an", "-vf", "fps=30,scale=1222:-2:flags=lanczos"];
+  const common = ["-y", "-sseof", `-${take}`, "-i", raw, "-an", "-vf", "fps=30,crop=1222:766:0:0"];
   execFileSync(
     ffmpeg,
     [
@@ -118,7 +121,7 @@ async function recordGoban(browser, lang) {
     },
     async (page, posterPath) => {
       await pasteGoban(page, GOMOKU_SGF);
-      await page.waitForTimeout(700);
+      await page.waitForTimeout(5000);
       await quiet(page);
       // Review is a state of the board (v1.74+): open it from the ⋯ menu and
       // let its engine pass settle, so the mistake list does not change mid-take.
@@ -175,8 +178,11 @@ async function recordChessboard(browser, lang) {
       await analyseChessboard(page);
       await quiet(page);
       // 9.0+: the review's first layer is the summary, the curve and the key
-      // moments; bring it to the top of the panel and start at the first moment.
-      await page.evaluate(() => document.getElementById("rv-summary")?.scrollIntoView({ block: "start" }));
+      // moments. Show the panel from its top (33.0 has its tools there) and
+      // start at the first moment.
+      await page.evaluate(() => {
+        for (let el = document.getElementById("rv-summary"); el; el = el.parentElement) el.scrollTop = 0;
+      });
       const prev = page.locator("#rv-km .km-prev");
       const next = page.locator("#rv-km .km-next");
       while (await prev.isEnabled()) await prev.click();

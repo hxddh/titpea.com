@@ -264,26 +264,28 @@ export type Visual = VisualBase &
         menubarLabel: string;
         glanceTitle: string;
         headerStatus: string;
-        /** Optional second header line; omit when the app's header has none. */
+        /** Optional second header line: the counts the first one leaves out. */
         headerAgents?: string;
         sections: Array<{
           /** Omit for one ungrouped list, as the tray shows since Pulse 26. */
           title?: string;
-          /** Lamp shape: waiting solid, running ring, recent (your turn) hollow, process dashed. */
+          /** Lamp shape: waiting solid, done solid with a tick, running ring, recent hollow, process dashed. */
           rows: MenuBarRow[];
         }>;
         footnotes: string[];
         /**
          * Optional animation (public/scripts/demo-pulse.js): the menu bar and
          * the tray step through these scenes in order and loop. The fields
-         * above are the still shown without JS and under reduced motion. Every
-         * scene keeps the same rows with the same line count, so nothing moves.
+         * above are the still shown without JS and under reduced motion. Each
+         * scene is the tray opened anew, so its most pressing row comes first;
+         * all have the same number of rows, and the first one may be a card.
          */
         scenes?: Array<{
           lamp: MenuBarRow["state"];
-          /** Menu-bar title; only while something waits. */
+          /** Menu-bar title: how many wait, or how many results there are when more than one. */
           glanceTitle?: string;
           headerStatus: string;
+          headerAgents?: string;
           /** The lamp's tooltip: the rule that set it (Pulse's lampSentence). */
           lampSentence: string;
           rows: MenuBarRow[];
@@ -301,14 +303,16 @@ export type Visual = VisualBase &
 
 export type MenuBarRow = {
   title: string;
-  /** Second line: command or last step; waiting cards set it on a sunk block (Pulse 41.4). */
+  /** Second line: project and last step; on a card, the agent and project. */
   meta?: string;
-  state: "waiting" | "running" | "stalled" | "recent" | "process";
-  /** Trailing time or tag: wait length, turn length, or "Done". */
+  state: "waiting" | "done" | "running" | "stalled" | "recent" | "process";
+  /** Trailing time: wait length, turn length, or how long ago it ended. */
   chip?: string;
-  /** Destructive-command warning on a waiting card (red border, Return disabled). */
-  danger?: string;
-  /** Inline action labels on a waiting card, e.g. ["Allow ↩", "Deny ⌫", "Terminal ⌘↩"]. */
+  /** A card's quote: the agent's own request, or the last thing it said. */
+  quote?: string;
+  /** A result card's line of facts ("Took 8m · 3 files changed"). */
+  facts?: string;
+  /** A card's buttons, the first one filled, e.g. ["Go to terminal ↩", "Looked at ⌘D"]. */
   actions?: string[];
 };
 

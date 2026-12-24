@@ -15,6 +15,7 @@ import {
   chessboardInit,
   GOMOKU_SGF,
   pasteGoban,
+  pinGobanFont,
   serveDir,
 } from "./board-apps.mjs";
 
@@ -54,7 +55,9 @@ async function captureGoban(browser, lang) {
     viewport: VIEWPORT,
     deviceScaleFactor: SCALE,
     permissions: ["clipboard-read", "clipboard-write"],
+    bypassCSP: true,
   });
+  await pinGobanFont(context);
   const page = await context.newPage();
   await page.addInitScript((lang) => {
     localStorage.setItem("goban.v12.lang", lang);
@@ -76,7 +79,9 @@ async function captureGoban(browser, lang) {
 
   // v1.74+: one board, a top bar and the timeline under it; no sidebar.
   await pasteGoban(page, GOMOKU_SGF);
-  await page.waitForTimeout(800);
+  // v8.0 dims the board for the winning five, then lights it again, and draws
+  // its fine textures in the background.
+  await page.waitForTimeout(5000);
   await dismissToasts(page);
   await writeWebp(page, `goban-game-board-${lang}.webp`);
 
@@ -85,7 +90,7 @@ async function captureGoban(browser, lang) {
   await page.click("#settings-btn");
   await page.click('#theme-seg button[data-theme="notebook"]');
   await page.click("#settings-close");
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(4000);
   await dismissToasts(page);
   await writeWebp(page, `goban-notebook-${lang}.webp`);
 
