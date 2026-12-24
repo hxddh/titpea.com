@@ -38,18 +38,18 @@ export default defineProduct({
         "The event log, which holds your prompts, the snapshot and the settings stay on this Mac, readable only by you.",
     },
     releaseHighlights: {
-      version: "v44.0.0",
+      version: "v44.0.1",
       written: "2026-12-24",
       items: [
         "A finished turn turns the lamp blue and stays listed until you look at it, for up to a day.",
-        "A result says what the turn did: its last words, the time it took and the files it changed.",
+        "A result says what the turn did: its last words, the time it took and exactly how many files it changed.",
         "Allow and Deny are gone from the tray: Pulse only watches, and you answer in the agent’s own terminal.",
       ],
     },
     visual: {
       kind: "menuBar",
       label: "Pulse",
-      menubarLabel: "Illustrative tray · 9 agents",
+      menubarLabel: "An illustration of the tray",
       glanceTitle: "",
       headerStatus: "1 new result",
       headerAgents: "2 running",
@@ -141,7 +141,7 @@ export default defineProduct({
         items: [
           {
             title: "Results wait for you",
-            body: "A finished or failed turn stays blue until you look at it, with its last words, the time it took and the files it changed.",
+            body: "A finished or failed turn stays blue until you look at it, with its last words, the time it took and exactly how many files it changed.",
           },
           {
             title: "It only watches",
@@ -223,17 +223,17 @@ export default defineProduct({
       stays: "事件日志（其中有你的提示词）、快照和设置都只留在这台 Mac 上，只有你能读。",
     },
     releaseHighlights: {
-      version: "v44.0.0",
+      version: "v44.0.1",
       items: [
         "做完的回合亮蓝灯，并一直列着，直到你看过，最多留一天。",
-        "结果写明这一回合做了什么：最后说的话、用时和改动的文件数。",
+        "结果写明这一回合做了什么：最后说的话、用时，以及确切改了几个文件。",
         "托盘里不再有“允许”和“拒绝”：Pulse 只观察，回答在 Agent 自己的终端里进行。",
       ],
     },
     visual: {
       kind: "menuBar",
       label: "Pulse",
-      menubarLabel: "托盘示意 · 九个 Agent",
+      menubarLabel: "托盘示意图",
       glanceTitle: "",
       headerStatus: "1 个新结果",
       headerAgents: "2 个在跑",
@@ -320,7 +320,7 @@ export default defineProduct({
         items: [
           {
             title: "结果等你来看",
-            body: "做完或出错的回合一直亮蓝灯，直到你看过；旁边写着它最后说的话、用时和改动的文件数。",
+            body: "做完或出错的回合一直亮蓝灯，直到你看过；旁边写着它最后说的话、用时，以及确切改了几个文件。",
           },
           {
             title: "只观察，不代答",

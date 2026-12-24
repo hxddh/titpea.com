@@ -28,12 +28,16 @@ const stillLamp = visual.scenes?.[start]?.lamp ?? "waiting";
   data-demo-pulse={visual.scenes ? JSON.stringify(visual.scenes) : undefined}
   data-start={visual.scenes ? start : undefined}
 >
+  {/* The right end of the Mac's menu bar, with Pulse's lamp pressed. */}
   <div class="pulse-menubar-bar">
-    <span>{visual.menubarLabel}</span>
     <strong class="pulse-menubar-glance">
       <span class={`pulse-lamp pulse-lamp-${stillLamp}`} aria-hidden="true" data-glance-lamp></span>
       <span data-glance-title>{visual.glanceTitle}</span>
     </strong>
+    <span class="pulse-menubar-battery" aria-hidden="true"></span>
+    <span class="pulse-menubar-clock" aria-hidden="true">
+      9:41
+    </span>
   </div>
   {visual.lampSentence && (
     <p class="pulse-tooltip" data-sentence>
@@ -86,6 +90,7 @@ const stillLamp = visual.scenes?.[start]?.lamp ?? "waiting";
     ))}
   </div>
   <div class="pulse-menubar-foot">
+    <span>{visual.menubarLabel}</span>
     {visual.footnotes.map((item) => (
       <span>{item}</span>
     ))}

@@ -95,42 +95,39 @@ const setup = model.jobs.mcpSetup;
     <h2 class="heading" id="handoffs-title">
       <Title text={headingText(model.jobs.handoffs.title)} />
     </h2>
-    <div class="handoffs">
+    <div class="flows">
       {model.jobs.handoffs.items.map((item) => (
-        <div class="set">
-          <div class="set-head">
-            <h3 class="set-title">{item.title}</h3>
-          </div>
-          <ol class="set-body rows">
+        <div class="flow">
+          <h3 class="flow-title">{item.title}</h3>
+          <ol class="flow-steps">
             {item.steps.map((step) => (
-              <>
-                <li>
-                  <a class="row" href={step.href}>
-                    <img class="icon-plate" src={step.icon} alt="" width="48" height="48" loading="lazy" />
-                    <span>
-                      <strong>{step.name}</strong>
-                      <span class="row-text">
-                        <Prose text={step.text} />
-                      </span>
-                    </span>
-                  </a>
-                </li>
-                {step.hands && <li class="handoff-format">{step.hands}</li>}
-              </>
+              <li>
+                <a class="flow-step" href={step.href}>
+                  <img class="icon-plate" src={step.icon} alt="" width="72" height="72" loading="lazy" />
+                  <strong>{step.name}</strong>
+                  <span class="row-text">
+                    <Prose text={step.text} />
+                  </span>
+                </a>
+                {step.hands && <span class="flow-format">{step.hands}</span>}
+              </li>
             ))}
           </ol>
         </div>
       ))}
       {setup && (
-        <div class="set">
-          <div class="set-head">
-            <h3 class="set-title">{setup.summary}</h3>
+        <div class="flow flow-setup">
+          <div>
+            <h3 class="flow-title">{setup.summary}</h3>
             <p class="sub">
               {setup.note} <a href="/llms.txt">{setup.llmsLink}</a>
             </p>
           </div>
-          <div class="set-body jobs-setup-code-wrap">
-            <pre class="jobs-setup-code" tabindex="0"><code set:text={setup.command} /></pre>
+          <div class="jobs-setup-code-wrap">
+            <pre
+              class="jobs-setup-code"
+              tabindex="0"
+            ><code>{setup.command.split("\n").map((line) => <span>{line}</span>)}</code></pre>
             <button
               class="jobs-copy-button"
               type="button"
@@ -155,31 +152,31 @@ const setup = model.jobs.mcpSetup;
       <Title text={headingText(model.more.title)} />
     </h2>
     {model.more.groups.map((group) => (
-      <div class="set">
-        <div class="set-head">
-          <h3 class="set-title" id={`line-${group.line}-title`}>
-            {group.label}
-          </h3>
-        </div>
-        <ul class="set-body rows" aria-labelledby={`line-${group.line}-title`}>
+      <div class="group">
+        <h3 class="group-title" id={`line-${group.line}-title`}>
+          {group.label}
+        </h3>
+        <ul class="rows" aria-labelledby={`line-${group.line}-title`}>
           {group.items.map((item) => (
             <li>
               <a class="row" href={item.href}>
-                <img class="icon-plate" src={item.icon} alt="" width="48" height="48" loading="lazy" />
+                <img class="icon-plate" src={item.icon} alt="" width="56" height="56" loading="lazy" />
                 <span>
                   <strong>{item.name}</strong>
                   <span class="row-text">
                     <Prose text={item.text} />
                   </span>
-                </span>
-                <span class="row-meta">
-                  {item.facts.version && (
-                    <span class="tag-version" data-visual-live>
-                      {item.facts.version}
+                  <span class="row-meta">
+                    {item.facts.version && (
+                      <span class="tag-version" data-visual-live>
+                        {item.facts.version}
+                      </span>
+                    )}
+                    {/* Where it runs; its kind, for a tool no platform names. */}
+                    <span>
+                      {(item.facts.platforms.length > 0 ? item.facts.platforms : [item.facts.kind]).join(", ")}
                     </span>
-                  )}
-                  {/* Where it runs; its kind, for a tool no platform names. */}
-                  <span>{(item.facts.platforms.length > 0 ? item.facts.platforms : [item.facts.kind]).join(", ")}</span>
+                  </span>
                 </span>
               </a>
             </li>

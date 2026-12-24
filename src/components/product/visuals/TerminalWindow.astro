@@ -1,0 +1,34 @@
+---
+import { commandHtml } from "../../../lib/typeset";
+
+// A terminal window: its title bar, then what the slot prints (visuals.css).
+interface Props {
+  label: string;
+  title: string;
+  command: string;
+  notes: string[];
+}
+
+const { label, title, command, notes } = Astro.props;
+---
+
+<div class="term" role="group" aria-label={label}>
+  <div class="term-bar">
+    <span class="term-lights" aria-hidden="true"></span>
+    <span class="term-title">{title}</span>
+  </div>
+  <div class="term-screen">
+    <p class="term-command">
+      <span class="term-prompt" aria-hidden="true">
+        $
+      </span>
+      <code set:html={commandHtml(command)} />
+    </p>
+    <slot />
+  </div>
+  <div class="term-foot">
+    {notes.map((note) => (
+      <span>{note}</span>
+    ))}
+  </div>
+</div>

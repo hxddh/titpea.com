@@ -8,23 +8,20 @@ interface Props {
 const { visual } = Astro.props;
 ---
 
-<div class="diagnostic-visual agent-manifest-visual" role="group" aria-label={visual.label}>
-  <div class="agent-manifest-head">
-    <p class="section-kicker">{visual.kicker}</p>
-    <p class="agent-manifest-title">{visual.title}</p>
+<div class="skill-map" role="group" aria-label={visual.label}>
+  <div class="skill-map-head">
+    <p class="skill-map-title">{visual.title}</p>
     <p>{visual.body}</p>
   </div>
-  <div class="agent-manifest-grid">
+  <p class="skill-map-end">{visual.flow[0]}</p>
+  <ol class="skill-map-steps">
     {visual.cards.map((card) => (
-      <div>
-        <span>{card.number}</span>
+      <li>
+        <span class="skill-map-kind">{card.number}</span>
         <strong>{card.title}</strong>
         <p>{card.body}</p>
-      </div>
+      </li>
     ))}
-  </div>
-  <div class="agent-flow-line">
-    <span>{visual.flow[0]}</span>
-    <span>{visual.flow[1]}</span>
-  </div>
+  </ol>
+  <p class="skill-map-end">{visual.flow[1]}</p>
 </div>

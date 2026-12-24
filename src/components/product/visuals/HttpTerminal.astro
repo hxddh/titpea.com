@@ -1,5 +1,6 @@
 ---
 import type { Visual } from "../../../content/schema";
+import TerminalWindow from "./TerminalWindow.astro";
 
 interface Props {
   visual: Extract<Visual, { kind: "httpTerminal" }>;
@@ -8,31 +9,18 @@ interface Props {
 const { visual } = Astro.props;
 ---
 
-<div class="httpmon-terminal-visual" role="group" aria-label={visual.label}>
-  <div class="httpmon-terminal-bar">
-    <span>{visual.kicker}</span>
-    <span>{visual.status}</span>
-  </div>
-  <div class="httpmon-terminal-command">
-    <span>$</span>
-    <strong>{visual.command}</strong>
-  </div>
-  <div class="httpmon-terminal-request">
-    <span>{visual.requestLabel}</span>
-    <strong>
+<TerminalWindow label={visual.label} title={visual.kicker} command={visual.command} notes={visual.footnotes}>
+  <div class="term-block">
+    <span class="term-label">{visual.requestLabel}</span>
+    <p class="term-line">
       {visual.method} {visual.url}
-    </strong>
-    <p>{visual.requestMeta}</p>
+    </p>
+    <p class="term-dim">{visual.requestMeta}</p>
   </div>
-  <div class="httpmon-terminal-response">
-    <span>{visual.responseLabel}</span>
-    <strong>{visual.response}</strong>
-    <p>{visual.responseMeta}</p>
-    <code>{visual.body}</code>
+  <div class="term-block">
+    <span class="term-label">{visual.responseLabel}</span>
+    <p class="term-line">{visual.response}</p>
+    <p class="term-dim">{visual.responseMeta}</p>
+    <p class="term-line term-body">{visual.body}</p>
   </div>
-  <div class="httpmon-terminal-foot">
-    {visual.footnotes.map((item) => (
-      <span>{item}</span>
-    ))}
-  </div>
-</div>
+</TerminalWindow>

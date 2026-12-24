@@ -1,7 +1,7 @@
 @layer templates {
-  /* The page language every page shares (DESIGN.md, v10): a large centred
-   title, full-width scenes in the products' own colours, and one list: its
-   title in the left column, its rows in the right one, a hairline above. */
+  /* The page language every page shares (DESIGN.md, v11): one centred axis.
+   A large title, full-width scenes in the products' own colours, then
+   sections: a centred heading and what it holds, parted by space alone. */
 
   /* Heroes */
   .home-hero,
@@ -39,73 +39,74 @@
     text-wrap: balance;
   }
 
-  .heading + :is(.set, .handoffs) {
-    margin-top: 44px;
+  .page-section > .heading {
+    text-align: center;
   }
 
-  /* The one list. */
+  /* A section: its heading and one line, centred, then its body. Words and
+   commands keep a reading width; a grid takes the shell's. */
   .set {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-    gap: 20px 48px;
-    padding-block: 44px;
-    border-top: 1px solid var(--line);
-  }
-
-  /* Inside .shell the hairline runs the text's width, not the gutters'. */
-  .set.shell {
-    width: calc(100% - 2 * var(--gutter));
-    max-width: var(--shell);
-    padding-inline: 0;
-  }
-
-  .sets {
-    margin-top: var(--section-y);
+    padding-top: var(--section-y);
   }
 
   .set-head {
-    position: sticky;
-    top: 92px;
-    align-self: start;
+    margin-bottom: clamp(32px, 4vw, 56px);
+    text-align: center;
   }
 
   .set-title {
     margin: 0;
-    font-size: var(--text-title);
-    line-height: 1.25;
+    font-size: var(--text-heading);
+    line-height: 1.1;
     text-wrap: balance;
   }
 
   .set-head .sub {
-    max-width: 22em;
-    margin-top: 10px;
-    font-size: var(--text-small);
-    line-height: 1.55;
+    max-width: 38em;
+    margin: 16px auto 0;
+    line-height: 1.6;
+    text-wrap: balance;
   }
 
   .set-body {
     min-width: 0;
+    max-width: 800px;
+    margin-inline: auto;
   }
 
-  /* A row of the list: icon, name and line, facts at the right. */
+  .set-body:is(.rows, .feature-points) {
+    max-width: none;
+  }
+
+  /* Products, three across: icon, name and line, facts under them. */
   .rows {
-    margin: -13px 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 20px;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* Two or four stand in two columns, nearer the axis. */
+  .rows[data-count="1"],
+  .rows[data-count="2"],
+  .rows[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 860px;
+  }
+
   .row {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr) auto;
+    grid-template-columns: 56px minmax(0, 1fr);
     align-items: start;
     gap: 0 18px;
-    min-height: 74px;
-    margin-inline: -14px;
-    padding: 12px 14px;
-    border-radius: 16px;
+    height: 100%;
+    padding: 16px;
+    border-radius: 20px;
     color: var(--ink);
     text-decoration: none;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.25s ease;
   }
 
   a.row:hover {
@@ -114,38 +115,42 @@
   }
 
   .row img {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
+    transition: transform 0.45s var(--ease);
+  }
+
+  @media (hover: hover) {
+    a.row:hover img {
+      transform: scale(1.06);
+    }
   }
 
   .row strong {
     display: block;
     font-weight: 600;
+    line-height: 1.4;
     letter-spacing: -0.01em;
   }
 
   .row-text {
     display: block;
+    margin-top: 2px;
     color: var(--ink-2);
     font-size: var(--text-small);
     line-height: 1.45;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
-  /* Two lines at the right, level with the name and the line under it. */
+  /* The version, then where it runs. */
   .row-meta {
-    display: grid;
-    justify-items: end;
-    gap: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    margin-top: 6px;
     color: var(--muted);
     font-size: var(--text-meta);
     line-height: 1.5;
-    text-align: right;
-  }
-
-  .row-meta .tag-version {
-    color: var(--ink-2);
-    font-size: var(--text-small);
   }
 
   /* The page you are on, among its family: marked, not a link. */
@@ -245,18 +250,9 @@
     white-space: nowrap;
   }
 
-  @media (max-width: 900px) {
-    .set {
-      grid-template-columns: minmax(0, 1fr);
-      padding-block: 34px;
-    }
-
-    .set-head {
-      position: static;
-    }
-
-    .set-head .sub {
-      max-width: var(--measure);
+  @media (max-width: 1000px) {
+    .rows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -265,18 +261,16 @@
       margin-bottom: 16px;
     }
 
+    .rows,
+    .rows[data-count] {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+
     .row {
-      grid-template-columns: 44px minmax(0, 1fr);
-      gap: 0 14px;
-    }
-
-    .row img {
-      width: 44px;
-      height: 44px;
-    }
-
-    .row-meta {
-      display: none;
+      margin-inline: -12px;
+      padding: 12px;
+      gap: 0 16px;
     }
 
     .scene {
@@ -285,7 +279,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .row {
+    .row,
+    .row img {
       transition: none;
     }
   }

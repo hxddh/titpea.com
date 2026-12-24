@@ -17,7 +17,7 @@ const { section } = Astro.props;
       <Title text={headingText(section.label)} />
     </h2>
   </header>
-  <ul class="set-body feature-points">
+  <ul class="set-body feature-points" data-count={section.items.length}>
     {section.items.map((item) => (
       <li>
         <h3>{item.title}</h3>

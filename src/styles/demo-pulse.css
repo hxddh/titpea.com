@@ -4,16 +4,17 @@
 @layer demos {
   /* Pulse (public/scripts/demo-pulse.js), loaded where its menu bar plays. */
 
+  /* The lamp's tooltip, under the bar. */
   .pulse-tooltip {
-    justify-self: end;
-    max-width: calc(100% - 28px);
-    margin: 10px 14px 0;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 8px auto;
     overflow: hidden;
     padding: 5px 10px;
-    border-radius: 6px;
+    border-radius: 7px;
     color: var(--ink-2);
-    background: var(--paper-raised);
-    box-shadow: 0 0 0 1px var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-shot);
     font-size: 12px;
     line-height: 1.4;
     white-space: nowrap;
@@ -24,8 +25,7 @@
    colour stays on the lamp and the main button. The list keeps its height
    from one scene to the next. */
   .pulse-menubar-visual.is-animated .pulse-menubar-section {
-    min-height: 296px;
-    align-content: start;
+    min-height: 324px;
   }
 
   .pulse-row-body {
@@ -33,10 +33,9 @@
   }
 
   .pulse-row.is-card {
-    padding: 12px;
-    margin: 0 -12px 2px;
-    border-radius: 10px;
-    background: var(--surface-sunk);
+    padding: 13px 12px 14px;
+    margin-bottom: 4px;
+    background: var(--code-bg);
   }
 
   .pulse-row-quote,
@@ -111,10 +110,6 @@
     transition:
       color 0.3s ease,
       background-color 0.3s ease;
-  }
-
-  .pulse-menubar-visual.is-animated .pulse-menubar-foot {
-    flex-wrap: wrap;
   }
 
   /* A new wait dims the lamp once; Pulse has no running animation. */

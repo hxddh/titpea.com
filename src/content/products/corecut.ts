@@ -3,10 +3,9 @@ import { defineProduct } from "../schema";
 // Corecut: a read-only physical inspector for Parquet, Apache Iceberg v1–v3,
 // Delta Lake and Lance datasets. Facts: the repository's README.md, crates/
 // corecut-gui/nsh.json, locales/zh-CN.json, .github/workflows/release.yml and
-// the v4.0.0–v6.0.1 release notes; FAQs verified at v6.0.1, CLI output
-// captured at v4.0.0. Screenshots: the Linux
-// v3.1.0 GTK 4 window at 2x (2640×1720) on a sample 4-partition Hive Parquet
-// table, in English and Simplified Chinese.
+// the v4.0.0–v9.0.0 release notes; FAQs verified at v6.0.1. CLI output and
+// screenshots: the Linux v9.0.0 build, its GTK 4 window at 2x (2638×1718), on a
+// sample 4-partition Hive Parquet table, in English and Simplified Chinese.
 export default defineProduct({
   slug: "corecut",
   line: "storage",
@@ -20,8 +19,8 @@ export default defineProduct({
     wide: true,
     frame: "window",
     image: {
-      en: { src: "/assets/corecut-zones-en.webp", width: 2640, height: 1720, asOf: "v3.1.0" },
-      zh: { src: "/assets/corecut-zones-zh.webp", width: 2640, height: 1720, asOf: "v3.1.0" },
+      en: { src: "/assets/corecut-zones-en.webp", width: 2638, height: 1718, asOf: "v9.0.0" },
+      zh: { src: "/assets/corecut-zones-zh.webp", width: 2638, height: 1718, asOf: "v9.0.0" },
     },
   },
   icon: "/assets/icons/corecut.webp",
@@ -37,7 +36,7 @@ export default defineProduct({
       "Read-only desktop app, CLI and MCP server for Parquet, Apache Iceberg, Delta Lake and Lance: inspect zone maps, encodings and orphans, and simulate rewrites.",
     eyebrow: "Parquet, Iceberg, Delta and Lance inspector",
     headline: "See what slows Parquet, Iceberg, Delta and Lance.",
-    lead: "Reads only footers and table metadata to show why queries over-read—and simulates what a rewrite saves before touching data.",
+    lead: "Reads only footers and table metadata to show why queries read more than they need, and simulates what a rewrite saves before touching data.",
     summary: "Read-only layout inspector and rewrite planner for Parquet, Iceberg, Delta and Lance.",
     primaryCta: {
       label: "Download",
@@ -56,12 +55,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v8.0.0",
+      version: "v9.0.0",
       written: "2026-12-24",
       items: [
-        'Name a query with `--query "user_id = 42"` and see what it reads now and after a rewrite; with no known key there is no score.',
-        "`corecut prove` compares a table before and after a rewrite, and says for each query whether the gain arrived.",
-        "Lance figures are corrected and checked on public tables, a large vector column without an index is a finding, and `hf://` datasets can be scanned.",
+        "Ask what a training batch reads with `take(256)`, on every format: the bytes it fetches, set against the bytes its rows hold.",
+        "Corecut names what would change that, with numbers: longer runs, fewer columns or a shuffled copy, whose Python script it writes for you.",
+        "Lance format 2.3 is read correctly; a page layout Corecut does not know gets no number instead of a wrong one.",
       ],
     },
     visual: {
@@ -69,31 +68,31 @@ export default defineProduct({
       label: "Corecut",
       image: {
         src: "/assets/corecut-overview-en.webp",
-        alt: "Corecut’s Summary view on a 28-file partitioned Parquet table: health score 51/100, 89.2 MiB across 88 row groups, order judged on event_time, three findings, two dirty partition hotspots (dt=2026-12-01 and dt=2026-11-30), and the six columns by size.",
-        width: 2640,
-        height: 1720,
+        alt: "Corecut’s Summary view of a 28-file partitioned Parquet table with two queries typed in: user_id = 424242 reads 67.0 of 67.0 MiB and skips nothing, a two-day event_time range reads 33%. Below, out-of-order data to fix first and a recommended sort by user_id that pays back after about 3 rounds.",
+        width: 2638,
+        height: 1718,
       },
-      caption: "A sample Parquet table: score 51, three findings, two partitions to rewrite.",
-      asOf: "v3.1.0",
+      caption: "A sample Parquet table: one query reads it all, one sort fixes it.",
+      asOf: "v9.0.0",
     },
     showcases: [
       {
         src: "/assets/corecut-zones-en.webp",
-        alt: "Corecut’s Zone Maps view for event_time: clean disjoint row-group spans for the first two days followed by stacked overlapping spans for the dirty partitions, an overlap-depth skyline underneath, and the widest spans listed on the right.",
-        width: 2640,
-        height: 1720,
-        asOf: "v3.1.0",
+        alt: "Corecut’s Zone Maps view for event_time: short separate row-group spans for the first two days, then two stacks of overlapping spans for the last two, the overlap depth drawn underneath and the widest spans listed on the right.",
+        width: 2638,
+        height: 1718,
+        asOf: "v9.0.0",
         title: "Zone-map overlap, drawn to scale",
         body: "Each row group’s min–max span sits on the column’s value axis, with overlap depth below and the widest spans listed beside it.",
       },
       {
         src: "/assets/corecut-fix-en.webp",
-        alt: "Corecut’s Fix Plan view sorted by event_time: projected drop from 28 to 4 files and 89.2 to 34.2 MiB, a four-stage query pruning funnel, listed assumptions, and a DuckDB maintenance script bar at the bottom.",
-        width: 2640,
-        height: 1720,
-        asOf: "v3.1.0",
+        alt: "Corecut’s Fix Plan view sorted by user_id: the query drops from 67.0 to 24.9 MiB, 28 files become 4, 67.1 MiB becomes 37.3 MiB, two recommended plans are ranked by payback, and a DuckDB maintenance script waits at the bottom.",
+        width: 2638,
+        height: 1718,
+        asOf: "v9.0.0",
         title: "Simulate a rewrite before touching data",
-        body: "Project files, row groups, bytes and four pruning stages, inspect every assumption, and copy a DuckDB, Spark, Iceberg or Trino script, or a Lance maintenance script.",
+        body: "See what each query would read, the files, row groups and bytes left, and how soon the rewrite pays back, with every assumption listed. Then copy a DuckDB, Spark, Iceberg or Trino script, or a Lance maintenance script.",
       },
     ],
     commands: {
@@ -105,11 +104,11 @@ export default defineProduct({
           command: "corecut scan s3://bucket/warehouse/events --key event_time -o events.corecut",
         },
         {
-          comment: "Inspect overview, findings, hotspots and columns",
-          command: "corecut inspect events.corecut",
+          comment: "See what one of your queries reads, and what it skips",
+          command: 'corecut inspect events.corecut --query "user_id = 424242"',
           capturedOutput:
-            "Corecut · Parquet 2 · events\nHealth 52/100   Data 89.2 MiB in 28 files   Rows 448000   Probe read 1.0% (896.0 KiB)\nReclaimable 0 B (orphans 0 B, historical 0 B, dead columns 0 B)\nQuery keys: event_time (declared)\n\nFindings\n  LOW      R4 Small files / small row groups — 88.4 MiB of 89.2 MiB (99.1%)  [ev.r4]\n  LOW      R3 Out-of-order data: overlapping zone maps — 55.7 MiB of 89.2 MiB (62.5%)  [ev.r3]\n           on event_time\n  LOW      R1 Dictionary encoding degraded to PLAIN — 5.9 MiB of 89.1 MiB (6.7%)  [ev.r1]\n           on event_time, user_id, event_type +2\n\nPartition hotspots (rules firing inside one partition; --scope partition=… shows them)\n  dt=2026-12-01                        R3 R4            14 files   51.6 MiB  on event_time\n  dt=2026-11-30                        R3 R4            10 files   36.8 MiB  on event_time",
-          asOf: "v4.0.0",
+            "What your queries read (bytes; every column unless SELECT names some)\n  user_id = ?\n    now       67.0 MiB of 67.0 MiB (100.0%), 80 row groups in 28 files\n    skips nothing by user_id",
+          asOf: "v9.0.0",
         },
         {
           comment: "Plan a surgical rewrite of dirty partitions and emit SQL",
@@ -217,11 +216,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v8.0.0",
+      version: "v9.0.0",
       items: [
-        '用 `--query "user_id = 42"` 写出查询，就能看到它现在和重写后各读多少；不知道查询键时不再打分。',
-        "`corecut prove` 对比重写前后的表，逐条查询说明省下的读取有没有兑现。",
-        "Lance 的数字已更正并用公开表核对，大向量列没有索引会列为发现；还能扫描 `hf://` 数据集。",
+        "用 `take(256)` 查训练批次要读多少，各种格式都支持：把实际读取的字节数和这些行本身的大小放在一起比。",
+        "怎么改能少读，也给出数字：连续多读几行、少读几列，或换成打乱后的副本，并替你写好生成副本的 Python 脚本。",
+        "正确读取 Lance 2.3 格式；遇到不认识的页布局时不给数字，而不是给错的数字。",
       ],
     },
     visual: {
@@ -229,31 +228,31 @@ export default defineProduct({
       label: "Corecut",
       image: {
         src: "/assets/corecut-overview-zh.webp",
-        alt: "Corecut 在 28 个文件的分区 Parquet 表上的“概要”视图：健康分 51/100，共 89.2 MiB、88 个行组，按 event_time 判断顺序。页面列出三条发现、两个问题集中的分区以及按大小排列的六列。",
-        width: 2640,
-        height: 1720,
+        alt: "Corecut 在 28 个文件的分区 Parquet 表上的“概要”视图，填了两条查询。user_id = 424242 要读全表 67.0 MiB，按 event_time 查两天读 33%。下方是要先修的乱序数据，以及按 user_id 排序、约 3 轮回本的推荐方案。",
+        width: 2638,
+        height: 1718,
       },
-      caption: "示例 Parquet 表：51 分、三条发现、两个该先重写的分区。",
-      asOf: "v3.1.0",
+      caption: "示例 Parquet 表：一条查询读了全表，以及能解决它的排序。",
+      asOf: "v9.0.0",
     },
     showcases: [
       {
         src: "/assets/corecut-zones-zh.webp",
-        alt: "Corecut 中 event_time 列的 Zone Map 视图：前两天是干净不重叠的阶梯行组区间，后两个脏分区堆叠出宽重叠条，下方是取值范围上的重叠深度图，右侧列出最宽区间。",
-        width: 2640,
-        height: 1720,
-        asOf: "v3.1.0",
+        alt: "Corecut 中 event_time 列的 Zone Map 视图：前两天的行组区间短而互不重叠，后两天各堆成一摞重叠的长条，下方是取值范围上的重叠深度图，右侧列出最宽的区间。",
+        width: 2638,
+        height: 1718,
+        asOf: "v9.0.0",
         title: "Zone Map 重叠按比例画出",
         body: "每个行组的上下界按值域排布，下方绘出重叠深度，右侧直接列出覆盖最宽的行组文件。",
       },
       {
         src: "/assets/corecut-fix-zh.webp",
-        alt: "Corecut 按 event_time 排序的“修复计划”视图：预计文件从 28 个降到 4 个，体积从 89.2 MiB 降到 34.2 MiB。下方展示四阶段查询裁剪漏斗、假设列表与 DuckDB 维护脚本栏。",
-        width: 2640,
-        height: 1720,
-        asOf: "v3.1.0",
+        alt: "Corecut 按 user_id 排序的“修复计划”视图：查询从读 67.0 MiB 降到 24.9 MiB，文件从 28 个变成 4 个，体积从 67.1 MiB 降到 37.3 MiB。两个推荐方案按回本次数排列，底部是 DuckDB 维护脚本栏。",
+        width: 2638,
+        height: 1718,
+        asOf: "v9.0.0",
         title: "动数据前先预估重写收益",
-        body: "推算重写后的文件数、行组数、体积和四阶段裁剪效果，列明每条假设，并生成 DuckDB、Spark、Iceberg、Trino 或 Lance 维护脚本。",
+        body: "推算每条查询重写后读多少，剩下多少文件、行组和体积，几轮回本，并列明每条假设；然后生成 DuckDB、Spark、Iceberg、Trino 或 Lance 维护脚本。",
       },
     ],
     commands: {
@@ -265,11 +264,11 @@ export default defineProduct({
           command: "corecut scan s3://bucket/warehouse/events --key event_time -o events.corecut",
         },
         {
-          comment: "查看概要、发现、热点分区与各列情况",
-          command: "corecut inspect events.corecut",
+          comment: "看一条查询要读多少、跳过了多少",
+          command: 'corecut inspect events.corecut --query "user_id = 424242"',
           capturedOutput:
-            "Corecut · Parquet 2 · events\nHealth 52/100   Data 89.2 MiB in 28 files   Rows 448000   Probe read 1.0% (896.0 KiB)\nReclaimable 0 B (orphans 0 B, historical 0 B, dead columns 0 B)\nQuery keys: event_time (declared)\n\nFindings\n  LOW      R4 Small files / small row groups — 88.4 MiB of 89.2 MiB (99.1%)  [ev.r4]\n  LOW      R3 Out-of-order data: overlapping zone maps — 55.7 MiB of 89.2 MiB (62.5%)  [ev.r3]\n           on event_time\n  LOW      R1 Dictionary encoding degraded to PLAIN — 5.9 MiB of 89.1 MiB (6.7%)  [ev.r1]\n           on event_time, user_id, event_type +2\n\nPartition hotspots (rules firing inside one partition; --scope partition=… shows them)\n  dt=2026-12-01                        R3 R4            14 files   51.6 MiB  on event_time\n  dt=2026-11-30                        R3 R4            10 files   36.8 MiB  on event_time",
-          asOf: "v4.0.0",
+            "What your queries read (bytes; every column unless SELECT names some)\n  user_id = ?\n    now       67.0 MiB of 67.0 MiB (100.0%), 80 row groups in 28 files\n    skips nothing by user_id",
+          asOf: "v9.0.0",
         },
         {
           comment: "只重写脏分区，预估范围查询裁剪并生成 Iceberg 脚本",

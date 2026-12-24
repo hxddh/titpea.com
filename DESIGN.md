@@ -1,8 +1,8 @@
-# Titpea Design Principles (v10)
+# Titpea Design Principles (v11)
 
-Titpea is one developer's shelf of software, and every piece on it brings its own world. The site itself is black and white: large tight titles, one glass capsule, hairlines. Colour belongs to the products: each has one flat ground and one text colour (its **scene**), worn on Home, on its own page and on its share image. Every fact about a product is still written once, as data, and every page reads it from there.
+Titpea is one developer's shelf of software, and every piece on it brings its own world. The site itself is black and white: large tight titles, one glass capsule, open space. Colour belongs to the products: each has one flat ground and one text colour (its **scene**), worn on Home, on its own page and on its share image. Every fact about a product is still written once, as data, and every page reads it from there.
 
-History: v6 each thing said once → v7 the catalog as the single source of facts → v8 washes, grey tiles, a stats band, one blue button on every page → v9 reverted (it added, all at once) → **v10 (December 2026)**: v8's washes, tiles, grey cards, gallery, figures and blue gone; scenes and one list in their place. The owner chose it; change it in a pull request, never straight on `main`.
+History: v6 each thing said once → v7 the catalog as the single source of facts → v8 washes, tiles and a blue button → v9 reverted (it added, all at once) → v10 scenes, one list → **v11 (December 2026)**: v10's scenes kept, its side-titled list replaced by one centred axis and open grids. Change it in a pull request, never straight on `main`.
 
 ## When rules compete
 
@@ -35,28 +35,29 @@ Copy never contains a version, a platform list or a licence: those are facts the
 - **Footer.** One line: copyright, then only what the header lacks (Privacy, the feed, `llms.txt` for agents, email). `Email.astro` renders the address inside Cloudflare's `email_off` markers; `check:dist` fails on an address outside them.
 - **Widths.** Text 1200px (`--shell`), pictures 1320px (`--wide`), scenes 1400px. Sections are parted by `--section-y` (88–168px).
 - **The scene** (`.scene.on-scene`): a flat ground with 28px corners, text and a picture. `.on-scene` remaps the page's own names (`--ink`, `--accent-fill`, `--line`…) to the product's, so a button or a command line on it needs no second rule. A picture never stands inside `.on-scene` with an interface of its own to draw.
-- **The list** (`.set`): a hairline, the title in the left column (24px, it stays while its rows pass), the rows in the right one. Features, commands, questions, neighbours, Home's index, releases and About all use it. No grey cards, no panel around a list, no second pattern.
+- **The section** (`.set`): a centred heading (30–48px) and at most one line under it, then its body, parted from its neighbours by space alone, no hairline between them. Words, commands and questions keep 800px; a grid takes the text's width.
+- **Two grids.** `.feature-points`: a claim (19px) and what stands behind it, three across; two or four stand in two columns. `.rows`: products, three across, each its icon (56px), name, line and facts. No boxes: a row shows its ground only under the pointer or when it is the page you are on. No side titles.
 
 ### Home
 
-Title, lede, then **the shelf**: every product's icon, eleven to a row (six on phones); pointing at one lifts it, dims the rest and names it on the line below, which otherwise links to About. Then **the scenes** (`featured`, four to eight, half-width ones in pairs): icon, name, the product's headline, and a picture. One composition for all: name, claim, then the picture centred under them in a window that runs off the scene's lower edge, pictures of a pair starting level. The window (`frame`) shows the telling part, cut where the app itself has an edge; key art fills its scene instead, with the text on its sky. Home alone may crop a capture; a scene says the release its picture shows when that is not the current one, and says so when it is not a plain capture. Then **the handoffs**: one list entry each, a line running from icon to icon with the format on it; only real input and output, and last the commands that connect the MCP servers. Then **everything**, by line, as list rows: icon, name over summary, version over platforms at the right.
+Title, lede, then **the shelf**: every product's icon, eleven to a row (six on phones); pointing at one lifts it, dims the rest and names it on the line below, which otherwise links to About. Then **the scenes** (`featured`, four to eight, half-width ones in pairs): icon, name, the product's headline, and a picture. One composition for all: name, claim, then the picture centred under them in a window that runs off the scene's lower edge, pictures of a pair starting level. The window (`frame`) shows the telling part, cut where the app itself has an edge; key art fills its scene instead, with the text on its sky. Home alone may crop a capture; a scene says the release its picture shows when that is not the current one, and says so when it is not a plain capture. Then **the handoffs**: a quiet card each (`--paper-raised`, the scene's corners), a line running from icon to icon with the format on it; only real input and output, and last, across both, the commands that connect the MCP servers. Then **everything**: each line's name over a hairline and its products as `.rows`: icon, name, summary, version and platforms.
 
 ### Product pages
 
 In order, both languages identical in structure:
 
 1. **Hero**, centred on the product's ground, which runs up behind the capsule: icon (88px), name and eyebrow, `h1`, lede, the primary action (the text colour filled, carrying the version when it downloads one) and an outlined second one; **one facts line** (platforms, network use linking to its Privacy row, licence, the version and the source when no action gives them); the install line where the README has one (`install.js` picks the reader's system); the first-open disclosure for unsigned builds.
-2. **The product itself** hangs over the ground's lower edge: the capture whole, or a demo, mock or terminal at product scale; under it what it shows, and `Captured at v…` only when that release is not the current one.
+2. **The product itself** hangs over the ground's lower edge: the capture whole, or a demo, a terminal or the menu bar at product scale, drawing its own window; under it what it shows, and `Captured at v…` only when that release is not the current one.
 3. **Showcases**, one after another, never a carousel: heading and its line centred like the hero, the capture whole across the page (a squarer window at 1080px). Tall captures (a phone, a popup) stand on the product's scene, two to a row; a close-up stands there alone with its words beside it, near the size the app draws it. A recording's Pause sits on the line under it, never over the app. A chart takes the text's width.
-4. **The lists**: a live demo where there is one, features (a claim and what stands behind it, two across, one to six, never padded), Get started (commands verbatim from the README, each with Copy), at most three questions (the first open), then the family's tools with their steps or up to three products of the same line.
+4. **The sections**: a live demo where there is one, features (one to six, never padded), Get started (commands verbatim from the README, each with Copy), at most three questions (the first open), then the family's tools with their steps or up to three products of the same line.
 
 ### For agents
 
-Every product page has a Markdown twin at its path plus `.md` (`/sonde.md`, `/zh/sonde.md`), declared with `rel="alternate" type="text/markdown"`; `/llms.txt` indexes them by line, with agent access, the router and the handoffs; `/llms-full.txt` and `/catalog.json` carry the same. All derive from the product files (`lib/pages/machine.ts`); nothing is written for agents alone.
+Every product page has a Markdown twin at its path plus `.md` (`/sonde.md`, `/zh/sonde.md`), declared with `rel="alternate" type="text/markdown"`; `/llms.txt` indexes them by line, with agent access, the router and the handoffs; `/llms-full.txt` and `/catalog.json` carry the same. All derive from the product files (`lib/pages/machine.ts`).
 
 ### About, Releases, Privacy
 
-Each opens on its centred title, then lists. **About**: `{count} tools, made by one person.`, the owner's own paragraphs, the links, the analytics disclosure. **Releases**: every product with a synced release, newest first: product, tag and date at the left; highlights, the notes link and four earlier tags at the right; then the products without synced releases. **Privacy**: one table from each product's `privacy`, on hairlines.
+Each opens on its centred title. **About**: `{count} tools, made by one person.`, the owner's own paragraphs in one column, the links, the analytics disclosure. **Releases**: every product with a synced release, newest first, under its day: the date once at the left, staying while its releases pass; at the right each product with its tag, highlights, the notes link and four earlier tags; then the products without synced releases. **Privacy**: one table from each product's `privacy`, on hairlines.
 
 ## Voice
 
@@ -68,21 +69,21 @@ Each opens on its centred title, then lists. **About**: `{count} tools, made by 
 
 ## Type
 
-| Step            | Token              | Size    | Use                                            |
-| --------------- | ------------------ | ------- | ---------------------------------------------- |
-| Label           | `--text-meta`      | 13px    | facts, captions, dates                         |
-| Secondary       | `--text-small`     | 15px    | a row's line, feature bodies, menus            |
-| Reading         | `--text-body`      | 17px    | answers, row names, buttons                    |
-| Lead item       | `--text-heading-s` | 19px    | a release's summary                            |
-| Lede            | `--text-lede`      | 19–23px | under a title; About's words                   |
-| List title      | `--text-title`     | 24px    | the left column of a list                      |
-| Scene title     | `--text-scene`     | 28–42px | a claim on a scene                             |
-| Section heading | `--text-heading`   | 30–48px | a showcase, a section over several lists       |
-| Product title   | `--title-product`  | 40–76px | a product page's headline                      |
-| Title           | `--title-display`  | 44–92px | the title of Home, About, Releases and Privacy |
+| Step            | Token              | Size    | Use                                             |
+| --------------- | ------------------ | ------- | ----------------------------------------------- |
+| Label           | `--text-meta`      | 13px    | facts, captions, a release's tag                |
+| Secondary       | `--text-small`     | 15px    | a row's line, menus                             |
+| Reading         | `--text-body`      | 17px    | answers, feature bodies, row names, buttons     |
+| Lead item       | `--text-heading-s` | 19px    | a feature's claim, a question, a release's name |
+| Lede            | `--text-lede`      | 19–23px | under a title; About's words                    |
+| List title      | `--text-title`     | 24px    | a line's name on Home, a handoff, a day         |
+| Scene title     | `--text-scene`     | 28–42px | a claim on a scene                              |
+| Section heading | `--text-heading`   | 30–48px | every section, a showcase                       |
+| Product title   | `--title-product`  | 40–76px | a product page's headline                       |
+| Title           | `--title-display`  | 44–92px | the title of Home, About, Releases and Privacy  |
 
 - Only these steps may set a page's font size (`em` allowed). Product mocks keep their app's sizes, never under 12px.
-- **One sans**: SF Pro on Apple systems, Inter with its optical-size axis everywhere else (both take a tighter display cut at title sizes by themselves), the system CJK face for Chinese. Judge tracking with the webfont loaded: a machine with its own Inter installed as the system font shows the wider text cut. Titles and headings 600, tracked in English (−0.028em titles, −0.024em headings); Chinese 600 with no tracking and never a synthesised bold.
+- **One sans**: SF Pro on Apple systems, Inter with its optical-size axis everywhere else (both take a tighter display cut at title sizes by themselves), the system CJK face for Chinese. Judge tracking with the webfont loaded. Titles and headings 600, tracked in English (−0.028em titles, −0.024em headings); Chinese 600 with no tracking and never a synthesised bold.
 - **Line breaks** are decided at build time (`src/lib/typeset.ts`): a hyphenated word stays whole, a Chinese paragraph ends on at least four characters of whole words, a Chinese title does not leave 「下」 or 「的修复」 behind a Latin name, and a command wraps between its words or at a URL's slashes. Product copy reaches the page through `Prose`, a command through `CommandLine`.
 - **Mono** (SF Mono or Menlo; Geist Mono elsewhere) only for what is typed: commands, code, terminals. Versions are sans with tabular figures; nothing else takes them, since in Inter they also widen hyphens.
 
@@ -90,12 +91,13 @@ Each opens on its centred title, then lists. **About**: `{count} tools, made by 
 
 - Tokens only, in `tokens.css`, each theme pair in one `light-dark()`: `--paper` (#ffffff; #0b0b0d), `--paper-raised`, `--ink`, `--ink-2` (reading text, 7:1), `--muted`, `--line`. Controls are ink; on a scene they take its text colour. There is no site accent. Controls inside a demo or mock belong to the app and keep `--app-accent`.
 - **Scenes** are the same in both themes. Take the ground from the product's icon or its own screen, dark enough for white text or light enough for a deep tint of itself. `npm run check` holds text on it to 7:1 and the softer text to 4.5:1. Two neighbours on Home never share a hue.
+- **A terminal** is the one dark object of the site, the same in both themes (`--term-*`): title bar, prompt, output, nothing invented in it. Pulse's menu bar and panel follow the page's theme, as macOS does.
 - No gradients, washes or glow. Two shadows: `--shadow-shot` under a picture, `--shadow-panel` under a menu. Radii: 28px scenes, 16px captures and rows, pills for buttons and capsules. Glass only on the two capsules; over a product's ground the header's is an outline in the scene's text colour.
 - On its own page a capture is never cropped, padded with chrome or dimmed. No floating badges, emoji or decorative icons on headings. Dark mode is first-class.
 
 ## Interaction
 
-Menus are `<details>` that close on outside click and Escape. The shelf's caption is a convenience: every icon carries its product's name. The local capsule marks the section in view. Copy says `Copied` / `已复制`. Captures open full size in a `<dialog>`. `prefers-reduced-motion` stops motion. No inline script or style (CSP `script-src 'self'; style-src 'self'`).
+Menus are `<details>` that close on outside click and Escape. The shelf's caption is a convenience: every icon carries its product's name. The local capsule marks the section in view. Copy says `Copied` / `已复制`. Captures open full size in a `<dialog>`. **Motion** is CSS alone, brief, and only without `prefers-reduced-motion: reduce`: pages cross-fade (`@view-transition`) and the pressed icon flies to its place on the product's page (named through `:focus`, so only one has the name); Home's icons land one after another; scenes settle as they enter; a product rises over its ground. Text never waits for motion. No inline script or style (CSP `script-src 'self'; style-src 'self'`).
 
 ## Floors
 
@@ -105,4 +107,4 @@ Menus are `<details>` that close on outside click and Escape. The shelf's captio
 
 ## Review
 
-`check`, `check:dist`, `qa:pages`, `a11y:check` and `visual:check` run on every pull request. `check` prints a freshness table: per product, how many captures and claims trail its release (`asOf`) and by how many majors, marking those over the budget (a warning only; `-- --freshness` lists each). The feed's `<updated>` and the sitemap's `<lastmod>` read one date (`updatedOf`: the release, or later highlights). Then by eye: does the first screen say what the product changes and where it runs? did every qualifier survive? is each fact said once? would anything go without losing meaning?
+`check`, `check:dist`, `qa:pages`, `a11y:check` and `visual:check` run on every pull request. `check` prints a freshness table of captures and claims that trail their release (`asOf`). The feed's `<updated>` and the sitemap's `<lastmod>` read one date (`updatedOf`: the release, or later highlights). Then by eye: does the first screen say what the product changes and where it runs? did every qualifier survive? is each fact said once?

@@ -2,8 +2,12 @@
 @layer tokens, base, chrome, components, demos, templates, locale, identity;
 
 @layer templates {
-  /* About (AboutPage.astro): the claim, then the owner's words beside the
-   portrait, and how to reach them. */
+  /* About (AboutPage.astro): the claim, then the owner's words in
+   one column, and how to reach them. */
+  .set-body:has(.about-links) {
+    max-width: var(--narrow);
+  }
+
   .about-portrait {
     width: 112px;
     height: 112px;
@@ -40,7 +44,7 @@
     margin: 32px 0 0;
     color: var(--muted);
     font-size: var(--text-meta);
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   /* Chinese wraps between phrases, never inside a word ("统 / 计"). */

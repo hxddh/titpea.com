@@ -235,8 +235,8 @@ export type Visual = VisualBase &
       }
     | {
         kind: "httpTerminal";
+        /** The window's title: what the output is. */
         kicker: string;
-        status: string;
         command: string;
         requestLabel: string;
         method: string;
@@ -250,8 +250,8 @@ export type Visual = VisualBase &
       }
     | {
         kind: "terminalBrief";
+        /** The window's title: what the output is. */
         kicker: string;
-        status: string;
         command: string;
         filesLabel: string;
         files: string[];
