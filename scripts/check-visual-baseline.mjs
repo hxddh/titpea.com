@@ -73,6 +73,12 @@ for (const target of baseline.targets) {
     await document.fonts.load("600 56px Inter");
   });
   await page.locator("[data-theme-toggle]").waitFor({ state: "visible" });
+  // What a release changes (versions, "Captured at") leaves the layout before
+  // anything scrolls: hidden later, it still moved the picture by part of a
+  // pixel, and a product's new release failed the check.
+  await page.evaluate(() => {
+    for (const element of document.querySelectorAll("[data-visual-live]")) element.style.display = "none";
+  });
 
   if (target.state === "menu") {
     await page.locator(".products-menu summary").click();
@@ -193,12 +199,6 @@ for (const target of baseline.targets) {
   const actualPath = path.join(outDir, name);
   const failuresBefore = failures.length;
   const expectedPath = path.join(baselineDir, name);
-  // Blocks filled from live data at build time (the Home "Just shipped"
-  // strip quotes the latest release notes) are taken out of the layout, so
-  // a new release never moves a baseline.
-  await page.evaluate(() => {
-    for (const element of document.querySelectorAll("[data-visual-live]")) element.style.display = "none";
-  });
   // A section target captures only its own section, so data synced at build
   // time elsewhere on the page (versions, release notes) never moves it.
   const clip =

@@ -54,13 +54,13 @@ showcases.forEach((showcase, index) => {
                 <Prose text={image.body} />
               </p>
               {(label || image.caption) && (
-                <div class="figure-note">
+                <div class="figure-note" data-visual-live={image.caption ? undefined : ""}>
                   {image.caption && (
                     <span>
                       <Prose text={image.caption} />
                     </span>
                   )}
-                  {label && <span>{label}</span>}
+                  {label && <span data-visual-live>{label}</span>}
                 </div>
               )}
             </figcaption>
@@ -156,13 +156,13 @@ showcases.forEach((showcase, index) => {
             </div>
           )}
           {(label || showcase.caption || (showcase.kind !== "chart" && showcase.video)) && (
-            <figcaption class="figure-note">
+            <figcaption class="figure-note" data-visual-live={showcase.caption ? undefined : ""}>
               {showcase.caption && (
                 <span>
                   <Prose text={showcase.caption} />
                 </span>
               )}
-              {label && <span>{label}</span>}
+              {label && <span data-visual-live>{label}</span>}
               {showcase.kind !== "chart" && showcase.video && (
                 <button
                   class="video-toggle"

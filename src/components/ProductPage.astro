@@ -228,13 +228,13 @@ const showcaseLabels = showcases.map((showcase) => {
             />
           </div>
           {(heroCaptured || copy.visual.caption) && (
-            <figcaption class="figure-note">
+            <figcaption class="figure-note" data-visual-live={copy.visual.caption ? undefined : ""}>
               {copy.visual.caption && (
                 <span>
                   <Prose text={copy.visual.caption} />
                 </span>
               )}
-              {heroCaptured && <span>{heroCaptured}</span>}
+              {heroCaptured && <span data-visual-live>{heroCaptured}</span>}
             </figcaption>
           )}
         </figure>
