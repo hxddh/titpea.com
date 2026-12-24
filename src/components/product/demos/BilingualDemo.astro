@@ -1,4 +1,5 @@
 ---
+import Prose from "../Prose.astro";
 import type { BilingualDemo } from "../../../content/schema";
 
 interface Props {
@@ -39,7 +40,9 @@ const [hintBefore, hintAfter] = demo.hint.split("{key}");
       {demo.show}
     </button>
   </div>
-  <figcaption class="shot-caption">{caption}</figcaption>
+  <figcaption class="shot-caption">
+    <Prose text={caption} />
+  </figcaption>
   <p class="sr-only" aria-live="polite" data-status></p>
 </figure>
 

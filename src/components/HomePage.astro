@@ -1,6 +1,8 @@
 ---
+import Title from "./Title.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/home.css";
+import Prose from "./product/Prose.astro";
 import { headingText } from "../lib/heading";
 import { srcsetFor } from "../lib/images";
 import type { HomePageModel } from "../lib/pages";
@@ -66,7 +68,9 @@ const setup = model.jobs.mcpSetup;
                 {item.name}
                 {item.notes.length > 0 && <span class="scene-note">{item.notes.join(" · ")}</span>}
               </span>
-              <strong class="scene-title">{headingText(item.headline)}</strong>
+              <strong class="scene-title">
+                <Title text={headingText(item.headline)} />
+              </strong>
             </span>
             <span class="scene-picture">
               <img
@@ -89,7 +93,7 @@ const setup = model.jobs.mcpSetup;
   {/* The tools that hand a file to the next, the format on the line between. */}
   <section class="shell page-section" aria-labelledby="handoffs-title">
     <h2 class="heading" id="handoffs-title">
-      {headingText(model.jobs.handoffs.title)}
+      <Title text={headingText(model.jobs.handoffs.title)} />
     </h2>
     <div class="handoffs">
       {model.jobs.handoffs.items.map((item) => (
@@ -105,7 +109,9 @@ const setup = model.jobs.mcpSetup;
                     <img class="icon-plate" src={step.icon} alt="" width="48" height="48" loading="lazy" />
                     <span>
                       <strong>{step.name}</strong>
-                      <span class="row-text">{step.text}</span>
+                      <span class="row-text">
+                        <Prose text={step.text} />
+                      </span>
                     </span>
                   </a>
                 </li>
@@ -146,7 +152,7 @@ const setup = model.jobs.mcpSetup;
   {/* Everything, by line. */}
   <section class="shell page-section" id="tools" aria-labelledby="index-title">
     <h2 class="heading" id="index-title">
-      {headingText(model.more.title)}
+      <Title text={headingText(model.more.title)} />
     </h2>
     {model.more.groups.map((group) => (
       <div class="set">
@@ -162,7 +168,9 @@ const setup = model.jobs.mcpSetup;
                 <img class="icon-plate" src={item.icon} alt="" width="48" height="48" loading="lazy" />
                 <span>
                   <strong>{item.name}</strong>
-                  <span class="row-text">{item.text}</span>
+                  <span class="row-text">
+                    <Prose text={item.text} />
+                  </span>
                 </span>
                 <span class="row-meta">
                   {item.facts.version && (

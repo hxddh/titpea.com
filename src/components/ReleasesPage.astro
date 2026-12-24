@@ -1,4 +1,5 @@
 ---
+import Title from "./Title.astro";
 // Every product's latest release, newest first, from releases.json. What
 // changed comes only from the product's own highlights; when they describe an
 // earlier tag than the current one, they say which. Then the notes link and up
@@ -79,7 +80,7 @@ const { model } = Astro.props;
   <section class="shell set" aria-labelledby="undated-title">
     <header class="set-head">
       <h2 class="set-title" id="undated-title">
-        {headingText(model.undated.title)}
+        <Title text={headingText(model.undated.title)} />
       </h2>
       <p class="sub">{model.undated.sub}</p>
     </header>

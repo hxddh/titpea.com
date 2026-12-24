@@ -62,6 +62,7 @@
 
   .agent-manifest-grid div {
     display: grid;
+    align-content: start;
     gap: 8px;
     min-height: 0;
     padding: 18px 0 0;
@@ -107,7 +108,10 @@
   .httpmon-terminal-visual,
   .terminal-brief-visual {
     display: grid;
+    /* A long URL wraps on a phone instead of widening the frame past its edge. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
+    overflow-wrap: anywhere;
     padding: 0;
     color: var(--ink);
     font-family: var(--mono);
@@ -139,6 +143,7 @@
   .terminal-brief-files,
   .terminal-brief-brief {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 7px;
     padding: 20px 24px;
     border-bottom: 1px solid var(--line);

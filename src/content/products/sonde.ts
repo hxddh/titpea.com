@@ -4,7 +4,7 @@ import { defineProduct } from "../schema";
 // the repo's README.md, CHANGELOG.md, docs/security.md, docs/recording.md,
 // docs/configuration.md, docs/cli.md, docs/ci.md, docs/trials.md, docs/agents.md and
 // docs/credentials.md at v31.0.0 (cards) and v37.0.0 (FAQ, rechecked at v40.0.0); the screenshots are
-// the repository's docs/images at v31.0.0 (run-view, run-view-zh, run, fix).
+// taken from the Linux release (scripts/captures/README.md).
 // The name is not translated (the app says "sonde" in both languages; its
 // Chinese tagline is 对象存储诊断). Pictures: the app's own shots test
 // (app/tests/shots.test.tsx), 1x, Nov 2026.
@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v42.0.0",
+      version: "v44.0.0",
       written: "2026-12-23",
       items: [
-        "`--trial=crash` kills your program just after a write and runs it again; `--trial=two-copies` runs two at once, and both check the data left.",
-        "A run that leaves fewer objects is now unclear, never better.",
-        "sonde’s own accuracy on programs with known mistakes is published with every version.",
+        "One timeline sets the program’s lines, its operations and its requests over each other; press one and the rest shows what belongs to it.",
+        "Fixes come in the tool’s own calls, for Delta, Iceberg, Lance, Polars, pandas, Arrow, s3fs and Zarr.",
+        "Run files are format 3: 44.0 reads the older ones, but 43.0 and older cannot read a run made by 44.0.",
       ],
     },
     visual: {
@@ -60,28 +60,28 @@ export default defineProduct({
       image: {
         src: "/assets/sonde-runview-en.webp",
         alt: "A sonde run of a SlateDB program on the built-in demo: its 467 ms split into the program’s own time and S3 round trips, 172 requests, a chart of requests in flight, and the operations, each with what came before it.",
-        width: 1270,
-        height: 810,
+        width: 2556,
+        height: 1516,
       },
       caption: "A demo run: its time split into the program and S3 round trips.",
-      asOf: "v31.0.0",
+      asOf: "v44.0.0",
     },
     showcases: [
       {
-        src: "/assets/sonde-run-en.webp",
-        alt: "A run’s Output tab: a curl command’s 18 requests to the demo store, two of them errors, its output on the left and the operations beside it, with Run again at the top.",
-        width: 1270,
-        height: 810,
-        asOf: "v31.0.0",
-        title: "Run a command and watch its requests",
-        body: "A run’s Output tab sets the program’s output beside the S3 requests it sent.",
+        src: "/assets/sonde-trial-en.webp",
+        alt: "A script’s History tab, Under faults: seven trials. When the store asks to slow down, fails, loses a write’s answer or cuts a download short, the script broke; a late first byte degraded it; it survived being killed after a write and two copies at once.",
+        width: 2556,
+        height: 1516,
+        asOf: "v44.0.0",
+        title: "Try your program under faults",
+        body: "sonde runs the command again, once per fault, and answers some of its requests in the store’s place. Each trial says what the program did and whether it held.",
       },
       {
         src: "/assets/sonde-fix-en.webp",
-        alt: "What to change for a finding: three objects checked with HEAD and then read with GET, about 63 ms of 1.13 s to save, export.py lines 18 and 19, the boto3 code to change, and Apply and run again.",
-        width: 1270,
-        height: 810,
-        asOf: "v31.0.0",
+        alt: "What to change for a finding: three objects checked with HEAD and then read with GET, about 67 ms of 566 ms to save, export.py lines 18 and 19, the boto3 code to change, and Apply and run again.",
+        width: 2556,
+        height: 1516,
+        asOf: "v44.0.0",
         title: "Each finding says what to change",
         body: "It gives the time the change saves, the line that sent the requests and the setting or SDK code to change; Apply and run again measures it.",
       },
@@ -193,11 +193,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v42.0.0",
+      version: "v44.0.0",
       items: [
-        "`--trial=crash` 在一次写入后杀掉程序再重新运行，`--trial=two-copies` 让两个副本同时运行，两者都会核对留下的数据。",
-        "留下的对象变少的运行改判为“不明确”，不再算“更好”。",
-        "sonde 对一组已知错误的程序答得准不准，随每个版本公布。",
+        "一条时间线把代码行、操作和请求上下对齐，点其中一层，其余层显示对应的部分。",
+        "改法用工具自己的写法给出：Delta、Iceberg、Lance、Polars、pandas、Arrow、s3fs、Zarr。",
+        "运行文件改为格式 3：44.0 能读旧文件，43.0 及更早版本读不了 44.0 的文件。",
       ],
     },
     visual: {
@@ -206,30 +206,30 @@ export default defineProduct({
       image: {
         src: "/assets/sonde-runview-zh.webp",
         alt: "中文界面下 sonde 里一个 SlateDB 程序的运行：467 毫秒分成程序自己的时间和 S3 往返，172 个请求，同时在途请求的图，以及每个操作和它之前发生了什么。",
-        width: 1270,
-        height: 810,
+        width: 2556,
+        height: 1516,
       },
       caption: "一次演示运行：耗时拆成程序自身和 S3 往返。",
-      asOf: "v31.0.0",
+      asOf: "v44.0.0",
     },
     showcases: [
       {
-        src: "/assets/sonde-run-en.webp",
-        alt: "一次运行的 Output 页（英文界面）：一条 curl 命令对演示存储发出的 18 个请求，其中两个出错；左边是输出，右边是操作，顶上有 Run again。",
-        width: 1270,
-        height: 810,
-        asOf: "v31.0.0",
-        title: "运行一条命令，看它发出的请求",
-        body: "一次运行的输出页，把程序的输出和它发出的 S3 请求并排列出。",
+        src: "/assets/sonde-trial-zh.webp",
+        alt: "一个脚本的“历史”页里的“故障演练”，共七项：存储要求降速、存储出错、写入的应答丢失、下载中途中断，脚本都未通过；首字节来得很晚时降级；写入后被杀掉再运行、两个实例同时运行，都扛住了。",
+        width: 2556,
+        height: 1516,
+        asOf: "v44.0.0",
+        title: "让程序在故障下跑一遍",
+        body: "sonde 按每种故障各重跑一次命令，代替存储应答其中一些请求，再说明程序当时做了什么、有没有扛住。",
       },
       {
-        src: "/assets/sonde-fix-en.webp",
-        alt: "一条发现该改什么（英文界面）：三个对象先用 HEAD 检查再用 GET 读取，约能省下 1.13 秒里的 63 毫秒；它指出 export.py 第 18、19 行，给出要改的 boto3 代码，并提供 Apply and run again。",
-        width: 1270,
-        height: 810,
-        asOf: "v31.0.0",
+        src: "/assets/sonde-fix-zh.webp",
+        alt: "一条发现的“怎么改”：三个对象先用 HEAD 检查再用 GET 读取，约能省下 562 毫秒里的 66 毫秒；它指出 export.py 第 18、19 行，给出要改的 boto3 代码，并提供“应用并再次运行”。",
+        width: 2556,
+        height: 1516,
+        asOf: "v44.0.0",
         title: "每条发现都写明该改什么",
-        body: "它写出改了能省多少时间、发出请求的那行代码，以及该改的设置或 SDK 代码；Apply and run again 会实测省下多少。",
+        body: "它写出改了能省多少时间、发出请求的那行代码，以及该改的设置或 SDK 代码；“应用并再次运行”会实测省下多少。",
       },
     ],
     commands: {

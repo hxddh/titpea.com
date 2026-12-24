@@ -1,4 +1,5 @@
 ---
+import Title from "./Title.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/visuals.css";
 import "../styles/demo.css";
@@ -14,6 +15,7 @@ import CommandsSection from "./product/CommandsSection.astro";
 import DemoSection from "./product/DemoSection.astro";
 import FaqSection from "./product/FaqSection.astro";
 import LocalNav from "./product/LocalNav.astro";
+import CommandLine from "./product/CommandLine.astro";
 import Prose from "./product/Prose.astro";
 import Showcases from "./product/Showcases.astro";
 import Visual from "./product/Visual.astro";
@@ -63,6 +65,7 @@ const factLine: Fact[] = [
   ...(repoUrl && !sourceInActions ? [{ text: copyUi.spec.source, href: repoUrl }] : []),
 ];
 const portraitHero = copy.visual.kind === "screenshot" && copy.visual.image.height > copy.visual.image.width;
+const copyLabels = { copyLabel: copyUi.copy, copiedLabel: copyUi.copied, failedLabel: copyUi.copyFailed };
 // Provenance is said once: under the hero capture, the release it shows; under
 // a showcase only when its release differs from the hero's.
 // A capture of the current release needs no note: the version is on the button and in Releases.
@@ -107,8 +110,12 @@ const showcaseLabels = showcases.map((showcase) => {
           <strong>{copy.title}</strong>
           <span>{copy.eyebrow}</span>
         </p>
-        <h1 class="display">{copy.headline}</h1>
-        <p class="lead">{copy.lead}</p>
+        <h1 class="display">
+          <Title text={copy.headline} />
+        </h1>
+        <p class="lead">
+          <Prose text={copy.lead} />
+        </p>
         <div class="actions">
           {copy.primaryCta.soon ? (
             <span class="button primary large is-soon" aria-disabled="true">
@@ -186,21 +193,7 @@ const showcaseLabels = showcases.map((showcase) => {
                 <p class="quick-install-label">
                   <Prose text={item.comment} />
                 </p>
-                <div class="command-line">
-                  <code class="command-code" tabindex="0" set:text={item.command} />
-                  <button
-                    class="copy-button"
-                    type="button"
-                    data-copy={item.command}
-                    data-copy-label={copyUi.copy}
-                    data-copied-label={copyUi.copied}
-                    data-failed-label={copyUi.copyFailed}
-                    aria-live="polite"
-                    hidden
-                  >
-                    {copyUi.copy}
-                  </button>
-                </div>
+                <CommandLine command={item.command} {...copyLabels} />
               </div>
             ))}
           </div>
@@ -236,7 +229,11 @@ const showcaseLabels = showcases.map((showcase) => {
           </div>
           {(heroCaptured || copy.visual.caption) && (
             <figcaption class="figure-note">
-              {copy.visual.caption && <span>{copy.visual.caption}</span>}
+              {copy.visual.caption && (
+                <span>
+                  <Prose text={copy.visual.caption} />
+                </span>
+              )}
               {heroCaptured && <span>{heroCaptured}</span>}
             </figcaption>
           )}
@@ -279,21 +276,7 @@ const showcaseLabels = showcases.map((showcase) => {
             <p class="command-comment">
               <Prose text={model.agentEntry.comment} />
             </p>
-            <div class="command-line">
-              <code class="command-code" tabindex="0" set:text={model.agentEntry.command} />
-              <button
-                class="copy-button"
-                type="button"
-                data-copy={model.agentEntry.command}
-                data-copy-label={copyUi.copy}
-                data-copied-label={copyUi.copied}
-                data-failed-label={copyUi.copyFailed}
-                aria-live="polite"
-                hidden
-              >
-                {copyUi.copy}
-              </button>
-            </div>
+            <CommandLine command={model.agentEntry.command} {...copyLabels} />
             <a class="link-text agent-md-link" href={model.agentEntry.markdownHref}>
               {model.agentEntry.markdownLabel}
             </a>
@@ -325,7 +308,9 @@ const showcaseLabels = showcases.map((showcase) => {
                 <img class="icon-plate" src={member.icon} alt="" width="48" height="48" loading="lazy" />
                 <span>
                   <strong>{member.name}</strong>
-                  <span class="row-text">{member.role}</span>
+                  <span class="row-text">
+                    <Prose text={member.role} />
+                  </span>
                 </span>
               </Tag>
             </li>
@@ -337,7 +322,9 @@ const showcaseLabels = showcases.map((showcase) => {
               <img class="icon-plate" src={item.icon} alt="" width="48" height="48" loading="lazy" />
               <span>
                 <strong>{item.name}</strong>
-                <span class="row-text">{item.text}</span>
+                <span class="row-text">
+                  <Prose text={item.text} />
+                </span>
               </span>
             </a>
           </li>

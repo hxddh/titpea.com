@@ -1,0 +1,10 @@
+---
+/** A title's text, its phrases kept whole (typeset.ts). */
+import { titlePieces } from "../lib/typeset";
+
+interface Props {
+  text: string;
+}
+---
+
+{titlePieces(Astro.props.text).map((piece) => (piece.keep ? <span class="keep">{piece.text}</span> : piece.text))}

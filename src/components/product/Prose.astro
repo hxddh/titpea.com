@@ -1,5 +1,7 @@
 ---
 /** Product copy with `inline code` spans: backtick runs render as <code>. */
+import { pieces } from "../../lib/typeset";
+
 interface Props {
   text: string;
 }
@@ -11,5 +13,11 @@ const short = (code: string) => code.length <= 28;
 ---
 
 {parts.map((part, index) =>
-  index % 2 === 1 ? <code class="inline-code" data-short={short(part) ? "" : undefined} set:text={part} /> : part,
+  index % 2 === 1 ? (
+    <code class="inline-code" data-short={short(part) ? "" : undefined} set:text={part} />
+  ) : (
+    pieces(part, index === parts.length - 1).map((piece) =>
+      piece.keep ? <span class="keep">{piece.text}</span> : piece.text,
+    )
+  ),
 )}

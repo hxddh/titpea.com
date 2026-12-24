@@ -1,4 +1,5 @@
 ---
+import Prose from "../Prose.astro";
 import type { ChessPuzzleDemo } from "../../../content/schema";
 
 interface Props {
@@ -99,7 +100,9 @@ const squares = ranks.flatMap((rank, row) =>
       </button>
     </div>
   </div>
-  <figcaption class="shot-caption">{caption}</figcaption>
+  <figcaption class="shot-caption">
+    <Prose text={caption} />
+  </figcaption>
 </figure>
 
 <script is:inline src="/scripts/demo-chess.js" defer></script>

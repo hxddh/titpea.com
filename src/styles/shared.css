@@ -215,10 +215,17 @@
     font-size: var(--text-meta);
     line-height: 1.55;
     text-align: center;
+    text-wrap: balance;
   }
 
   .tag-version {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* What typeset.ts keeps on one line: a hyphenated word, the last words of a
+   Chinese paragraph, an option with its value. */
+  .keep {
+    white-space: nowrap;
   }
 
   /* `code` spans in product copy and quoted release notes (Prose.astro). */
