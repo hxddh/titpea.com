@@ -92,16 +92,16 @@
   "lenslet": {
     "repo": "hxddh/lenslet",
     "tagPrefix": "lenslet-",
-    "version": "v22.0.0",
-    "published": "2026-12-23",
+    "version": "v23.0.0",
+    "published": "2026-12-24",
     "history": [
+      { "version": "v23.0.0", "published": "2026-12-24", "title": "Lenslet 23.0.0" },
       { "version": "v22.0.0", "published": "2026-12-23", "title": "Lenslet 22.0.0" },
       { "version": "v21.0.0", "published": "2026-12-06", "title": "Lenslet 21.0.0" },
       { "version": "v20.0.1", "published": "2026-12-05", "title": "Lenslet 20.0.1" },
-      { "version": "v20.0.0", "published": "2026-12-02", "title": "Lenslet 20.0.0" },
-      { "version": "v19.0.0", "published": "2026-11-29", "title": "Lenslet 19.0.0" }
+      { "version": "v20.0.0", "published": "2026-12-02", "title": "Lenslet 20.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v22.0.0" }
+    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v23.0.0" }
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
@@ -170,16 +170,16 @@
   },
   "pressrun": {
     "repo": "hxddh/pressrun",
-    "version": "v0.5.0",
-    "published": "2026-12-23",
+    "version": "v0.5.1",
+    "published": "2026-12-24",
     "history": [
+      { "version": "v0.5.1", "published": "2026-12-24", "title": "pressrun v0.5.1" },
       { "version": "v0.5.0", "published": "2026-12-23", "title": "pressrun v0.5.0" },
       { "version": "v0.4.3", "published": "2026-11-28", "title": "pressrun v0.4.3" },
       { "version": "v0.4.2", "published": "2026-11-27", "title": "pressrun v0.4.2" },
-      { "version": "v0.4.1", "published": "2026-11-27", "title": "pressrun v0.4.1" },
-      { "version": "v0.4.0", "published": "2026-11-27", "title": "pressrun v0.4.0" }
+      { "version": "v0.4.1", "published": "2026-11-27", "title": "pressrun v0.4.1" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pressrun/releases/tag/v0.5.0" }
+    "notes": { "url": "https://github.com/hxddh/pressrun/releases/tag/v0.5.1" }
   },
   "goban": {
     "repo": "hxddh/goban",
@@ -209,15 +209,15 @@
   },
   "chessboard": {
     "repo": "hxddh/chessboard",
-    "version": "v33.0.0",
+    "version": "v34.0.0",
     "published": "2026-12-24",
     "history": [
+      { "version": "v34.0.0", "published": "2026-12-24", "title": "v34.0.0" },
       { "version": "v33.0.0", "published": "2026-12-24", "title": "v33.0.0" },
       { "version": "v32.0.0", "published": "2026-12-22", "title": "v32.0.0" },
       { "version": "v31.0.0", "published": "2026-12-20", "title": "v31.0.0" },
-      { "version": "v30.0.0", "published": "2026-12-20", "title": "v30.0.0" },
-      { "version": "v29.0.0", "published": "2026-12-17", "title": "v29.0.0" }
+      { "version": "v30.0.0", "published": "2026-12-20", "title": "v30.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/chessboard/releases/tag/v33.0.0" }
+    "notes": { "url": "https://github.com/hxddh/chessboard/releases/tag/v34.0.0" }
   }
 }
