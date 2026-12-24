@@ -156,11 +156,11 @@ const setup = model.jobs.mcpSetup;
         <h3 class="group-title" id={`line-${group.line}-title`}>
           {group.label}
         </h3>
-        <ul class="rows" aria-labelledby={`line-${group.line}-title`}>
+        <ul class="rows" data-count={group.items.length} aria-labelledby={`line-${group.line}-title`}>
           {group.items.map((item) => (
             <li>
               <a class="row" href={item.href}>
-                <img class="icon-plate" src={item.icon} alt="" width="56" height="56" loading="lazy" />
+                <img class="icon-plate" src={item.icon} alt="" width="72" height="72" loading="lazy" />
                 <span>
                   <strong>{item.name}</strong>
                   <span class="row-text">

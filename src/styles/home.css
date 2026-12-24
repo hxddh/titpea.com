@@ -97,6 +97,12 @@
     }
   }
 
+  /* The 404's two ways home, over the same shelf. */
+  .home-hero .actions {
+    justify-content: center;
+    gap: 10px;
+  }
+
   /* One line on a wide screen. */
   .home-hero .lead {
     max-width: 42em;
@@ -419,17 +425,16 @@
     }
   }
 
-  /* Everything, by line: a line's name over its products. */
+  /* Everything, by line: a line's name over its shelf. */
   .group {
-    margin-top: clamp(40px, 4.6vw, 64px);
+    margin-top: clamp(48px, 5.4vw, 76px);
   }
 
   .group-title {
-    margin: 0 0 12px;
-    padding: 0 16px 16px;
-    border-bottom: 1px solid var(--line);
+    margin: 0 0 16px;
     font-size: var(--text-title);
     line-height: 1.25;
+    text-align: center;
   }
 
   /* Half a tablet is a tall scene: the popup widens to reach its edge. */
@@ -442,10 +447,6 @@
   @media (max-width: 760px) {
     .shelf li {
       width: calc((100% - 5 * var(--shelf-gap)) / 6);
-    }
-
-    .group-title {
-      padding-inline: 0;
     }
 
     .scenes {
@@ -539,6 +540,14 @@
     .jobs-copy-button {
       top: auto;
       bottom: 10px;
+    }
+  }
+
+  /* Over a phone's list, a line's name starts where its rows do. */
+  @media (max-width: 640px) {
+    .group-title {
+      margin-bottom: 8px;
+      text-align: left;
     }
   }
 

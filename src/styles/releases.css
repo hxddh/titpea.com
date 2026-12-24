@@ -127,15 +127,6 @@
     white-space: nowrap;
   }
 
-  /* Undated tools: a name and its version. */
-  .release-undated .row {
-    align-items: center;
-  }
-
-  .release-undated .row-meta {
-    margin-top: 0;
-  }
-
   @media (max-width: 900px) {
     .release-day {
       grid-template-columns: minmax(0, 1fr);

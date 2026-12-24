@@ -338,20 +338,34 @@
     margin-block: clamp(32px, 4vw, 56px);
   }
 
-  /* Features: a claim and what stands behind it, three across, open. */
+  /* Features: a claim and what stands behind it, each on a quiet tile. Every
+   row fills the width: three across, two for a pair or four, and five as
+   three over two. */
   .feature-points {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(36px, 4vw, 56px) clamp(32px, 4.4vw, 64px);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .set-body.feature-points[data-count="2"],
-  .set-body.feature-points[data-count="4"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 880px;
+  .feature-points > li {
+    grid-column: span 2;
+    padding: clamp(24px, 2.5vw, 34px);
+    border-radius: var(--radius-card);
+    background: var(--paper-raised);
+  }
+
+  .feature-points[data-count="1"] > li {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 901px) {
+    .feature-points:is([data-count="2"], [data-count="4"]) > li,
+    .feature-points[data-count="5"] > li:nth-child(n + 4) {
+      grid-column: span 3;
+    }
   }
 
   .feature-points h3 {
@@ -726,8 +740,12 @@
   }
 
   @media (max-width: 900px) {
-    .set-body.feature-points {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .feature-points[data-count] > li {
+      grid-column: span 3;
+    }
+
+    .feature-points[data-count] > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
 
     .product-section {
@@ -746,9 +764,13 @@
       max-width: 360px;
     }
 
-    .set-body.feature-points {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
+    .feature-points {
+      gap: 10px;
+    }
+
+    .feature-points[data-count] > li {
+      grid-column: 1 / -1;
+      padding: 22px;
     }
 
     /* A claim of twelve characters keeps one line on a phone. */

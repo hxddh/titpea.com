@@ -2,52 +2,7 @@
 @layer tokens, base, chrome, components, demos, templates, locale, identity;
 
 @layer templates {
-  /* The hand-written pages: each product's privacy policy, and the 404. */
-
-  main:has(.notfound-products) .lead {
-    margin-inline: 0;
-  }
-
-  .notfound-products {
-    max-width: var(--narrow);
-    margin: 56px 0 0;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-  }
-
-  .notfound-products ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style: none;
-    text-align: left;
-  }
-
-  .notfound-products a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 48px;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--line);
-    color: var(--ink);
-    font-size: var(--text-small);
-    line-height: 1.3;
-  }
-
-  .notfound-products a:hover {
-    text-decoration: underline;
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.22em;
-  }
-
-  .notfound-products img {
-    width: 28px;
-    height: 28px;
-  }
+  /* The hand-written pages: each product's privacy policy. */
 
   /* A document keeps the reading column, centred as on the product pages;
    its sections are parted by their own hairlines. */

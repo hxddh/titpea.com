@@ -41,7 +41,7 @@
   }
 
   .privacy-table td:nth-child(2) {
-    width: 30%;
+    width: 39%;
   }
 
   /* Text cells start on the line of the product name and the first link. */
@@ -100,8 +100,10 @@
   }
 
   /* A product with its own policy links it under where its data stays. */
-  .privacy-policy-link {
-    margin-top: 2px;
+  .privacy-table .privacy-policy-link {
+    display: flex;
+    width: fit-content;
+    margin-bottom: -10px;
     font-size: var(--text-small);
   }
 
