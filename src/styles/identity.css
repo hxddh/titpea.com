@@ -8,14 +8,7 @@
    shadow (only the split hero's icon keeps a drop shadow under its plate).
    :where() keeps this rule at zero specificity, so the larger ring below wins
    inside the layer. */
-  :where(
-    .app-icon,
-    .release-entry-product img,
-    .notfound-products img,
-    .product-section-index-name img,
-    .privacy-tool img,
-    .icon-plate
-  ) {
+  :where(.app-icon, .release-entry-product img, .product-section-index-name img, .privacy-tool img, .icon-plate) {
     border-radius: var(--icon-radius);
     box-shadow: var(--plate-s);
   }

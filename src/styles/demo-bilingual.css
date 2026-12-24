@@ -11,7 +11,7 @@
   .bilingual-page {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 32px;
+    gap: 40px;
     align-items: start;
     padding: 36px 40px;
     border-radius: var(--radius-window);
@@ -62,10 +62,34 @@
     display: none;
   }
 
+  .bilingual-source,
+  .bilingual-note,
   .bilingual-hint {
+    grid-row: 1;
+  }
+
+  .bilingual-note,
+  .bilingual-hint {
+    grid-column: 2;
+  }
+
+  .bilingual-hint {
+    align-self: center;
     margin: 0;
-    color: var(--muted);
+    color: var(--ink-2);
     font-size: var(--text-small);
+    line-height: 1.7;
+    text-align: center;
+    text-wrap: balance;
+    transition: opacity 0.18s ease;
+  }
+
+  .is-shown ~ .bilingual-hint {
+    opacity: 0;
+  }
+
+  html:not(.js) .bilingual-hint {
+    display: none;
   }
 
   .bilingual-hint kbd {
@@ -115,6 +139,10 @@
       font-size: 17px;
     }
 
+    .bilingual-hint {
+      grid-area: 2 / 1;
+    }
+
     /* No margin to spare: the translation floats over the paragraph as a card,
      as the extension does on narrow pages, so the page keeps its height. */
     html.js .bilingual-source,
@@ -124,6 +152,7 @@
 
     /* Without scripts both languages show, one under the other. */
     .bilingual-note {
+      grid-area: 2 / 1;
       padding-left: 0;
       border-left: 0;
     }
@@ -143,6 +172,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .bilingual-note,
+    .bilingual-hint,
     .bilingual-toggle {
       transition: none;
     }

@@ -29,13 +29,14 @@ const [hintBefore, hintAfter] = demo.hint.split("{key}");
       <span class="sr-only">{demo.translationLabel}</span>
       {demo.translation}
     </p>
-  </div>
-  <div class="bilingual-controls">
+    {/* At rest the margin says how to fill it. */}
     <p class="bilingual-hint" data-hint>
       {hintBefore}
       <kbd data-key>Shift</kbd>
       {hintAfter}
     </p>
+  </div>
+  <div class="bilingual-controls">
     <button class="bilingual-toggle" type="button" aria-pressed="false" data-toggle>
       {demo.show}
     </button>

@@ -50,8 +50,8 @@ export default defineProduct({
       image: {
         src: "/assets/readout-live-en.webp",
         alt: "A plan open in Readout, with the outline on the left and task progress under the title.",
-        width: 2489,
-        height: 1328,
+        width: 2512,
+        height: 1346,
       },
       caption: "A plan: its outline on the left, tasks done under the title.",
       asOf: "v6.0.0",
@@ -59,8 +59,8 @@ export default defineProduct({
     showcases: [
       {
         src: "/assets/readout-changed-en.webp",
-        width: 2489,
-        height: 1328,
+        width: 2512,
+        height: 1346,
         asOf: "v6.0.0",
         alt: "An edited front matter block in a “Changes since you last read” box, with “in progress” struck through and “ready to ship” added.",
         title: "Marked until you read it.",
@@ -68,8 +68,8 @@ export default defineProduct({
       },
       {
         src: "/assets/readout-tabs-en.webp",
-        width: 2488,
-        height: 1291,
+        width: 2512,
+        height: 1309,
         asOf: "v6.0.0",
         alt: "Three document tabs, two with a blue unread dot, above a plan.",
         title: "Everything waiting, in one place.",
@@ -175,8 +175,8 @@ export default defineProduct({
       image: {
         src: "/assets/readout-live-zh.webp",
         alt: "中文界面的中文计划，中英混排，包含提示、任务列表和表格。",
-        width: 2489,
-        height: 1328,
+        width: 2512,
+        height: 1346,
       },
       caption: "一份计划：左边是大纲，标题下是任务完成了多少。",
       asOf: "v6.0.0",
@@ -184,8 +184,8 @@ export default defineProduct({
     showcases: [
       {
         src: "/assets/readout-changed-en.webp",
-        width: 2489,
-        height: 1328,
+        width: 2512,
+        height: 1346,
         asOf: "v6.0.0",
         alt: "“Changes since you last read”框里被修改的 front matter：in progress 被划掉，改为 ready to ship。",
         title: "改动标着，读过才消",
@@ -194,8 +194,8 @@ export default defineProduct({
       },
       {
         src: "/assets/readout-tabs-en.webp",
-        width: 2488,
-        height: 1291,
+        width: 2512,
+        height: 1309,
         asOf: "v6.0.0",
         alt: "三个文档标签页，其中两个带蓝色未读圆点，下面是计划正文。",
         title: "所有待读文档，一眼可见",

@@ -101,14 +101,19 @@ const escaped = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt
 
 /** The command as HTML. A string, because the line is `pre-wrap`: a template's own spaces would show. */
 export function commandHtml(command: string): string {
-  return commandPieces(command)
-    .map((piece) =>
-      piece.length <= SHORT_PIECE
-        ? `<span class="keep">${escaped(piece)}</span>`
-        : piece
-            .split(/(?<=[^/]\/)(?=[^/])/)
-            .map(escaped)
-            .join("<wbr>"),
-    )
-    .join(" ");
+  const keep = (text: string) => `<span class="keep">${escaped(text)}</span>`;
+  const out: string[] = [];
+  const pieces = commandPieces(command);
+  for (let index = 0; index < pieces.length; index += 1) {
+    const piece = pieces[index];
+    if (piece.length <= SHORT_PIECE) {
+      out.push(keep(piece));
+      continue;
+    }
+    const parts = piece.split(/(?<=[^/]\/)(?=[^/])/);
+    // What a URL is piped into stays with the file's name: never a line of `| sh`.
+    const tail = parts.length > 1 && pieces[index + 1]?.startsWith("| ") ? `${parts.pop()} ${pieces[++index]}` : "";
+    out.push(parts.map(escaped).join("<wbr>") + (tail && `<wbr>${keep(tail)}`));
+  }
+  return out.join(" ");
 }

@@ -2,7 +2,7 @@
 // The page an unknown address gets (public/_redirects): /404.html for the
 // site, /zh/404.html under /zh/, each in its own language with a way across.
 import SiteLayout from "../layouts/SiteLayout.astro";
-import "../styles/document.css";
+import "../styles/home.css";
 import { site } from "../content/site";
 import { products } from "../content/products";
 import { type Locale } from "../content/schema";
@@ -31,7 +31,6 @@ const copy = {
     otherLabel: "中文首页",
     otherLang: "zh-CN",
     products: "Products",
-    productsOther: "产品",
   },
   zh: {
     path: "/zh/404.html",
@@ -45,7 +44,6 @@ const copy = {
     otherLabel: "English home",
     otherLang: "en",
     products: "作品",
-    productsOther: undefined,
   },
 }[locale];
 const seo = buildSeo({
@@ -66,44 +64,39 @@ const seo = buildSeo({
   language={languageLink(locale, copy.other)}
   pageClass="page-notfound"
 >
-  <article class="privacy-page shell">
-    <header class="privacy-header">
-      <p class="eyebrow">Titpea</p>
-      <h1>{copy.heading}</h1>
+  <section class="home-hero">
+    <div class="shell">
+      <h1 class="display">{copy.heading}</h1>
       {copy.leads.map(([lead, lang]) => (
         <p class="lead" lang={lang}>
           {lead}
         </p>
       ))}
       <div class="actions">
-        <a class="button primary" href={copy.home}>
+        <a class="button primary large" href={copy.home}>
           {copy.homeLabel}
         </a>
-        <a class="textlink" href={copy.other} hreflang={copy.otherLang} lang={copy.otherLang}>
+        <a class="button ghost large" href={copy.other} hreflang={copy.otherLang} lang={copy.otherLang}>
           {copy.otherLabel}
         </a>
       </div>
-    </header>
-    <nav class="notfound-products" aria-label={copy.products}>
-      <p class="section-kicker">
-        {copy.products}
-        {copy.productsOther && (
-          <>
-            {" · "}
-            <span lang="zh-CN">{copy.productsOther}</span>
-          </>
-        )}
-      </p>
-      <ul>
-        {products.map((product) => (
-          <li>
-            <a href={pathFor(locale, product.slug)}>
-              <img src={product.icon} alt="" width="28" height="28" />
-              <span>{product[locale].title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </article>
+      <nav aria-label={copy.products}>
+        <ul class="shelf" data-shelf>
+          {products.map((product) => (
+            <li>
+              <a
+                href={pathFor(locale, product.slug)}
+                data-name={product[locale].title}
+                data-text={product[locale].eyebrow}
+              >
+                <img class="icon-plate" src={product.icon} alt={product[locale].title} width="96" height="96" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p class="shelf-caption" data-shelf-caption></p>
+    </div>
+  </section>
+  <script is:inline slot="scripts" src="/scripts/shelf.js" defer></script>
 </SiteLayout>

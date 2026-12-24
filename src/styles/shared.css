@@ -78,33 +78,42 @@
     max-width: none;
   }
 
-  /* Products, three across: icon, name and line, facts under them. */
+  /* Products on a shelf: icon, name, line and facts on their own axis. As many
+   stand in a row as close it (data-count), and a short last row is centred,
+   so a shelf is symmetrical whatever it holds. */
   .rows {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Two or four stand in two columns, nearer the axis. */
-  .rows[data-count="1"],
-  .rows[data-count="2"],
-  .rows[data-count="4"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 860px;
+  .rows > li {
+    flex: 0 0 calc((100% - 36px) / 4);
+    min-width: 0;
+  }
+
+  .rows:is([data-count="3"], [data-count="6"]) > li {
+    flex-basis: calc((100% - 24px) / 3);
+  }
+
+  .rows[data-count="5"] > li {
+    flex-basis: calc((100% - 48px) / 5);
   }
 
   .row {
     display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    align-items: start;
-    gap: 0 18px;
+    align-content: start;
+    justify-items: center;
+    gap: 18px;
     height: 100%;
-    padding: 16px;
-    border-radius: 20px;
+    padding: 24px 16px;
+    border-radius: 22px;
     color: var(--ink);
+    text-align: center;
     text-decoration: none;
     transition: background-color 0.25s ease;
   }
@@ -115,14 +124,14 @@
   }
 
   .row img {
-    width: 56px;
-    height: 56px;
+    width: 72px;
+    height: 72px;
     transition: transform 0.45s var(--ease);
   }
 
   @media (hover: hover) {
     a.row:hover img {
-      transform: scale(1.06);
+      transform: translateY(-4px);
     }
   }
 
@@ -135,7 +144,8 @@
 
   .row-text {
     display: block;
-    margin-top: 2px;
+    max-width: 17em;
+    margin: 4px auto 0;
     color: var(--ink-2);
     font-size: var(--text-small);
     line-height: 1.45;
@@ -146,8 +156,9 @@
   .row-meta {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0 10px;
-    margin-top: 6px;
+    margin-top: 8px;
     color: var(--muted);
     font-size: var(--text-meta);
     line-height: 1.5;
@@ -251,8 +262,12 @@
   }
 
   @media (max-width: 1000px) {
-    .rows {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .rows[data-count] > li {
+      flex-basis: calc((100% - 24px) / 3);
+    }
+
+    .rows[data-count="4"] > li {
+      flex-basis: calc((100% - 12px) / 2);
     }
   }
 
@@ -261,16 +276,39 @@
       margin-bottom: 16px;
     }
 
-    .rows,
-    .rows[data-count] {
-      grid-template-columns: minmax(0, 1fr);
+    /* A phone reads a shelf as a list: the icon at the left, words beside it. */
+    .rows {
       gap: 2px;
     }
 
+    .rows[data-count] > li {
+      flex-basis: 100%;
+    }
+
     .row {
+      grid-template-columns: 56px minmax(0, 1fr);
+      align-items: start;
+      justify-items: start;
+      gap: 0 16px;
       margin-inline: -12px;
       padding: 12px;
-      gap: 0 16px;
+      border-radius: 20px;
+      text-align: left;
+    }
+
+    .row img {
+      width: 56px;
+      height: 56px;
+    }
+
+    .row-text {
+      max-width: none;
+      margin-top: 2px;
+    }
+
+    .row-meta {
+      justify-content: flex-start;
+      margin-top: 6px;
     }
 
     .scene {

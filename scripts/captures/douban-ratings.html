@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- The Douban hero illustration: a film page's head as Douban sets it, the
+     extension's "其他评分" line last, written like the lines above it. Ratings
+     are samples and the poster is drawn here. See douban-ratings.mjs. -->
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    body {
+      width: 1320px;
+      height: 640px;
+      padding: 68px 84px;
+      background: #fff;
+      color: #111;
+      font:
+        20px/1 Arial,
+        "PingFang SC",
+        "Noto Sans CJK SC",
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1 {
+      margin-bottom: 40px;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    h1 span {
+      color: #888;
+      font-weight: 400;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 296px 1fr 190px;
+      gap: 48px;
+    }
+    svg {
+      display: block;
+      width: 296px;
+      height: 438px;
+      border-radius: 6px;
+    }
+    dl {
+      display: grid;
+      align-content: space-between;
+    }
+    dl div {
+      display: flex;
+      white-space: nowrap;
+    }
+    dt {
+      color: #666;
+    }
+    dt::after {
+      content: ":";
+      margin-right: 10px;
+    }
+    a {
+      color: #37a;
+    }
+    i {
+      color: #666;
+      font-style: normal;
+    }
+    aside {
+      padding-left: 28px;
+      border-left: 1px solid #eaeaea;
+      color: #888;
+      font-size: 17px;
+    }
+    aside b {
+      display: block;
+      margin: 22px 0 14px;
+      color: #111;
+      font-size: 52px;
+      font-weight: 400;
+    }
+    aside em {
+      color: #f5a623;
+      font-size: 22px;
+      font-style: normal;
+      letter-spacing: 2px;
+    }
+  </style>
+  <h1>肖申克的救赎 The Shawshank Redemption <span>(1994)</span></h1>
+  <main>
+    <svg viewBox="0 0 296 438">
+      <rect width="296" height="438" fill="#16283b" />
+      <circle cx="206" cy="104" r="40" fill="#f1e6c8" />
+      <path d="M0 236h296v202H0z" fill="#0e1b29" />
+      <path d="M0 236h296v10H0z" fill="#22384f" />
+      <path d="M44 172h44v74H44zM38 160h56v14H38z" fill="#22384f" />
+      <path d="M120 438v-92a28 28 0 0 1 56 0v92z" fill="#f1e6c8" />
+      <path d="M143 438v-46a5 5 0 0 1 10 0v46z" fill="#0e1b29" />
+      <circle cx="148" cy="380" r="6" fill="#0e1b29" />
+    </svg>
+    <dl>
+      <div>
+        <dt>导演</dt>
+        <dd><a>弗兰克·德拉邦特</a></dd>
+      </div>
+      <div>
+        <dt>编剧</dt>
+        <dd><a>弗兰克·德拉邦特</a> / <a>斯蒂芬·金</a></dd>
+      </div>
+      <div>
+        <dt>主演</dt>
+        <dd><a>蒂姆·罗宾斯</a> / <a>摩根·弗里曼</a> / <a>鲍勃·冈顿</a></dd>
+      </div>
+      <div>
+        <dt>类型</dt>
+        <dd>剧情 / 犯罪</dd>
+      </div>
+      <div>
+        <dt>制片国家/地区</dt>
+        <dd>美国</dd>
+      </div>
+      <div>
+        <dt>语言</dt>
+        <dd>英语</dd>
+      </div>
+      <div>
+        <dt>上映日期</dt>
+        <dd>1994-09-10(多伦多电影节)</dd>
+      </div>
+      <div>
+        <dt>片长</dt>
+        <dd>142分钟</dd>
+      </div>
+      <div>
+        <dt>又名</dt>
+        <dd>月黑高飞(港) / 刺激1995(台)</dd>
+      </div>
+      <div>
+        <dt>IMDb</dt>
+        <dd>tt0111161</dd>
+      </div>
+      <div>
+        <dt>其他评分</dt>
+        <dd><a>IMDb 9.3</a><i>(301万人)</i> / <a>烂番茄 89%</a> / <a>Metacritic 82</a></dd>
+      </div>
+    </dl>
+    <aside>豆瓣评分<b>9.7</b><em>★★★★★</em></aside>
+  </main>
+</html>

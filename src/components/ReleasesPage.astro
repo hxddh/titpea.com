@@ -91,11 +91,11 @@ for (const item of model.items) {
       </h2>
       <p class="sub">{model.undated.sub}</p>
     </header>
-    <ul class="set-body rows release-undated">
+    <ul class="set-body rows" data-count={model.undated.items.length}>
       {model.undated.items.map((item) => (
         <li>
           <a class="row" href={item.href}>
-            <img class="icon-plate" src={item.icon} alt="" width="56" height="56" loading="lazy" />
+            <img class="icon-plate" src={item.icon} alt="" width="72" height="72" loading="lazy" />
             <span>
               <strong>{item.name}</strong>
               {item.version && (

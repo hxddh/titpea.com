@@ -181,11 +181,7 @@
     }
   }
 
-  /* On the list's column, like every row beside it. */
-  .demo-chess {
-    margin: 0;
-  }
-
+  /* The line under the board starts where its status does. */
   .demo-chess .shot-caption {
     margin: 14px 0 0;
     text-align: left;
