@@ -2,20 +2,45 @@
 @layer tokens, base, chrome, components, demos, templates, locale, identity;
 
 @layer templates {
-  /* Releases: every product's latest release, newest first, each a list entry:
-   the product and its tag at the left, what changed at the right. */
+  /* Releases, newest first: the day at the left, staying while its releases
+   pass; each release is its product, its tag and what changed. */
+  .release-days {
+    margin-top: var(--section-y);
+  }
+
+  .release-day {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+    gap: 24px 48px;
+  }
+
+  .release-day + .release-day {
+    margin-top: clamp(56px, 7vw, 96px);
+  }
+
+  .release-date {
+    position: sticky;
+    top: 92px;
+    align-self: start;
+    margin: 0;
+    font-size: var(--text-title);
+    line-height: 56px;
+    font-variant-numeric: tabular-nums;
+  }
+
   .release-feed {
+    display: grid;
+    gap: clamp(40px, 4.4vw, 60px);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Icon, then the name over its tag and date. */
-  .release-entry .set-head {
+  /* Icon, name and tag on one line; the changes under the name. */
+  .release-entry {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: 0 18px;
-    align-content: center;
+    grid-template-columns: 56px auto minmax(0, 1fr);
+    gap: 8px 18px;
   }
 
   .release-entry-product {
@@ -24,31 +49,28 @@
   }
 
   .release-entry-product img {
-    grid-row: 1 / span 2;
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
   }
 
   .release-entry-product strong {
-    align-self: end;
+    align-self: center;
+    font-size: var(--text-heading-s);
     font-weight: 600;
-    line-height: 1.35;
     letter-spacing: -0.01em;
   }
 
-  .release-entry-tag {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 10px;
-    margin: 0;
+  .release-version {
+    align-self: center;
+    margin-left: -6px;
     color: var(--muted);
     font-size: var(--text-small);
     font-variant-numeric: tabular-nums;
-    line-height: 1.45;
   }
 
-  .release-version {
-    color: var(--ink-2);
+  .release-entry-body {
+    grid-column: 2 / -1;
+    min-width: 0;
   }
 
   /* The earlier tag the lines below describe. */
@@ -72,6 +94,7 @@
     padding: 0;
     color: var(--ink-2);
     line-height: 1.6;
+    text-wrap: pretty;
     list-style: none;
   }
 
@@ -104,19 +127,39 @@
     white-space: nowrap;
   }
 
-  /* Undated tools: a name and its version, on one line at every width. */
+  /* Undated tools: a name and its version. */
   .release-undated .row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
   }
 
   .release-undated .row-meta {
-    display: grid;
+    margin-top: 0;
   }
 
   @media (max-width: 900px) {
+    .release-day {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .release-date {
+      position: static;
+      line-height: 1.3;
+    }
+  }
+
+  @media (max-width: 640px) {
     .release-entry {
-      gap: 16px;
+      grid-template-columns: 44px auto minmax(0, 1fr);
+      gap: 12px 14px;
+    }
+
+    .release-entry-product img {
+      width: 44px;
+      height: 44px;
+    }
+
+    .release-entry-body {
+      grid-column: 1 / -1;
     }
   }
 }

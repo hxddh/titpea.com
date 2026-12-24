@@ -255,7 +255,7 @@ const showcaseLabels = showcases.map((showcase) => {
     />
   )}
 
-  <div class="sets">
+  <div class="product-sections">
     {demos.map((section) => (
       <DemoSection section={section} controls={controls} />
     ))}
@@ -295,7 +295,7 @@ const showcaseLabels = showcases.map((showcase) => {
           {model.family?.title ?? model.related?.title}
         </h2>
       </header>
-      <ul class="set-body rows">
+      <ul class="set-body rows" data-count={(model.family?.members ?? model.related?.items ?? []).length}>
         {model.family?.members.map((member) => {
           const Tag = member.current ? "span" : "a";
           return (
@@ -305,7 +305,7 @@ const showcaseLabels = showcases.map((showcase) => {
                 href={member.current ? undefined : member.href}
                 aria-current={member.current ? "page" : undefined}
               >
-                <img class="icon-plate" src={member.icon} alt="" width="48" height="48" loading="lazy" />
+                <img class="icon-plate" src={member.icon} alt="" width="56" height="56" loading="lazy" />
                 <span>
                   <strong>{member.name}</strong>
                   <span class="row-text">
@@ -319,7 +319,7 @@ const showcaseLabels = showcases.map((showcase) => {
         {model.related?.items.map((item) => (
           <li>
             <a class="row" href={item.href}>
-              <img class="icon-plate" src={item.icon} alt="" width="48" height="48" loading="lazy" />
+              <img class="icon-plate" src={item.icon} alt="" width="56" height="56" loading="lazy" />
               <span>
                 <strong>{item.name}</strong>
                 <span class="row-text">

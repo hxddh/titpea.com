@@ -16,8 +16,8 @@ const { model } = Astro.props;
   <section class="shell about-hero">
     <h1 class="display">{model.hero.title}</h1>
   </section>
-  <section class="shell set sets" aria-label={model.hero.eyebrow}>
-    <div class="set-head">
+  <section class="shell set" aria-label={model.hero.eyebrow}>
+    <div class="set-body">
       {model.person?.portrait && (
         <img
           class="about-portrait"
@@ -27,9 +27,6 @@ const { model } = Astro.props;
           height={model.person.portrait.height}
         />
       )}
-      <h2 class="set-title">{model.hero.eyebrow}</h2>
-    </div>
-    <div class="set-body">
       {model.person && (
         <div class="about-body">
           {model.person.paragraphs.map((paragraph) => (

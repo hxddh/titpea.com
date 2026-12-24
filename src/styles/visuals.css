@@ -2,304 +2,308 @@
 @layer tokens, base, chrome, components, demos, templates, locale, identity;
 
 @layer components {
-  .agent-manifest-visual {
-    padding: 30px;
-  }
-
-  .agent-manifest-head {
-    display: grid;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-
-  /* The mock's own title, set like a section heading but not one: it sits in
-   the hero, before the page's first real section. */
-  .agent-manifest-title {
-    margin: 0;
-    color: var(--ink);
-    font-family: var(--display-face);
-    font-size: clamp(1.5rem, 2.4vw, 1.75rem);
-    font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-
-  html:lang(zh) .agent-manifest-title {
-    font-synthesis: none;
-    letter-spacing: 0;
-  }
-
-  .agent-manifest-head p:not(.section-kicker) {
-    max-width: 68ch;
-    margin: 0;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.58;
-  }
-
-  .agent-flow-line {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    color: var(--label);
-    font-family: var(--mono);
-    font-size: 12px;
-  }
-
-  .agent-manifest-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow: visible;
-    border: 0;
-    background: transparent;
-    gap: 32px;
-  }
-
-  .agent-manifest-grid div {
-    display: grid;
-    align-content: start;
-    gap: 8px;
-    min-height: 0;
-    padding: 18px 0 0;
-    background: transparent;
-    border-top: 1px solid var(--line);
-  }
-
-  .agent-manifest-grid span {
-    color: var(--label);
-    font-family: var(--mono);
-    font-size: 12px;
-  }
-
-  .agent-manifest-grid strong {
-    color: var(--ink);
-    font-size: 18px;
-    line-height: 1.28;
-  }
-
-  .agent-manifest-grid p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  /* —— Agent Radar / httpmon / SkillMap visual frame —— */
-  .diagnostic-visual,
-  .httpmon-terminal-visual,
-  .terminal-brief-visual {
-    position: relative;
-    min-height: auto;
+  /* —— A terminal window (TerminalWindow.astro) ——
+   The one dark object of the site, the same in both themes, as a terminal is.
+   White is what was typed and printed, grey the window's own words. */
+  .term {
     overflow: hidden;
-    border: 1px solid var(--soft-line);
     border-radius: var(--radius-window);
-    background: var(--paper-raised);
+    color: var(--term-ink);
+    background: var(--term);
+    box-shadow:
+      inset 0 0 0 1px var(--term-line),
+      var(--shadow-shot);
     text-align: left;
   }
 
-  /* Captured terminal output (httpmon, Agent Radar): light
-   paper like every other picture on the page, not a black block. Ink for
-   what was typed and printed, muted for labels and the frame's own words. */
-  .httpmon-terminal-visual,
-  .terminal-brief-visual {
-    display: grid;
-    /* A long URL wraps on a phone instead of widening the frame past its edge. */
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    overflow-wrap: anywhere;
-    padding: 0;
-    color: var(--ink);
-    font-family: var(--mono);
-    background: var(--surface);
-    border-color: var(--soft-line);
-  }
-
-  .httpmon-terminal-bar,
-  .httpmon-terminal-foot,
-  .terminal-brief-bar,
-  .terminal-brief-foot {
+  .term-bar {
+    position: relative;
     display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 24px;
-    color: var(--muted);
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 84px;
+    border-bottom: 1px solid var(--term-line);
+    color: var(--term-dim);
     font-size: 13px;
+    font-weight: 500;
+    text-align: center;
   }
 
-  .httpmon-terminal-bar,
-  .terminal-brief-bar {
-    border-bottom: 1px solid var(--line);
+  /* The three window buttons, unlit: one dot and two shadows of it. */
+  .term-lights {
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    color: var(--term-light);
+    background: currentColor;
+    box-shadow:
+      20px 0 currentColor,
+      40px 0 currentColor;
+    transform: translateY(-50%);
   }
 
-  .httpmon-terminal-command,
-  .httpmon-terminal-request,
-  .httpmon-terminal-response,
-  .terminal-brief-command,
-  .terminal-brief-files,
-  .terminal-brief-brief {
+  .term-screen {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 7px;
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--line);
+    gap: 26px;
+    padding: 28px 32px 32px;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
   }
 
-  .httpmon-terminal-command,
-  .terminal-brief-command {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 7px;
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  .httpmon-terminal-command strong,
-  .httpmon-terminal-request strong,
-  .httpmon-terminal-response strong,
-  .terminal-brief-command strong,
-  .terminal-brief-brief strong {
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
-  .httpmon-terminal-request span,
-  .httpmon-terminal-response span,
-  .terminal-brief-files span,
-  .terminal-brief-brief span {
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-
-  .httpmon-terminal-request p,
-  .httpmon-terminal-response p {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .httpmon-terminal-response code {
-    overflow: hidden;
-    color: var(--ink);
-    font-size: 13px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .terminal-brief-files ul {
-    display: grid;
-    gap: 6px;
+  .term-screen p,
+  .term-screen ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .terminal-brief-files code {
-    color: var(--ink);
+  .term-command {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    font-weight: 600;
+  }
+
+  .term-prompt {
+    color: var(--term-mark);
+  }
+
+  .term-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--term-dim);
     font-size: 13px;
   }
 
-  .terminal-brief-brief {
-    display: grid;
-    gap: 7px;
+  .term-dim {
+    color: var(--term-dim);
+    font-size: 13px;
   }
 
-  .httpmon-terminal-foot,
-  .terminal-brief-foot {
-    border-bottom: 0;
-  }
-
-  /* —— Pulse menu-bar visual —— */
-  .pulse-menubar-visual {
-    position: relative;
-    display: grid;
-    gap: 0;
+  .term-body {
     overflow: hidden;
-    min-height: auto;
-    border: 1px solid var(--soft-line);
-    border-radius: var(--radius-window);
-    background: var(--paper);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .term-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 24px;
+    padding: 14px 32px 16px;
+    border-top: 1px solid var(--term-line);
+    color: var(--term-dim);
+    font-size: 13px;
+  }
+
+  /* —— StorageOps: a diagnosis from the input to the answer —— */
+  .skill-map {
+    padding: clamp(24px, 4.4vw, 48px);
     text-align: left;
   }
 
-  .pulse-menubar-bar,
-  .pulse-menubar-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 24px;
-    font-family: var(--mono);
+  .skill-map p {
+    margin: 0;
+  }
+
+  .skill-map-head {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 32px;
+    color: var(--ink-2);
+    text-align: center;
+  }
+
+  .skill-map-head p {
+    text-wrap: balance;
+  }
+
+  :lang(zh) .skill-map-head p {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* The mock's own title, set like a section heading but not one: it sits in
+   the hero, before the page's first real section. */
+  .skill-map-title {
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+  }
+
+  /* What goes in and who answers: the two ends of the line. */
+  .skill-map-end {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto !important;
+    padding: 9px 18px;
+    border-radius: 20px;
+    color: var(--ink-2);
+    background: var(--code-bg);
     font-size: 13px;
-    letter-spacing: 0;
+    text-align: center;
+  }
+
+  .skill-map-steps {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-map-steps li {
+    display: grid;
+    grid-template-columns: 72px 190px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 18px 0;
+  }
+
+  .skill-map-steps li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .skill-map-kind {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .skill-map-steps strong {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .skill-map-steps p {
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  /* —— Pulse: the menu bar's right end and the panel under its lamp —— */
+  .pulse-menubar-visual {
+    width: min(480px, 100%);
+    margin-inline: auto;
+    text-align: left;
   }
 
   .pulse-menubar-bar {
-    border-bottom: 1px solid var(--line);
-    color: var(--label);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    width: fit-content;
+    min-height: 32px;
+    margin: 0 0 8px auto;
+    padding: 0 14px 0 4px;
+    border-radius: 10px;
+    color: var(--ink);
+    background: var(--surface);
+    box-shadow: var(--shadow-shot);
+    font-size: 13px;
+    font-weight: 500;
   }
 
   .pulse-menubar-glance {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: var(--ink);
-    font-size: 13px;
+    gap: 6px;
+    min-height: 24px;
+    padding: 0 9px;
+    border-radius: 6px;
+    background: var(--code-bg);
     font-weight: 600;
   }
 
+  .pulse-menubar-glance span:empty:not(.pulse-lamp) {
+    display: none;
+  }
+
+  .pulse-menubar-battery {
+    position: relative;
+    width: 23px;
+    height: 11px;
+    border: 1px solid var(--muted);
+    border-radius: 3.5px;
+  }
+
+  .pulse-menubar-battery::before {
+    content: "";
+    position: absolute;
+    inset: 1.5px 5px 1.5px 1.5px;
+    border-radius: 1.5px;
+    background: var(--ink);
+  }
+
+  .pulse-menubar-battery::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: -3px;
+    width: 1.5px;
+    height: 3px;
+    border-radius: 0 1px 1px 0;
+    background: var(--muted);
+  }
+
+  .pulse-menubar-clock {
+    font-variant-numeric: tabular-nums;
+  }
+
   .pulse-menubar-panel {
-    display: grid;
-    gap: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow-shot);
   }
 
   .pulse-menubar-header {
-    display: grid;
-    gap: 4px;
-    padding: 20px 24px 16px;
-    border-bottom: 1px solid var(--soft-line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px 14px;
   }
 
   .pulse-menubar-header strong {
-    color: var(--ink);
     font-size: 15px;
+    font-weight: 600;
     line-height: 1.3;
   }
 
   .pulse-menubar-header span {
+    flex: none;
     color: var(--muted);
-    font-family: var(--mono);
     font-size: 13px;
   }
 
   .pulse-menubar-section {
-    display: grid;
-    gap: 10px;
-    padding: 16px 24px;
-    border-bottom: 1px solid var(--soft-line);
+    padding: 0 8px 10px;
   }
 
   .pulse-menubar-title {
     margin: 0;
-    color: var(--label);
-    font-family: var(--mono);
-    font-size: 13px;
+    padding: 0 10px 4px;
+    color: var(--muted);
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0;
   }
 
   .pulse-menubar-section ul {
     display: grid;
-    gap: 10px;
+    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -310,32 +314,30 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 10px;
     align-items: start;
+    padding: 10px 12px;
+    border-radius: 12px;
   }
 
   .pulse-row strong {
     display: block;
-    color: var(--ink);
     font-size: 15px;
+    font-weight: 500;
     line-height: 1.35;
   }
 
   .pulse-row p {
-    margin: 3px 0 0;
+    margin: 1px 0 0;
     color: var(--muted);
-    font-family: var(--mono);
     font-size: 13px;
     line-height: 1.45;
   }
 
   .pulse-row em {
     color: var(--muted);
-    background: transparent;
-    border-radius: 0;
-    padding: 4px 0;
-    font-family: var(--mono);
     font-size: 13px;
     font-style: normal;
-    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    line-height: 20px;
   }
 
   .pulse-lamp {
@@ -367,20 +369,34 @@
     clip-path: polygon(8% 52%, 24% 36%, 41% 53%, 76% 14%, 92% 29%, 42% 85%);
   }
 
+  /* What the picture is, and its Pause, on the page under it. */
   .pulse-menubar-foot {
-    color: var(--label);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 18px;
+    margin-top: 18px;
+    color: var(--muted);
     font-size: 13px;
   }
 
-  /* Narrow screens: product visuals keep their box but shed padding, and
-   side-by-side mock grids stack. */
-  @media (max-width: 900px) {
-    .agent-manifest-visual {
-      padding: 20px;
+  @media (max-width: 640px) {
+    .term-screen {
+      gap: 20px;
+      padding: 20px 18px 24px;
+      font-size: 13px;
     }
 
-    .agent-manifest-grid {
-      grid-template-columns: 1fr;
+    .term-foot {
+      padding-inline: 18px;
+    }
+
+    .skill-map-steps li {
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .skill-map-steps p {
+      grid-column: 1 / -1;
     }
   }
 

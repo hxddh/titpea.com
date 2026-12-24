@@ -1,5 +1,5 @@
 @layer tokens {
-  /* Design tokens (DESIGN.md, v10). The site is black and white; every product
+  /* Design tokens (DESIGN.md, v11). The site is black and white; every product
    brings its own colour, one ground and one text colour, and wears it on Home
    and on its own page. */
   :root {
@@ -88,6 +88,14 @@
     /* Where a moving piece starts, relative to its new square; public/scripts/demo-chess.js sets them. */
     --piece-dx: 0px;
     --piece-dy: 0px;
+
+    /* A terminal window: the same in both themes (visuals.css). */
+    --term: #1b1b1f;
+    --term-ink: #f2f2f4;
+    --term-dim: #a6a6ae;
+    --term-line: rgba(255, 255, 255, 0.1);
+    --term-light: #4b4b52;
+    --term-mark: #5fd0a6;
 
     /* Type */
     --sans:

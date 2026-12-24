@@ -4,7 +4,7 @@
 @layer templates {
   /* Product pages (ProductPage.astro): a hero on the product's own ground,
    its capture hanging over the ground's edge; then each showcase large; then
-   one list: what it does, how to start, questions, its neighbours. */
+   what it does, how to start, questions and its neighbours, on one axis. */
 
   /* The ground runs up behind the site's capsule (76px tall with its margins). */
   .product-hero-ground {
@@ -217,8 +217,8 @@
     box-shadow: var(--shadow-shot);
   }
 
-  /* A live demo draws its own window: it stands on the ground without a frame. */
-  .hero-figure .hero-object:has(.hero-demo) {
+  /* A live demo, a terminal and the menu bar draw their own window: they stand on the ground without a frame. */
+  .hero-figure .hero-object:has(.hero-demo, .term, .pulse-menubar-visual) {
     background: none;
     box-shadow: none;
     text-align: center;
@@ -338,27 +338,32 @@
     margin-block: clamp(32px, 4vw, 56px);
   }
 
-  /* Features: a claim and what stands behind it, two across. */
+  /* Features: a claim and what stands behind it, three across, open. */
   .feature-points {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 34px 48px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(36px, 4vw, 56px) clamp(32px, 4.4vw, 64px);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  .set-body.feature-points[data-count="2"],
+  .set-body.feature-points[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 880px;
+  }
+
   .feature-points h3 {
     margin: 0;
-    font-size: var(--text-body);
-    line-height: 1.45;
+    font-size: var(--text-heading-s);
+    line-height: 1.35;
   }
 
   .feature-points p {
-    margin: 4px 0 0;
+    margin: 8px 0 0;
     color: var(--ink-2);
-    font-size: var(--text-small);
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   /* Commands: what a reader types first, each with a copy button. */
@@ -436,15 +441,13 @@
   }
 
   .command-agent {
-    margin-top: 32px;
-    padding-top: 28px;
-    border-top: 1px solid var(--line);
+    margin-top: 40px;
   }
 
   .command-agent-title {
     margin: 0 0 6px;
     color: var(--ink);
-    font-size: var(--text-small);
+    font-size: var(--text-heading-s);
     font-weight: 600;
     letter-spacing: -0.01em;
   }
@@ -461,10 +464,6 @@
   }
 
   /* FAQ: an accordion on hairlines, the first answer open. */
-  .faq-list {
-    margin-block: -16px;
-  }
-
   .faq-item {
     border-bottom: 1px solid var(--line);
   }
@@ -476,8 +475,8 @@
   .faq-item summary {
     position: relative;
     min-height: 44px;
-    padding: 16px 32px 16px 0;
-    font-size: var(--text-body);
+    padding: 20px 36px 20px 0;
+    font-size: var(--text-heading-s);
     font-weight: 600;
     line-height: 1.45;
     letter-spacing: -0.01em;
@@ -511,7 +510,7 @@
   .faq-answer {
     max-width: var(--measure);
     margin: -4px 0 0;
-    padding: 0 0 20px;
+    padding: 0 0 26px;
     color: var(--ink-2);
     line-height: 1.6;
   }
@@ -727,6 +726,10 @@
   }
 
   @media (max-width: 900px) {
+    .set-body.feature-points {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .product-section {
       scroll-margin-top: var(--section-index-mobile-scroll-margin);
     }
@@ -743,9 +746,9 @@
       max-width: 360px;
     }
 
-    .feature-points {
+    .set-body.feature-points {
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+      gap: 28px;
     }
 
     /* A claim of twelve characters keeps one line on a phone. */

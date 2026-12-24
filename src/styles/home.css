@@ -63,6 +63,40 @@
     }
   }
 
+  /* The icons land one after another; the scenes settle as they come into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    .shelf li {
+      animation: land 0.7s var(--ease) both;
+    }
+
+    @supports (animation-delay: calc(sibling-index() * 1ms)) {
+      .shelf li {
+        animation-delay: calc(sibling-index() * 22ms);
+      }
+    }
+
+    @supports (animation-timeline: view()) {
+      .scenes li {
+        animation: settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
+  @keyframes land {
+    from {
+      opacity: 0;
+      transform: translateY(26px) scale(0.86);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: translateY(56px) scale(0.965);
+    }
+  }
+
   /* One line on a wide screen. */
   .home-hero .lead {
     max-width: 42em;
@@ -220,45 +254,137 @@
     }
   }
 
-  /* The tools that hand a file on: a line runs from one icon to the next, the
-   format they share written on it. */
-  .handoffs .rows {
-    margin-bottom: -13px;
+  /* The tools that hand a file on: two cards, each a line running from one
+   icon to the next with the format they share written on it. */
+  .flows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: clamp(32px, 4vw, 56px);
   }
 
-  .handoff-format {
+  .flow {
+    padding: clamp(28px, 3.4vw, 48px);
+    border-radius: var(--radius-scene);
+    background: var(--paper-raised);
+    text-align: center;
+  }
+
+  .flow-title {
+    margin: 0;
+    font-size: var(--text-title);
+    line-height: 1.25;
+  }
+
+  .flow-steps {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flow-steps li {
     position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 30px;
-    padding-left: 66px;
-    color: var(--muted);
-    font-size: var(--text-meta);
   }
 
-  .handoff-format::before {
+  /* From the middle of this icon to the middle of the next. */
+  .flow-steps li:not(:last-child)::before {
     content: "";
     position: absolute;
-    top: -9px;
-    bottom: -9px;
-    left: 24px;
-    width: 1px;
+    top: 36px;
+    left: calc(50% + 52px);
+    width: calc(100% - 104px);
+    height: 1px;
     background: var(--soft-line);
   }
 
-  /* The coding-agent setup, one more entry of the same list. */
+  .flow-format {
+    position: absolute;
+    top: 36px;
+    left: 100%;
+    z-index: 1;
+    padding: 0 10px;
+    color: var(--ink-2);
+    background: var(--paper-raised);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    line-height: 1.5;
+    transform: translate(-50%, -50%);
+  }
+
+  .flow-step {
+    display: block;
+    padding-inline: 10px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .flow-step:hover {
+    text-decoration: none;
+  }
+
+  .flow-step img {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .flow-step strong {
+    display: block;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .flow-step .row-text {
+    max-width: 17em;
+    margin-inline: auto;
+  }
+
+  /* The coding-agent setup: its words, then the commands. */
+  .flow-setup {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 24px 48px;
+    text-align: left;
+  }
+
+  .flow-setup .sub {
+    margin-top: 10px;
+    font-size: var(--text-small);
+    line-height: 1.55;
+  }
+
+  .flow-setup .sub a {
+    white-space: nowrap;
+  }
+
   .jobs-setup-code-wrap {
     position: relative;
+    min-width: 0;
   }
 
   .jobs-setup-code {
     margin: 0;
-    padding: 18px 110px 18px 20px;
-    overflow-x: auto;
+    padding: 18px 96px 18px 20px;
     border-radius: 16px;
-    background: var(--paper-raised);
-    font-size: var(--text-small);
-    line-height: 1.7;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: var(--text-meta);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  /* One command a line; what wraps hangs under it. */
+  .jobs-setup-code span {
+    display: block;
+    padding-left: 2ch;
+    text-indent: -2ch;
   }
 
   .jobs-copy-button {
@@ -287,6 +413,25 @@
     display: none;
   }
 
+  @media (hover: hover) {
+    .flow-step:hover img {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Everything, by line: a line's name over its products. */
+  .group {
+    margin-top: clamp(40px, 4.6vw, 64px);
+  }
+
+  .group-title {
+    margin: 0 0 12px;
+    padding: 0 16px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-title);
+    line-height: 1.25;
+  }
+
   /* Half a tablet is a tall scene: the popup widens to reach its edge. */
   @media (max-width: 1000px) {
     [data-frame="popup"] .scene-picture {
@@ -297,6 +442,10 @@
   @media (max-width: 760px) {
     .shelf li {
       width: calc((100% - 5 * var(--shelf-gap)) / 6);
+    }
+
+    .group-title {
+      padding-inline: 0;
     }
 
     .scenes {
@@ -348,16 +497,43 @@
       mask-image: linear-gradient(transparent, #000 60px);
     }
 
-    .handoff-format {
-      padding-left: 58px;
+    .flows {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
     }
 
-    .handoff-format::before {
-      left: 22px;
+    .flow {
+      padding-inline: 18px;
+      border-radius: 22px;
+    }
+
+    .flow-steps li:not(:last-child)::before {
+      top: 32px;
+      left: calc(50% + 40px);
+      width: calc(100% - 80px);
+    }
+
+    .flow-format {
+      top: 32px;
+      padding: 0 6px;
+    }
+
+    .flow-step {
+      padding-inline: 6px;
+    }
+
+    .flow-step img {
+      width: 64px;
+      height: 64px;
+    }
+
+    .flow-setup {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: 22px;
     }
 
     .jobs-setup-code {
-      padding: 18px 20px 68px;
+      padding: 18px 18px 64px;
     }
 
     .jobs-copy-button {
@@ -368,6 +544,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .shelf a,
+    .flow-step img,
     .scene-picture {
       transition: none;
     }

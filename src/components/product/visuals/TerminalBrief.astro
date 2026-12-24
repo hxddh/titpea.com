@@ -1,5 +1,6 @@
 ---
 import type { Visual } from "../../../content/schema";
+import TerminalWindow from "./TerminalWindow.astro";
 
 interface Props {
   visual: Extract<Visual, { kind: "terminalBrief" }>;
@@ -8,19 +9,9 @@ interface Props {
 const { visual } = Astro.props;
 ---
 
-<div class="terminal-brief-visual" role="group" aria-label={visual.label}>
-  <div class="terminal-brief-bar">
-    <span>{visual.kicker}</span>
-    <span>{visual.status}</span>
-  </div>
-  <div class="terminal-brief-command">
-    <span>$</span>
-    <strong>
-      <code>{visual.command}</code>
-    </strong>
-  </div>
-  <div class="terminal-brief-files">
-    <span>{visual.filesLabel}</span>
+<TerminalWindow label={visual.label} title={visual.kicker} command={visual.command} notes={visual.footnotes}>
+  <div class="term-block">
+    <span class="term-label">{visual.filesLabel}</span>
     <ul>
       {visual.files.map((file) => (
         <li>
@@ -29,13 +20,8 @@ const { visual } = Astro.props;
       ))}
     </ul>
   </div>
-  <div class="terminal-brief-brief">
-    <span>{visual.briefLabel}</span>
-    <strong>{visual.brief}</strong>
+  <div class="term-block">
+    <span class="term-label">{visual.briefLabel}</span>
+    <p class="term-line">{visual.brief}</p>
   </div>
-  <div class="terminal-brief-foot">
-    {visual.footnotes.map((item) => (
-      <span>{item}</span>
-    ))}
-  </div>
-</div>
+</TerminalWindow>

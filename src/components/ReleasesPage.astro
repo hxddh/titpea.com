@@ -15,6 +15,13 @@ interface Props {
 }
 
 const { model } = Astro.props;
+// One entry a day at the left, its releases at the right: a date is said once.
+const days: Array<{ date?: string; iso?: string; items: typeof model.items }> = [];
+for (const item of model.items) {
+  const day = days.at(-1);
+  if (day && day.date === item.released) day.items.push(item);
+  else days.push({ date: item.released, iso: item.published, items: [item] });
+}
 ---
 
 <SiteLayout seo={model.seo} current={model.current} locale={model.locale} language={model.language}>
@@ -26,55 +33,55 @@ const { model } = Astro.props;
     </a>
   </section>
 
-  <section class="shell sets" aria-label={model.hero.title}>
-    <ol class="release-feed" data-visual-live>
-      {model.items.map((item) => (
-        <li class="set release-entry">
-          <div class="set-head">
-            <a class="release-entry-product" href={item.href}>
-              <img src={item.icon} alt="" width="48" height="48" loading="lazy" />
-              <strong>{item.name}</strong>
-            </a>
-            <p class="release-entry-tag">
-              <span class="release-version">{item.version}</span>
-              {item.released && <time datetime={item.published}>{item.released}</time>}
-            </p>
-          </div>
-          <div class="set-body">
-            {item.itemsVersion && (item.summary || item.items.length > 0) && (
-              <p class="release-entry-of">{item.itemsVersion}</p>
-            )}
-            {item.summary && (
-              <p class="release-entry-summary">
-                <Prose text={item.summary} />
-              </p>
-            )}
-            {item.items.length > 0 && (
-              <ul class="release-entry-items">
-                {item.items.map((line) => (
-                  <li>
-                    <Prose text={line} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div class="release-entry-foot">
-              <a class="textlink" href={item.notesUrl} rel="noreferrer">
-                {model.notesLabel}
+  <section class="shell release-days" aria-label={model.hero.title} data-visual-live>
+    {days.map((day) => (
+      <div class="release-day">
+        <h2 class="release-date">{day.date && <time datetime={day.iso}>{day.date}</time>}</h2>
+        <ol class="release-feed">
+          {day.items.map((item) => (
+            <li class="release-entry">
+              <a class="release-entry-product" href={item.href}>
+                <img src={item.icon} alt="" width="56" height="56" loading="lazy" />
+                <strong>{item.name}</strong>
               </a>
-              {item.earlier.length > 0 && (
-                <p class="release-entry-earlier">
-                  <span>{model.earlierLabel}</span>
-                  {item.earlier.map((entry) => (
-                    <span class="release-entry-earlier-item">{entry.version}</span>
-                  ))}
-                </p>
-              )}
-            </div>
-          </div>
-        </li>
-      ))}
-    </ol>
+              <span class="release-version">{item.version}</span>
+              <div class="release-entry-body">
+                {item.itemsVersion && (item.summary || item.items.length > 0) && (
+                  <p class="release-entry-of">{item.itemsVersion}</p>
+                )}
+                {item.summary && (
+                  <p class="release-entry-summary">
+                    <Prose text={item.summary} />
+                  </p>
+                )}
+                {item.items.length > 0 && (
+                  <ul class="release-entry-items">
+                    {item.items.map((line) => (
+                      <li>
+                        <Prose text={line} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div class="release-entry-foot">
+                  <a class="textlink" href={item.notesUrl} rel="noreferrer">
+                    {model.notesLabel}
+                  </a>
+                  {item.earlier.length > 0 && (
+                    <p class="release-entry-earlier">
+                      <span>{model.earlierLabel}</span>
+                      {item.earlier.map((entry) => (
+                        <span class="release-entry-earlier-item">{entry.version}</span>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
   </section>
 
   <section class="shell set" aria-labelledby="undated-title">
@@ -88,9 +95,15 @@ const { model } = Astro.props;
       {model.undated.items.map((item) => (
         <li>
           <a class="row" href={item.href}>
-            <img class="icon-plate" src={item.icon} alt="" width="48" height="48" loading="lazy" />
-            <strong>{item.name}</strong>
-            <span class="row-meta">{item.version && <span class="tag-version">{item.version}</span>}</span>
+            <img class="icon-plate" src={item.icon} alt="" width="56" height="56" loading="lazy" />
+            <span>
+              <strong>{item.name}</strong>
+              {item.version && (
+                <span class="row-meta">
+                  <span class="tag-version">{item.version}</span>
+                </span>
+              )}
+            </span>
           </a>
         </li>
       ))}

@@ -46,10 +46,13 @@
     text-wrap: pretty;
   }
 
-  /* A Chinese lede, and the line on a scene, wrap between its phrases (at punctuation and spaces), in
-   balanced lines, so neither a word nor a character is left alone. */
-  :lang(zh) :is(.lead, .showcase-tall .scene-text p) {
+  :lang(zh) .showcase-tall .scene-text p {
     line-height: 1.75;
+  }
+
+  /* A Chinese lede, and any other centred line, wrap between its phrases (at punctuation and spaces), in
+   balanced lines, so neither a word nor a character is left alone. */
+  :lang(zh) :is(.lead, .showcase-tall .scene-text p, .set-head .sub, .figure-note) {
     letter-spacing: 0;
     text-wrap: balance;
     word-break: keep-all;

@@ -4,7 +4,7 @@ Bilingual (`en` / `zh`) Astro 7 static site for [titpea.com](https://titpea.com/
 
 ## Read first
 
-- [DESIGN.md](DESIGN.md) — design v10: which file owns each fact (the table under "One source per fact"), the page shapes, voice, type, colour, and review order.
+- [DESIGN.md](DESIGN.md) — design v11: which file owns each fact (the table under "One source per fact"), the page shapes, voice, type, colour, and review order.
 - `src/content/schema.ts` — the whole content model.
 - `src/styles/tokens.css` — spacing, type, color, depth. Do not invent parallel tokens; shadows and blur come only from here, and every product's scene (`--scene`, `--on-scene`).
 
@@ -28,7 +28,7 @@ Settled design decisions in DESIGN.md are the owner's. Do not reverse them, and 
 
 ### Styles
 
-`global.css` declares the cascade layers, lowest first — `tokens, base, chrome, components, demos, templates, locale, identity` — and loads on every page: `fonts`, `tokens`, `base`, `chrome`, `shared` (the page language every page uses: the heroes and title roles, the list `.set` and its rows, the scene, facts, text links, code spans), `locale` (Chinese optics) and `identity` (icon plates, display lines). Layer order, not specificity, decides between files, so do not prefix a selector (`html `, a doubled class) to win; put the rule in the right layer.
+`global.css` declares the cascade layers, lowest first — `tokens, base, chrome, components, demos, templates, locale, identity` — and loads on every page: `fonts`, `tokens`, `base`, `chrome`, `shared` (the page language every page uses: the heroes and title roles, the section `.set` and its rows, the scene, facts, text links, code spans), `locale` (Chinese optics) and `identity` (icon plates, display lines). Layer order, not specificity, decides between files, so do not prefix a selector (`html `, a doubled class) to win; put the rule in the right layer.
 
 Everything else is imported by the component that renders it: `home` (HomePage), `about` (AboutPage), `releases` (ReleasesPage), `privacy` (PrivacyPage), `document` (the hand-written privacy policies and the 404), and `visuals`, `demo` and `product` (ProductPage). One route renders every product, so a live demo's sheet (`demo-<name>.css`) is linked by `src/components/product/demo-styles.ts` only on the pages that play it. A stylesheet that is not imported by `global.css` starts with the same `@layer` statement; `npm run check:dist` fails when a page's sheets set the layers up in another order, or when a page off the product pages loads more than 40 KB of CSS.
 

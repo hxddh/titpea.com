@@ -741,7 +741,7 @@ for (const file of styleFiles.filter((file) => file !== "src/styles/tokens.css")
       if (/rgba?\(|#[0-9a-f]{3,8}\b/i.test(value)) fail(`${file}:${index + 1}: raw color in ${declaration[1]}`);
     }
     if (/(linear|radial|conic)-gradient/.test(line) && !/mask-image|#000/.test(line)) {
-      fail(`${file}:${index + 1}: gradient in a page stylesheet (grounds are flat, design v10)`);
+      fail(`${file}:${index + 1}: gradient in a page stylesheet (grounds are flat, design v11)`);
     }
   });
 }

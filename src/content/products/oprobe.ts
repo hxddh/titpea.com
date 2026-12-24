@@ -3,10 +3,10 @@ import { defineProduct } from "../schema";
 // oprobe: a profiler for Apache OpenDAL operators. Facts: the repo's README.md,
 // README.zh-CN.md, CHANGELOG.md, docs/install.md, docs/app.md and docs/privacy.md
 // at v9.10.0 (copy and cards), rechecked with docs/cli.md at v11.0.0 (FAQ). The
-// hero and the demo/prove captured outputs are verbatim stdout from real
-// `oprobe demo` and `oprobe prove last --detail` runs on the v11.0.0 Linux CLI.
-// The repository's only app screenshots show 2.0.1, whose toolbar and commands
-// are gone, so the page shows none until there are captures of the current app.
+// captured outputs are verbatim stdout of `oprobe demo` and `oprobe prove last
+// --detail` (its two method notes left out) on the v13.0.0 Linux build, and the
+// screenshots are its GTK 4 window at 2x (2558×1718) on that same run, with the
+// remedy proved from the window (scripts/captures/README.md).
 // The name is not translated; the Chinese README calls it an OpenDAL operator 的性能剖析器.
 export default defineProduct({
   slug: "oprobe",
@@ -56,18 +56,28 @@ export default defineProduct({
       ],
     },
     visual: {
-      kind: "terminalBrief",
+      kind: "screenshot",
       label: "oprobe",
-      kicker: "Captured CLI output",
-      status: "Attention",
-      command: "oprobe demo",
-      filesLabel: "NEXT",
-      files: ["oprobe prove 20261215-053738-353c tail_stragglers"],
-      briefLabel: "The remedy it names",
-      brief:
-        "remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)",
-      footnotes: ["953.0 ops/s · p50 10.0ms · p99 261ms", "prove: 1296 ops/s (+29.7%), p99 -68.4%"],
+      image: {
+        src: "/assets/oprobe-prove-en.webp",
+        alt: "oprobe’s Operator view after a prove on its demo lab: goodput +30.0% with a 95% interval of +13.8% to +48.6% over three pairs of trials, marked improved, a forest plot of six metrics with p99 down 68.4%, and the latency tails of A and B.",
+        width: 2558,
+        height: 1718,
+      },
+      caption: "One run on the built-in lab, its remedy proved: goodput up 30.0%.",
+      asOf: "v13.0.0",
     },
+    showcases: [
+      {
+        src: "/assets/oprobe-profile-en.webp",
+        alt: "oprobe’s Profile view of a demo run: 998 operations a second, p99 261 ms, and one finding, server stragglers, with its measurements, the share of operations slower than each latency, the remedy layers.tail_cut and its trade-off.",
+        width: 2558,
+        height: 1718,
+        asOf: "v13.0.0",
+        title: "Every finding shows its numbers",
+        body: "A run opens on what it found: how many requests lag, the time they cost, the latency curve behind the claim, one remedy and its trade-off.",
+      },
+    ],
     commands: {
       title: "Get started",
       sub: "The script installs both app and CLI; GitHub Releases also ships Windows `.msi`, `.deb`/`.rpm` and a CLI-only build.",
@@ -81,15 +91,15 @@ export default defineProduct({
           comment: "Profile a misbehaving S3 lab on your laptop: no account needed",
           command: "oprobe demo",
           capturedOutput:
-            "[Attention] 2.4% of GetObject, 2.7% of PutObject and 2.5% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261215-053738-353c\n  ▲ 1 tail_stragglers (high confidence)\n      111 GetObject stragglers wait ~261ms for the first byte against ~9.89ms for a typical\n      GetObject; 61 PutObject stragglers wait ~261ms for the first byte against ~9.93ms for a\n      typical PutObject; 19 HeadObject stragglers wait ~261ms for the first byte against ~9.84ms for\n      a typical HeadObject; operation p50 10.0ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261215-053738-353c tail_stragglers\n  953.0 ops/s · 53.7 MiB/s · p50 10.0ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261215-053738-353c --detail · terms: https://github.com/hxddh/oprobe/blob/v11.0.0/docs/concepts.md#glossary",
-          asOf: "v11.0.0",
+            "[Attention] 3.0% of PutObject, 2.1% of GetObject and 3.1% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261224-032737-4a5a\n  ▲ 1 tail_stragglers (high confidence)\n      72 PutObject stragglers wait ~261ms for the first byte against ~9.58ms for a typical\n      PutObject; 103 GetObject stragglers wait ~261ms for the first byte against ~9.58ms for a\n      typical GetObject; 24 HeadObject stragglers wait ~260ms for the first byte against ~9.53ms for\n      a typical HeadObject; operation p50 9.74ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261224-032737-4a5a tail_stragglers\n  998.0 ops/s · 56.2 MiB/s · p50 9.74ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261224-032737-4a5a --detail · terms: https://github.com/hxddh/oprobe/blob/v13.0.0/docs/concepts.md#glossary",
+          asOf: "v13.0.0",
         },
         {
           comment: "A/B-test the top remedy and print the forest plot and layer diff",
           command: "oprobe prove last --detail",
           capturedOutput:
-            'Set `layers.tail_cut = on`, `layers.retry.min_delay = 20ms`: goodput 991 ops/s → 1296 ops/s, p99 -68.4 %, moderate confidence.\nimproved on goodput: +29.7 %, 95 % interval [+9.1, +54.3] (3 pairs of trials, noise ±2.0 %) · lab://demo (local lab)\nchange by metric (95 % intervals; ┊ no change, ░ noise; only the objective decides):\n  goodput (objective)  +29.7 % [+9.1 %, +54.3 %]                       ┊░ ├───●─────┤\n  p99                  -68.4 % [-72.1 %, -64.1 %]      ├●┤             ┊░\n  requests/op          +2.3 % [-9.8 %, +16.0 %]                      ├─┼●──┤\n  bytes moved/byte     +0.7 % [-11.2 %, +14.2 %]                     ├─┼●──┤\n  throttled            +0.00 pp [-0.13 pp, +0.10 pp]    ├──────────────●───────────┤\n  errors               +0.00 pp [-0.13 pp, +0.10 pp]   ├───────────────●────────────┤\n+ TailCutLayer::builder().safety_factor(1.5).min_samples(32).min_deadline(Duration::from_millis(50)).max_deadline(Duration::from_secs(10)).build()\n~ RetryLayer::new().with_min_delay(Duration::from_millis(20))\nop.toml:\n[layers]\nretry = { min_delay = "20ms" }\ntail_cut = true',
-          asOf: "v11.0.0",
+            'Set `layers.tail_cut = on`, `layers.retry.min_delay = 20ms`: goodput 1029 ops/s → 1359 ops/s, p99 -68.4 %, moderate confidence.\nimproved on goodput: +32.2 %, 95 % interval [+15.7, +51.0] (3 pairs of trials, noise ±2.0 %) · lab://demo (local lab)\nchange by metric (95 % intervals; ┊ no change, ░ noise; only the objective decides):\n  goodput (objective)  +32.2 % [+15.7 %, +51.0 %]                      ░┊   ├──●────┤\n  p99                  -68.4 % [-72.2 %, -64.2 %]      ├●┤             ░┊\n  requests/op          +2.0 % [-10.1 %, +15.6 %]                      ├─●──┤\n  bytes moved/byte     +0.6 % [-11.3 %, +14.1 %]                     ├──●──┤\n  throttled            +0.00 pp [-0.12 pp, +0.09 pp]    ├──────────────●───────────┤\n  errors               +0.00 pp [-0.12 pp, +0.09 pp]   ├───────────────●────────────┤\n+ TailCutLayer::builder().safety_factor(1.5).min_samples(32).min_deadline(Duration::from_millis(50)).max_deadline(Duration::from_secs(10)).build()\n~ RetryLayer::new().with_min_delay(Duration::from_millis(20))\nop.toml:\n[layers]\nretry = { min_delay = "20ms" }\ntail_cut = true',
+          asOf: "v13.0.0",
         },
       ],
     },
@@ -197,18 +207,28 @@ export default defineProduct({
       ],
     },
     visual: {
-      kind: "terminalBrief",
+      kind: "screenshot",
       label: "oprobe",
-      kicker: "实际 CLI 输出",
-      status: "Attention",
-      command: "oprobe demo",
-      filesLabel: "下一步",
-      files: ["oprobe prove 20261215-053738-353c tail_stragglers"],
-      briefLabel: "它给出的补救措施",
-      brief:
-        "remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)",
-      footnotes: ["953.0 ops/s · p50 10.0ms · p99 261ms", "prove: 1296 ops/s (+29.7%), p99 -68.4%"],
+      image: {
+        src: "/assets/oprobe-prove-zh.webp",
+        alt: "oprobe 在演示实验室上证明之后的 Operator 视图：三对试验中有效吞吐提升 29.9%，95% 区间为 +13.7% 到 +48.4%，结论是有改善。森林图列出六项指标，其中 p99 下降 68.4%，下方是 A 与 B 的延迟尾部。",
+        width: 2558,
+        height: 1718,
+      },
+      caption: "内置实验室的一次运行，改法已证明：有效吞吐提升 29.9%。",
+      asOf: "v13.0.0",
     },
+    showcases: [
+      {
+        src: "/assets/oprobe-profile-zh.webp",
+        alt: "oprobe 对演示运行的“剖析”视图：每秒 998 次操作，p99 为 261 毫秒。唯一一条发现是服务端慢请求，列出各项测量、慢于各延迟的操作占比、改法 layers.tail_cut 和它的代价。",
+        width: 2558,
+        height: 1718,
+        asOf: "v13.0.0",
+        title: "每条发现都有数字可查",
+        body: "打开一次运行，先看到它的发现：多少请求掉队、占用多少时间、对应的延迟曲线，以及一个改法和它的代价。",
+      },
+    ],
     commands: {
       title: "开始使用",
       sub: "安装脚本会一并装上应用与命令行；GitHub Releases 另提供 Windows `.msi`、`.deb`/`.rpm` 与纯命令行版。",
@@ -222,15 +242,15 @@ export default defineProduct({
           comment: "在本机剖析一个“行为不良”的 S3 实验室，无需任何账号",
           command: "oprobe demo",
           capturedOutput:
-            "[Attention] 2.4% of GetObject, 2.7% of PutObject and 2.5% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261215-053738-353c\n  ▲ 1 tail_stragglers (high confidence)\n      111 GetObject stragglers wait ~261ms for the first byte against ~9.89ms for a typical\n      GetObject; 61 PutObject stragglers wait ~261ms for the first byte against ~9.93ms for a\n      typical PutObject; 19 HeadObject stragglers wait ~261ms for the first byte against ~9.84ms for\n      a typical HeadObject; operation p50 10.0ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261215-053738-353c tail_stragglers\n  953.0 ops/s · 53.7 MiB/s · p50 10.0ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261215-053738-353c --detail · terms: https://github.com/hxddh/oprobe/blob/v11.0.0/docs/concepts.md#glossary",
-          asOf: "v11.0.0",
+            "[Attention] 3.0% of PutObject, 2.1% of GetObject and 3.1% of HeadObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261224-032737-4a5a\n  ▲ 1 tail_stragglers (high confidence)\n      72 PutObject stragglers wait ~261ms for the first byte against ~9.58ms for a typical\n      PutObject; 103 GetObject stragglers wait ~261ms for the first byte against ~9.58ms for a\n      typical GetObject; 24 HeadObject stragglers wait ~260ms for the first byte against ~9.53ms for\n      a typical HeadObject; operation p50 9.74ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261224-032737-4a5a tail_stragglers\n  998.0 ops/s · 56.2 MiB/s · p50 9.74ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261224-032737-4a5a --detail · terms: https://github.com/hxddh/oprobe/blob/v13.0.0/docs/concepts.md#glossary",
+          asOf: "v13.0.0",
         },
         {
           comment: "对首要补救措施做 A/B 测试，并输出森林图与 layer diff",
           command: "oprobe prove last --detail",
           capturedOutput:
-            'Set `layers.tail_cut = on`, `layers.retry.min_delay = 20ms`: goodput 991 ops/s → 1296 ops/s, p99 -68.4 %, moderate confidence.\nimproved on goodput: +29.7 %, 95 % interval [+9.1, +54.3] (3 pairs of trials, noise ±2.0 %) · lab://demo (local lab)\nchange by metric (95 % intervals; ┊ no change, ░ noise; only the objective decides):\n  goodput (objective)  +29.7 % [+9.1 %, +54.3 %]                       ┊░ ├───●─────┤\n  p99                  -68.4 % [-72.1 %, -64.1 %]      ├●┤             ┊░\n  requests/op          +2.3 % [-9.8 %, +16.0 %]                      ├─┼●──┤\n  bytes moved/byte     +0.7 % [-11.2 %, +14.2 %]                     ├─┼●──┤\n  throttled            +0.00 pp [-0.13 pp, +0.10 pp]    ├──────────────●───────────┤\n  errors               +0.00 pp [-0.13 pp, +0.10 pp]   ├───────────────●────────────┤\n+ TailCutLayer::builder().safety_factor(1.5).min_samples(32).min_deadline(Duration::from_millis(50)).max_deadline(Duration::from_secs(10)).build()\n~ RetryLayer::new().with_min_delay(Duration::from_millis(20))\nop.toml:\n[layers]\nretry = { min_delay = "20ms" }\ntail_cut = true',
-          asOf: "v11.0.0",
+            'Set `layers.tail_cut = on`, `layers.retry.min_delay = 20ms`: goodput 1029 ops/s → 1359 ops/s, p99 -68.4 %, moderate confidence.\nimproved on goodput: +32.2 %, 95 % interval [+15.7, +51.0] (3 pairs of trials, noise ±2.0 %) · lab://demo (local lab)\nchange by metric (95 % intervals; ┊ no change, ░ noise; only the objective decides):\n  goodput (objective)  +32.2 % [+15.7 %, +51.0 %]                      ░┊   ├──●────┤\n  p99                  -68.4 % [-72.2 %, -64.2 %]      ├●┤             ░┊\n  requests/op          +2.0 % [-10.1 %, +15.6 %]                      ├─●──┤\n  bytes moved/byte     +0.6 % [-11.3 %, +14.1 %]                     ├──●──┤\n  throttled            +0.00 pp [-0.12 pp, +0.09 pp]    ├──────────────●───────────┤\n  errors               +0.00 pp [-0.12 pp, +0.09 pp]   ├───────────────●────────────┤\n+ TailCutLayer::builder().safety_factor(1.5).min_samples(32).min_deadline(Duration::from_millis(50)).max_deadline(Duration::from_secs(10)).build()\n~ RetryLayer::new().with_min_delay(Duration::from_millis(20))\nop.toml:\n[layers]\nretry = { min_delay = "20ms" }\ntail_cut = true',
+          asOf: "v13.0.0",
         },
       ],
     },
@@ -239,7 +259,7 @@ export default defineProduct({
         kind: "cards",
         id: "features",
         nav: "功能",
-        label: "从一次运行到已证明的改动",
+        label: "从一次运行到证明有效",
         items: [
           {
             title: "逐阶段看每个请求",

@@ -426,6 +426,43 @@
       transform 0.7s var(--ease) var(--reveal-delay);
   }
 
+  /* —— Motion ——
+   Light and brief, in CSS alone, and only for readers who have not asked for
+   less. Text is readable from the first frame: only pictures move. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* From page to page the two cross-fade, and the icon that was pressed
+     flies to its place on the product's page. The pressed link holds the
+     focus, so exactly one icon carries the name. */
+    :is(.shelf a, .scene, .row, .flow-step):focus img.icon-plate {
+      view-transition-name: product-icon;
+    }
+
+    main:not(:has(.row:focus)) .app-icon {
+      view-transition-name: product-icon;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.28s;
+    }
+
+    ::view-transition-group(product-icon) {
+      animation-duration: 0.5s;
+      animation-timing-function: var(--ease);
+    }
+
+    /* The product rises to its place over the ground's edge. */
+    .hero-figure {
+      animation: rise 0.9s var(--ease) both;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(48px);
+      }
+    }
+  }
+
   /* On phones the zoomed screenshot keeps a readable width and pans sideways. */
   @media (max-width: 640px) {
     .zoom-dialog[open] {
@@ -440,5 +477,12 @@
       max-width: none;
       max-height: none;
     }
+  }
+}
+
+/* Same-origin links cross-fade (no script: the browser does it). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
