@@ -51,14 +51,25 @@ export default defineProduct({
       kind: "screenshot",
       label: "Storage Agent",
       image: {
-        src: "/assets/storage-agent-run.webp",
-        alt: "A Storage Agent task on its Prod profile: the question “Which buckets are public?”, then each read listed with its time (S3 ListBuckets, then GetBucketPolicyStatus and GetBucketAcl for web-assets and data-lake, one failing with NoSuchBucketPolicy, HTTP 404) and the answer “web-assets is public” with a citation.",
+        src: "/assets/storage-agent-change-en.webp",
+        alt: "Storage Agent after “Block public access on web-assets”: a card titled s3 PutPublicAccessBlock on web-assets, waiting for you, with the reason, the setting now (none) beside the setting after the change, and Approve and Reject.",
         width: 2360,
-        height: 1410,
+        height: 1440,
       },
       caption: "On a test S3 server, answered by a demo model.",
-      asOf: "v42.0.0",
+      asOf: "v45.0.0",
     },
+    showcases: [
+      {
+        src: "/assets/storage-agent-read-en.webp",
+        alt: "The question “Which buckets are public?”, five reads listed with their times, GetBucketPolicyStatus for web-assets opened on its request and the response IsPublic: true, and the answer “web-assets is public” with a citation.",
+        width: 2360,
+        height: 1440,
+        asOf: "v45.0.0",
+        title: "Every answer links to its reads",
+        body: "Press a citation and the read behind it opens, with the call that was made and what the service returned.",
+      },
+    ],
     sections: [
       {
         kind: "cards",
@@ -157,14 +168,25 @@ export default defineProduct({
       kind: "screenshot",
       label: "Storage Agent",
       image: {
-        src: "/assets/storage-agent-run.webp",
-        alt: "Storage Agent 在 Prod 配置下的一次任务：问“哪些桶是公开的？”，下面逐条列出每次读取的 S3 操作和用时，其中一次返回 404；回答是 web-assets 公开，带引用。",
+        src: "/assets/storage-agent-change-zh.webp",
+        alt: "对 Storage Agent 说“给 web-assets 关掉公开访问”之后：一张等你决定的变更卡，写着理由，左边是现在的设置（没有），右边是变更之后的设置，下面是“批准”和“拒绝”。",
         width: 2360,
-        height: 1410,
+        height: 1440,
       },
-      caption: "连接测试用 S3 服务，由演示模型作答；界面为英文。",
-      asOf: "v42.0.0",
+      caption: "连接测试用 S3 服务，由演示模型作答。",
+      asOf: "v45.0.0",
     },
+    showcases: [
+      {
+        src: "/assets/storage-agent-read-zh.webp",
+        alt: "问“哪些桶是公开的？”，下面列出五次读取和用时；读取 web-assets 策略状态的那次已展开，能看到请求和返回的 IsPublic: true；回答是 web-assets 公开，带引用。",
+        width: 2360,
+        height: 1440,
+        asOf: "v45.0.0",
+        title: "每个回答都能点开查来源",
+        body: "点一下引用，背后的那次读取就地展开：发了什么调用，服务返回了什么。",
+      },
+    ],
     sections: [
       {
         kind: "cards",
