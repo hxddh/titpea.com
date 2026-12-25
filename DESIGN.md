@@ -84,7 +84,7 @@ Each opens on its centred title; the 404 repeats Home's shelf under its two ways
 
 - Only these steps may set a page's font size (`em` allowed). Product mocks keep their app's sizes, never under 12px.
 - **One sans**: SF Pro on Apple systems, Inter with its optical-size axis everywhere else (both take a tighter display cut at title sizes by themselves), the system CJK face for Chinese. Titles and headings 600, tracked in English (−0.028em titles, −0.024em headings); Chinese 600 with no tracking and never a synthesised bold.
-- **Line breaks** are decided at build time (`src/lib/typeset.ts`): a hyphenated word stays whole, a Chinese paragraph ends on at least four characters of whole words, a Chinese title does not leave 「下」 or 「的修复」 behind a Latin name, and a command wraps between its words or at a URL's slashes. Product copy reaches the page through `Prose`, a command through `CommandLine`.
+- **Line breaks** are decided at build time (`src/lib/typeset.ts`): a hyphenated word, or a name with its number, stays whole, Chinese copy breaks only between words, a paragraph of it ends on at least four characters, a Chinese title does not leave 「下」 or 「的修复」 behind a Latin name, and a command wraps between its words or at a URL's slashes. Product copy reaches the page through `Prose`, a command through `CommandLine`.
 - **Mono** (SF Mono or Menlo; Geist Mono elsewhere) only for what is typed: commands, code, terminals. Versions are sans with tabular figures; nothing else takes them, since in Inter they also widen hyphens.
 
 ## Colour and depth

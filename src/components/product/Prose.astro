@@ -16,8 +16,11 @@ const short = (code: string) => code.length <= 28;
   index % 2 === 1 ? (
     <code class="inline-code" data-short={short(part) ? "" : undefined} set:text={part} />
   ) : (
-    pieces(part, index === parts.length - 1).map((piece) =>
-      piece.keep ? <span class="keep">{piece.text}</span> : piece.text,
-    )
+    pieces(part, index === parts.length - 1).map((piece) => (
+      <Fragment>
+        {piece.wraps && <wbr />}
+        {piece.keep ? <span class="keep">{piece.text}</span> : piece.text}
+      </Fragment>
+    ))
   ),
 )}

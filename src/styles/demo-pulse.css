@@ -49,6 +49,8 @@
   .pulse-row-quote {
     color: var(--ink);
     text-wrap: pretty;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   /* A request is quoted as the command it is. */

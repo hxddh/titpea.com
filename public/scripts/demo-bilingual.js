@@ -21,7 +21,7 @@
   var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   var KEY = IS_MAC ? "Alt" : "Shift";
   var touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-  var translation = note.lastChild.textContent.trim();
+  var translation = note.querySelector("[data-translation]").textContent.trim();
 
   if (touch) hint.textContent = d.touchHint;
   else root.querySelector("[data-key]").textContent = IS_MAC ? "⌥" : "Shift";
