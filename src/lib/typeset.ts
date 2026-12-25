@@ -9,47 +9,117 @@ export interface Piece {
   text: string;
   /** Stays on one line. */
   keep: boolean;
+  /** A Chinese line may break before it. */
+  wraps?: boolean;
 }
 
 const han = /\p{Script=Han}/u;
 /** The shortest last line a Chinese paragraph may end on, in characters. */
 const TAIL = 4;
-/** A hyphenated word (or a Chinese date) longer than this may break after its hyphen. */
+/** A hyphenated word (or a name with its number, or a Chinese date) longer than this may break after its hyphen. */
 const LONG_WORD = 18;
-const hyphenated = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+|\d+ 年 \d+ 月(?: \d+ 日)?/gu;
+const hyphenated =
+  /\p{Script=Latin}+ \d[\d.]*\+?(?![\p{L}\d-])|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+|\d+ 年 \d+ 月(?: \d+ 日)?/gu;
 const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
+
+/** Single characters the segmenter leaves alone that lean on the word before them, or on the one after. */
+const LEANS_BACK = new Set("的了着过们吗呢吧地得里上下中后前时内外间处栏器性度化者页版次个种条");
+const LEANS_ON = new Set(
+  "不没把被在从向和与或对给按为由每第各再就都也才最更很这那你我它是会要让用无未可单多全新旧已并只仅先另若及想请仍还且则跨非自",
+);
+const OPENS = /[（《「『“‘]$/u;
+const CLOSES = /^[，。；：、！？）》」』”’…·—]/u;
+/** Words this copy uses that the segmenter does not know and would cut in two. */
+const KNOWN =
+  /(文件夹|命令行|二进制|提示词|退出码|第三方|时间线|烂番茄|不可用|百万级|存储桶|全局题|工作区|示意图|实验室|元数据|状态灯|自由式|棋谱库|做完|点一下|桌面端|工作流|标题|前缀|下方|桌面版|终端版|扩展包|技能包|证书链|凭证链|快捷键|方向键|数据库|数据流|违约金|搜索框|商店|服务商|服务端|客户端|空位|悬停|复盘|标签页|内置|内容|取决于|抢占|录制|响应流|森林图|子进程|逐字节|字节数|列存表|预编译|高对比|小时制|自定义|自适应|登录项|写入|加载|缓存|账号|乱序|失着|公式块|实例锁|扫描件|扫描页|大文档|穹顶|火星日|面包香|本机|离线|对弈)/u;
+const segments = (text: string) =>
+  text.split(KNOWN).flatMap((part, i) => (i % 2 ? [part] : [...segmenter.segment(part)].map(({ segment }) => segment)));
+/** A number waiting for its measure word, and one that has it. */
+const amount = /(?<![\p{L}\d.,-])[\d.,–−]+ ?$/u;
+const counted = /(?<![\p{L}\d.,-])[\d.,–−]+ \p{Script=Han}/u;
+const hanEnd = (text: string) => text.match(/\p{Script=Han}*$/u)?.[0].length ?? 0;
+/** A run of glued words longer than this may break between two of them. */
+const LONG_RUN = 6;
+
+/**
+ * Chinese copy as the words a line may break between. The segmenter leaves an
+ * unknown word in single characters (「复」「盘」), so two single characters, or
+ * one and the word it leans on, stay together; so do a number and its measure
+ * word (「3 个」).
+ */
+function words(text: string): string[] {
+  const out: string[] = [];
+  let last = "";
+  for (const segment of segments(text)) {
+    const run = out.at(-1) ?? "";
+    const spaced = /\s$/.test(run);
+    const measured = amount.test(run) && han.test(segment);
+    const latin = !han.test(segment) && !han.test(last);
+    const single = segment.length === 1 && han.test(segment);
+    const leans = (single && (LEANS_BACK.has(segment) || (last.length === 1 && han.test(last)))) || LEANS_ON.has(last);
+    const joins =
+      out.length > 0 &&
+      (/^\s/.test(segment) ||
+        CLOSES.test(segment) ||
+        OPENS.test(run) ||
+        measured ||
+        latin ||
+        (!spaced && !CLOSES.test(last) && leans && hanEnd(run) + segment.length <= LONG_RUN));
+    if (joins) out[out.length - 1] = run + segment;
+    else if (LEANS_ON.has(last) && run.length > 1 && !spaced) {
+      // The run is full: the word that leans on this one moves to it.
+      out[out.length - 1] = run.slice(0, -1);
+      out.push(last + segment);
+    } else out.push(segment);
+    last = segment;
+  }
+  return out;
+}
 
 /** Where the last words of a Chinese paragraph start: whole words, at least TAIL characters. */
 function tailStart(text: string): number {
   if (!han.test(text.slice(-TAIL))) return text.length;
   let start = text.length;
   let count = 0;
-  for (const { segment, index, isWordLike } of [...segmenter.segment(text)].reverse()) {
+  for (const word of words(text).reverse()) {
     if (count >= TAIL) break;
     // A space or a clause mark is a good place for the line to end already.
-    if (count > 1 && /[\s，。；：、！？]/.test(segment)) break;
-    start = index;
-    if (isWordLike) count += segment.length;
+    if (count > 1 && /[\s，。；：、！？]$/.test(word)) break;
+    start -= word.length;
+    count += word.replace(/[^\p{L}\p{N}]/gu, "").length;
   }
   return start;
 }
 
-/** Copy as pieces: hyphenated words, and the end of a Chinese paragraph when `end` is set, stay together. */
+/**
+ * Copy as pieces: hyphenated words, and the end of a Chinese paragraph when
+ * `end` is set, stay together; the rest of a Chinese paragraph is its words,
+ * each of which may start a line (`wraps`).
+ */
 export function pieces(text: string, end = true): Piece[] {
+  const chinese = han.test(text);
   const cut = end ? tailStart(text) : text.length;
   const out: Piece[] = [];
   const push = (part: string, keep: boolean) => {
-    if (part) out.push({ text: part, keep });
+    if (!part) return;
+    const before = out.at(-1)?.text ?? "";
+    const wraps =
+      chinese && before !== "" && !/\s$/.test(before) && !OPENS.test(before) && !/^\s/.test(part) && !CLOSES.test(part);
+    out.push({ text: part, keep, wraps });
+  };
+  const prose = (part: string) => {
+    if (!han.test(part)) return push(part, false);
+    for (const word of words(part)) push(word, word.length <= LONG_WORD && counted.test(word));
   };
   const body = text.slice(0, cut);
   let at = 0;
   for (const match of body.matchAll(hyphenated)) {
     if (match[0].length > LONG_WORD) continue;
-    push(body.slice(at, match.index), false);
+    prose(body.slice(at, match.index));
     push(match[0], true);
     at = match.index + match[0].length;
   }
-  push(body.slice(at), false);
+  prose(body.slice(at));
   push(text.slice(cut), true);
   return out;
 }

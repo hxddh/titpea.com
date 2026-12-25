@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Email from "./Email.astro";
+import Prose from "./product/Prose.astro";
 import "../styles/about.css";
 import type { AboutPageModel } from "../lib/pages";
 
@@ -30,7 +31,9 @@ const { model } = Astro.props;
       {model.person && (
         <div class="about-body">
           {model.person.paragraphs.map((paragraph) => (
-            <p>{paragraph}</p>
+            <p>
+              <Prose text={paragraph} />
+            </p>
           ))}
         </div>
       )}
@@ -42,7 +45,11 @@ const { model } = Astro.props;
         ))}
         <Email class="textlink" label={model.emailLabel} />
       </p>
-      {model.analytics && <p class="about-analytics">{model.analytics}</p>}
+      {model.analytics && (
+        <p class="about-analytics">
+          <Prose text={model.analytics} />
+        </p>
+      )}
     </div>
   </section>
 </SiteLayout>

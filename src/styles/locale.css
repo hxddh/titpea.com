@@ -50,6 +50,12 @@
     line-height: 1.75;
   }
 
+  /* Copy breaks between words, at the marks typeset.ts leaves. */
+  :lang(zh) :has(> wbr) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
   /* A Chinese lede, and any other centred line, wrap between its phrases (at punctuation and spaces), in
    balanced lines, so neither a word nor a character is left alone. */
   :lang(zh) :is(.lead, .showcase-tall .scene-text p, .set-head .sub, .figure-note) {
@@ -57,5 +63,9 @@
     text-wrap: balance;
     word-break: keep-all;
     overflow-wrap: anywhere;
+  }
+
+  :lang(zh) :is(.lead, .showcase-tall .scene-text p, .set-head .sub, .figure-note, .showcase-head p) wbr {
+    display: none;
   }
 }

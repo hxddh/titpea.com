@@ -1,4 +1,5 @@
 ---
+import Prose from "../Prose.astro";
 import type { Visual } from "../../../content/schema";
 
 interface Props {
@@ -11,14 +12,18 @@ const { visual } = Astro.props;
 <div class="skill-map" role="group" aria-label={visual.label}>
   <div class="skill-map-head">
     <p class="skill-map-title">{visual.title}</p>
-    <p>{visual.body}</p>
+    <p>
+      <Prose text={visual.body} />
+    </p>
   </div>
   <ol class="skill-map-steps">
     {visual.cards.map((card) => (
       <li>
         <span class="skill-map-kind">{card.number}</span>
         <strong>{card.title}</strong>
-        <p>{card.body}</p>
+        <p>
+          <Prose text={card.body} />
+        </p>
       </li>
     ))}
   </ol>

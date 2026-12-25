@@ -27,7 +27,9 @@ const [hintBefore, hintAfter] = demo.hint.split("{key}");
     {/* The margin note: always laid out, so showing it never moves the page. */}
     <p class="bilingual-note" lang={demo.targetLang} data-note>
       <span class="sr-only">{demo.translationLabel}</span>
-      {demo.translation}
+      <span data-translation>
+        <Prose text={demo.translation} />
+      </span>
     </p>
     {/* At rest the margin says how to fill it. */}
     <p class="bilingual-hint" data-hint>

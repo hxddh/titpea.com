@@ -1,4 +1,5 @@
 ---
+import Prose from "./Prose.astro";
 import type { BenchmarkChart } from "../../content/schema";
 
 interface Props {
@@ -58,7 +59,11 @@ const groups = chart.groups.map((group) => {
               </div>
             ))}
           </dl>
-          {group.resources.note && <p class="benchmark-note">{group.resources.note}</p>}
+          {group.resources.note && (
+            <p class="benchmark-note">
+              <Prose text={group.resources.note} />
+            </p>
+          )}
         </div>
       )}
     </div>

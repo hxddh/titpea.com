@@ -20,7 +20,11 @@ const { columns } = model;
   <section class="shell about-hero">
     <h1 class="display">{model.hero.title}</h1>
     <p class="lead">{model.hero.lead}</p>
-    {model.analytics && <p class="privacy-site-note">{model.analytics}</p>}
+    {model.analytics && (
+      <p class="privacy-site-note">
+        <Prose text={model.analytics} />
+      </p>
+    )}
   </section>
 
   <section class="shell page-section" aria-label={model.hero.title}>
