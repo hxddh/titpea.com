@@ -4,7 +4,7 @@ export default defineProduct({
   slug: "pulse",
   line: "agents",
   type: "mac",
-  platforms: [{ id: "macos", min: "15" }],
+  platforms: [{ id: "macos", min: "26" }],
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/Pulse",
@@ -20,7 +20,7 @@ export default defineProduct({
       "A macOS menu-bar lamp for eight coding agents: see which has finished, failed or is waiting for you, read its reply and diff, then jump to its terminal.",
     eyebrow: "Menu-bar lamp for coding agents",
     headline: "See which agents are done, and which need you.",
-    lead: "One lamp in the menu bar for eight coding agents. Read what each one said and changed, then go to its terminal with one key.",
+    lead: "One lamp in the menu bar of an Apple silicon Mac, for eight coding agents. Read what each one said and changed, then go to its terminal with one key.",
     summary: "A menu-bar lamp for eight coding agents: what finished, what failed and what is waiting for you.",
     primaryCta: {
       label: "Download",
@@ -38,12 +38,12 @@ export default defineProduct({
         "Prompts, replies and diffs from about the last day sit in a database on this Mac that only you can read; settings stay here too.",
     },
     releaseHighlights: {
-      version: "v47.0.0",
+      version: "v48.0.0",
       written: "2026-12-25",
       items: [
-        "Press `Space` and the panel widens: your list on the left, the agent’s full reply and its diff on the right.",
-        "Tests and builds the agent ran show as passed or failed next to each result.",
-        "The diff counts only what this turn changed, and sessions survive a restart; it also runs on older versions of macOS.",
+        "`⌘Z` takes back a Mark Seen, and results you marked in the last 24 hours stay in a list with their diffs.",
+        "A result warns you when another agent changed the same file in a different worktree.",
+        "It now needs macOS {min:macos}, on Apple silicon; stay on the version you have if your Mac runs an older system.",
       ],
     },
     visual: {
@@ -71,7 +71,7 @@ export default defineProduct({
           ],
         },
       ],
-      footnotes: ["Space Review", "↩ Jump", "⌘D Done"],
+      footnotes: ["/ Filter", "Space Review", "↩ Jump", "⌘D Done", "⌘Z Undo"],
       lampSentence: "1 result ready to review",
       scenes: [
         {
@@ -140,7 +140,7 @@ export default defineProduct({
         items: [
           {
             title: "Results wait for you",
-            body: "A finished or failed turn stays blue until you mark it seen, with the time it took and whether its tests passed.",
+            body: "A finished or failed turn stays blue until you mark it seen, with its time and test result. `⌘Z` takes that back.",
           },
           {
             title: "Review without leaving",
@@ -174,10 +174,10 @@ export default defineProduct({
             body: "Click Connect in the panel, or turn an agent on in Settings → Agents. Pulse writes only its own hook or plugin entries and leaves the rest of a shared file alone.",
             steps: [
               "Every hook only listens, so none of them can answer a request for you.",
-              "When a hook leaves something out, Pulse can fill it in from Claude Code’s and Codex’s own session files, read-only; Settings → General turns this off.",
+              "When a hook leaves something out, or a run stops without a word, Pulse can read it from Claude Code’s and Codex’s own session files, read-only; Settings → General turns this off.",
               "Turning an agent off restores its file byte for byte, or strips only Pulse’s entries if you edited the file afterwards.",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
           {
             title: "Why is an agent not turning red?",
@@ -187,18 +187,18 @@ export default defineProduct({
               "If an agent says “Needs update”, click Update; hooks from an older Pulse may need it.",
               "Test Connection, in the same place, checks that events reach Pulse.",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
           {
             title: "How do I remove Pulse?",
             body: "Remove the hooks first, then quit Pulse and delete the app and its local folder.",
             steps: [
-              "In Settings → Agents → Diagnostics, choose Disconnect All.",
+              "In Settings → Agents → Diagnostics, choose Disconnect All. If you installed the `pulse` command, remove it in Settings → General.",
               "Right-click the menu-bar icon and choose Quit Pulse.",
               "Drag `Pulse.app` to the Trash and delete `~/Library/Application Support/Pulse`.",
               "If Launch at Login was on, remove Pulse in System Settings → General → Login Items.",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
         ],
       },
@@ -210,7 +210,7 @@ export default defineProduct({
       "支持八个编码 Agent 的 macOS 菜单栏状态灯：哪个做完了、出错了、在等你，一眼看清；读完它的回复和改动，再一键回到终端。",
     eyebrow: "编码 Agent 菜单栏状态灯",
     headline: "哪个 Agent 做完了，哪个在等你",
-    lead: "菜单栏里一枚灯，看住八个编码 Agent。先读它说了什么、改了什么，再按一个键回到它的终端。",
+    lead: "Apple 芯片 Mac 的菜单栏里一枚灯，看住八个编码 Agent。先读它说了什么、改了什么，再按一个键回到它的终端。",
     summary: "八个编码 Agent 的菜单栏状态灯：谁做完了、谁出错了、谁在等你。",
     primaryCta: {
       label: "下载",
@@ -226,11 +226,11 @@ export default defineProduct({
       stays: "最近一天左右的提示词、回复和代码改动，存在这台 Mac 上只有你能读的数据库里；设置也只留在本机。",
     },
     releaseHighlights: {
-      version: "v47.0.0",
+      version: "v48.0.0",
       items: [
-        "按 `Space`，面板展开成两栏：左边是列表，右边是 Agent 的完整回复和代码改动。",
-        "Agent 跑过的测试和构建，通过还是失败，直接标在结果旁边。",
-        "改动只算这一轮的；重启后会话还在；也支持更早的 macOS 了。",
+        "验收错了按 `⌘Z` 撤回；24 小时内验收过的结果连同改动都还能翻看。",
+        "另一个 worktree 里的 Agent 改了同一个文件时，结果顶部会提醒你。",
+        "现在需要 macOS {min:macos} 和 Apple 芯片；系统较旧的 Mac 请留在现有版本。",
       ],
     },
     visual: {
@@ -258,7 +258,7 @@ export default defineProduct({
           ],
         },
       ],
-      footnotes: ["Space 审阅", "↩ 跳转", "⌘D 验收"],
+      footnotes: ["/ 筛选", "Space 审阅", "↩ 跳转", "⌘D 验收", "⌘Z 撤销"],
       lampSentence: "1 个结果待验收",
       scenes: [
         {
@@ -322,7 +322,7 @@ export default defineProduct({
         items: [
           {
             title: "结果等你来看",
-            body: "做完或出错的回合一直亮蓝灯，直到你点“验收”；旁边写着用时，以及测试有没有通过。",
+            body: "做完或出错的回合一直亮蓝灯，直到你点“验收”；旁边写着用时和测试结果。验收错了，按 `⌘Z` 撤回。",
           },
           {
             title: "不用离开就能审",
@@ -353,10 +353,10 @@ export default defineProduct({
             body: "在面板里点“一键连接”，或在“设置 → Agent”里逐个打开。Pulse 只写入自己的 hook 或插件条目，不动共享文件里的其他内容。",
             steps: [
               "所有 hook 都只听不答，不可能替你回应请求。",
-              "hook 漏报的信息，Pulse 可以从 Claude Code 和 Codex 自己的会话文件里只读补全；在“设置 → 通用”里可以关掉。",
+              "hook 漏报了信息，或任务悄悄中断时，Pulse 可以从 Claude Code 和 Codex 自己的会话文件里只读补全；在“设置 → 通用”里可以关掉。",
               "关掉某个 Agent 会逐字节还原它的文件；若你之后改过文件，只删除 Pulse 自己的条目。",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
           {
             title: "Agent 为什么没亮红灯？",
@@ -366,18 +366,18 @@ export default defineProduct({
               "若某个 Agent 提示“需要更新”，点一次“更新”；旧版 Pulse 装的 hook 可能需要更新。",
               "同一处的“测试连接”可以检查事件能不能送到 Pulse。",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
           {
             title: "怎样卸载 Pulse？",
             body: "先断开所有 hook，再退出应用并删掉应用和本机数据目录。",
             steps: [
-              "在“设置 → Agent → 诊断”里选“全部断开”。",
+              "在“设置 → Agent → 诊断”里选“全部断开”。装过 `pulse` 命令的话，再到“设置 → 通用”里移除。",
               "右键菜单栏图标，选“退出 Pulse”。",
               "把 `Pulse.app` 拖进废纸篓，再删除 `~/Library/Application Support/Pulse`。",
               "开过“登录时自动打开”的话，再到“系统设置 → 通用 → 登录项”里移除 Pulse。",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
         ],
       },

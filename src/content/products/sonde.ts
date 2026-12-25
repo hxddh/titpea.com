@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v46.1.0",
+      version: "v46.2.0",
       written: "2026-12-25",
       items: [
-        "Four new findings: tiny listing pages, objects copied through the program, the same contents rewritten, and answers left unread.",
-        "Time shows where the bytes went, which requests could go at once and which have to wait.",
-        "Suggested fixes are safe to paste: a loop that writes the same keys goes a round at a time.",
+        "Seven new findings, each with its fix, for code that gets data wrong or moves too much of it.",
+        "Time shows the order a run published in, and where a crash would lose data or let a reader take a part for the whole.",
+        "The crash trial tries the risky moments first, such as the gap between a delete and its replacement.",
       ],
     },
     visual: {
@@ -115,6 +115,10 @@ export default defineProduct({
           {
             title: "Operations, not requests",
             body: "It recognises multipart uploads, retries, listings, and commits of Iceberg, Delta Lake, Hudi, Paimon, SlateDB and Lance.",
+          },
+          {
+            title: "Code that gets data wrong",
+            body: "It flags a delete sent before its replacement is written, a marker written ahead of its data, or a listing cut at its first page.",
           },
           {
             title: "Fault trials",
@@ -193,11 +197,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v46.1.0",
+      version: "v46.2.0",
       items: [
-        "新增四类发现：每页太小的列举、经由程序复制的对象、重复写入的相同内容、没有读完的应答。",
-        "“时间”页写明字节去了哪里，哪些请求可以同时发，哪些必须等。",
-        "给出的改法可以放心照做：反复写同一批键的循环，会让它一轮一轮地发。",
+        "新增七类发现，专找会弄错数据或搬运过多数据的写法，每类都附改法。",
+        "“时间”页画出一次运行的发布顺序，标明哪些时段崩溃会丢数据，或让人把一部分当成全部。",
+        "崩溃试运行先挑危险的时刻，例如删除之后、替代内容写入之前。",
       ],
     },
     visual: {
@@ -261,6 +265,10 @@ export default defineProduct({
           {
             title: "按操作看，而不是按请求",
             body: "它能认出分段上传、重试、列举，以及 Iceberg、Delta Lake、Hudi、Paimon、SlateDB 和 Lance 的提交。",
+          },
+          {
+            title: "会弄错数据的写法",
+            body: "它会指出：替代内容还没写就先删除、标记写在数据之前，或把列举的第一页当成全部。",
           },
           { title: "故障试运行", body: "`--trial` 在存储故障下再运行一次程序。" },
           {
