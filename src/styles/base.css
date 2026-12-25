@@ -466,10 +466,10 @@
   /* On phones the zoomed screenshot keeps a readable width and pans sideways. */
   @media (max-width: 640px) {
     .zoom-dialog[open] {
-      display: block;
-      place-items: normal;
+      align-content: safe center;
+      justify-content: start;
       overflow: auto;
-      padding-top: 64px;
+      padding-block: 64px;
     }
 
     .zoom-dialog img {

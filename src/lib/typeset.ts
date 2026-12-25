@@ -16,10 +16,10 @@ export interface Piece {
 const han = /\p{Script=Han}/u;
 /** The shortest last line a Chinese paragraph may end on, in characters. */
 const TAIL = 4;
-/** A hyphenated word (or a name with its number, or a Chinese date) longer than this may break after its hyphen. */
+/** A hyphenated word (or a name with its number, a short aside in brackets, a Chinese date) longer than this may break after its hyphen. */
 const LONG_WORD = 18;
 const hyphenated =
-  /\p{Script=Latin}+ \d[\d.]*\+?(?![\p{L}\d-])|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+|\d+ 年 \d+ 月(?: \d+ 日)?/gu;
+  /[(（][^()（）]{1,12}[)）]|\p{Script=Latin}+ \d[\d.]*\+?(?![\p{L}\d-])|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+|\d+ 年 \d+ 月(?: \d+ 日)?/gu;
 const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
 
 /** Single characters the segmenter leaves alone that lean on the word before them, or on the one after. */
@@ -76,8 +76,15 @@ function words(text: string): string[] {
   return out;
 }
 
+/** The last two words of an English paragraph, when the last is too short to stand on a line alone. */
+const lastTwo = /[^\s]+ [^\s]{1,10}$/;
+
 /** Where the last words of a Chinese paragraph start: whole words, at least TAIL characters. */
 function tailStart(text: string): number {
+  if (!han.test(text)) {
+    const last = text.split(" ").length > 4 ? text.match(lastTwo) : null;
+    return last?.index !== undefined && last[0].length <= LONG_WORD ? last.index : text.length;
+  }
   if (!han.test(text.slice(-TAIL))) return text.length;
   let start = text.length;
   let count = 0;

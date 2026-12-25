@@ -1,5 +1,7 @@
 // Screenshot zoom: each product screenshot becomes a button that opens the
 // full image in a modal dialog. Esc, the close button, or a click closes it.
+// On a phone the image is wider than the screen: it opens on the place that was
+// tapped, and an Enlarge button under the picture says that it opens at all.
 (function () {
   var shots = document.querySelectorAll(".show-hero img, .show-shot img, .show-figure img");
   if (!shots.length || typeof HTMLDialogElement !== "function") return;
@@ -40,13 +42,34 @@
     if (shot.dataset.appearance) trigger.dataset.appearance = shot.dataset.appearance;
     shot.replaceWith(trigger);
     trigger.append(shot);
-    trigger.addEventListener("click", function () {
+    trigger.addEventListener("click", function (event) {
       ensureDialog();
+      // The place pressed, as a share of the picture; a key or a button has none.
+      var box = shot.getBoundingClientRect();
+      var pressed = event.detail > 0;
+      var x = pressed ? (event.clientX - box.left) / box.width : 0;
+      var y = pressed ? (event.clientY - box.top) / box.height : 0;
+      image.width = shot.getAttribute("width");
+      image.height = shot.getAttribute("height");
       image.src = shot.getAttribute("src");
       image.alt = shot.alt;
       document.documentElement.classList.add("zoom-open");
       dialog.showModal();
-      dialog.scrollTo(0, 0);
+      dialog.scrollTo(
+        image.offsetLeft + x * image.offsetWidth - dialog.clientWidth / 2,
+        image.offsetTop + y * image.offsetHeight - dialog.clientHeight / 2,
+      );
+    });
+  });
+
+  document.querySelectorAll("[data-zoom-open]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      // Of a light and a dark picture, the one in view.
+      var triggers = Array.from(button.closest("figure").querySelectorAll(".zoom-trigger"));
+      var shown = triggers.find(function (trigger) {
+        return trigger.offsetWidth > 0;
+      });
+      if (shown) shown.click();
     });
   });
 })();
