@@ -1,29 +1,29 @@
 {
   "s3-turbo-list": {
     "repo": "hxddh/s3-turbo-list",
-    "version": "v5.0.1",
+    "version": "v5.0.2",
     "published": "2026-12-25",
     "history": [
+      { "version": "v5.0.2", "published": "2026-12-25", "title": "v5.0.2" },
       { "version": "v5.0.1", "published": "2026-12-25", "title": "v5.0.1" },
       { "version": "v5.0.0", "published": "2026-12-24", "title": "v5.0.0" },
       { "version": "v4.2.1", "published": "2026-12-23", "title": "v4.2.1" },
-      { "version": "v4.2.0", "published": "2026-12-22", "title": "v4.2.0" },
-      { "version": "v4.1.1", "published": "2026-12-22", "title": "v4.1.1" }
+      { "version": "v4.2.0", "published": "2026-12-22", "title": "v4.2.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v5.0.1" }
+    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v5.0.2" }
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v48.0.0",
+    "version": "v51.0.0",
     "published": "2026-12-25",
     "history": [
+      { "version": "v51.0.0", "published": "2026-12-25", "title": "v51.0.0" },
+      { "version": "v50.0.0", "published": "2026-12-25", "title": "v50.0.0" },
+      { "version": "v49.0.0", "published": "2026-12-25", "title": "v49.0.0" },
       { "version": "v48.0.0", "published": "2026-12-25", "title": "v48.0.0" },
-      { "version": "v47.0.0", "published": "2026-12-25", "title": "v47.0.0" },
-      { "version": "v46.0.2", "published": "2026-12-25", "title": "v46.0.2" },
-      { "version": "v46.0.0", "published": "2026-12-25", "title": "v46.0.0" },
-      { "version": "v45.0.0", "published": "2026-12-14", "title": "v45.0.0" }
+      { "version": "v47.0.0", "published": "2026-12-25", "title": "v47.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v48.0.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v51.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",

@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v46.0.0",
+      version: "v46.1.0",
       written: "2026-12-25",
       items: [
-        "Time shows what decided how long a run took: the chain of requests that waited on each other.",
-        "It also shows what retries cost, and which commit made a run slower.",
-        "A replay sends uploads framed as the program did, and lists what it did not try.",
+        "Four new findings: tiny listing pages, objects copied through the program, the same contents rewritten, and answers left unread.",
+        "Time shows where the bytes went, which requests could go at once and which have to wait.",
+        "Suggested fixes are safe to paste: a loop that writes the same keys goes a round at a time.",
       ],
     },
     visual: {
@@ -193,11 +193,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v46.0.0",
+      version: "v46.1.0",
       items: [
-        "一次运行为什么用了这么久，“时间”页会列出那串一个等一个的请求。",
-        "也列出重试花掉的时间，以及哪个提交让运行变慢。",
-        "重放按程序原来的分帧方式上传，并列出没有测的部分。",
+        "新增四类发现：每页太小的列举、经由程序复制的对象、重复写入的相同内容、没有读完的应答。",
+        "“时间”页写明字节去了哪里，哪些请求可以同时发，哪些必须等。",
+        "给出的改法可以放心照做：反复写同一批键的循环，会让它一轮一轮地发。",
       ],
     },
     visual: {

@@ -36,12 +36,12 @@ export default defineProduct({
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
     releaseHighlights: {
-      version: "v5.0.1",
+      version: "v5.0.2",
       written: "2026-12-25",
       items: [
-        "Fixes Parquet files PyArrow and Polars could not read, from long runs of rows with no value.",
-        "Two `--resume` runs on one S3 prefix no longer delete or overwrite each other’s files.",
-        "`resume_command` is quoted for the shell, so a prefix with `$` or quotes is safe to paste.",
+        "`diff` over many small directories is several times faster, with far fewer listing requests.",
+        "When S3 leaves a checkpoint write unanswered, a part already committed is no longer deleted.",
+        "Damaged XML from a store stops the run at once instead of being retried.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -180,7 +180,7 @@ export default defineProduct({
             title: "How does it fit with Storage Agent and Corecut?",
             body: "s3-turbo-list writes the bucket inventory into Parquet; the other two pick up different questions after that.",
             steps: [
-              "Storage Agent loads that Parquet dataset into local SQLite to answer questions across S3 and 15 other AWS services, with approval before any change.",
+              "Storage Agent runs SQL over that Parquet dataset and reads the buckets and policies around it, with approval before any change.",
               "Corecut inspects Parquet, Iceberg, Delta and Lance footers to see why table queries read more than they need and plan rewrites.",
             ],
           },
@@ -209,11 +209,11 @@ export default defineProduct({
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
     },
     releaseHighlights: {
-      version: "v5.0.1",
+      version: "v5.0.2",
       items: [
-        "修复 PyArrow 和 Polars 读不了的 Parquet 文件：某一列连续 16,384 行没有值时，那一页会写坏。",
-        "两个 `--resume` 同时写同一个 S3 前缀时，不再互相删除或覆盖文件。",
-        "`resume_command` 按 shell 规则加引号，前缀里有 `$` 或引号也能直接粘贴。",
+        "`diff` 对比大量小目录时快了好几倍，列举请求也少得多。",
+        "S3 没有明确答复检查点是否写成时，不再误删已经提交的分片。",
+        "存储返回损坏的 XML 时立即报错停下，不再反复重试。",
       ],
     },
     stack: ["Rust", "S3 兼容"],
@@ -340,7 +340,7 @@ export default defineProduct({
             title: "它和 Storage Agent、Corecut 如何分工？",
             body: "s3-turbo-list 负责把大桶列成 Parquet 清单；另外两个工具各自回答不同的后续问题。",
             steps: [
-              "Storage Agent 可以直接载入这份 Parquet 到本地 SQLite，跨 S3 和另外 15 个 AWS 服务排查问题，改动前须经你批准。",
+              "Storage Agent 直接用 SQL 查这份 Parquet，再结合存储桶和权限策略排查问题，改动前须经你批准。",
               "Corecut 只读 Parquet、Iceberg、Delta 和 Lance 的文件尾，诊断为什么表查询读了多余的数据，并预估重写收益。",
             ],
           },

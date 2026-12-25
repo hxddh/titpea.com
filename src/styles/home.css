@@ -229,7 +229,8 @@
     border-radius: 20px 20px 0 0;
   }
 
-  /* Key art: the whole scene is the picture, and the text stands on its sky. */
+  /* Key art: the whole scene is the picture, and the text stands on its sky,
+   which begins above the picture in the scene's own colour. */
   [data-frame="art"] .scene-text {
     position: relative;
     z-index: 1;
@@ -237,7 +238,7 @@
 
   [data-frame="art"] .scene-picture {
     position: absolute;
-    inset: 0;
+    inset: 72px 0 0;
     width: auto;
     margin: 0;
     border-radius: 0;
@@ -247,7 +248,9 @@
   [data-frame="art"] .scene-picture img {
     height: 100%;
     object-fit: cover;
-    object-position: 50% 100%;
+    object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 120px);
+    mask-image: linear-gradient(transparent, #000 120px);
   }
 
   @media (hover: hover) {
@@ -486,7 +489,7 @@
       width: 90%;
     }
 
-    /* More sky than the picture has, so it fades into the scene's own. */
+    /* A tall scene has more sky, and keeps the picture's lower edge. */
     [data-frame="art"] .scene-picture {
       top: 110px;
       width: auto;
@@ -494,8 +497,8 @@
 
     [data-frame="art"] .scene-picture img {
       object-position: 66% 100%;
-      -webkit-mask-image: linear-gradient(transparent, #000 60px);
-      mask-image: linear-gradient(transparent, #000 60px);
+      -webkit-mask-image: linear-gradient(transparent, #000 90px);
+      mask-image: linear-gradient(transparent, #000 90px);
     }
 
     .flows {

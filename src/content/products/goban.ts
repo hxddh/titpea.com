@@ -35,18 +35,18 @@ export default defineProduct({
       stays: "Games, practice progress and settings in the app’s storage on this computer.",
     },
     releaseHighlights: {
-      version: "v10.0.0",
+      version: "v11.0.0",
       written: "2026-12-25",
       items: [
-        "Even is now a little stronger than you: up one level when you win, down half when you lose.",
-        "Even no longer plays stray moves: it picks among nearly equal points, close to the fighting.",
-        "Taking back a slip before the computer answers no longer counts as an undo.",
+        "Normal, Hard and Extreme are much stronger: freestyle games are now judged by a network trained on self-play.",
+        "Today starts with up to three of your own mistakes, and a new kind of puzzle asks you to stop the opponent’s win.",
+        "The window opens at its final size, and panels no longer cover the board.",
       ],
     },
     visual: {
       kind: "screenshot",
       label: "Goban",
-      asOf: "v10.0.0",
+      asOf: "v11.0.0",
       image: {
         src: "/assets/goban-game-board-en.webp",
         alt: "Goban’s wood board filling the window on a plain dark table after a two-player game: Black’s five in a row, each stone ringed, and beside the board Black marked Won, Undo, New and the timeline",
@@ -60,7 +60,7 @@ export default defineProduct({
         alt: "Goban reviewing a finished game: beside the board, the score curve and the numbered mistakes, move 5 explained, and Replay from move 5",
         width: 2446,
         height: 1536,
-        asOf: "v10.0.0",
+        asOf: "v11.0.0",
         // Recorded from the app's own review (scripts/record-board-demos.mjs).
         video: { mp4: "/assets/goban-review-en.mp4", webm: "/assets/goban-review-en.webm" },
         title: "The review stays on the board.",
@@ -71,7 +71,7 @@ export default defineProduct({
         alt: "Goban notebook theme at the same finished game: pencil-shaded and open circles on squared paper, the winning five ringed, and Black’s seat marked Won",
         width: 2446,
         height: 1536,
-        asOf: "v10.0.0",
+        asOf: "v11.0.0",
         title: "Or play it in a notebook.",
         body: "One of four board themes draws the stones in pencil on squared paper; the game itself is the same.",
       },
@@ -120,7 +120,7 @@ export default defineProduct({
           },
           {
             title: "How strong is the computer?",
-            body: "All five levels use one engine, whose pattern scores come from self-play. Hard and Extreme also look for wins built from threes as well as fours.",
+            body: "All five levels use one engine. In freestyle, Normal, Hard and Extreme judge positions with a network trained on self-play; Hard and Extreme also look for wins built from threes as well as fours.",
             steps: [
               "Even, the default, stays a little ahead of you: it goes up a level when you win and down half a level when you lose.",
               "Beginner blocks your fours but often misses open threes.",
@@ -128,7 +128,7 @@ export default defineProduct({
               "Extreme uses the full 2.5 seconds and searches wider than Hard.",
               "Under Renju, its search leaves out the points where Black may not play.",
             ],
-            asOf: "v10.0.0",
+            asOf: "v11.0.0",
           },
         ],
       },
@@ -155,17 +155,17 @@ export default defineProduct({
       stays: "对局、练习进度和设置都存在这台电脑上应用自己的存储里。",
     },
     releaseHighlights: {
-      version: "v10.0.0",
+      version: "v11.0.0",
       items: [
-        "“相当”现在总比你强一点：你赢一局它升一级，输一局只退半级。",
-        "“相当”不再乱下：只在差不多好的几个点里挑，贴着战斗走。",
-        "点错了，在电脑应手之前收回，不算悔棋。",
+        "普通、困难和极限强了很多：自由式对局改由自对弈训练出的网络来判断局面。",
+        "“今日”先练你自己最近的失着，最多三道；新增一种题：挡住对方的杀。",
+        "窗口打开时就是最终大小，面板不再压住棋盘。",
       ],
     },
     visual: {
       kind: "screenshot",
       label: "Goban",
-      asOf: "v10.0.0",
+      asOf: "v11.0.0",
       image: {
         src: "/assets/goban-game-board-zh.webp",
         alt: "素净的深色桌面上，Goban 木色棋盘占满窗口：双人对局下完，黑棋五连、每颗套一圈细环；右边一列写着黑方胜，下面是时间线",
@@ -179,7 +179,7 @@ export default defineProduct({
         alt: "Goban 在棋盘上复盘一局：右边是评分曲线和失着手数，解释第 5 手，并有“从第 5 手重下”和“推演”",
         width: 2446,
         height: 1536,
-        asOf: "v10.0.0",
+        asOf: "v11.0.0",
         video: { mp4: "/assets/goban-review-zh.mp4", webm: "/assets/goban-review-zh.webm" },
         title: "就在棋盘上复盘",
         body: "时间线变成评分曲线，旁边的卡片讲清每个失着，还能从那一手重下。",
@@ -189,7 +189,7 @@ export default defineProduct({
         alt: "Goban 练习本棋盘上的同一局：格子纸上铅笔涂黑的圆和空心圆、五连套着细环，右边一列写着黑方胜",
         width: 2446,
         height: 1536,
-        asOf: "v10.0.0",
+        asOf: "v11.0.0",
         title: "也可以在练习本上下",
         body: "四套棋盘外观之一，在格子纸上用铅笔画棋子；棋局本身不变。",
       },
@@ -235,7 +235,7 @@ export default defineProduct({
           },
           {
             title: "电脑有多强？",
-            body: "五档用同一个引擎，棋型分值从自对弈中拟合。困难和极限除了连续冲四，也会找带活三的连杀。",
+            body: "五档用同一个引擎。自由式下，普通、困难和极限用自对弈训练出的网络判断局面；困难和极限除了连续冲四，也会找带活三的连杀。",
             steps: [
               "默认的“相当”总比你强一点：你赢一局它升一级，输一局退半级。",
               "入门会挡住你的冲四，但常漏掉活三。",
@@ -243,7 +243,7 @@ export default defineProduct({
               "极限把 2.5 秒用满，搜索比困难更宽。",
               "连珠规则下，它的搜索不考虑黑棋的禁手点。",
             ],
-            asOf: "v10.0.0",
+            asOf: "v11.0.0",
           },
         ],
       },

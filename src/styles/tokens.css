@@ -282,10 +282,10 @@
   }
 
   /* World Machine's key art on Home fills its scene: the sky's own colour runs
-   on above it, and the text stands on the sky in a dark ink (6:1 or more). */
+   on above it, and the text stands on the sky in white (6:1 or more). */
   [data-frame="art"] .on-scene {
-    --scene: #8f9dbf;
-    --on-scene: #0e1f27;
+    --scene: #47568a;
+    --on-scene: #ffffff;
   }
 
   /* Text and controls standing on a scene: the page's own names, remapped, so

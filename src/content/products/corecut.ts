@@ -55,12 +55,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v9.0.0",
-      written: "2026-12-24",
+      version: "v10.0.0",
+      written: "2026-12-25",
       items: [
-        "Ask what a training batch reads with `take(256)`, on every format: the bytes it fetches, set against the bytes its rows hold.",
-        "Corecut names what would change that, with numbers: longer runs, fewer columns or a shuffled copy, whose Python script it writes for you.",
-        "Lance format 2.3 is read correctly; a page layout Corecut does not know gets no number instead of a wrong one.",
+        "`corecut check` finds missing metadata, manifests and data files in a table, and how many rows went with them.",
+        "`corecut rescue` writes metadata for a new table over the files that remain; the broken table is never changed.",
+        "Both read Iceberg, Delta Lake and Lance, and refuse rather than guess when what is left does not settle it.",
       ],
     },
     visual: {
@@ -216,11 +216,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v9.0.0",
+      version: "v10.0.0",
       items: [
-        "用 `take(256)` 查训练批次要读多少，各种格式都支持：把实际读取的字节数和这些行本身的大小放在一起比。",
-        "怎么改能少读，也给出数字：连续多读几行、少读几列，或换成打乱后的副本，并替你写好生成副本的 Python 脚本。",
-        "正确读取 Lance 2.3 格式；遇到不认识的页布局时不给数字，而不是给错的数字。",
+        "`corecut check` 查出表里缺了哪些元数据、清单和数据文件，以及随之丢了多少行。",
+        "`corecut rescue` 用还在的文件写出一张新表的元数据，坏掉的原表一个字节也不动。",
+        "两条命令都支持 Iceberg、Delta Lake 和 Lance；剩下的文件说明不了问题时，它会拒绝，不去猜。",
       ],
     },
     visual: {
