@@ -94,8 +94,12 @@
     padding: 0;
     color: var(--ink-2);
     line-height: 1.6;
-    text-wrap: pretty;
     list-style: none;
+  }
+
+  /* A line that wraps splits evenly: `pretty` still left a last line of one word. */
+  .release-entry-items li {
+    text-wrap: balance;
   }
 
   .release-entry-summary + .release-entry-items {

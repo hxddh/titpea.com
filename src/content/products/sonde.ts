@@ -49,7 +49,7 @@ export default defineProduct({
       version: "v46.0.0",
       written: "2026-12-25",
       items: [
-        "Time shows what decided how long a run took: the chain of requests, each waiting for the one before.",
+        "Time shows what decided how long a run took: the chain of requests that waited on each other.",
         "It also shows what retries cost, and which commit made a run slower.",
         "A replay sends uploads framed as the program did, and lists what it did not try.",
       ],

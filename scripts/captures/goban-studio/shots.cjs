@@ -1,5 +1,7 @@
 // The two pictures on the Goban Studio page: a classic game open in the
 // Library, with the KataGo scores it ships with, and a whole-board question once answered.
+const fs = require("node:fs");
+
 require("./cap.cjs")(async ({ page, sleep, click, OUT, LANG }) => {
   // The four analysed games of the practice-focus test (scripts/ui-tests/practice-focus.mjs).
   await page.evaluate(() => {
@@ -33,14 +35,17 @@ require("./cap.cjs")(async ({ page, sleep, click, OUT, LANG }) => {
   await sleep(2500);
   await page.screenshot({ path: OUT + `/goban-studio-game-${LANG}.png` });
   // A whole-board question from the catalog, answered right: what each point
-  // is worth, and the line that follows the best one. QUESTION picks which.
+  // is worth, and the line that follows the best one. QUESTION is its id: the
+  // default's column fits the window. The catalog lists questions by grade.
+  const id = process.env.QUESTION || "whole-010";
+  const file = JSON.parse(fs.readFileSync(process.env.APP_REPO + "/src/web/js/content/whole-board.json", "utf8"));
+  const all = Array.isArray(file) ? file : Object.values(file).find(Array.isArray);
+  const at = [...all].sort((a, b) => a.grade - b.grade).findIndex((q) => q.id === id);
   await page.keyboard.press("Control+3");
   await page.click(".catalog-tabs button >> nth=1");
   await page.click("[data-topic=whole]");
-  await page
-    .locator(".problem-card")
-    .nth(Number(process.env.QUESTION || 9))
-    .click();
+  await page.locator(".problem-card").nth(at).click();
+  await page.waitForFunction((want) => window.__state.practice.problem?.def.id === want, id, { timeout: 8000 });
   await page.waitForFunction(() => window.__state.practice.problem?.whole && window.__board?.model.marks?.length >= 3);
   const best = await page.evaluate(() => window.__state.practice.problem.whole.choices.find((c) => c.best));
   await click(best.x, best.y);

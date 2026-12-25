@@ -36,12 +36,12 @@ export default defineProduct({
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
     releaseHighlights: {
-      version: "v5.0.0",
+      version: "v5.0.1",
       written: "2026-12-25",
       items: [
-        "`--resume` now also continues a listing written straight to S3, and running a finished one again changes nothing.",
-        "The result file is now `_manifest.json` (`s3tl.result/2`), and part files carry their run’s tag: update scripts that read `_result.json`.",
-        "Parquet files carry page indexes for key, size and last-modified, so readers can skip pages.",
+        "Fixes Parquet files PyArrow and Polars could not read, from long runs of rows with no value.",
+        "Two `--resume` runs on one S3 prefix no longer delete or overwrite each other’s files.",
+        "`resume_command` is quoted for the shell, so a prefix with `$` or quotes is safe to paste.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -209,11 +209,11 @@ export default defineProduct({
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
     },
     releaseHighlights: {
-      version: "v5.0.0",
+      version: "v5.0.1",
       items: [
-        "`--resume` 现在也能续上直接写到 S3 的列举；对已完成的结果再跑一次，什么都不会变。",
-        "结果文件改名为 `_manifest.json`（`s3tl.result/2`），分片文件名带上本次运行的标记；读 `_result.json` 的脚本需要更新。",
-        "Parquet 文件为 key、大小和修改时间写入页索引，读取时可以跳过无关的页。",
+        "修复 PyArrow 和 Polars 读不了的 Parquet 文件：某一列连续 16,384 行没有值时，那一页会写坏。",
+        "两个 `--resume` 同时写同一个 S3 前缀时，不再互相删除或覆盖文件。",
+        "`resume_command` 按 shell 规则加引号，前缀里有 `$` 或引号也能直接粘贴。",
       ],
     },
     stack: ["Rust", "S3 兼容"],

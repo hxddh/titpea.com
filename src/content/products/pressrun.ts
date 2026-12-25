@@ -38,12 +38,12 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v0.5.1",
+      version: "v1.0.0",
       written: "2026-12-25",
       items: [
-        "A radar report names the feeds it could not refresh, instead of just coming back empty.",
-        "`today.md` and `saved.md` say that a tick counts once the file is saved.",
-        "Stories still waiting for comments are retried longest-waiting first.",
+        "`pressrun` on its own now writes `today.md` and keeps it fresh; it used to print the help.",
+        "On macOS, `service install-launchd` starts the daemon, or restarts it after an upgrade.",
+        "Every earlier command, flag and config key still works.",
       ],
     },
     commands: {
@@ -51,8 +51,8 @@ export default defineProduct({
       sub: "Install a prebuilt binary from GitHub Releases, checked against its `SHA256SUMS.txt`, or with `cargo install`.",
       items: [
         {
-          comment: "Seed 30 days of archives and the Show HN and Daily Papers radar",
-          command: "pressrun sync --backfill-days 30 --with-radar",
+          comment: "Write today.md, then keep it fresh",
+          command: "pressrun",
         },
         {
           comment: "Field reports for a library",
@@ -68,9 +68,9 @@ export default defineProduct({
       kind: "terminalBrief",
       label: "pressrun",
       kicker: "As the README describes it, not captured output",
-      command: "pressrun sync --backfill-days 30 --with-radar",
+      command: "pressrun",
       filesLabel: "WRITES",
-      files: ["today.md", "archive/YYYY-MM-DD.md", "pressrun.sqlite3"],
+      files: ["today.md", "saved.md", "pressrun.sqlite3"],
       briefLabel: "Under each story in today.md",
       brief: "- [ ] 展开社区高赞长评 #hn-{id}",
       footnotes: ["Zeli digests · HN Algolia fallback", "local SQLite · any Markdown editor"],
@@ -104,7 +104,7 @@ export default defineProduct({
           },
           {
             title: "Built to run unattended",
-            body: "Single-instance lock, clean SQLite shutdown and wake backoff; `service install-launchd` sets it up on macOS.",
+            body: "Single-instance lock, clean SQLite shutdown and wake backoff; on macOS, `service install-launchd` starts it at login.",
           },
         ],
       },
@@ -130,7 +130,7 @@ export default defineProduct({
           },
           {
             title: "Can I read it in Obsidian?",
-            body: "Yes. Point `briefings_dir` in `~/.config/pressrun/config.toml` at a folder inside your vault and tick boxes as usual; the `--watch` daemon picks up each save within a second.",
+            body: "Yes. Point `briefings_dir` in `~/.config/pressrun/config.toml` at a folder inside your vault and tick boxes as usual; a running pressrun picks up each save within a second.",
           },
         ],
       },
@@ -160,11 +160,11 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v0.5.1",
+      version: "v1.0.0",
       items: [
-        "雷达报告会写明哪些来源没能刷新，不再只是一片空白。",
-        "`today.md` 和 `saved.md` 写明：勾选在保存文件后生效。",
-        "还没等到评论的条目，等得最久的先重试。",
+        "直接运行 `pressrun`，就会写好 `today.md` 并持续刷新；以前只打印帮助。",
+        "macOS 上 `service install-launchd` 会直接启动守护进程，升级后再运行一次就换到新版。",
+        "以前的命令、参数和配置项都照常可用。",
       ],
     },
     commands: {
@@ -172,8 +172,8 @@ export default defineProduct({
       sub: "从 GitHub Releases 下载预编译二进制并用 `SHA256SUMS.txt` 校验，或用 `cargo install` 安装。",
       items: [
         {
-          comment: "回填最近 30 天归档，并同步 Show HN 与每日论文雷达",
-          command: "pressrun sync --backfill-days 30 --with-radar",
+          comment: "写好 today.md，并持续刷新",
+          command: "pressrun",
         },
         {
           comment: "查某个库的踩坑记录",
@@ -189,9 +189,9 @@ export default defineProduct({
       kind: "terminalBrief",
       label: "pressrun",
       kicker: "按 README 所述，并非实际输出",
-      command: "pressrun sync --backfill-days 30 --with-radar",
+      command: "pressrun",
       filesLabel: "写入",
-      files: ["today.md", "archive/YYYY-MM-DD.md", "pressrun.sqlite3"],
+      files: ["today.md", "saved.md", "pressrun.sqlite3"],
       briefLabel: "today.md 里每篇帖子下方",
       brief: "- [ ] 展开社区高赞长评 #hn-{id}",
       footnotes: ["Zeli 双语日报 · HN Algolia 兜底", "本地 SQLite · 任意 Markdown 编辑器"],
@@ -225,7 +225,7 @@ export default defineProduct({
           },
           {
             title: "为后台常驻而设计",
-            body: "单实例锁、退出前清理 SQLite、休眠唤醒退避；macOS 用 `service install-launchd` 安装。",
+            body: "单实例锁、退出前清理 SQLite、休眠唤醒退避；macOS 用 `service install-launchd` 设为登录时启动。",
           },
         ],
       },
@@ -251,7 +251,7 @@ export default defineProduct({
           },
           {
             title: "能在 Obsidian 里读吗？",
-            body: "能。把 `~/.config/pressrun/config.toml` 里的 `briefings_dir` 指向 vault 内的一个文件夹，照常勾选即可；`--watch` 守护进程会在一秒内响应每次保存。",
+            body: "能。把 `~/.config/pressrun/config.toml` 里的 `briefings_dir` 指向 vault 内的一个文件夹，照常勾选即可；运行中的 pressrun 会在一秒内响应每次保存。",
           },
         ],
       },
