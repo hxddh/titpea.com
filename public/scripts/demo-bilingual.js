@@ -31,7 +31,7 @@
   var shown = false;
   function render(announce) {
     var next = held || pinned;
-    toggle.setAttribute("aria-pressed", String(pinned));
+    toggle.textContent = pinned ? toggle.dataset.hide : toggle.dataset.show;
     if (next === shown) return;
     shown = next;
     note.classList.toggle("is-shown", shown);

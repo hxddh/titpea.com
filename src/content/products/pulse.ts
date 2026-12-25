@@ -38,12 +38,12 @@ export default defineProduct({
         "The event log, which holds your prompts, the snapshot and the settings stay on this Mac, readable only by you.",
     },
     releaseHighlights: {
-      version: "v44.0.1",
-      written: "2026-12-24",
+      version: "v45.0.0",
+      written: "2026-12-25",
       items: [
-        "A finished turn turns the lamp blue and stays listed until you look at it, for up to a day.",
-        "A result says what the turn did: its last words, the time it took and exactly how many files it changed.",
-        "Allow and Deny are gone from the tray: Pulse only watches, and you answer in the agent’s own terminal.",
+        "An agent’s last words are kept up to 2 KiB, line breaks and all, instead of 200 characters.",
+        "A result you have not looked at stays, for up to a day, even after its session ends or the Mac restarts.",
+        "Look at waiting results before you update: 45.0 starts with an empty list.",
       ],
     },
     visual: {
@@ -223,11 +223,11 @@ export default defineProduct({
       stays: "事件日志（其中有你的提示词）、快照和设置都只留在这台 Mac 上，只有你能读。",
     },
     releaseHighlights: {
-      version: "v44.0.1",
+      version: "v45.0.0",
       items: [
-        "做完的回合亮蓝灯，并一直列着，直到你看过，最多留一天。",
-        "结果写明这一回合做了什么：最后说的话、用时，以及确切改了几个文件。",
-        "托盘里不再有“允许”和“拒绝”：Pulse 只观察，回答在 Agent 自己的终端里进行。",
+        "Agent 最后说的话保留到 2 KiB，换行照留；以前只有 200 字。",
+        "会话没了、Mac 重启了，没看过的结果也还在，最多留一天。",
+        "升级前请先看完已有的结果：45.0 从空列表开始。",
       ],
     },
     visual: {

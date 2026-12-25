@@ -40,7 +40,7 @@ const currentOf = (href: string, owner?: string) => (href === here ? "page" : ow
         <div class="nav-dropdown-panel products-panel">
           <div class="products-grid">
             {groups.map((group) => (
-              <div class="products-col">
+              <div class="products-col" data-line={group.line}>
                 <p class="products-col-label" id={`menu-${group.line}`}>
                   {group.label}
                 </p>

@@ -119,11 +119,6 @@
     transition: transform 0.2s ease;
   }
 
-  .bilingual-toggle[aria-pressed="true"] {
-    color: var(--app-on-accent);
-    background: var(--app-accent);
-  }
-
   .bilingual-toggle:active {
     transform: scale(0.98);
   }

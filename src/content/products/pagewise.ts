@@ -41,12 +41,12 @@ export default defineProduct({
         "Files, chats, marks and OCR text stay on your machine; API keys live in the system credential store or session memory; no telemetry.",
     },
     releaseHighlights: {
-      version: "v49.0.0",
-      written: "2026-12-24",
+      version: "v50.0.0",
+      written: "2026-12-25",
       items: [
-        "Every screen is redrawn to one design: neutral greys, five text sizes and your system’s own accent colour; light or dark follows the system.",
-        "The figure check notices a number that is in the passage but belongs to something else.",
-        "Search across all your documents is gone; Ctrl/⌘F searches the open one and its conversation.",
+        "Formulas are set as mathematics in answers and page notes; copying gives the LaTeX source.",
+        "The Quick tasks model reads each finished answer’s cited sentences again, against the passages they cite.",
+        "In its test with Qwen 2.5 7B, it missed 18 of 240 wrong sentences; the rules alone had missed 129.",
       ],
     },
     visual: {
@@ -212,11 +212,11 @@ export default defineProduct({
       stays: "文件、会话、批注与识别文字都在本机；API 密钥存在系统凭据库或当前会话内存；没有遥测。",
     },
     releaseHighlights: {
-      version: "v49.0.0",
+      version: "v50.0.0",
       items: [
-        "所有界面按同一套设计重画：中性灰、五级字号、只用系统自己的强调色，深浅色跟随系统。",
-        "数字核对现能发现“原文里有这个数，但说的是另一件事”。",
-        "取消跨文档搜索；Ctrl/⌘F 搜索当前文档和它的对话。",
+        "回答和页边笔记里的公式按数学排版显示，复制时给出 LaTeX 源码。",
+        "回答写完后，快速任务模型把带引用的句子对照原文再读一遍。",
+        "用 Qwen 2.5 7B 测试时，240 句错的漏掉 18 句；只靠规则时漏掉 129 句。",
       ],
     },
     visual: {

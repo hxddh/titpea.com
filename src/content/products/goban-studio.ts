@@ -44,12 +44,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v20.0.0",
-      written: "2026-12-24",
+      version: "v22.0.0",
+      written: "2026-12-25",
       items: [
-        "One board that never moves and one column of words beside it: the sidebar, toolbar and cards are gone.",
-        "Problems are solved on the big board, and a grid of numbers shows the whole set.",
-        "The 20 classic games open with KataGo’s score after every move, no analysis needed.",
+        "304 whole-board questions ask which point is biggest, and show how far behind each other choice is.",
+        "Every mistake from your games is on one page, and any good move counts as right.",
+        "The review says why a key move mattered and plays the better line on the board.",
       ],
     },
     privacy: {
@@ -156,11 +156,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v20.0.0",
+      version: "v22.0.0",
       items: [
-        "一张从不移动的棋盘，旁边一栏文字；侧栏、工具条和卡片都没有了。",
-        "做题就在大棋盘上，整套题排成一格格题号。",
-        "20 局名局打开就带 KataGo 对每一手的目差，不用再分析。",
+        "304 道全局题问哪一点最大，并给出其他选点各差多少目。",
+        "对局里的失着全部列在一页，只要下出好棋就算对。",
+        "复盘说明关键一手为什么重要，并在棋盘上演示更好的下法。",
       ],
     },
     privacy: {

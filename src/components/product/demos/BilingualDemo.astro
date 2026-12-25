@@ -37,7 +37,7 @@ const [hintBefore, hintAfter] = demo.hint.split("{key}");
     </p>
   </div>
   <div class="bilingual-controls">
-    <button class="bilingual-toggle" type="button" aria-pressed="false" data-toggle>
+    <button class="bilingual-toggle" type="button" data-show={demo.show} data-hide={demo.hide} data-toggle>
       {demo.show}
     </button>
   </div>
