@@ -14,17 +14,16 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v51.0.0",
+    "version": "v52.0.0",
     "published": "2026-12-25",
     "history": [
+      { "version": "v52.0.0", "published": "2026-12-25", "title": "v52.0.0" },
       { "version": "v51.0.0", "published": "2026-12-25", "title": "v51.0.0" },
       { "version": "v50.0.0", "published": "2026-12-25", "title": "v50.0.0" },
       { "version": "v49.0.0", "published": "2026-12-25", "title": "v49.0.0" },
-      { "version": "v48.0.0", "published": "2026-12-25", "title": "v48.0.0" },
-      { "version": "v47.0.0", "published": "2026-12-25", "title": "v47.0.0" }
+      { "version": "v48.0.0", "published": "2026-12-25", "title": "v48.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v51.0.0" },
-    "markedLatest": "v49.0.0"
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v52.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
@@ -132,16 +131,16 @@
   },
   "readout": {
     "repo": "hxddh/readout",
-    "version": "v7.0.0",
-    "published": "2026-12-24",
+    "version": "v8.0.0",
+    "published": "2026-12-25",
     "history": [
+      { "version": "v8.0.0", "published": "2026-12-25", "title": "Readout 8.0.0" },
       { "version": "v7.0.0", "published": "2026-12-24", "title": "Readout 7.0.0" },
       { "version": "v6.0.0", "published": "2026-11-11", "title": "Readout 6.0.0" },
       { "version": "v5.2.0", "published": "2026-11-05", "title": "Readout 5.2.0" },
-      { "version": "v5.1.0", "published": "2026-11-04", "title": "Readout 5.1.0" },
-      { "version": "v5.0.0", "published": "2026-10-31", "title": "Readout 5.0.0" }
+      { "version": "v5.1.0", "published": "2026-11-04", "title": "Readout 5.1.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/readout/releases/tag/v7.0.0" }
+    "notes": { "url": "https://github.com/hxddh/readout/releases/tag/v8.0.0" }
   },
   "world-machine": {
     "repo": "hxddh/world-machine",
