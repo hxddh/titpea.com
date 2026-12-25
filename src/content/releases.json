@@ -28,16 +28,16 @@
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v46.1.0",
+    "version": "v46.2.0",
     "published": "2026-12-25",
     "history": [
+      { "version": "v46.2.0", "published": "2026-12-25", "title": "sonde 46.2.0" },
       { "version": "v46.1.0", "published": "2026-12-25", "title": "sonde 46.1.0" },
       { "version": "v46.0.0", "published": "2026-12-24", "title": "sonde 46.0.0" },
       { "version": "v45.0.0", "published": "2026-12-24", "title": "sonde 45.0.0" },
-      { "version": "v44.0.0", "published": "2026-12-24", "title": "sonde 44.0.0" },
-      { "version": "v43.0.0", "published": "2026-12-23", "title": "sonde 43.0.0" }
+      { "version": "v44.0.0", "published": "2026-12-24", "title": "sonde 44.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v46.1.0" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v46.2.0" }
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
@@ -119,16 +119,16 @@
   },
   "pulse": {
     "repo": "hxddh/Pulse",
-    "version": "v47.0.0",
+    "version": "v48.0.0",
     "published": "2026-12-25",
     "history": [
+      { "version": "v48.0.0", "published": "2026-12-25", "title": "Pulse 48.0.0" },
       { "version": "v47.0.0", "published": "2026-12-25", "title": "Pulse 47.0.0" },
       { "version": "v46.0.0", "published": "2026-12-25", "title": "Pulse 46.0.0" },
       { "version": "v45.0.0", "published": "2026-12-24", "title": "Pulse 45.0.0" },
-      { "version": "v44.0.1", "published": "2026-12-24", "title": "Pulse 44.0.1" },
-      { "version": "v44.0.0", "published": "2026-12-23", "title": "Pulse 44.0.0" }
+      { "version": "v44.0.1", "published": "2026-12-24", "title": "Pulse 44.0.1" }
     ],
-    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v47.0.0" }
+    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v48.0.0" }
   },
   "readout": {
     "repo": "hxddh/readout",
