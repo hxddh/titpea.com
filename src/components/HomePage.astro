@@ -127,7 +127,7 @@ const setup = model.jobs.mcpSetup;
             <pre
               class="jobs-setup-code"
               tabindex="0"
-            ><code>{setup.command.split("\n").map((line) => <span>{line}</span>)}</code></pre>
+            ><code>{setup.command.split("\n").map((line) => <span>{line.split(/ (?=-- )/).map((part, at) => <>{at > 0 && " "}<span class="keep">{part}</span></>)}</span>)}</code></pre>
             <button
               class="jobs-copy-button"
               type="button"
@@ -174,7 +174,10 @@ const setup = model.jobs.mcpSetup;
                     )}
                     {/* Where it runs; its kind, for a tool no platform names. */}
                     <span>
-                      {(item.facts.platforms.length > 0 ? item.facts.platforms : [item.facts.kind]).join(", ")}
+                      {(item.facts.platforms.length > 0
+                        ? item.facts.platforms.map((name) => name.replaceAll(" ", "\u00a0"))
+                        : [item.facts.kind]
+                      ).join(", ")}
                     </span>
                   </span>
                 </span>

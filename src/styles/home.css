@@ -387,7 +387,7 @@
   }
 
   /* One command a line; what wraps hangs under it. */
-  .jobs-setup-code span {
+  .jobs-setup-code code > span {
     display: block;
     padding-left: 2ch;
     text-indent: -2ch;
