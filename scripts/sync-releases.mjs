@@ -9,7 +9,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import * as prettier from "prettier";
 import { highlightsFrom, summaryFrom } from "./release-notes.mjs";
-import { withLatest } from "./release-history.mjs";
+import { compareVersions, currentRelease, newestFirst, withLatest } from "./release-history.mjs";
 
 const file = new URL("../src/content/releases.json", import.meta.url);
 const releases = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -36,7 +36,16 @@ const bare = (tag, prefix = "") => (prefix && tag?.startsWith(prefix) ? tag.slic
 const isVersion = (tag, prefix = "") =>
   (!prefix || tag?.startsWith(prefix)) && /^v?\d+\.\d+/.test(bare(tag, prefix) ?? "");
 
-/** The repository's last published releases, newest first; drafts and prereleases left out. */
+/** A GitHub release as the site stores it, plus the release itself (`source`), which is not stored. */
+const entryOf = (release, prefix = "") => ({
+  version: bare(release.tag_name, prefix),
+  published: release.published_at.slice(0, 10),
+  title: (release.name ?? "").trim(),
+  source: release,
+});
+const stored = ({ version, published, title }) => ({ version, published, title });
+
+/** The repository's last published releases, newest first, each with its `source` from GitHub; drafts and prereleases left out. */
 async function historyOf(repo, prefix = "") {
   // A shared repository's other products can fill a page, so read on (as far
   // as latestRelease does) until this product's own releases fill the history.
@@ -54,13 +63,9 @@ async function historyOf(repo, prefix = "") {
   return releases
     .filter((release) => !release.draft && !release.prerelease && isVersion(release.tag_name, prefix))
     .filter((release) => /^\d{4}-\d{2}-\d{2}/.test(release.published_at ?? ""))
-    .sort((a, b) => b.published_at.localeCompare(a.published_at))
-    .slice(0, historyLength)
-    .map((release) => ({
-      version: bare(release.tag_name, prefix),
-      published: release.published_at.slice(0, 10),
-      title: (release.name ?? "").trim(),
-    }));
+    .map((release) => entryOf(release, prefix))
+    .sort(newestFirst)
+    .slice(0, historyLength);
 }
 
 /**
@@ -132,28 +137,43 @@ for (const [slug, entry] of Object.entries(releases)) {
     continue;
   }
   try {
-    const {
-      tag_name: fullTag,
-      published_at: publishedAt,
-      name,
-      body,
-      html_url: url,
-    } = await latestRelease(entry.repo, entry.tagPrefix);
-    if (!isVersion(fullTag, entry.tagPrefix)) throw new Error(`unexpected tag ${JSON.stringify(fullTag)}`);
-    const tag = bare(fullTag, entry.tagPrefix);
-    const published = /^\d{4}-\d{2}-\d{2}/.test(publishedAt ?? "") ? publishedAt.slice(0, 10) : entry.published;
-    // The site links the notes and never quotes them (releaseHighlights are
-    // written by hand); the parsed lines go only to the CI summary below,
-    // where the owner reads them when writing highlights.
-    quoted[slug] = { summary: summaryFrom(name ?? "", body ?? "", tag), items: highlightsFrom(body ?? "") };
-    const nextNotes = { url: url ?? `https://github.com/${entry.repo}/releases/tag/${fullTag}` };
+    const release = await latestRelease(entry.repo, entry.tagPrefix);
+    if (!isVersion(release.tag_name, entry.tagPrefix))
+      throw new Error(`unexpected tag ${JSON.stringify(release.tag_name)}`);
+    if (!/^\d{4}-\d{2}-\d{2}/.test(release.published_at ?? "")) throw new Error(`${release.tag_name} has no date`);
+    const marked = entryOf(release, entry.tagPrefix);
     // A failed listing keeps the committed history; the latest tag still updates,
-    // so it is merged in: the history always contains the latest release.
+    // so it is merged in: the history always contains the current release.
     const listed = await historyOf(entry.repo, entry.tagPrefix).catch((error) => {
       problems.push(`${slug} (${entry.repo}): ${error.message}`);
       return entry.history ?? [];
     });
-    const history = withLatest(listed, { version: tag, published, title: (name ?? "").trim() }, historyLength);
+    const current = currentRelease(marked, listed);
+    const { version: tag, published } = current;
+    const url =
+      current.source?.html_url ?? `https://github.com/${entry.repo}/releases/tag/${entry.tagPrefix ?? ""}${tag}`;
+    // The site links the notes and never quotes them (releaseHighlights are
+    // written by hand); the parsed lines go only to the CI summary below,
+    // where the owner reads them when writing highlights.
+    const body = current.source?.body ?? "";
+    quoted[slug] = { summary: summaryFrom(current.title, body, tag), items: highlightsFrom(body) };
+    const nextNotes = { url };
+    // `/releases/latest` opens the release GitHub marks: while that is an older
+    // one, the site links the current release itself (shared.ts, productCopy).
+    const markedLatest = compareVersions(tag, marked.version) > 0 ? marked.version : undefined;
+    if (markedLatest) {
+      console.log(
+        `::warning title=GitHub marks an older release as Latest::${entry.repo} marks ${markedLatest}, but ${tag} is published. The site shows and links ${tag}; set it as the latest release on GitHub.`,
+      );
+    }
+    if (markedLatest !== entry.markedLatest) {
+      changes.push(
+        `${slug}: GitHub's Latest mark is ${markedLatest ? `on ${markedLatest}, not ${tag}` : "right again"}`,
+      );
+      if (markedLatest) entry.markedLatest = markedLatest;
+      else delete entry.markedLatest;
+    }
+    const history = withLatest(listed, current, historyLength).map(stored);
     if (JSON.stringify(history) !== JSON.stringify(entry.history ?? [])) {
       if (history.length > 0) entry.history = history;
       else delete entry.history;

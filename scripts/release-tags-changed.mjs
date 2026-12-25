@@ -1,6 +1,6 @@
 // Did a release sync move any tag or publish date? The scheduled workflow run
-// redeploys only when it did. Only tags and dates count: the notes link
-// follows the tag.
+// redeploys only when it did. Only tags, dates and a wrong "Latest" mark
+// count (it changes the download link): the notes link follows the tag.
 //
 //   node scripts/release-tags-changed.mjs [before.json] [after.json]
 //
@@ -11,12 +11,17 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
-/** Each product's tag and publish date: the only fields a redeploy waits for. */
+/** Each product's tag, publish date and wrong "Latest" mark: the only fields a redeploy waits for. */
 export const releaseKey = (releases) =>
   JSON.stringify(
     Object.keys(releases)
       .sort()
-      .map((slug) => [slug, releases[slug]?.version ?? null, releases[slug]?.published ?? null]),
+      .map((slug) => [
+        slug,
+        releases[slug]?.version ?? null,
+        releases[slug]?.published ?? null,
+        releases[slug]?.markedLatest ?? null,
+      ]),
   );
 
 export const releaseTagsChanged = (before, after) => releaseKey(before) !== releaseKey(after);
