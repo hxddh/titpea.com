@@ -1,6 +1,6 @@
 // The two pictures on the Goban Studio page: a classic game open in the
-// Library, with the KataGo scores it ships with, and one of today's problems.
-require("./cap.cjs")(async ({ page, sleep, OUT, LANG }) => {
+// Library, with the KataGo scores it ships with, and a whole-board question once answered.
+require("./cap.cjs")(async ({ page, sleep, click, OUT, LANG }) => {
   // The four analysed games of the practice-focus test (scripts/ui-tests/practice-focus.mjs).
   await page.evaluate(() => {
     const key = "goban9:profile.json";
@@ -32,12 +32,21 @@ require("./cap.cjs")(async ({ page, sleep, OUT, LANG }) => {
   await page.waitForSelector(".review-layer, .review-result, canvas.board");
   await sleep(2500);
   await page.screenshot({ path: OUT + `/goban-studio-game-${LANG}.png` });
-  // Today's first cutting problem, this week's focus.
+  // A whole-board question from the catalog, answered right: what each point
+  // is worth, and the line that follows the best one. QUESTION picks which.
   await page.keyboard.press("Control+3");
-  await page.locator(".practice-path .path-row").nth(1).click();
-  await page.waitForFunction(() => window.__state.practice?.view === "problem");
-  await sleep(1500);
+  await page.click(".catalog-tabs button >> nth=1");
+  await page.click("[data-topic=whole]");
+  await page
+    .locator(".problem-card")
+    .nth(Number(process.env.QUESTION || 9))
+    .click();
+  await page.waitForFunction(() => window.__state.practice.problem?.whole && window.__board?.model.marks?.length >= 3);
+  const best = await page.evaluate(() => window.__state.practice.problem.whole.choices.find((c) => c.best));
+  await click(best.x, best.y);
+  await page.waitForSelector(".whole-choices.done");
+  await sleep(2500);
   await page.mouse.move(0, 0);
-  await page.screenshot({ path: OUT + `/goban-studio-problem-${LANG}.png` });
+  await page.screenshot({ path: OUT + `/goban-studio-whole-${LANG}.png` });
   console.log((await page.locator("body").innerText()).slice(0, 900));
 });

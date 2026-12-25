@@ -63,22 +63,22 @@ export default defineProduct({
       label: "Goban Studio",
       image: {
         src: "/assets/goban-studio-game-en.webp",
-        alt: "The Ear-Reddening Game of 1846 open in Goban Studio: the 19×19 board at move 60, and beside it the score curve over 325 moves with moves 60, 127 and 191 marked, White ahead by about 5.5, a note on the game, and Play from here.",
+        alt: "The Ear-Reddening Game of 1846 open in Goban Studio: the 19×19 board at move 60, and beside it a note on the game, three moments to study at moves 60, 127 and 191, the balance at this move with Black ahead by about 1, and Play from here.",
         width: 2880,
         height: 1800,
       },
       caption: "One of the 20 classics, with KataGo’s score after every move.",
-      asOf: "v20.0.0",
+      asOf: "v22.0.0",
     },
     showcases: [
       {
-        src: "/assets/goban-studio-problem-en.webp",
-        alt: "A Goban Studio problem filling the board, the second of today’s six practice items, chosen for this week’s focus, cutting: White to play and capture the marked stones, with Hint, Show answer, the difficulty and your record beside it.",
+        src: "/assets/goban-studio-whole-en.webp",
+        alt: "A whole-board question in Goban Studio, answered: Black to play, which of four lettered points is the biggest. K14 is marked best, the other three about 4.5 to 5 points less, with the line that follows it on the board.",
         width: 2880,
         height: 1800,
-        asOf: "v20.0.0",
-        title: "Every answer is proved.",
-        body: "The app’s solver proved the answer to each of the 543 built-in problems; older ones come back turned, mirrored or recoloured.",
+        asOf: "v22.0.0",
+        title: "Which point is the biggest?",
+        body: "304 whole-board questions, each kept because two KataGo networks agree on the answer. For reading there are 543 more problems, every answer proved by the app’s solver.",
       },
     ],
     sections: [
@@ -98,7 +98,7 @@ export default defineProduct({
           { title: "Lessons", body: "23 units and 104 lessons, from beginner to about 1 dan." },
           {
             title: "Boards, rules and handicaps",
-            body: "9×9, 13×13 or 19×19; Japanese, Chinese or Korean rules; up to nine handicap stones, with a handicap suggested from your level.",
+            body: "9×9, 13×13 or 19×19; Japanese, Chinese or Korean rules; up to nine handicap stones (five on 9×9), with a handicap suggested from your level.",
           },
           {
             title: "Openings and classics",
@@ -173,22 +173,22 @@ export default defineProduct({
       label: "Goban Studio",
       image: {
         src: "/assets/goban-studio-game-zh.webp",
-        alt: "Goban Studio 打开 1846 年的耳赤之局：19 路棋盘停在第 60 手。旁边是 325 手的目差曲线，写着白领先约 5.5 目，下面是这局棋的说明和“从这里继续下”。",
+        alt: "Goban Studio 打开 1846 年的耳赤之局：19 路棋盘停在第 60 手。旁边是这局棋的说明和第 60、127、191 手三个看点。下面写着黑领先约 1 目，还有“从这里继续下”。",
         width: 2880,
         height: 1800,
       },
       caption: "20 局名局之一，每一手都带 KataGo 的目差。",
-      asOf: "v20.0.0",
+      asOf: "v22.0.0",
     },
     showcases: [
       {
-        src: "/assets/goban-studio-problem-zh.webp",
-        alt: "Goban Studio 大棋盘上今天练习 6 项中的第 2 项，来自本周重点“切断”：黑先，吃掉标记的棋子，棋盘旁有提示、看答案、难度和记录。",
+        src: "/assets/goban-studio-whole-zh.webp",
+        alt: "Goban Studio 的一道全局题，已经答完：黑先，四个标了字母的点哪一处最大。K14 最好，另外三处少约 4.5 到 5 目；棋盘上摆出它之后的变化。",
         width: 2880,
         height: 1800,
-        asOf: "v20.0.0",
-        title: "每个答案都经过证明",
-        body: "内置 543 道题，每道的答案都由应用的求解器证明过；旧题会旋转、镜像或换色后再出现。",
+        asOf: "v22.0.0",
+        title: "全局题，找出最大的一处",
+        body: "304 道全局题，两个 KataGo 网络答案一致才收录。练计算另有 543 道题，答案都由应用的求解器证明过。",
       },
     ],
     sections: [
@@ -202,7 +202,7 @@ export default defineProduct({
           { title: "课程", body: "23 个单元、104 课，从入门到约 1 段。" },
           {
             title: "棋盘、规则和让子",
-            body: "9 路、13 路或 19 路；日本、中国或韩国规则；最多让九子，让子数按你的棋力建议。",
+            body: "9 路、13 路或 19 路；日本、中国或韩国规则；最多让九子（9 路五子），让子数按你的棋力建议。",
           },
           { title: "布局库和名局", body: "离线布局库收录了中国流；另有 20 局名局，每一手都有目差，并标出关键时刻。" },
         ],

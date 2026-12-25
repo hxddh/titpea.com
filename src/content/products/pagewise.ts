@@ -59,7 +59,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "Illustration: a sample agreement and a scripted answer, checked against the page.",
-      asOf: "v49.0.0",
+      asOf: "v50.0.0",
     },
     showcases: [
       {
@@ -70,7 +70,7 @@ export default defineProduct({
         title: "Search the whole document.",
         body: "Every match names its page; search runs on your computer, with no model.",
         caption: "The sample agreement that comes with PageWise.",
-        asOf: "v49.0.0",
+        asOf: "v50.0.0",
       },
       {
         kind: "chart",
@@ -179,13 +179,14 @@ export default defineProduct({
           },
           {
             title: "Can a found citation still be wrong?",
-            body: "Yes. PageWise checks that the quoted words are on the page and not struck out, that figures, units and dates match, and catches unconditional reversals such as “shall not” vs “may”; subtler mistakes are not checked.",
+            body: "Yes. PageWise checks that the quoted words are on the page and not struck out, that figures, units and dates match, and catches unconditional reversals such as “shall not” vs “may”. Subtler mistakes can still pass.",
             steps: [
+              "When the answer is done, the model set for Quick tasks reads each cited sentence again beside its passage. In PageWise’s own test, with Qwen 2.5 7B, 18 of 240 wrong sentences still got through.",
               "When a quote does not hold, the assistant gets one extra step in the same answer to re-read the page and correct the sentence.",
               "A prohibition with an exception, such as “without consent”, is intentionally left unjudged to avoid false alarms, so leaving out a condition can still pass.",
               "Text read from a scan can be misread, so a citation on a scanned page may say “check the page”.",
             ],
-            asOf: "v47.0.0",
+            asOf: "v50.0.0",
           },
         ],
       },
@@ -229,7 +230,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "示意图：示例协议与预设的回答，引用已与原文核对。",
-      asOf: "v49.0.0",
+      asOf: "v50.0.0",
     },
     showcases: [
       {
@@ -240,7 +241,7 @@ export default defineProduct({
         title: "整份文档都能搜",
         body: "每处匹配都标明页码；搜索在本机进行，不需要模型。",
         caption: "示例协议，内容为虚构。",
-        asOf: "v49.0.0",
+        asOf: "v50.0.0",
       },
       {
         kind: "chart",
@@ -349,13 +350,14 @@ export default defineProduct({
           },
           {
             title: "找到原文的引用还会错吗？",
-            body: "会。PageWise 核对引文是否在原页且未被划掉、数字单位与年份是否一致，以及无条件“不得/可以”反转；更隐蔽的语义偏差不做判断。",
+            body: "会。PageWise 核对引文是否在原页且未被划掉、数字单位与年份是否一致，以及无条件“不得/可以”反转；更隐蔽的偏差仍可能放过。",
             steps: [
+              "回答写完后，快速任务模型会把每个带引用的句子对照原文再读一遍。PageWise 用 Qwen 2.5 7B 自测时，240 句错的仍放过 18 句。",
               "引文对不上时，助手会在同一条回答里多走一步，重读那一页后改写这句话。",
               "带例外条件的禁令（如“未经同意不得转让”）为避免误报暂不自动判矛盾，漏掉前提条件时仍可能放过。",
               "扫描页识别出来的文字可能有误读，这类引用会标为“请看原页”。",
             ],
-            asOf: "v47.0.0",
+            asOf: "v50.0.0",
           },
         ],
       },
