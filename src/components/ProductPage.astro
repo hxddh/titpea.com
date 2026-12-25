@@ -227,14 +227,23 @@ const showcaseLabels = showcases.map((showcase) => {
               fetchpriority="high"
             />
           </div>
-          {(heroCaptured || copy.visual.caption) && (
-            <figcaption class="figure-note" data-visual-live={copy.visual.caption ? undefined : ""}>
+          {(heroCaptured || copy.visual.caption || !portraitHero) && (
+            <figcaption
+              class="figure-note"
+              data-visual-live={copy.visual.caption ? undefined : ""}
+              data-zoom-only={heroCaptured || copy.visual.caption ? undefined : ""}
+            >
               {copy.visual.caption && (
                 <span>
                   <Prose text={copy.visual.caption} />
                 </span>
               )}
               {heroCaptured && <span data-visual-live>{heroCaptured}</span>}
+              {!portraitHero && (
+                <button class="zoom-open-button" type="button" data-zoom-open>
+                  {copyUi.enlarge}
+                </button>
+              )}
             </figcaption>
           )}
         </figure>
@@ -250,6 +259,7 @@ const showcaseLabels = showcases.map((showcase) => {
     <Showcases
       showcases={showcases}
       labels={showcaseLabels}
+      enlargeLabel={copyUi.enlarge}
       pauseLabel={copyUi.pauseVideo}
       playLabel={copyUi.playVideo}
     />

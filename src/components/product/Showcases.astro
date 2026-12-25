@@ -10,11 +10,12 @@ interface Props {
   showcases: Showcase[];
   /** Per showcase: the release it was captured at, when it differs from the last one said. */
   labels: Array<string | undefined>;
+  enlargeLabel: string;
   pauseLabel: string;
   playLabel: string;
 }
 
-const { showcases, labels, pauseLabel, playLabel } = Astro.props;
+const { showcases, labels, enlargeLabel, pauseLabel, playLabel } = Astro.props;
 // Each showcase has the page to itself: its claim, one line, the picture
 // whole. Tall captures (a phone, a popup) that follow one another share a row,
 // each on the product's own ground; so does a close-up (a 4:3 detail of a
@@ -155,14 +156,25 @@ showcases.forEach((showcase, index) => {
               </div>
             </div>
           )}
-          {(label || showcase.caption || (showcase.kind !== "chart" && showcase.video)) && (
-            <figcaption class="figure-note" data-visual-live={showcase.caption ? undefined : ""}>
+          {(label || showcase.caption || showcase.kind !== "chart") && (
+            <figcaption
+              class="figure-note"
+              data-visual-live={showcase.caption ? undefined : ""}
+              data-zoom-only={
+                label || showcase.caption || (showcase.kind !== "chart" && showcase.video) ? undefined : ""
+              }
+            >
               {showcase.caption && (
                 <span>
                   <Prose text={showcase.caption} />
                 </span>
               )}
               {label && <span data-visual-live>{label}</span>}
+              {showcase.kind !== "chart" && !showcase.video && (
+                <button class="zoom-open-button" type="button" data-zoom-open>
+                  {enlargeLabel}
+                </button>
+              )}
               {showcase.kind !== "chart" && showcase.video && (
                 <button
                   class="video-toggle"

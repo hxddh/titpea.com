@@ -96,12 +96,12 @@ export default defineProduct({
             body: "Yes, by dragging or pasting. Links you already have aren’t added twice.",
             steps: [
               "Drag a link from any page, or the address from the address bar, onto a folder or between bookmarks; it is saved there with its link text.",
-              "With addresses on the clipboard, ⌘/Ctrl + V saves them into the selected folder.",
+              "With addresses on the clipboard, ⌘/Ctrl+V saves them into the selected folder.",
             ],
           },
           {
             title: "How do I save a whole window?",
-            body: "Press ⌘/Ctrl + Shift + D. Every tab goes into a new folder in Other bookmarks, named with the date and the number of tabs.",
+            body: "Press ⌘/Ctrl+Shift+D. Every tab goes into a new folder in Other bookmarks, named with the date and the number of tabs.",
             steps: [
               "Pages that can’t be bookmarked, such as `chrome://` pages, and repeated addresses are skipped.",
               "Change edits the new folder; Undo removes it.",
@@ -192,12 +192,12 @@ export default defineProduct({
             body: "能，拖进来或粘贴都行。已经收藏过的链接不会重复添加。",
             steps: [
               "把网页上的任意链接、或地址栏里的网址拖到文件夹上或两个书签之间，就会连同链接文字存在那里。",
-              "剪贴板里有网址时，按 ⌘/Ctrl + V 会存进选中的文件夹。",
+              "剪贴板里有网址时，按 ⌘/Ctrl+V 会存进选中的文件夹。",
             ],
           },
           {
             title: "怎样收藏整个窗口？",
-            body: "按 ⌘/Ctrl + Shift + D，每个标签页都存进“其他书签”里的一个新文件夹，名称是日期和标签页数量。",
+            body: "按 ⌘/Ctrl+Shift+D，每个标签页都存进“其他书签”里的一个新文件夹，名称是日期和标签页数量。",
             steps: [
               "`chrome://` 之类无法收藏的页面和重复的网址会跳过。",
               "点“更改”可以编辑这个文件夹，点“撤销”则删除它。",

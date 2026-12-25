@@ -35,3 +35,13 @@ test("a number stays with its measure word, a name with its number", () => {
 test("English copy gets no break marks", () => {
   assert.ok(pieces("Pages stay in their language until you hold a key.").every((piece) => !piece.wraps));
 });
+
+test("an English paragraph does not end on one short word, nor split a short aside", () => {
+  const last = (text) => pieces(text).at(-1);
+  assert.deepEqual(last("The rerun shows what the change costs there."), {
+    text: "costs there.",
+    keep: true,
+    wraps: false,
+  });
+  assert.ok(pieces("It runs each remedy (A B A B) and keeps what helps.").some((piece) => piece.text === "(A B A B)"));
+});

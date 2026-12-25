@@ -67,7 +67,7 @@ export default defineProduct({
     visual: {
       kind: "terminalBrief",
       label: "pressrun",
-      kicker: "As the README describes it, not captured output",
+      kicker: "Drawn from the README",
       command: "pressrun",
       filesLabel: "WRITES",
       files: ["today.md", "saved.md", "pressrun.sqlite3"],
@@ -188,7 +188,7 @@ export default defineProduct({
     visual: {
       kind: "terminalBrief",
       label: "pressrun",
-      kicker: "按 README 所述，并非实际输出",
+      kicker: "据 README 绘制",
       command: "pressrun",
       filesLabel: "写入",
       files: ["today.md", "saved.md", "pressrun.sqlite3"],

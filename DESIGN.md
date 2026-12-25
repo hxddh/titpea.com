@@ -84,7 +84,7 @@ Each opens on its centred title; the 404 repeats Home's shelf under its two ways
 
 - Only these steps may set a page's font size (`em` allowed). Product mocks keep their app's sizes, never under 12px.
 - **One sans**: SF Pro on Apple systems, Inter with its optical-size axis everywhere else (both take a tighter display cut at title sizes by themselves), the system CJK face for Chinese. Titles and headings 600, tracked in English (−0.028em titles, −0.024em headings); Chinese 600 with no tracking and never a synthesised bold.
-- **Line breaks** are decided at build time (`src/lib/typeset.ts`): a hyphenated word, or a name with its number, stays whole, Chinese copy breaks only between words, a paragraph of it ends on at least four characters, a Chinese title does not leave 「下」 or 「的修复」 behind a Latin name, and a command wraps between its words or at a URL's slashes. Product copy reaches the page through `Prose`, a command through `CommandLine`.
+- **Line breaks** are decided at build time (`src/lib/typeset.ts`): a hyphenated word or a name with its number stays whole, Chinese breaks only between words and ends a paragraph on four characters, English two words, a Chinese title never leaves 「下」 or 「的修复」 behind a Latin name, and a command wraps between its words or at a slash. Product copy reaches the page through `Prose`, a command through `CommandLine`.
 - **Mono** (SF Mono or Menlo; Geist Mono elsewhere) only for what is typed: commands, code, terminals. Versions are sans with tabular figures; nothing else takes them, since in Inter they also widen hyphens.
 
 ## Colour and depth
@@ -93,7 +93,7 @@ Each opens on its centred title; the 404 repeats Home's shelf under its two ways
 - **Scenes** are the same in both themes. Take the ground from the product's icon or its own screen, dark enough for white text or light enough for a deep tint of itself. `npm run check` holds text on it to 7:1 and the softer text to 4.5:1. Two neighbours on Home never share a hue.
 - **A terminal** is the one dark object of the site, the same in both themes (`--term-*`): title bar, prompt, output, nothing invented in it. Pulse's menu bar and panel follow the page's theme, as macOS does.
 - No gradients, washes or glow. Two shadows: `--shadow-shot` under a picture, `--shadow-panel` under a menu. Radii: 28px scenes, 16px captures and rows, pills for buttons and capsules. Glass only on the two capsules; over a product's ground the header's is an outline in the scene's text colour.
-- On its own page a capture is never cropped, padded with chrome or dimmed. No badges, emoji or icons on headings. Dark mode is first-class.
+- On its own page a capture is never cropped, padded or dimmed; phones enlarge it. No badges, emoji or icons on headings. Dark mode is first-class.
 
 ## Interaction
 

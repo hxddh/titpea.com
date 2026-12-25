@@ -697,7 +697,8 @@
   }
 
   /* Its control, on the line under the picture, never over the app. */
-  .video-toggle {
+  .video-toggle,
+  .zoom-open-button {
     position: relative;
     padding: 0;
     border: 0;
@@ -708,10 +709,27 @@
     cursor: pointer;
   }
 
-  .video-toggle::before {
+  .video-toggle::before,
+  .zoom-open-button::before {
     content: "";
     position: absolute;
     inset: -12px;
+  }
+
+  /* Only a phone draws a window too small to read, and only a script opens it. */
+  .zoom-open-button,
+  .figure-note[data-zoom-only] {
+    display: none;
+  }
+
+  @media (max-width: 640px) and (scripting: enabled) {
+    .zoom-open-button {
+      display: inline;
+    }
+
+    .figure-note[data-zoom-only] {
+      display: flex;
+    }
   }
 
   .command-output {

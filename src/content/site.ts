@@ -96,6 +96,8 @@ type Ui = {
   /** The release a capture shows: "Captured at v15.0.0". Said once under the
    hero, and under a showcase only when its release differs. `{version}` is filled in. */
   capturedAt: string;
+  /** On a phone, under a window drawn too small to read: opens it larger. */
+  enlarge: string;
   pauseVideo: string;
   commandOutput: string;
   releaseNotes: string;
@@ -220,6 +222,7 @@ export const ui: Record<Locale, Ui> = {
       automatic: "Connects on its own",
     },
     capturedAt: "Captured at {version}",
+    enlarge: "Enlarge",
     pauseVideo: "Pause",
     commandOutput: "Real output",
     releaseNotes: "Release notes",
@@ -381,6 +384,7 @@ export const ui: Record<Locale, Ui> = {
     spec: { label: "规格", source: "源码" },
     networkFacts: { none: "从不联网", onRequest: "只在你要求时联网", automatic: "会自动联网" },
     capturedAt: "截自 {version}",
+    enlarge: "放大看",
     pauseVideo: "暂停",
     commandOutput: "实际输出",
     releaseNotes: "发布说明",
