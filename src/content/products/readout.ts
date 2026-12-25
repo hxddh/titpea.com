@@ -20,7 +20,7 @@ export default defineProduct({
       "A native, read-only Markdown reader for macOS, made for what AI agents write: it opens their new documents, follows them live and marks what changed since you last read.",
     eyebrow: "Markdown reader for macOS",
     headline: "Read your agents’ Markdown as it changes.",
-    lead: "A Mac reader that marks what changed and never edits the file.",
+    lead: "A reader for Apple silicon Macs that marks what changed and never edits the file.",
     summary: "Read an agent’s Markdown as it changes, with edits marked.",
     primaryCta: {
       label: "Download",
@@ -36,12 +36,12 @@ export default defineProduct({
       stays: "On your Mac: rendering a document sends no network request.",
     },
     releaseHighlights: {
-      version: "v7.0.0",
-      written: "2026-12-24",
+      version: "v8.0.0",
+      written: "2026-12-25",
       items: [
-        "The line you are reading, your selection and open sections stay put while an agent rewrites the file.",
-        "The margin bar stands beside the lines that changed, not the whole block; in a table, beside the changed rows.",
-        "⌘[ and ⌘] go back and forward after a jump, and a reference such as `Differ.swift:104-106` opens in your editor.",
+        "It now needs an Apple silicon Mac. On an Intel Mac, stay on v7.0.0, the last version that runs there.",
+        "Another document opens sooner, and diagrams are already drawn when you scroll to them.",
+        "Code of more than 40 lines shows its first 20 and a button for the rest; code with an unread change stays open.",
       ],
     },
     visual: {
@@ -100,6 +100,10 @@ export default defineProduct({
             body: "Tables, alerts, footnotes, highlighted code, KaTeX math and Mermaid.",
           },
           {
+            title: "Quick Look in Finder",
+            body: "Open Readout once from Applications, then select a Markdown file and press Space. Remote images never load there.",
+          },
+          {
             title: "Opens new documents",
             body: "A new Markdown file in an agent folder opens as a tab behind the one you are reading; your terminal keeps focus.",
           },
@@ -111,6 +115,15 @@ export default defineProduct({
         nav: "FAQ",
         label: "FAQ",
         items: [
+          {
+            title: "Does it run on an Intel Mac?",
+            body: "The current version does not open there. v7.0.0 is the last one for Intel Macs: it keeps working, but gets no more updates.",
+            link: {
+              label: "Get v7.0.0 for Intel",
+              href: "https://github.com/hxddh/readout/releases/tag/v7.0.0",
+            },
+            asOf: "v8.0.0",
+          },
           {
             title: "Can I open files from the terminal?",
             body: "Agents need no setup: the folders in Settings are enough. For a `readout` command in Terminal, link the script inside the app once, with `~/.local/bin` on your `PATH`.",
@@ -130,11 +143,7 @@ export default defineProduct({
               "When more than three new documents appear at once, only the newest opens.",
               "⌃⌥⌘R opens the newest one from anywhere; Settings can turn that global shortcut off, and it still works inside Readout.",
             ],
-            asOf: "v7.0.0",
-          },
-          {
-            title: "Does it work in Quick Look?",
-            body: "Yes, once Readout has been opened from Applications: select a Markdown file in Finder and press Space. Quick Look never loads remote images; it shows the placeholders only.",
+            asOf: "v8.0.0",
           },
         ],
       },
@@ -146,7 +155,7 @@ export default defineProduct({
       "为 AI Agent 写的文档打造的 macOS 原生只读 Markdown 阅读器：自动打开 Agent 新建的文档，跟随写入实时更新，标出自你上次阅读以来哪里变了。",
     eyebrow: "macOS Markdown 阅读器",
     headline: "Agent 改到哪，你就读到哪",
-    lead: "Mac 上的 Markdown 阅读器：标出改动，从不修改文件。",
+    lead: "Apple 芯片 Mac 上的 Markdown 阅读器：标出改动，从不修改文件。",
     summary: "边写边读 Agent 的 Markdown，改过的地方都标出来。",
     primaryCta: {
       label: "下载",
@@ -162,11 +171,11 @@ export default defineProduct({
       stays: "在本机：渲染文档时不发出任何网络请求。",
     },
     releaseHighlights: {
-      version: "v7.0.0",
+      version: "v8.0.0",
       items: [
-        "Agent 改写文件时，正在读的那一行、选中的文字和展开的段落都不动。",
-        "页边细线只标真正改过的行，不再标整段；表格里标的是改过的那几行。",
-        "跳转之后可用 ⌘[ 和 ⌘] 前进后退；`Differ.swift:104-106` 这样的位置会在编辑器里打开。",
+        "现在只支持 Apple 芯片的 Mac。Intel Mac 请留在 v7.0.0，那是最后一个能用的版本。",
+        "打开下一份文档更快；滚动到图表时，图已经画好了。",
+        "超过 40 行的代码先显示前 20 行，其余点按钮展开；有未读改动的代码不折叠。",
       ],
     },
     visual: {
@@ -215,6 +224,10 @@ export default defineProduct({
           { title: "带进度的大纲", body: "标题旁显示任务完成数，有未读变更的章节标出圆点。" },
           { title: "GitHub 风格 Markdown", body: "表格、提示块、脚注、代码高亮、KaTeX 公式和 Mermaid 图表。" },
           {
+            title: "访达里按空格预览",
+            body: "先从“应用程序”打开过一次 Readout，再选中 Markdown 文件按空格；预览从不加载远程图片。",
+          },
+          {
             title: "自动打开新文档",
             body: "Agent 文件夹里新建的 Markdown 作为标签页排在正在阅读的文档之后打开，终端保持焦点。",
           },
@@ -226,6 +239,15 @@ export default defineProduct({
         nav: "常见问题",
         label: "常见问题",
         items: [
+          {
+            title: "Intel Mac 能用吗？",
+            body: "当前版本在 Intel Mac 上打不开。v7.0.0 是最后一个支持 Intel 的版本，可以一直用，但不再更新。",
+            link: {
+              label: "下载 Intel 可用的 v7.0.0",
+              href: "https://github.com/hxddh/readout/releases/tag/v7.0.0",
+            },
+            asOf: "v8.0.0",
+          },
           {
             title: "能从终端打开文件吗？",
             body: "配合 Agent 使用无需任何配置，设置里的文件夹就够了。想在终端里用 `readout` 命令，把 App 里自带的脚本链接出来一次即可，`~/.local/bin` 需要在 `PATH` 中。",
@@ -245,11 +267,7 @@ export default defineProduct({
               "同时出现超过三个新文档时，只打开最新的一个。",
               "在任何地方按 ⌃⌥⌘R 可打开最新的一个；全局快捷键可以在设置里关闭，在 Readout 里仍然可用。",
             ],
-            asOf: "v7.0.0",
-          },
-          {
-            title: "支持 Quick Look 吗？",
-            body: "支持，但需先从“应用程序”文件夹打开过一次 Readout。之后在访达中选中 Markdown 文件，按空格即可预览。Quick Look 从不加载远程图片，只显示注明来源的占位框。",
+            asOf: "v8.0.0",
           },
         ],
       },

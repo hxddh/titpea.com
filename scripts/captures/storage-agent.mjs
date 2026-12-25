@@ -127,22 +127,18 @@ const model = createServer(async (request, response) => {
 await new Promise((ready) => model.listen(0, "127.0.0.1", ready));
 
 const data = mkdtempSync(join(tmpdir(), "storage-agent-"));
-const app = spawn(
-  "node",
-  [join(packages, "cli/dist/index.js"), "serve", "--port", port, "--token", token, "--no-watch"],
-  {
-    env: {
-      PATH: process.env.PATH,
-      HOME: data,
-      SAGENT_DATA_DIR: data,
-      SAGENT_PROVIDER: "compatible",
-      SAGENT_BASE_URL: `http://127.0.0.1:${model.address().port}/v1`,
-      SAGENT_API_KEY: "scripted",
-      SAGENT_MODEL: "demo-model",
-    },
-    stdio: ["ignore", "ignore", "inherit"],
+const app = spawn("node", [join(packages, "cli/dist/index.js"), "serve", "--port", port, "--token", token], {
+  env: {
+    PATH: process.env.PATH,
+    HOME: data,
+    SAGENT_DATA_DIR: data,
+    SAGENT_PROVIDER: "compatible",
+    SAGENT_BASE_URL: `http://127.0.0.1:${model.address().port}/v1`,
+    SAGENT_API_KEY: "scripted",
+    SAGENT_MODEL: "demo-model",
   },
-);
+  stdio: ["ignore", "ignore", "inherit"],
+});
 let browser;
 try {
   for (let i = 0; i < 50; i += 1) {

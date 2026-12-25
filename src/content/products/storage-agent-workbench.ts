@@ -39,12 +39,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v51.0.0",
+      version: "v52.0.0",
       written: "2026-12-25",
       items: [
-        "Rewritten since v45: a small desktop app and the `sagent` command share one window in your browser or on the desktop.",
-        "Works beyond S3 now: Alibaba OSS, Google Cloud Storage and Azure Blob, plus Iceberg, Delta Lake and Hudi tables.",
-        "Ask for a chart, table or timeline and it is drawn in the answer; `/learn` saves a solved problem as a skill.",
+        "Verify Live reads the settings again after an approved change and says whether each step took effect.",
+        "Charts and tables drawn in an answer are still there after a reload, and a forked thread keeps them.",
+        "Files a Delta Lake table removed lately, within its own retention time, are no longer reported as unused.",
       ],
     },
     visual: {
@@ -57,7 +57,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "On a test S3 server, answered by a demo model.",
-      asOf: "v51.0.0",
+      asOf: "v52.0.0",
     },
     showcases: [
       {
@@ -65,7 +65,7 @@ export default defineProduct({
         alt: "The question “Which buckets are public?”, a table of four buckets with their policy and public access block, the answer that web-assets is public with a citation, and the list of reads behind it.",
         width: 2560,
         height: 1600,
-        asOf: "v51.0.0",
+        asOf: "v52.0.0",
         title: "Every answer cites its reads",
         body: "Each claim links to the read behind it, and the calls that were made are listed under the answer.",
       },
@@ -136,22 +136,22 @@ export default defineProduct({
               "On first start it looks for AWS profiles, gcloud and Azure sign-ins, and a running Ollama.",
               "`sagent ci review` needs no model.",
             ],
-            asOf: "v51.0.0",
+            asOf: "v52.0.0",
           },
           {
             title: "What can it change?",
             body: "Only what you approve. Connect storage read-only and it cannot propose changes at all.",
             steps: [
-              "Bucket, policy and KMS settings are changed step by step and can be rolled back in reverse order.",
+              "Bucket, policy and KMS settings are changed step by step. Afterwards Verify Live checks each one, and a rollback undoes them in reverse order.",
               "Jobs over many objects start with a dry run, then a small first batch.",
               "The model cannot approve its own plan; approval comes from the window or from `sagent approve`.",
             ],
-            asOf: "v51.0.0",
+            asOf: "v52.0.0",
           },
           {
             title: "Where are my keys?",
             body: "Encrypted in `~/.sagent`, with the key to them in a file only you can read. Set `SAGENT_USE_KEYCHAIN=1` to keep that key in the system keychain.",
-            asOf: "v51.0.0",
+            asOf: "v52.0.0",
           },
         ],
       },
@@ -180,11 +180,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v51.0.0",
+      version: "v52.0.0",
       items: [
-        "v45 之后全部重写：桌面应用更小，和 `sagent` 命令共用同一个界面，在浏览器里也能打开。",
-        "不再只支持 S3：新增阿里云 OSS、Google Cloud Storage 和 Azure Blob，以及 Iceberg、Delta Lake 和 Hudi 表。",
-        "图表、表格和时间线直接画在回答里；`/learn` 把解决过的问题存成技能。",
+        "批准的改动执行之后，点 Verify Live 会重新读取设置，告诉你每一步有没有生效。",
+        "画在回答里的图表和表格，刷新后还在；从对话分出的新对话也会带上它们。",
+        "Delta Lake 表刚移除、还在保留期内的文件，不再报成没有表引用的文件。",
       ],
     },
     visual: {
@@ -197,7 +197,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "连接测试用 S3 服务，由演示模型作答；界面为英文。",
-      asOf: "v51.0.0",
+      asOf: "v52.0.0",
     },
     showcases: [
       {
@@ -205,7 +205,7 @@ export default defineProduct({
         alt: "问“哪些桶是公开的”：一张表列出四个存储桶的策略和公开访问设置，回答是 web-assets 公开并带引用，下面列出背后的各次读取。界面为英文。",
         width: 2560,
         height: 1600,
-        asOf: "v51.0.0",
+        asOf: "v52.0.0",
         title: "每个回答都能查到来源",
         body: "每条结论都链接到背后的那次读取，发过哪些调用就列在回答下面。",
       },
@@ -276,22 +276,22 @@ export default defineProduct({
               "第一次启动时，它会找出本机的 AWS 配置、gcloud 和 Azure 登录，以及正在运行的 Ollama。",
               "`sagent ci review` 不需要模型。",
             ],
-            asOf: "v51.0.0",
+            asOf: "v52.0.0",
           },
           {
             title: "它能改动什么？",
             body: "只有你批准的改动。以只读方式连接存储时，它连改动计划都提不了。",
             steps: [
-              "存储桶、策略和 KMS 设置一步一步改，可以按相反的顺序回滚。",
+              "存储桶、策略和 KMS 设置一步一步改；改完可用 Verify Live 逐项核对，也可以按相反的顺序回滚。",
               "涉及大量对象的任务先演练，再从一小批开始。",
               "模型不能批准自己的计划；批准只能在界面上点，或用 `sagent approve`。",
             ],
-            asOf: "v51.0.0",
+            asOf: "v52.0.0",
           },
           {
             title: "密钥存在哪里？",
             body: "加密存放在 `~/.sagent`，解密用的钥匙在一个只有你能读的文件里。设置 `SAGENT_USE_KEYCHAIN=1` 后，这把钥匙改放进系统钥匙串。",
-            asOf: "v51.0.0",
+            asOf: "v52.0.0",
           },
         ],
       },
