@@ -41,12 +41,12 @@ export default defineProduct({
         "Files, chats, marks and OCR text stay on your machine; API keys live in the system credential store or session memory; no telemetry.",
     },
     releaseHighlights: {
-      version: "v50.0.0",
+      version: "v51.0.0",
       written: "2026-12-25",
       items: [
-        "Formulas are set as mathematics in answers and page notes; copying gives the LaTeX source.",
-        "The Quick tasks model reads each finished answer’s cited sentences again, against the passages they cite.",
-        "In its test with Qwen 2.5 7B, it missed 18 of 240 wrong sentences; the rules alone had missed 129.",
+        "Links, the outline and cited clauses go to the exact place, and Back returns to the line you left.",
+        "“Section 5” or “第七条” written in the text is a link when the document has that heading.",
+        "Fewer right sentences are marked wrong: 15 of 248 in its own test, down from 27.",
       ],
     },
     visual: {
@@ -59,18 +59,18 @@ export default defineProduct({
         height: 1600,
       },
       caption: "Illustration: a sample agreement and a scripted answer, checked against the page.",
-      asOf: "v50.0.0",
+      asOf: "v51.0.0",
     },
     showcases: [
       {
         src: "/assets/pagewise-search-en.webp",
         width: 2560,
         height: 1600,
-        alt: "PageWise searching the agreement for “warranty”: “This document, 5 matches”, each snippet labelled with its page, over the page",
+        alt: "PageWise searching the agreement for “warranty”: “This document, 5 matches”, the passages grouped by page, over the page",
         title: "Search the whole document.",
         body: "Every match names its page; search runs on your computer, with no model.",
         caption: "The sample agreement that comes with PageWise.",
-        asOf: "v50.0.0",
+        asOf: "v51.0.0",
       },
       {
         kind: "chart",
@@ -181,12 +181,12 @@ export default defineProduct({
             title: "Can a found citation still be wrong?",
             body: "Yes. PageWise checks that the quoted words are on the page and not struck out, that figures, units and dates match, and catches unconditional reversals such as “shall not” vs “may”. Subtler mistakes can still pass.",
             steps: [
-              "When the answer is done, the model set for Quick tasks reads each cited sentence again beside its passage. In PageWise’s own test, with Qwen 2.5 7B, 18 of 240 wrong sentences still got through.",
+              "The Quick tasks model then reads each cited sentence again. In its test with Qwen 2.5 7B, 20 of 240 wrong ones got through and 15 of 248 right ones were marked.",
               "When a quote does not hold, the assistant gets one extra step in the same answer to re-read the page and correct the sentence.",
               "A prohibition with an exception, such as “without consent”, is intentionally left unjudged to avoid false alarms, so leaving out a condition can still pass.",
               "Text read from a scan can be misread, so a citation on a scanned page may say “check the page”.",
             ],
-            asOf: "v50.0.0",
+            asOf: "v51.0.0",
           },
         ],
       },
@@ -213,11 +213,11 @@ export default defineProduct({
       stays: "文件、会话、批注与识别文字都在本机；API 密钥存在系统凭据库或当前会话内存；没有遥测。",
     },
     releaseHighlights: {
-      version: "v50.0.0",
+      version: "v51.0.0",
       items: [
-        "回答和页边笔记里的公式按数学排版显示，复制时给出 LaTeX 源码。",
-        "回答写完后，快速任务模型把带引用的句子对照原文再读一遍。",
-        "用 Qwen 2.5 7B 测试时，240 句错的漏掉 18 句；只靠规则时漏掉 129 句。",
+        "链接、目录和引用的条款直接跳到那一处，返回时回到刚才那一行。",
+        "正文里写的“第七条”或“Section 5”，只要文档里有这个标题，就能点。",
+        "对的句子更少被误标：自测 248 句里误标 15 句，上一版是 27 句。",
       ],
     },
     visual: {
@@ -230,7 +230,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "示意图：示例协议与预设的回答，引用已与原文核对。",
-      asOf: "v50.0.0",
+      asOf: "v51.0.0",
     },
     showcases: [
       {
@@ -241,7 +241,7 @@ export default defineProduct({
         title: "整份文档都能搜",
         body: "每处匹配都标明页码；搜索在本机进行，不需要模型。",
         caption: "示例协议，内容为虚构。",
-        asOf: "v50.0.0",
+        asOf: "v51.0.0",
       },
       {
         kind: "chart",
@@ -352,12 +352,12 @@ export default defineProduct({
             title: "找到原文的引用还会错吗？",
             body: "会。PageWise 核对引文是否在原页且未被划掉、数字单位与年份是否一致，以及无条件“不得/可以”反转；更隐蔽的偏差仍可能放过。",
             steps: [
-              "回答写完后，快速任务模型会把每个带引用的句子对照原文再读一遍。PageWise 用 Qwen 2.5 7B 自测时，240 句错的仍放过 18 句。",
+              "回答写完后，快速任务模型会把每个带引用的句子对照原文再读一遍。PageWise 用 Qwen 2.5 7B 自测时，240 句错的仍放过 20 句，248 句对的误标 15 句。",
               "引文对不上时，助手会在同一条回答里多走一步，重读那一页后改写这句话。",
               "带例外条件的禁令（如“未经同意不得转让”）为避免误报暂不自动判矛盾，漏掉前提条件时仍可能放过。",
               "扫描页识别出来的文字可能有误读，这类引用会标为“请看原页”。",
             ],
-            asOf: "v50.0.0",
+            asOf: "v51.0.0",
           },
         ],
       },

@@ -44,12 +44,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v22.0.0",
+      version: "v23.0.0",
       written: "2026-12-25",
       items: [
-        "304 whole-board questions ask which point is biggest, and show how far behind each other choice is.",
-        "Every mistake from your games is on one page, and any good move counts as right.",
-        "The review says why a key move mattered and plays the better line on the board.",
+        "The board is quiet: faint grain and even light, so the eye goes to the stones.",
+        "80 more whole-board questions, 384 in all, from games of 15 to 20 kyu.",
+        "The two easiest levels now have whole-board questions too.",
       ],
     },
     privacy: {
@@ -68,7 +68,7 @@ export default defineProduct({
         height: 1800,
       },
       caption: "One of the 20 classics, with KataGo’s score after every move.",
-      asOf: "v22.0.0",
+      asOf: "v23.0.0",
     },
     showcases: [
       {
@@ -76,9 +76,9 @@ export default defineProduct({
         alt: "A whole-board question in Goban Studio, answered: Black to play, which of four lettered points is the biggest. K14 is marked best, the other three about 4.5 to 5 points less, with the line that follows it on the board.",
         width: 2880,
         height: 1800,
-        asOf: "v22.0.0",
+        asOf: "v23.0.0",
         title: "Which point is the biggest?",
-        body: "304 whole-board questions, each kept because two KataGo networks agree on the answer. For reading there are 543 more problems, every answer proved by the app’s solver.",
+        body: "384 whole-board questions, each kept because two KataGo networks agree on the answer. For reading there are 543 more problems, every answer proved by the app’s solver.",
       },
     ],
     sections: [
@@ -156,11 +156,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v22.0.0",
+      version: "v23.0.0",
       items: [
-        "304 道全局题问哪一点最大，并给出其他选点各差多少目。",
-        "对局里的失着全部列在一页，只要下出好棋就算对。",
-        "复盘说明关键一手为什么重要，并在棋盘上演示更好的下法。",
+        "棋盘安静了：木纹很淡，光线均匀，目光先落在棋子上。",
+        "新增 80 道全局题，共 384 道，取自 15 到 20 级的对局。",
+        "最容易的两档现在也有全局题了。",
       ],
     },
     privacy: {
@@ -178,7 +178,7 @@ export default defineProduct({
         height: 1800,
       },
       caption: "20 局名局之一，每一手都带 KataGo 的目差。",
-      asOf: "v22.0.0",
+      asOf: "v23.0.0",
     },
     showcases: [
       {
@@ -186,9 +186,9 @@ export default defineProduct({
         alt: "Goban Studio 的一道全局题，已经答完：黑先，四个标了字母的点哪一处最大。K14 最好，另外三处少约 4.5 到 5 目；棋盘上摆出它之后的变化。",
         width: 2880,
         height: 1800,
-        asOf: "v22.0.0",
+        asOf: "v23.0.0",
         title: "全局题，找出最大的一处",
-        body: "304 道全局题，两个 KataGo 网络答案一致才收录。练计算另有 543 道题，答案都由应用的求解器证明过。",
+        body: "384 道全局题，两个 KataGo 网络答案一致才收录。练计算另有 543 道题，答案都由应用的求解器证明过。",
       },
     ],
     sections: [

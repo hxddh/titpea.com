@@ -8,7 +8,7 @@ import { defineProduct } from "../schema";
 // board). Checked with python-chess: no mate in one, Qxf2+ is Black's only mate
 // in two, Bxf2 is White's only legal reply, and Rxf2# is the only mate after it.
 // (The earlier demo, 6kxUl, left the shipped set with the 8.4 puzzle refresh.)
-// Pictures and the review recording were captured at v24.0.0 by
+// Pictures and the review recording were captured at the release in `asOf` by
 // scripts/capture-board-screenshots.mjs and scripts/record-board-demos.mjs.
 const puzzle = {
   fen: "5rk1/1p5p/3p2pb/P2P1r2/4pq2/R3B2Q/1P3P2/4RKN1 b - - 4 27",
@@ -51,12 +51,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v35.0.0",
+      version: "v36.0.0",
       written: "2026-12-25",
       items: [
-        "A coach speaks up when you lose a piece, after checking three moves ahead whether you win it back.",
-        "A review starts with one move: what followed from it, then your turn to find a better one.",
-        "Each game adds one mistake to practise, and three right answers in a row retire it.",
+        "The board takes over 96% of the window’s height, up from 80–86%, with larger pieces.",
+        "It keeps its size and place from playing to review to training.",
+        "A review explains three more kinds of mistake, such as a piece that is chased away at once.",
       ],
     },
     privacy: {
@@ -74,7 +74,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v35.0.0",
+      asOf: "v36.0.0",
     },
     showcases: [
       {
@@ -82,7 +82,7 @@ export default defineProduct({
         alt: "Chessboard after a Stockfish review of a 17-move game: a one-line summary of the turning point, six key moments one by one with the win chance before and after, then the full report with each side's accuracy",
         width: 2446,
         height: 1536,
-        asOf: "v35.0.0",
+        asOf: "v36.0.0",
         // Recorded from the app's own review (scripts/record-board-demos.mjs).
         video: { mp4: "/assets/chessboard-review-en.mp4", webm: "/assets/chessboard-review-en.webm" },
         title: "The review starts with key moments.",
@@ -159,18 +159,18 @@ export default defineProduct({
               "The library holds 10,000 games and asks before an import would push older ones out.",
               "Chess.com has no single-game link to fetch, so copy the PGN from its “Share” menu.",
             ],
-            asOf: "v29.0.0",
+            asOf: "v36.0.0",
           },
           {
             title: "Does it track my progress?",
             body: "Yes. Games against the engine give you a game rating, kept apart from your puzzle rating.",
             steps: [
               "The game rating starts from your placement score.",
-              "The result bar under the board shows each change.",
+              "Today lists your last four games, each with the change it made.",
               "Today shows your streak and one number, “Your level”.",
               "The Me page has both ratings with their curves, a practice calendar, and your strengths and weaknesses.",
             ],
-            asOf: "v29.0.0",
+            asOf: "v36.0.0",
           },
         ],
       },
@@ -192,11 +192,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v35.0.0",
+      version: "v36.0.0",
       items: [
-        "丢了子，教练会说明；开口前先往后算三步，看你能不能吃回来。",
-        "复盘先讲一步棋：它带来了什么后果，再由你找更好的一步。",
-        "每盘棋只收一道错题，连着做对三次就算学会。",
+        "棋盘占到窗口高度的 96% 以上，原来是 80–86%，棋子也跟着变大。",
+        "在下棋、复盘和训练之间切换，棋盘的大小和位置都不变。",
+        "复盘多了三种说得清的原因，比如子刚走到就被赶走。",
       ],
     },
     privacy: {
@@ -214,7 +214,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v35.0.0",
+      asOf: "v36.0.0",
     },
     showcases: [
       {
@@ -222,7 +222,7 @@ export default defineProduct({
         alt: "Chessboard 用 Stockfish 复盘完一局 17 回合的棋：一句话说出转折点，逐个翻看六个关键时刻和前后的胜率，再展开写着双方精准度的完整报告",
         width: 2446,
         height: 1536,
-        asOf: "v35.0.0",
+        asOf: "v36.0.0",
         video: { mp4: "/assets/chessboard-review-zh.mp4", webm: "/assets/chessboard-review-zh.webm" },
         title: "复盘先看关键时刻",
         body: "引擎把整局过一遍，给出一句总结、胜率曲线，以及能再试一次的局面。",
@@ -286,18 +286,18 @@ export default defineProduct({
               "棋谱库最多收 1 万局；导入会挤掉旧对局时，会先问你。",
               "Chess.com 没有单局接口，要去它的“分享”里复制 PGN。",
             ],
-            asOf: "v29.0.0",
+            asOf: "v36.0.0",
           },
           {
             title: "能看到自己的进步吗？",
             body: "能。和引擎下的对局有自己的对局等级分，和谜题等级分分开记。",
             steps: [
               "对局等级分从定级的分数起算。",
-              "棋盘下沿的结果条显示每次涨跌。",
+              "今天页列出最近四盘，每盘写着涨跌多少。",
               "今天页有连续练习的天数和一个数：“你的水平”。",
               "“我的”页有两个等级分和各自的曲线、练习日历，以及强项与弱项。",
             ],
-            asOf: "v29.0.0",
+            asOf: "v36.0.0",
           },
         ],
       },
