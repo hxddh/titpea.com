@@ -165,7 +165,7 @@ export default defineProduct({
           {
             title: "Isn’t aws s3 ls enough?",
             body: "For a small bucket, often yes. On millions of objects, the chart above shows the difference; pass `-c` on endpoints that throttle.",
-            asOf: "v3.3.6",
+            asOf: "v5.0.1",
           },
           {
             title: "Can an interrupted run pick up where it stopped?",
@@ -174,7 +174,7 @@ export default defineProduct({
               "Ctrl-C, SIGTERM or a hard kill leaves the parts already written and a `_checkpoint` of what is done.",
               "Run the same command again with `--resume`, and the output ends up holding every key once.",
             ],
-            asOf: "v4.0.0",
+            asOf: "v5.0.1",
           },
           {
             title: "How does it fit with Storage Agent and Corecut?",
@@ -325,7 +325,7 @@ export default defineProduct({
           {
             title: "aws s3 ls 不够用吗？",
             body: "看小桶通常够用；百万级对象看上方实测对比。限流明显的端点请显式设置 `-c`。",
-            asOf: "v3.3.6",
+            asOf: "v5.0.1",
           },
           {
             title: "中断的任务能接着跑吗？",
@@ -334,7 +334,7 @@ export default defineProduct({
               "按 Ctrl-C、收到 SIGTERM，甚至进程被强杀时，已经写好的部分会保留，完成到哪里记在 `_checkpoint` 里。",
               "加上 `--resume` 再跑同一条命令，最终得到完整的结果，每个 key 只出现一次。",
             ],
-            asOf: "v4.0.0",
+            asOf: "v5.0.1",
           },
           {
             title: "它和 Storage Agent、Corecut 如何分工？",

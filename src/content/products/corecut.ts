@@ -165,7 +165,7 @@ export default defineProduct({
               "When the catalog vends short-lived S3 keys for the table, Corecut reads with them; OAuth2 flows and SigV4-signed catalogs such as Glue or S3 Tables are not supported.",
               "`--no-orphans` lists only metadata directories on Iceberg, Delta and Lance tables with millions of objects.",
             ],
-            asOf: "v6.0.1",
+            asOf: "v9.0.0",
           },
           {
             title: "Does it ever modify my bucket or table?",
@@ -175,7 +175,7 @@ export default defineProduct({
               "S3 authentication follows the standard AWS chain, with `--profile`, `--endpoint`, `--region`, `--path-style` and `--no-sign` overrides.",
               "`--redact` anonymises names, paths and statistics in `.corecut` archives before you share them.",
             ],
-            asOf: "v6.0.1",
+            asOf: "v9.0.0",
           },
           {
             title: "Can I use it in CI or with coding agents?",
@@ -185,7 +185,7 @@ export default defineProduct({
               "`--keep-history <dir>` builds a shared timeline that `corecut rank` and the desktop app’s History view read.",
               "`corecut mcp --allow-root <dir>` serves read-only inspection, simulation and SQL tools over stdio; local access stays inside `--allow-root` and loopback or private-IP hosts are refused unless `--allow-internal-hosts` is passed.",
             ],
-            asOf: "v6.0.1",
+            asOf: "v9.0.0",
           },
         ],
       },
@@ -325,7 +325,7 @@ export default defineProduct({
               "catalog 为这张表签发临时 S3 密钥时，Corecut 就用它们读取；暂不支持 OAuth2 流程以及 Glue、S3 Tables 等 SigV4 签名 catalog。",
               "百万级对象的 Iceberg、Delta 或 Lance 表可加 `--no-orphans`，仅列举元数据目录而不扫描 `data/`。",
             ],
-            asOf: "v6.0.1",
+            asOf: "v9.0.0",
           },
           {
             title: "会改动我的存储桶或数据表吗？",
@@ -335,7 +335,7 @@ export default defineProduct({
               "S3 认证沿用标准 AWS 凭证链，可用命令行参数覆盖配置、自定义服务地址、区域、路径风格或匿名访问。",
               "分享 `.corecut` 快照前，可加 `--redact` 对表名、路径和统计值脱敏。",
             ],
-            asOf: "v6.0.1",
+            asOf: "v9.0.0",
           },
           {
             title: "可以接进 CI 或给编码 Agent 调用吗？",
@@ -345,7 +345,7 @@ export default defineProduct({
               "`--keep-history <dir>` 把每次快照存进共享历史目录，供 `corecut rank` 和桌面端“历史”页读取。",
               "`corecut mcp --allow-root <dir>` 以 stdio 提供只读诊断、模拟与 SQL 工具；本地访问严格限制在 `--allow-root` 内，且默认拒绝回环和内网地址（需传 `--allow-internal-hosts` 才放行）。",
             ],
-            asOf: "v6.0.1",
+            asOf: "v9.0.0",
           },
         ],
       },

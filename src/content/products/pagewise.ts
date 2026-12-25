@@ -166,7 +166,7 @@ export default defineProduct({
               "Or use Ollama on your machine.",
               "Keys are bound to each connection’s origin and stored in Windows Credential Manager or the Linux Secret Service, or an owner-only file on macOS (kept in session memory only if the store refuses).",
             ],
-            asOf: "v47.0.0",
+            asOf: "v51.0.0",
           },
           {
             title: "Can it miss something?",
@@ -175,7 +175,7 @@ export default defineProduct({
               "In the background, PageWise reads at most 50 pages that have no text; the rest are read when needed, or all at once with “Read pages with no text”.",
               "A single question recognises up to 10 scanned pages by default, and a sentence stating something is absent ends with a “not in the document” mark.",
             ],
-            asOf: "v47.0.0",
+            asOf: "v51.0.0",
           },
           {
             title: "Can a found citation still be wrong?",
@@ -337,7 +337,7 @@ export default defineProduct({
               "也可以直接使用本机的 Ollama。",
               "密钥与服务地址绑定，存在 Windows 凭据管理器或 Linux Secret Service 里，macOS 上存在仅本人可读的文件里；若系统拒存，仅留在本次会话内存，绝不明文落盘。",
             ],
-            asOf: "v47.0.0",
+            asOf: "v51.0.0",
           },
           {
             title: "会漏掉内容吗？",
@@ -346,7 +346,7 @@ export default defineProduct({
               "后台最多自动识别 50 页没有文字层的扫描页，其余按需识别，也可手动触发“识别无文字页面”。",
               "单次提问默认最多识别 10 页扫描页；文档里确实没写的内容会带“文档未提及”标记。",
             ],
-            asOf: "v47.0.0",
+            asOf: "v51.0.0",
           },
           {
             title: "找到原文的引用还会错吗？",

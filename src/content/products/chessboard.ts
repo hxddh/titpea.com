@@ -147,7 +147,7 @@ export default defineProduct({
           {
             title: "Can I play online?",
             body: "No. There is no online matchmaking: you play the engine or a friend on the same screen. Optional sync, off until you allow the network in Settings › Data, imports your Lichess or Chess.com games into the library.",
-            asOf: "v31.0.0",
+            asOf: "v36.0.0",
           },
           {
             title: "What can I do with a PGN game file?",
@@ -274,7 +274,7 @@ export default defineProduct({
           {
             title: "能在线对战吗？",
             body: "不能，没有在线匹配，对手是引擎或同屏的朋友。可选的同步要先在“设置 › 数据”里允许联网，能把你在 Lichess 或 Chess.com 的对局导入棋谱库。",
-            asOf: "v31.0.0",
+            asOf: "v36.0.0",
           },
           {
             title: "PGN 棋谱文件能做什么？",

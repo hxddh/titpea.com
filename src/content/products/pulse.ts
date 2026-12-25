@@ -174,7 +174,7 @@ export default defineProduct({
               "Copilot CLI, Google Antigravity and Factory Droid have only synchronous hooks; Pulse’s hook prints nothing there, so it never makes a decision for them.",
               "Turning an agent off restores its file byte for byte, or strips only Pulse’s entries if you edited the file afterwards.",
             ],
-            asOf: "v44.0.0",
+            asOf: "v45.0.0",
           },
           {
             title: "Why is an agent not turning red?",
@@ -184,7 +184,7 @@ export default defineProduct({
               "If an agent says “Needs update”, click Update: Claude Code’s older `PermissionRequest` hook is one that needs it.",
               "For Droid, events defined in `~/.factory/hooks.json` override `~/.factory/settings.json` and will silence Pulse’s entry.",
             ],
-            asOf: "v44.0.0",
+            asOf: "v45.0.0",
           },
           {
             title: "How do I remove Pulse?",
@@ -195,7 +195,7 @@ export default defineProduct({
               "Drag `Pulse.app` to the Trash and delete `~/Library/Application Support/Pulse`.",
               "If Open at login was on, remove Pulse in System Settings → General → Login Items.",
             ],
-            asOf: "v44.0.0",
+            asOf: "v45.0.0",
           },
         ],
       },
@@ -350,7 +350,7 @@ export default defineProduct({
               "Copilot CLI、Google Antigravity 与 Factory Droid 只有同步 hook；Pulse 的 hook 在那里什么也不输出，绝不替它们做决定。",
               "关掉某个 Agent 会逐字节还原它的文件；若你之后改过文件，只删除 Pulse 自己的条目。",
             ],
-            asOf: "v44.0.0",
+            asOf: "v45.0.0",
           },
           {
             title: "Agent 为什么没亮红灯？",
@@ -360,7 +360,7 @@ export default defineProduct({
               "若某个 Agent 提示“需要更新”，点一次“更新”；Claude Code 旧版的 `PermissionRequest` hook 就需要更新。",
               "Factory Droid 若在 `~/.factory/hooks.json` 定义了同名事件，会覆盖 `~/.factory/settings.json` 里 Pulse 的那一条。",
             ],
-            asOf: "v44.0.0",
+            asOf: "v45.0.0",
           },
           {
             title: "怎样卸载 Pulse？",
@@ -371,7 +371,7 @@ export default defineProduct({
               "把 `Pulse.app` 拖进废纸篓，再删除 `~/Library/Application Support/Pulse`。",
               "开过“登录时打开”的话，再到“系统设置 → 通用 → 登录项”里移除 Pulse。",
             ],
-            asOf: "v44.0.0",
+            asOf: "v45.0.0",
           },
         ],
       },

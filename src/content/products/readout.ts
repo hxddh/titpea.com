@@ -130,7 +130,7 @@ export default defineProduct({
               "When more than three new documents appear at once, only the newest opens.",
               "⌃⌥⌘R opens the newest one from anywhere; Settings can turn that global shortcut off, and it still works inside Readout.",
             ],
-            asOf: "v6.0.0",
+            asOf: "v7.0.0",
           },
           {
             title: "Does it work in Quick Look?",
@@ -245,7 +245,7 @@ export default defineProduct({
               "同时出现超过三个新文档时，只打开最新的一个。",
               "在任何地方按 ⌃⌥⌘R 可打开最新的一个；全局快捷键可以在设置里关闭，在 Readout 里仍然可用。",
             ],
-            asOf: "v6.0.0",
+            asOf: "v7.0.0",
           },
           {
             title: "支持 Quick Look 吗？",

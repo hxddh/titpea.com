@@ -117,7 +117,7 @@ export default defineProduct({
           {
             title: "What language is the briefing in?",
             body: "Chinese: each story shows Zeli’s Chinese title and summary, with the original English title under it. A story with no Chinese version falls back to English.",
-            asOf: "v0.4.3",
+            asOf: "v1.0.0",
           },
           {
             title: "What tools does the MCP server expose, and can it run offline?",
@@ -126,7 +126,7 @@ export default defineProduct({
               "`hn_skeptic_audit` queries a library, service, URL or CVE (180 days by default).",
               "`hn_recent_radar` lists `all`, `show`, `papers` or `ratioed` threads (14 days by default).",
             ],
-            asOf: "v0.4.3",
+            asOf: "v1.0.0",
           },
           {
             title: "Can I read it in Obsidian?",
@@ -238,7 +238,7 @@ export default defineProduct({
           {
             title: "晨报是什么语言？",
             body: "中文：每篇帖子显示 Zeli 的中文标题和摘要，下方附英文原标题；没有中文版本的帖子显示英文。",
-            asOf: "v0.4.3",
+            asOf: "v1.0.0",
           },
           {
             title: "MCP 服务提供哪些工具？能离线运行吗？",
@@ -247,7 +247,7 @@ export default defineProduct({
               "`hn_skeptic_audit` 查询库、服务、URL 或 CVE（默认回溯 180 天）。",
               "`hn_recent_radar` 列出 `all`、`show`、`papers` 或 `ratioed` 讨论（默认 14 天）。",
             ],
-            asOf: "v0.4.3",
+            asOf: "v1.0.0",
           },
           {
             title: "能在 Obsidian 里读吗？",

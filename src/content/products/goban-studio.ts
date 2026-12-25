@@ -114,7 +114,7 @@ export default defineProduct({
           {
             title: "Can it sit beside Goban, the Gomoku app?",
             body: "Yes. Goban Studio is a separate app with its own name, so the two install and update independently.",
-            asOf: "v18.0.0",
+            asOf: "v23.0.0",
           },
           {
             title: "Which computers does it run on?",
@@ -124,7 +124,7 @@ export default defineProduct({
               "Windows on ARM runs the x64 build under emulation; analysis is slower there.",
               "On macOS 14 or earlier, open it the first time by right-clicking the app and choosing “Open”.",
             ],
-            asOf: "v18.0.0",
+            asOf: "v23.0.0",
           },
           {
             title: "How strong is the computer?",
@@ -134,7 +134,7 @@ export default defineProduct({
               "The ranks are approximate: they are calibrated against a model, not against people.",
               "Settings → Engines shows which KataGo build runs and how fast.",
             ],
-            asOf: "v18.5.0",
+            asOf: "v23.0.0",
           },
         ],
       },
@@ -215,7 +215,7 @@ export default defineProduct({
           {
             title: "能和五子棋应用 Goban 一起装吗？",
             body: "能。Goban Studio 是另一个应用，有自己的名字，两个应用各自安装、各自更新。",
-            asOf: "v18.0.0",
+            asOf: "v23.0.0",
           },
           {
             title: "能在哪些电脑上运行？",
@@ -225,7 +225,7 @@ export default defineProduct({
               "Windows on ARM 靠系统的 x64 模拟运行 x64 版，分析会慢一些。",
               "macOS 14 及更早版本第一次打开时，右键点应用，选“打开”。",
             ],
-            asOf: "v18.0.0",
+            asOf: "v23.0.0",
           },
           {
             title: "电脑有多强？",
@@ -235,7 +235,7 @@ export default defineProduct({
               "段位是近似值：对照模型校准，而不是对照真人。",
               "“设置 → 引擎”会显示正在用哪个 KataGo 版本、速度多快。",
             ],
-            asOf: "v18.5.0",
+            asOf: "v23.0.0",
           },
         ],
       },

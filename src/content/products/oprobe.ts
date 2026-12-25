@@ -149,7 +149,7 @@ export default defineProduct({
               "Build from source with `--features all-services` to add the remaining OpenDAL services.",
               "oprobe profiles Apache OpenDAL operators; to record arbitrary SDKs or CLI tools against S3, use sonde.",
             ],
-            asOf: "v11.0.0",
+            asOf: "v13.0.0",
           },
           {
             title: "Is it safe to point at real storage?",
@@ -159,7 +159,7 @@ export default defineProduct({
               "`--read-only` refuses every write.",
               "`--max-requests`, `--max-bytes` and `--max-duration` are hard budgets; a first run on real storage gets a time budget unless you set one.",
             ],
-            asOf: "v11.0.0",
+            asOf: "v13.0.0",
           },
           {
             title: "Can I use it as a CI gate?",
@@ -168,7 +168,7 @@ export default defineProduct({
               "`-o json` prints one JSON document, and the exit codes are stable.",
               "`oprobe prove` exits with code 3 when a change makes the operator worse.",
             ],
-            asOf: "v11.0.0",
+            asOf: "v13.0.0",
           },
         ],
       },
@@ -300,7 +300,7 @@ export default defineProduct({
               "从源码构建时加 `--features all-services` 即可包含其余 OpenDAL 服务。",
               "oprobe 专门剖析 Apache OpenDAL 的 operator；想录制任意 SDK 或命令行对 S3 的流量，用 sonde。",
             ],
-            asOf: "v11.0.0",
+            asOf: "v13.0.0",
           },
           {
             title: "可以直接对真实存储运行吗？",
@@ -310,7 +310,7 @@ export default defineProduct({
               "`--read-only` 拒绝一切写入。",
               "`--max-requests`、`--max-bytes` 和 `--max-duration` 是硬性预算；第一次对真实存储运行时，如果你没设预算，它会自动加一个时间上限。",
             ],
-            asOf: "v11.0.0",
+            asOf: "v13.0.0",
           },
           {
             title: "能把它当作 CI 关卡吗？",
@@ -319,7 +319,7 @@ export default defineProduct({
               "`-o json` 输出一份 JSON 文档，退出码是稳定的。",
               "改动让 operator 变差时，`oprobe prove` 以退出码 3 结束。",
             ],
-            asOf: "v11.0.0",
+            asOf: "v13.0.0",
           },
         ],
       },
