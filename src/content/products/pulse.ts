@@ -33,17 +33,17 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote:
-        "No network connection: hooks only add lines to an event log on this Mac; no update check, no telemetry.",
+        "No network connection: hooks only add lines to an event log on this Mac, and Git runs locally and read-only; no update check, no telemetry.",
       stays:
-        "The event log, which holds your prompts, the snapshot and the settings stay on this Mac, readable only by you.",
+        "The event log, which holds your prompts, the snapshot and the settings stay on this Mac, readable only by you; what Git reports is kept only in memory.",
     },
     releaseHighlights: {
-      version: "v45.0.0",
+      version: "v46.0.0",
       written: "2026-12-25",
       items: [
-        "An agent’s last words are kept up to 2 KiB, line breaks and all, instead of 200 characters.",
-        "A result you have not looked at stays, for up to a day, even after its session ends or the Mac restarts.",
-        "Look at waiting results before you update: 45.0 starts with an empty list.",
+        "Each finished turn shows what Git says it changed: files, lines, and whether it is committed.",
+        "See changes (`⌘Y`) opens the files and their diff, line by line and read-only.",
+        "It warns you when two agents share a folder, or edit the same file in different worktrees.",
       ],
     },
     visual: {
@@ -62,7 +62,7 @@ export default defineProduct({
               state: "done",
               chip: "now",
               quote: "Vite is upgraded and all 214 tests pass. Two config files had to change.",
-              facts: "Took 8m · 3 files changed",
+              facts: "Took 8m\u00a0· 3 files changed\u00a0· +120 −34\u00a0· not committed",
               actions: ["Go to terminal ↩", "Looked at ⌘D"],
             },
             { title: "Fix the flaky test", meta: "OpenCode · Bash · swift test", state: "running", chip: "14m" },
@@ -98,7 +98,7 @@ export default defineProduct({
               state: "done",
               chip: "now",
               quote: "Vite is upgraded and all 214 tests pass. Two config files had to change.",
-              facts: "Took 8m · 3 files changed",
+              facts: "Took 8m\u00a0· 3 files changed\u00a0· +120 −34\u00a0· not committed",
               actions: ["Go to terminal ↩", "Looked at ⌘D"],
             },
             { title: "Fix the flaky test", meta: "OpenCode · Bash · swift test", state: "running", chip: "14m" },
@@ -141,7 +141,11 @@ export default defineProduct({
         items: [
           {
             title: "Results wait for you",
-            body: "A finished or failed turn stays blue until you look at it, with its last words, the time it took and exactly how many files it changed.",
+            body: "A finished or failed turn stays blue until you look at it, with the agent’s last words and the time it took.",
+          },
+          {
+            title: "What really changed",
+            body: "Read from Git, not from the agent’s word: files, lines, and whether they are committed. `⌘Y` opens the diff.",
           },
           {
             title: "It only watches",
@@ -174,7 +178,7 @@ export default defineProduct({
               "Copilot CLI, Google Antigravity and Factory Droid have only synchronous hooks; Pulse’s hook prints nothing there, so it never makes a decision for them.",
               "Turning an agent off restores its file byte for byte, or strips only Pulse’s entries if you edited the file afterwards.",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
           {
             title: "Why is an agent not turning red?",
@@ -184,7 +188,7 @@ export default defineProduct({
               "If an agent says “Needs update”, click Update: Claude Code’s older `PermissionRequest` hook is one that needs it.",
               "For Droid, events defined in `~/.factory/hooks.json` override `~/.factory/settings.json` and will silence Pulse’s entry.",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
           {
             title: "How do I remove Pulse?",
@@ -195,7 +199,7 @@ export default defineProduct({
               "Drag `Pulse.app` to the Trash and delete `~/Library/Application Support/Pulse`.",
               "If Open at login was on, remove Pulse in System Settings → General → Login Items.",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
         ],
       },
@@ -219,15 +223,15 @@ export default defineProduct({
     },
     privacy: {
       network: "none",
-      networkNote: "不连网络：hook 只往这台 Mac 上的事件日志里添行；不检查更新，没有遥测。",
-      stays: "事件日志（其中有你的提示词）、快照和设置都只留在这台 Mac 上，只有你能读。",
+      networkNote: "不连网络：hook 只往这台 Mac 上的事件日志里添行，Git 只在本机只读运行；不检查更新，没有遥测。",
+      stays: "事件日志（其中有你的提示词）、快照和设置都只留在这台 Mac 上，只有你能读；Git 读到的改动只放在内存里。",
     },
     releaseHighlights: {
-      version: "v45.0.0",
+      version: "v46.0.0",
       items: [
-        "Agent 最后说的话保留到 2 KiB，换行照留；以前只有 200 字。",
-        "会话没了、Mac 重启了，没看过的结果也还在，最多留一天。",
-        "升级前请先看完已有的结果：45.0 从空列表开始。",
+        "每轮做完后写明 Git 看到的改动：几个文件、加减多少行、提交了没有。",
+        "点“看改动”（`⌘Y`）打开只读窗口，逐行看每个文件的改动。",
+        "两个 Agent 在同一个文件夹干活，或在不同 worktree 改了同一个文件时，会提醒你。",
       ],
     },
     visual: {
@@ -246,7 +250,7 @@ export default defineProduct({
               state: "done",
               chip: "刚刚",
               quote: "Vite 已升级，214 个测试全部通过，另改了两个配置文件。",
-              facts: "用时 8分钟 · 改了 3 个文件",
+              facts: "用时 8分钟\u00a0· 改了\u00a03\u00a0个文件\u00a0· +120 −34\u00a0· 未提交",
               actions: ["去终端 ↩", "看过了 ⌘D"],
             },
             { title: "修好不稳定的测试", meta: "OpenCode · Bash · swift test", state: "running", chip: "14分钟" },
@@ -282,7 +286,7 @@ export default defineProduct({
               state: "done",
               chip: "刚刚",
               quote: "Vite 已升级，214 个测试全部通过，另改了两个配置文件。",
-              facts: "用时 8分钟 · 改了 3 个文件",
+              facts: "用时 8分钟\u00a0· 改了\u00a03\u00a0个文件\u00a0· +120 −34\u00a0· 未提交",
               actions: ["去终端 ↩", "看过了 ⌘D"],
             },
             { title: "修好不稳定的测试", meta: "OpenCode · Bash · swift test", state: "running", chip: "14分钟" },
@@ -320,7 +324,11 @@ export default defineProduct({
         items: [
           {
             title: "结果等你来看",
-            body: "做完或出错的回合一直亮蓝灯，直到你看过；旁边写着它最后说的话、用时，以及确切改了几个文件。",
+            body: "做完或出错的回合一直亮蓝灯，直到你看过；旁边写着它最后说的话和用时。",
+          },
+          {
+            title: "真的改了什么",
+            body: "以 Git 为准，不听 Agent 自己说：改了几个文件、多少行、提交了没有。按 `⌘Y` 逐行看。",
           },
           {
             title: "只观察，不代答",
@@ -350,7 +358,7 @@ export default defineProduct({
               "Copilot CLI、Google Antigravity 与 Factory Droid 只有同步 hook；Pulse 的 hook 在那里什么也不输出，绝不替它们做决定。",
               "关掉某个 Agent 会逐字节还原它的文件；若你之后改过文件，只删除 Pulse 自己的条目。",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
           {
             title: "Agent 为什么没亮红灯？",
@@ -360,7 +368,7 @@ export default defineProduct({
               "若某个 Agent 提示“需要更新”，点一次“更新”；Claude Code 旧版的 `PermissionRequest` hook 就需要更新。",
               "Factory Droid 若在 `~/.factory/hooks.json` 定义了同名事件，会覆盖 `~/.factory/settings.json` 里 Pulse 的那一条。",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
           {
             title: "怎样卸载 Pulse？",
@@ -371,7 +379,7 @@ export default defineProduct({
               "把 `Pulse.app` 拖进废纸篓，再删除 `~/Library/Application Support/Pulse`。",
               "开过“登录时打开”的话，再到“系统设置 → 通用 → 登录项”里移除 Pulse。",
             ],
-            asOf: "v45.0.0",
+            asOf: "v46.0.0",
           },
         ],
       },
