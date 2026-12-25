@@ -14,16 +14,16 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v52.0.0",
+    "version": "v53.0.0",
     "published": "2026-12-25",
     "history": [
+      { "version": "v53.0.0", "published": "2026-12-25", "title": "v53.0.0" },
       { "version": "v52.0.0", "published": "2026-12-25", "title": "v52.0.0" },
       { "version": "v51.0.0", "published": "2026-12-25", "title": "v51.0.0" },
       { "version": "v50.0.0", "published": "2026-12-25", "title": "v50.0.0" },
-      { "version": "v49.0.0", "published": "2026-12-25", "title": "v49.0.0" },
-      { "version": "v48.0.0", "published": "2026-12-25", "title": "v48.0.0" }
+      { "version": "v49.0.0", "published": "2026-12-25", "title": "v49.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v52.0.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v53.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
@@ -196,16 +196,16 @@
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",
-    "version": "v23.0.0",
+    "version": "v24.0.0",
     "published": "2026-12-25",
     "history": [
+      { "version": "v24.0.0", "published": "2026-12-25", "title": "Goban Studio v24.0.0" },
       { "version": "v23.0.0", "published": "2026-12-25", "title": "Goban Studio v23.0.0" },
       { "version": "v22.0.0", "published": "2026-12-24", "title": "Goban Studio v22.0.0" },
       { "version": "v21.0.0", "published": "2026-12-24", "title": "Goban Studio v21.0.0" },
-      { "version": "v20.0.0", "published": "2026-12-24", "title": "Goban Studio v20.0.0" },
-      { "version": "v19.0.0", "published": "2026-12-20", "title": "Goban Studio v19.0.0" }
+      { "version": "v20.0.0", "published": "2026-12-24", "title": "Goban Studio v20.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v23.0.0" }
+    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v24.0.0" }
   },
   "chessboard": {
     "repo": "hxddh/chessboard",
