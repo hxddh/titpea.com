@@ -10,7 +10,7 @@ Bilingual (`en` / `zh`) Astro 7 static site for [titpea.com](https://titpea.com/
 
 Settled design decisions in DESIGN.md are the owner's. Do not reverse them, and do not push design changes straight to `main`: open a pull request so CI and the owner review them.
 
-**One source per fact.** A product's platforms, licence, type and line are fields of its file; its version comes from `releases.json` (GitHub or PyPI, synced) or, when nothing syncs, its `version` field; never write a version, platform or licence into copy. Pages read facts through `src/lib/pages/facts.ts` (`productFacts`, `versionOf`).
+**One source per fact.** A product's platforms, licence, type and line are fields of its file; its version comes from `releases.json` (GitHub or PyPI, synced) or, when nothing syncs, its `version` field; the highest recent version wins when GitHub's "Latest" mark is on an older one (`markedLatest`, and the download then links the tag); never write a version, platform or licence into copy. Pages read facts through `src/lib/pages/facts.ts` (`productFacts`, `versionOf`).
 
 ## Where things live
 

@@ -40,12 +40,12 @@ export default defineProduct({
         "Account state is saved per project folder (readable only by you) and offered on next launch; IAM and session exports go only where you choose.",
     },
     releaseHighlights: {
-      version: "v24.0.0",
+      version: "v25.0.0",
       written: "2026-12-25",
       items: [
-        "A failed run is explained by the call its own error names, not by the first call that failed.",
-        "When SNS, EventBridge or S3 delivers nothing, the call that sent it says what did not match.",
-        "A 200 answer with failures inside, such as entries `PutEvents` did not take, is no longer silent.",
+        "In a `pytest` or `unittest` run, each failed test is explained by its own calls; tests with one cause share a card.",
+        "A call that failed and later went through on a retry is no longer named as the reason.",
+        "When every call was answered and the command still failed, it says what the last read found, such as only a first page.",
       ],
     },
     visual: {
@@ -116,7 +116,7 @@ export default defineProduct({
               "It starts in `us-east-1` and follows any other region your code calls.",
               "The account is kept on disk as it changes. Starting a new empty account throws it away, unless you save it first with File → Save Account.",
             ],
-            asOf: "v24.0.0",
+            asOf: "v25.0.0",
           },
           {
             title: "Which AWS services are there?",
@@ -128,7 +128,7 @@ export default defineProduct({
               "Identity and secrets: IAM, STS, KMS, Cognito user pools, Secrets Manager, SSM Parameter Store.",
               "Monitoring: CloudWatch metrics and alarms, CloudWatch Logs.",
             ],
-            asOf: "v24.0.0",
+            asOf: "v25.0.0",
           },
           {
             title: "Does my code need changes?",
@@ -137,7 +137,7 @@ export default defineProduct({
               "The AWS CLI v1 sends SQS commands to AWS whatever the endpoint says; the terminal’s placeholder keys keep those away from your account.",
               "Runs come from the terminal’s bash, zsh or fish; calls from other shells and programs appear under All Activity.",
             ],
-            asOf: "v24.0.0",
+            asOf: "v25.0.0",
           },
         ],
       },
@@ -159,11 +159,11 @@ export default defineProduct({
       stays: "账户状态按项目存为仅本人可读的文件，下次启动询问是否打开；导出内容只存到你选的位置。",
     },
     releaseHighlights: {
-      version: "v24.0.0",
+      version: "v25.0.0",
       items: [
-        "失败的运行按它自己报错里点名的那次调用来解释，不再归到第一个失败的调用上。",
-        "SNS、EventBridge 或 S3 没有送达时，发出它的那次调用会写明哪一条不匹配。",
-        "返回 200 但里面有失败的（如 `PutEvents` 没收下的条目），现在也会指出来。",
+        "跑 `pytest` 或 `unittest` 时，每个失败的测试都按它自己的调用来解释；原因相同的归到一张卡片。",
+        "先失败、重试后又成功的调用，不再被当成原因。",
+        "调用都有应答而命令仍然失败时，会写明最后一次读取的情况，例如只读到第一页。",
       ],
     },
     visual: {
@@ -234,7 +234,7 @@ export default defineProduct({
               "默认区域是 `us-east-1`，代码调用别的区域时会自动跟上。",
               "账户随改动存在磁盘上。新建空账户会丢掉它，除非先用 File → Save Account 存下来。",
             ],
-            asOf: "v24.0.0",
+            asOf: "v25.0.0",
           },
           {
             title: "有哪些 AWS 服务？",
@@ -246,7 +246,7 @@ export default defineProduct({
               "身份与密钥：IAM、STS、KMS、Cognito 用户池、Secrets Manager、SSM Parameter Store。",
               "监控：CloudWatch 指标与告警、CloudWatch Logs。",
             ],
-            asOf: "v24.0.0",
+            asOf: "v25.0.0",
           },
           {
             title: "代码要改吗？",
@@ -255,7 +255,7 @@ export default defineProduct({
               "AWS CLI v1 不管端点怎么设，SQS 命令都发往 AWS；终端里的占位密钥让这些请求碰不到你的账户。",
               "运行来自终端里的 bash、zsh 或 fish；其他 shell 和程序的调用归在“全部活动”下。",
             ],
-            asOf: "v24.0.0",
+            asOf: "v25.0.0",
           },
         ],
       },

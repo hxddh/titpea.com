@@ -1,7 +1,7 @@
 // Product pages: copy with its synced version, structured data, local nav.
 import { absoluteUrl, site, ui } from "../../content/site";
 import { type Line, type Locale, type Platform, type Product, type ProductCopy } from "../../content/schema";
-import { otherLocale, pageTitle, pathFor, plainText, versionOf } from "./shared";
+import { otherLocale, pageTitle, pathFor, plainText, productCopy, versionOf } from "./shared";
 import { type PageLanguageLink, type PageSeo, buildSeo, languageLink } from "./seo";
 import { maxNavLinks } from "./nav";
 import { type CatalogItem, type Family, familyFor, relatedFor } from "./catalog";
@@ -116,7 +116,7 @@ function buildAgentEntry(product: Product, locale: Locale, mdPath: string): Prod
 
 export function productPage(product: Product, locale: Locale): ProductPageModel {
   const version = versionOf(product.slug);
-  const copy = product[locale];
+  const copy = productCopy(product, locale);
   const words = ui[locale];
   const family = familyFor(product.slug, locale);
   const path = pathFor(locale, product.slug);

@@ -5,7 +5,7 @@
 import { products } from "../../content/products";
 import { absoluteUrl, familyMembers, site, ui, workflows } from "../../content/site";
 import { lines, type Locale, type Product } from "../../content/schema";
-import { pathFor, releaseTags, versionOf } from "./shared";
+import { pathFor, productCopy, releaseTags, versionOf } from "./shared";
 import { firstOpenLines, productFacts } from "./facts";
 import { familyFor } from "./catalog";
 import { currentHighlights, newestUpdate, updatedOf } from "./releases";
@@ -35,7 +35,7 @@ const agentLines = (product: Product, locale: Locale) =>
 
 /** A product's page as Markdown: the facts, then the same sections in the same order. */
 export function productMarkdown(product: Product, locale: Locale): string {
-  const copy = product[locale];
+  const copy = productCopy(product, locale);
   const words = ui[locale];
   const labels = words.markdown;
   const facts = productFacts(product, locale);
@@ -211,7 +211,7 @@ export function catalogJson() {
       page: both((locale) => absoluteUrl(pathFor(locale, product.slug))),
       markdown: both((locale) => absoluteUrl(markdownPath(locale, product.slug))),
       repo: product.repo ? `https://github.com/${product.repo}` : null,
-      get: product.en.primaryCta.soon ? null : absolute(product.en.primaryCta.href),
+      get: product.en.primaryCta.soon ? null : absolute(productCopy(product, "en").primaryCta.href),
       install: installCommands(product, "en").map(({ command, on }) => ({ command, on })),
       agentAccess: product.agentAccess ?? [],
     })),

@@ -37,6 +37,12 @@ test("a new publish date is a change", () => {
   assert.equal(releaseTagsChanged(committed, synced), true);
 });
 
+test("GitHub marking another release as latest is a change", () => {
+  const synced = copy(committed);
+  synced.pulse.markedLatest = "v29.0.0";
+  assert.equal(releaseTagsChanged(committed, synced), true);
+});
+
 test("an added or removed product is a change", () => {
   const added = { ...copy(committed), readout: { repo: "hxddh/readout", version: "v1.0.0", published: "2026-10-16" } };
   assert.equal(releaseTagsChanged(committed, added), true);

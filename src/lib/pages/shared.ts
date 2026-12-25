@@ -3,7 +3,7 @@
 import releases from "../../content/releases.json";
 import { products } from "../../content/products";
 import { about, site } from "../../content/site";
-import { type Locale } from "../../content/schema";
+import { type Locale, type Product } from "../../content/schema";
 
 export type CurrentPage = "home" | "about" | "releases" | "privacy" | (string & {});
 
@@ -36,6 +36,8 @@ export const releaseTags = releases as Record<
     tagPrefix?: string;
     version: string;
     published?: string;
+    /** The older release GitHub marks as "Latest", while it does (sync-releases.mjs). */
+    markedLatest?: string;
     notes?: ReleaseNotes;
     history?: ReleaseHistoryEntry[];
   }
@@ -48,6 +50,19 @@ export const releaseTags = releases as Record<
  */
 export const versionOf = (slug: string): string | undefined =>
   releaseTags[slug]?.version ?? products.find((product) => product.slug === slug)?.version;
+
+/**
+ * A product's copy with its download link resolved: `/releases/latest` opens
+ * whatever GitHub marks, so while that is an older release the link names the
+ * current one. Every view reads the copy here.
+ */
+export function productCopy(product: Product, locale: Locale) {
+  const copy = product[locale];
+  const release = releaseTags[product.slug];
+  const latest = `https://github.com/${product.repo}/releases/latest`;
+  if (!release?.markedLatest || !release.notes || copy.primaryCta.href !== latest) return copy;
+  return { ...copy, primaryCta: { ...copy.primaryCta, href: release.notes.url } };
+}
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
