@@ -59,6 +59,8 @@
   .pulse-row-facts {
     margin-top: 4px;
     color: var(--muted);
+    word-break: keep-all;
+    text-wrap: balance;
   }
 
   .pulse-row-quote[hidden],
