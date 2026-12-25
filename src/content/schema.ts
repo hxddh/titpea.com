@@ -191,6 +191,8 @@ export type BilingualDemo = {
   touchHint: string;
   /** The toggle button, for touch, keyboard and screen readers. */
   show: string;
+  /** The same button while the translation shows. */
+  hide: string;
   /** Announced when the translation appears; `{text}` is the translation. */
   shown: string;
   hidden: string;
@@ -231,7 +233,6 @@ export type Visual = VisualBase &
         title: string;
         body: string;
         cards: Array<{ number: string; title: string; body: string }>;
-        flow: [string, string];
       }
     | {
         kind: "httpTerminal";

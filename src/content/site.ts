@@ -166,6 +166,8 @@ type Ui = {
   releasesLead: string;
   /** Before a product's earlier releases (tag and date) under its latest one. */
   releasesEarlier: string;
+  /** Over the lines of an earlier release; `{version}` is its tag. */
+  releasesChangedIn: string;
   /** Products without GitHub releases: the Chrome extensions, and source-only tools. */
   releasesUndatedTitle: string;
   releasesUndatedSub: string;
@@ -219,7 +221,7 @@ export const ui: Record<Locale, Ui> = {
     },
     capturedAt: "Captured at {version}",
     pauseVideo: "Pause",
-    commandOutput: "Show real output",
+    commandOutput: "Real output",
     releaseNotes: "Release notes",
     playVideo: "Play",
     about: "About",
@@ -326,6 +328,7 @@ export const ui: Record<Locale, Ui> = {
     releasesHeadline: "What shipped, and when.",
     releasesLead: "The latest version of each tool, newest first.",
     releasesEarlier: "Earlier",
+    releasesChangedIn: "What changed in {version}",
     releasesUndatedTitle: "Without synced releases.",
     releasesUndatedSub:
       "Their releases are not synced from GitHub or PyPI, so they carry no date. The version is the one each page shows.",
@@ -379,7 +382,7 @@ export const ui: Record<Locale, Ui> = {
     networkFacts: { none: "从不联网", onRequest: "只在你要求时联网", automatic: "会自动联网" },
     capturedAt: "截自 {version}",
     pauseVideo: "暂停",
-    commandOutput: "查看实际输出",
+    commandOutput: "实际输出",
     releaseNotes: "发布说明",
     playVideo: "播放",
     about: "关于",
@@ -484,6 +487,7 @@ export const ui: Record<Locale, Ui> = {
     releasesHeadline: "最近发布了什么",
     releasesLead: "每个工具的最新版本，最新的在前。",
     releasesEarlier: "更早",
+    releasesChangedIn: "{version} 的变化",
     releasesUndatedTitle: "未自动同步版本的工具",
     releasesUndatedSub: "它们的版本不从 GitHub 或 PyPI 同步，所以没有日期。版本号与各自页面一致。",
     privacyMetaTitle: "隐私 — Titpea",

@@ -14,9 +14,9 @@ export interface Piece {
 const han = /\p{Script=Han}/u;
 /** The shortest last line a Chinese paragraph may end on, in characters. */
 const TAIL = 4;
-/** A hyphenated word longer than this may break after its hyphen. */
+/** A hyphenated word (or a Chinese date) longer than this may break after its hyphen. */
 const LONG_WORD = 18;
-const hyphenated = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu;
+const hyphenated = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+|\d+ 年 \d+ 月(?: \d+ 日)?/gu;
 const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
 
 /** Where the last words of a Chinese paragraph start: whole words, at least TAIL characters. */

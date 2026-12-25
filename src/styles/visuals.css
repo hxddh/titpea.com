@@ -117,7 +117,7 @@
   .skill-map-head {
     display: grid;
     gap: 10px;
-    margin-bottom: 32px;
+    margin-bottom: 20px;
     color: var(--ink-2);
     text-align: center;
   }
@@ -141,22 +141,9 @@
     letter-spacing: -0.018em;
   }
 
-  /* What goes in and who answers: the two ends of the line. */
-  .skill-map-end {
-    width: fit-content;
-    max-width: 100%;
-    margin-inline: auto !important;
-    padding: 9px 18px;
-    border-radius: 20px;
-    color: var(--ink-2);
-    background: var(--code-bg);
-    font-size: 13px;
-    text-align: center;
-  }
-
   .skill-map-steps {
     display: grid;
-    margin: 10px 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -169,15 +156,17 @@
     padding: 18px 0;
   }
 
+  .skill-map-steps li:last-child {
+    padding-bottom: 0;
+  }
+
   .skill-map-steps li + li {
     border-top: 1px solid var(--line);
   }
 
   .skill-map-kind {
     color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: 13px;
   }
 
   .skill-map-steps strong {
@@ -373,11 +362,19 @@
   .pulse-menubar-foot {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: 2px 18px;
-    margin-top: 18px;
+    gap: 10px 18px;
+    margin-top: 20px;
     color: var(--muted);
     font-size: 13px;
+  }
+
+  /* Wider than the panel, so the notes and Pause keep to one line. */
+  @media (min-width: 641px) {
+    .pulse-menubar-foot {
+      margin-inline: -60px;
+    }
   }
 
   @media (max-width: 640px) {

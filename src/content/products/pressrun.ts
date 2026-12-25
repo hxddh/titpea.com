@@ -38,12 +38,12 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v0.5.0",
-      written: "2026-12-24",
+      version: "v0.5.1",
+      written: "2026-12-25",
       items: [
-        "`pressrun audit` now quotes comments that name the subject, first-hand experience first, and searches all of HN once as well as your archive.",
-        'Extra words narrow an ambiguous name: `pressrun audit "uv python"`.',
-        "Days missed in the past week are filled in by themselves, and a box ticked during a refresh is no longer lost.",
+        "A radar report names the feeds it could not refresh, instead of just coming back empty.",
+        "`today.md` and `saved.md` say that a tick counts once the file is saved.",
+        "Stories still waiting for comments are retried longest-waiting first.",
       ],
     },
     commands: {
@@ -160,11 +160,11 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v0.5.0",
+      version: "v0.5.1",
       items: [
-        "`pressrun audit` 现在直接引用点名谈到它的评论，亲身经历排在前面；除本地归档外，还会在全 HN 搜一次。",
-        '名字有歧义时可以加词限定：`pressrun audit "uv python"`。',
-        "过去一周漏掉的日子会自动补齐，刷新时勾选的条目也不再丢失。",
+        "雷达报告会写明哪些来源没能刷新，不再只是一片空白。",
+        "`today.md` 和 `saved.md` 写明：勾选在保存文件后生效。",
+        "还没等到评论的条目，等得最久的先重试。",
       ],
     },
     commands: {

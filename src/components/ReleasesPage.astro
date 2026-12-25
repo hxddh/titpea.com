@@ -47,7 +47,7 @@ for (const item of model.items) {
               <span class="release-version">{item.version}</span>
               <div class="release-entry-body">
                 {item.itemsVersion && (item.summary || item.items.length > 0) && (
-                  <p class="release-entry-of">{item.itemsVersion}</p>
+                  <p class="release-entry-of">{model.changedInLabel.replace("{version}", item.itemsVersion)}</p>
                 )}
                 {item.summary && (
                   <p class="release-entry-summary">

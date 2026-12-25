@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v44.0.0",
-      written: "2026-12-23",
+      version: "v46.0.0",
+      written: "2026-12-25",
       items: [
-        "One timeline sets the program’s lines, its operations and its requests over each other; press one and the rest shows what belongs to it.",
-        "Fixes come in the tool’s own calls, for Delta, Iceberg, Lance, Polars, pandas, Arrow, s3fs and Zarr.",
-        "Run files are format 3: 44.0 reads the older ones, but 43.0 and older cannot read a run made by 44.0.",
+        "Time shows what decided how long a run took: the chain of requests, each waiting for the one before.",
+        "It also shows what retries cost, and which commit made a run slower.",
+        "A replay sends uploads framed as the program did, and lists what it did not try.",
       ],
     },
     visual: {
@@ -193,11 +193,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v44.0.0",
+      version: "v46.0.0",
       items: [
-        "一条时间线把代码行、操作和请求上下对齐，点其中一层，其余层显示对应的部分。",
-        "改法用工具自己的写法给出：Delta、Iceberg、Lance、Polars、pandas、Arrow、s3fs、Zarr。",
-        "运行文件改为格式 3：44.0 能读旧文件，43.0 及更早版本读不了 44.0 的文件。",
+        "一次运行为什么用了这么久，“时间”页会列出那串一个等一个的请求。",
+        "也列出重试花掉的时间，以及哪个提交让运行变慢。",
+        "重放按程序原来的分帧方式上传，并列出没有测的部分。",
       ],
     },
     visual: {

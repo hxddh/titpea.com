@@ -67,27 +67,26 @@ export default defineProduct({
       body: "StorageOps gives Pi a way through storage problems: a skill picks the method, then a tool removes credentials or traces one command.",
       cards: [
         {
-          number: "SKILL",
+          number: "Method",
           title: "16 skill packs",
           body: "Pi loads a focused method for access, protocol compatibility, performance, lifecycle, migration, consistency or another storage area.",
         },
         {
-          number: "ROUTE",
+          number: "Direction",
           title: "detect_domain",
           body: "Ranks the likely problem areas and suggests which skill Pi should read next.",
         },
         {
-          number: "SAFE",
+          number: "Redaction",
           title: "scan_secrets",
           body: "Removes credential values before anything reaches the model.",
         },
         {
-          number: "TRACE",
+          number: "Trace",
           title: "capture_http_trace",
           body: "Runs one bounded storage command through httpmon, which StorageOps manages, and records its HTTP traffic.",
         },
       ],
-      flow: ["input: error, command, config, redacted log", "Pi: skills + tools + deterministic helpers"],
     },
     sections: [
       {
@@ -196,27 +195,26 @@ export default defineProduct({
       body: "StorageOps 给 Pi 一条排查对象存储问题的路径：先由技能包选定方法，再由工具去掉凭据，或 trace 一条命令。",
       cards: [
         {
-          number: "SKILL",
+          number: "方法",
           title: "16 个技能包",
           body: "Pi 可按需加载鉴权、协议兼容、性能、生命周期、迁移、一致性等对象存储领域的排查方法。",
         },
         {
-          number: "ROUTE",
+          number: "方向",
           title: "detect_domain",
           body: "给可能出问题的方向排序，并提示 Pi 接下来该读哪个技能包。",
         },
         {
-          number: "SAFE",
+          number: "脱敏",
           title: "scan_secrets",
           body: "任何内容交给模型之前，先去掉其中的凭据值。",
         },
         {
-          number: "TRACE",
+          number: "追踪",
           title: "capture_http_trace",
           body: "经由 StorageOps 管理的 httpmon 运行一条受限的存储命令，记下它的 HTTP 流量。",
         },
       ],
-      flow: ["输入：报错、命令、配置、脱敏日志", "Pi：技能包、工具与确定性辅助脚本"],
     },
     sections: [
       {

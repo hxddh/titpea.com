@@ -40,12 +40,12 @@ export default defineProduct({
         "Account state is saved per project folder (readable only by you) and offered on next launch; IAM and session exports go only where you choose.",
     },
     releaseHighlights: {
-      version: "v22.0.0",
-      written: "2026-12-24",
+      version: "v24.0.0",
+      written: "2026-12-25",
       items: [
-        "The window is redrawn: a run is one page, with its calls on a strip of time and the reason it failed.",
-        "Allow and Run Again fixes the role, puts the account back as it was and runs the command again.",
-        "⌘K (Ctrl+Shift+P on Linux) finds any run, resource or action.",
+        "A failed run is explained by the call its own error names, not by the first call that failed.",
+        "When SNS, EventBridge or S3 delivers nothing, the call that sent it says what did not match.",
+        "A 200 answer with failures inside, such as entries `PutEvents` did not take, is no longer silent.",
       ],
     },
     visual: {
@@ -159,11 +159,11 @@ export default defineProduct({
       stays: "账户状态按项目存为仅本人可读的文件，下次启动询问是否打开；导出内容只存到你选的位置。",
     },
     releaseHighlights: {
-      version: "v22.0.0",
+      version: "v24.0.0",
       items: [
-        "窗口重新设计：一次运行就是一页，调用排在时间条上，并写明失败原因。",
-        "Allow and Run Again 一次完成授权、恢复账户、重跑命令。",
-        "⌘K（Linux 上是 Ctrl+Shift+P）可以找到任何运行、资源或操作。",
+        "失败的运行按它自己报错里点名的那次调用来解释，不再归到第一个失败的调用上。",
+        "SNS、EventBridge 或 S3 没有送达时，发出它的那次调用会写明哪一条不匹配。",
+        "返回 200 但里面有失败的（如 `PutEvents` 没收下的条目），现在也会指出来。",
       ],
     },
     visual: {

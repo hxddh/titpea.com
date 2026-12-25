@@ -51,12 +51,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v33.0.0",
-      written: "2026-12-24",
+      version: "v35.0.0",
+      written: "2026-12-25",
       items: [
-        "Redesigned throughout: the board and one column of text, in near-neutral light or dark, with coordinates outside the board.",
-        "A new game lists all 21 opponents at once, grouped into six bands by strength.",
-        "On Windows, unzip it into a new folder: the zips of versions 18 to 32 held test data that could replace your save.",
+        "A coach speaks up when you lose a piece, after checking three moves ahead whether you win it back.",
+        "A review starts with one move: what followed from it, then your turn to find a better one.",
+        "Each game adds one mistake to practise, and three right answers in a row retire it.",
       ],
     },
     privacy: {
@@ -74,7 +74,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v33.0.0",
+      asOf: "v35.0.0",
     },
     showcases: [
       {
@@ -82,7 +82,7 @@ export default defineProduct({
         alt: "Chessboard after a Stockfish review of a 17-move game: a one-line summary of the turning point, six key moments one by one with the win chance before and after, then the full report with each side's accuracy",
         width: 2446,
         height: 1536,
-        asOf: "v33.0.0",
+        asOf: "v35.0.0",
         // Recorded from the app's own review (scripts/record-board-demos.mjs).
         video: { mp4: "/assets/chessboard-review-en.mp4", webm: "/assets/chessboard-review-en.webm" },
         title: "The review starts with key moments.",
@@ -122,7 +122,7 @@ export default defineProduct({
         items: [
           {
             title: "Your mistakes come back",
-            body: "Moves marked ? or ?? return after 1, 3, 7 and 21 days.",
+            body: "Each review keeps one mistake to practise again, after 1, 4 and 14 days; three right in a row retire it.",
           },
           {
             title: "Opponents that play like people",
@@ -192,11 +192,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v33.0.0",
+      version: "v35.0.0",
       items: [
-        "整个界面重新设计：一张棋盘加一栏文字，浅色和深色都近乎中性，坐标移到棋盘外。",
-        "新对局一次列出全部 21 位对手，按强弱分成六段。",
-        "Windows 请解压到新文件夹：18 到 32 版的压缩包带有测试数据，可能覆盖你的存档。",
+        "丢了子，教练会说明；开口前先往后算三步，看你能不能吃回来。",
+        "复盘先讲一步棋：它带来了什么后果，再由你找更好的一步。",
+        "每盘棋只收一道错题，连着做对三次就算学会。",
       ],
     },
     privacy: {
@@ -214,7 +214,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v33.0.0",
+      asOf: "v35.0.0",
     },
     showcases: [
       {
@@ -222,7 +222,7 @@ export default defineProduct({
         alt: "Chessboard 用 Stockfish 复盘完一局 17 回合的棋：一句话说出转折点，逐个翻看六个关键时刻和前后的胜率，再展开写着双方精准度的完整报告",
         width: 2446,
         height: 1536,
-        asOf: "v33.0.0",
+        asOf: "v35.0.0",
         video: { mp4: "/assets/chessboard-review-zh.mp4", webm: "/assets/chessboard-review-zh.webm" },
         title: "复盘先看关键时刻",
         body: "引擎把整局过一遍，给出一句总结、胜率曲线，以及能再试一次的局面。",
@@ -259,7 +259,7 @@ export default defineProduct({
         nav: "功能",
         label: "从你自己的对局里练",
         items: [
-          { title: "失着会再回来", body: "标了 ? 或 ?? 的着法，会在 1、3、7、21 天后再出现。" },
+          { title: "失着会再回来", body: "每次复盘收一道错题，隔 1 天、4 天、14 天再考；连着做对三次就算学会。" },
           { title: "下得像人的对手", body: "最低的十四档用 Maia，一种从 Lichess 真人对局里学出来的神经网络。" },
           { title: "残局与名局", body: "90 个残局和满强度的 Stockfish 下到出结果；40 局名局可以猜着走。" },
           { title: "你的开局书", body: "每方最多 5,000 条线，也可以从内置开局生成。" },

@@ -103,6 +103,7 @@ export type ReleasesPageModel = {
   hero: { eyebrow: string; title: string; lead: string };
   notesLabel: string;
   earlierLabel: string;
+  changedInLabel: string;
   /** Every product with a GitHub release, newest first. */
   items: ReleaseItem[];
   undated: { title: string; sub: string; items: UndatedReleaseItem[] };
@@ -141,6 +142,7 @@ export function releasesPage(locale: Locale): ReleasesPageModel {
     hero: { eyebrow: site.brand, title: copy.releasesHeadline, lead: copy.releasesLead },
     notesLabel: copy.releaseNotes,
     earlierLabel: copy.releasesEarlier,
+    changedInLabel: copy.releasesChangedIn,
     items,
     undated: { title: copy.releasesUndatedTitle, sub: copy.releasesUndatedSub, items: undatedReleaseItems(locale) },
     feed: { label: copy.aboutFeed, href: "/releases.xml" },
