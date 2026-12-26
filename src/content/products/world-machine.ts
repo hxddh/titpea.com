@@ -5,7 +5,7 @@ export default defineProduct({
   line: "games",
   type: "game",
   platforms: [
-    { id: "macos", min: "14" },
+    { id: "macos", min: "14", intel: "v2.0.0" },
     { id: "windows", min: "10" },
   ],
   license: "Apache-2.0",
@@ -48,12 +48,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v2.0.0",
-      written: "2026-12-25",
+      version: "v2.1.0",
+      written: "2026-12-26",
       items: [
-        "The harbour is redrawn: a hill of houses, a stone sea wall, and light that changes from dawn to night.",
-        "Eight residents have stories of their own, and about once a season the whole town must give something up.",
-        "One sitting can now last up to three days, and there is a build for Windows.",
+        "Worlds from 2.0 and earlier do not open in this version; finish them in the version that made them.",
+        "A yes now costs something: works need upkeep from the harbour fund, and people have only so many evenings.",
+        "Over three hundred new letters, each written for one thing that happened, and a town laid out along two streets.",
       ],
     },
     privacy: {
@@ -134,19 +134,18 @@ export default defineProduct({
         items: [
           {
             title: "Will my old Worlds open?",
-            body: "Yes, from 1.0 on. Worlds from the v0.x previews do not open; their files are left as they were.",
+            body: "Only in the version that made them. A new version starts new Worlds and leaves the old files as they were.",
             steps: [
-              "A World from 1.0 or 1.1 is upgraded when you play on, and the old file is kept beside it as `<name>.world.1.0.0.bak`.",
-              "Older Ares, Maple Street and Icebridge Worlds still open too, but new games start in the harbour.",
-              "Each save keeps the one before as `<name>.world.bak`, and once a day a `<name>.world.day.bak`.",
-              "A World saved by a newer version is refused and never written over.",
+              "Finish what you want to finish before you update.",
+              "To go back to an older World, download that version again from GitHub Releases.",
+              "Within a version, each save keeps the one before as `<name>.world.bak`, and once a day a `<name>.world.day.bak`.",
             ],
-            asOf: "v2.0.0",
+            asOf: "v2.1.0",
           },
           {
             title: "Is there a free demo?",
-            body: "Yes. World Machine Demo on GitHub Releases plays the first six days and next morning of the harbour town. Your save carries straight into the full app.",
-            asOf: "v2.0.0",
+            body: "Yes. World Machine Demo on GitHub Releases plays the first six days and next morning of the harbour town. Your save carries on in the full app of the same version.",
+            asOf: "v2.1.0",
           },
           {
             title: "Does a World move while I am away?",
@@ -156,7 +155,7 @@ export default defineProduct({
               "When the days are spent, a Goodnight card comes up; Not yet keeps the evening open.",
               "With Play freely on in Settings, you can go on as long as you like.",
             ],
-            asOf: "v2.0.0",
+            asOf: "v2.1.0",
           },
         ],
       },
@@ -178,11 +177,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v2.0.0",
+      version: "v2.1.0",
       items: [
-        "海港重新画过：房子沿山坡往上排，前面是石砌海堤，光线从清晨变到夜里。",
-        "八位居民各有自己的故事；大约每个季节一次，全镇必须放弃一样东西。",
-        "一次最多可以过三天；也有 Windows 版了。",
+        "2.0 及更早的世界在这一版里打不开，请用当初的版本把它玩完。",
+        "答应别人现在有代价：工程要靠海港基金维护，每个人的晚上也有限。",
+        "新写了三百多封信，每封只为一件发生过的事；小镇沿两条街重新排开。",
       ],
     },
     privacy: {
@@ -251,19 +250,18 @@ export default defineProduct({
         items: [
           {
             title: "以前的世界还能打开吗？",
-            body: "1.0 起的都能打开。v0.x 预览版的世界打不开，旧文件原样保留。",
+            body: "只能用当初的版本打开。新版本会从新的世界开始，旧文件原样保留。",
             steps: [
-              "1.0 或 1.1 的世界接着玩时会升级，旧文件留在旁边，名为 `<name>.world.1.0.0.bak`。",
-              "以前的 Ares、Maple Street 和 Icebridge 世界也能打开，但新游戏只从海港开始。",
-              "每次保存都会把上一份留作 `<name>.world.bak`，每天还会留一份 `<name>.world.day.bak`。",
-              "更新版本保存的世界会被拒绝打开，绝不会被覆盖。",
+              "更新之前，先把想玩完的世界玩完。",
+              "想回到旧世界，到 GitHub Releases 重新下载那个版本。",
+              "同一版本里，每次保存都会把上一份留作 `<name>.world.bak`，每天还会留一份 `<name>.world.day.bak`。",
             ],
-            asOf: "v2.0.0",
+            asOf: "v2.1.0",
           },
           {
             title: "有免费试玩版吗？",
-            body: "有。GitHub Releases 提供 World Machine Demo，可体验海港小镇的头六天与第七天早晨；存档可直接在完整版里接着玩。",
-            asOf: "v2.0.0",
+            body: "有。GitHub Releases 提供 World Machine Demo，可体验海港小镇的头六天与第七天早晨；存档可在同一版本的完整版里接着玩。",
+            asOf: "v2.1.0",
           },
           {
             title: "我不在时世界还会走吗？",
@@ -273,7 +271,7 @@ export default defineProduct({
               "日子过完会出现“晚安”卡片；选“还不睡”，夜晚就继续。",
               "在设置里打开“自由游玩”，想过多少天都行。",
             ],
-            asOf: "v2.0.0",
+            asOf: "v2.1.0",
           },
         ],
       },

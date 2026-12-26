@@ -10,7 +10,7 @@ export default defineProduct({
   slug: "corecut",
   line: "storage",
   type: "desktop",
-  platforms: [{ id: "macos" }, { id: "windows" }, { id: "linux" }],
+  platforms: [{ id: "macos", intel: false }, { id: "windows" }, { id: "linux" }],
   license: "Apache-2.0",
   firstOpen: { macos: "once", windows: true },
   repo: "hxddh/corecut",

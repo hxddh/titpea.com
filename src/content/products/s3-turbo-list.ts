@@ -180,7 +180,7 @@ export default defineProduct({
             title: "How does it fit with Storage Agent and Corecut?",
             body: "s3-turbo-list writes the bucket inventory into Parquet; the other two pick up different questions after that.",
             steps: [
-              "Storage Agent runs SQL over that Parquet dataset and reads the buckets and policies around it, with approval before any change.",
+              "Storage Agent queries that Parquet dataset with DuckDB and looks into the buckets and policies around it.",
               "Corecut inspects Parquet, Iceberg, Delta and Lance footers to see why table queries read more than they need and plan rewrites.",
             ],
           },
@@ -340,7 +340,7 @@ export default defineProduct({
             title: "它和 Storage Agent、Corecut 如何分工？",
             body: "s3-turbo-list 负责把大桶列成 Parquet 清单；另外两个工具各自回答不同的后续问题。",
             steps: [
-              "Storage Agent 直接用 SQL 查这份 Parquet，再结合存储桶和权限策略排查问题，改动前须经你批准。",
+              "Storage Agent 用 DuckDB 查这份 Parquet，再结合存储桶和权限策略排查问题。",
               "Corecut 只读 Parquet、Iceberg、Delta 和 Lance 的文件尾，诊断为什么表查询读了多余的数据，并预估重写收益。",
             ],
           },

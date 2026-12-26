@@ -5,7 +5,7 @@ import { otherLocale, pageTitle, pathFor, plainText, productCopy, versionOf } fr
 import { type PageLanguageLink, type PageSeo, buildSeo, languageLink } from "./seo";
 import { maxNavLinks } from "./nav";
 import { type CatalogItem, type Family, familyFor, relatedFor } from "./catalog";
-import { firstOpenLines, platformLabels, productFacts, type ProductFacts } from "./facts";
+import { firstOpenLines, intelRelease, platformLabels, productFacts, type ProductFacts } from "./facts";
 import { installCommands, markdownPath } from "./machine";
 
 export type ProductAgentEntry = {
@@ -38,6 +38,8 @@ export type ProductPageModel = {
   facts: ProductFacts;
   /** The first-open guide beside the download, for an unnotarized build. */
   firstOpen?: { summary: string; lines: string[] };
+  /** The last release for Intel Macs, when the current one needs Apple silicon. */
+  intel?: { text: string; label: string; href: string };
   /** The primary action downloads a release, so the button carries the tag. */
   downloadsRelease: boolean;
   sectionIndex: boolean;
@@ -168,6 +170,7 @@ export function productPage(product: Product, locale: Locale): ProductPageModel 
     agentEntry: buildAgentEntry(product, locale, mdPath),
     facts: productFacts(product, locale),
     firstOpen: firstOpenLines(product, locale),
+    intel: intelRelease(product, locale),
     downloadsRelease: !copy.primaryCta.soon && Boolean(version) && /\/releases/.test(copy.primaryCta.href),
     sectionIndex: product.sectionIndex,
     navItems,

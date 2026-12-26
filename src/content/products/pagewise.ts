@@ -8,7 +8,7 @@ export default defineProduct({
   slug: "pagewise",
   line: "everyday",
   type: "desktop",
-  platforms: [{ id: "macos" }, { id: "windows" }, { id: "linux" }],
+  platforms: [{ id: "macos", intel: false }, { id: "windows" }, { id: "linux" }],
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/pagewise",

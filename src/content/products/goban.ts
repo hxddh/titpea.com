@@ -4,7 +4,7 @@ export default defineProduct({
   slug: "goban",
   line: "games",
   type: "game",
-  platforms: [{ id: "macos" }, { id: "windows" }],
+  platforms: [{ id: "macos", intel: false }, { id: "windows" }],
   license: "MIT",
   firstOpen: { macos: "once" },
   repo: "hxddh/goban",
@@ -107,7 +107,7 @@ export default defineProduct({
         items: [
           {
             title: "Which computers does it run on?",
-            body: "macOS on Apple Silicon and Windows x64. There is no Intel Mac build. On Windows it needs the WebView2 runtime, which Windows 10 and 11 usually include.",
+            body: "A Mac with Apple silicon, or a 64-bit Windows PC. On Windows it needs the WebView2 runtime, which Windows 10 and 11 usually include.",
           },
           {
             title: "What happens when I import an SGF game record?",
@@ -222,7 +222,7 @@ export default defineProduct({
         items: [
           {
             title: "能在哪些电脑上运行？",
-            body: "Apple Silicon 的 macOS 和 x64 的 Windows，目前没有 Intel Mac 构建。Windows 需要 WebView2 运行时，Win10 / 11 一般已预装。",
+            body: "Apple 芯片的 Mac，或 64 位的 Windows 电脑。Windows 需要 WebView2 运行时，Win10 / 11 一般已预装。",
           },
           {
             title: "导入 SGF 棋谱之后会怎样？",
