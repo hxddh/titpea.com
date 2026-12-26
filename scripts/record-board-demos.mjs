@@ -23,7 +23,7 @@ import {
   assertPinned,
   CHESS_PGN,
   chessboardInit,
-  GOMOKU_SGF,
+  GOMOKU_REVIEW_SGF,
   pasteGoban,
   pinGobanFont,
   serveDir,
@@ -120,7 +120,7 @@ async function recordGoban(browser, lang) {
       },
     },
     async (page, posterPath) => {
-      await pasteGoban(page, GOMOKU_SGF);
+      await pasteGoban(page, GOMOKU_REVIEW_SGF);
       await page.waitForTimeout(5000);
       await quiet(page);
       // Review is a state of the board (v1.74+): open it from the ⋯ menu and
@@ -128,29 +128,32 @@ async function recordGoban(browser, lang) {
       await page.click("#more-btn");
       await page.click("#sgf-review");
       await page.waitForSelector("#review-side:not([hidden])");
-      await page.waitForSelector("#review-progress", { state: "hidden", timeout: 60000 }).catch(() => {});
-      // Step through the mistakes it names: each chip rebuilds that position
-      // and shows its explanation beside the curve. Review opens on the last
-      // one, so pick the first before the take starts.
-      // v3.0+ adds mistakes as its engine confirms them ("+2 awaiting the
-      // engine"), so wait until the chip list has stopped growing.
-      const chips = page.locator("#review-side-chips button[data-i]");
-      let count = await chips.count();
-      for (let still = 0, tries = 0; still < 4 && tries < 60; tries += 1) {
+      // Step through the mistakes it names: Up and Down (v13.0) go to the one
+      // before and after, rebuild that position and explain it beside the
+      // curve. Review adds mistakes as its engine confirms them, so wait until
+      // the card has stopped changing, then start the take at the first.
+      const card = () => page.locator("#review-side").innerText();
+      let text = await card();
+      for (let still = 0, tries = 0; still < 6 && tries < 120; tries += 1) {
         await page.waitForTimeout(500);
-        const now = await chips.count();
-        still = now === count ? still + 1 : 0;
-        count = now;
+        const now = await card();
+        still = now === text && !(await page.locator("#review-progress").isVisible()) ? still + 1 : 0;
+        text = now;
       }
-      await chips.nth(0).click();
+      const step = async (key) => {
+        const before = await card();
+        await page.keyboard.press(key);
+        await page.waitForTimeout(300);
+        return (await card()) !== before;
+      };
+      for (let tries = 0; tries < 20 && (await step("ArrowUp")); tries += 1);
       await page.waitForTimeout(2000);
       await quiet(page);
       const start = Date.now();
       // A 2x still of the frame the take starts on; the video itself stays 1222 wide.
       await page.screenshot({ path: posterPath, type: "png" });
       await page.waitForTimeout(1800);
-      for (let index = 1; index < count; index += 1) {
-        await chips.nth(index).click();
+      for (let tries = 0; tries < 6 && (await step("ArrowDown")); tries += 1) {
         await quiet(page);
         await page.waitForTimeout(1800);
       }

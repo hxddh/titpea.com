@@ -137,8 +137,8 @@ export default defineProduct({
             body: "Flags small files, overlap, PLAIN fallbacks, deletes, dead columns, old snapshots and orphans—each linked to read-only SQL.",
           },
           {
-            title: "Narrow it down",
-            body: "Slice in memory by finding, partition, writer or recent writes to see which writer made which files.",
+            title: "Broken tables, readable again",
+            body: "On the command line, `corecut check` lists what a table has lost, and `corecut rescue` writes new metadata over the files that remain.",
           },
           {
             title: "Rewrite only what pays",
@@ -171,6 +171,7 @@ export default defineProduct({
             title: "Does it ever modify my bucket or table?",
             body: "No. Corecut is strictly read-only: it never writes to storage or runs maintenance statements on your behalf.",
             steps: [
+              "`corecut rescue` writes the metadata of a new table to a local folder; the broken table is never touched. Keep its files: the new table still reads them.",
               "Use `--dry-run` to list and estimate requests before reading any footer, and `--max-requests` or `--max-transfer-mb` as hard scan budgets.",
               "S3 authentication follows the standard AWS chain, with `--profile`, `--endpoint`, `--region`, `--path-style` and `--no-sign` overrides.",
               "`--redact` anonymises names, paths and statistics in `.corecut` archives before you share them.",
@@ -297,8 +298,8 @@ export default defineProduct({
             body: "检查小文件、乱序、PLAIN 退化、删除堆积、死列、旧快照与孤儿文件，每条都附复核 SQL。",
           },
           {
-            title: "缩小范围再看",
-            body: "在内存里按发现、分区、写入方或近期写入切片排查，定位问题源头。",
+            title: "坏掉的表，还能再读",
+            body: "命令行里，`corecut check` 列出表丢了什么，`corecut rescue` 用还在的文件写出一份新的元数据。",
           },
           {
             title: "只重写值得的",
@@ -331,6 +332,7 @@ export default defineProduct({
             title: "会改动我的存储桶或数据表吗？",
             body: "不会。Corecut 严格只读，从不向存储写入数据，也不会替你执行任何维护语句。",
             steps: [
+              "`corecut rescue` 把新表的元数据写到本地文件夹，坏掉的原表不动。原来的文件要留着，新表仍然读它们。",
               "先用 `--dry-run` 只列举并估算请求数，再用 `--max-requests` 或 `--max-transfer-mb` 设好硬性预算。",
               "S3 认证沿用标准 AWS 凭证链，可用命令行参数覆盖配置、自定义服务地址、区域、路径风格或匿名访问。",
               "分享 `.corecut` 快照前，可加 `--redact` 对表名、路径和统计值脱敏。",

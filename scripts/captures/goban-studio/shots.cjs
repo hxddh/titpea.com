@@ -1,5 +1,6 @@
-// The two pictures on the Goban Studio page: a classic game open in the
-// Library, with the KataGo scores it ships with, and a whole-board question once answered.
+// The three pictures on the Goban Studio page: a classic game open in the
+// Library, with the KataGo scores it ships with; a whole-board question once
+// answered; and that classic taken over from move 126 as a game against KataGo.
 const fs = require("node:fs");
 
 require("./cap.cjs")(async ({ page, sleep, click, OUT, LANG }) => {
@@ -28,10 +29,13 @@ require("./cap.cjs")(async ({ page, sleep, click, OUT, LANG }) => {
   await page.waitForSelector(".page");
   // The Library's first classic, the ear-reddening game; it opens at move 60,
   // the largest swing.
-  await page.keyboard.press("Control+4");
-  await page.locator("button", { hasText: /^(Classic games|名局)$/ }).click();
-  await page.locator("button, [role=button], a", { hasText: "1846" }).first().click();
-  await page.waitForSelector(".review-layer, .review-result, canvas.board");
+  const openClassic = async () => {
+    await page.keyboard.press("Control+4");
+    await page.locator("button", { hasText: /^(Classic games|名局)$/ }).click();
+    await page.locator("button, [role=button], a", { hasText: "1846" }).first().click();
+    await page.waitForSelector(".review-layer, .review-result, canvas.board");
+  };
+  await openClassic();
   await sleep(2500);
   await page.screenshot({ path: OUT + `/goban-studio-game-${LANG}.png` });
   // A whole-board question from the catalog, answered right: what each point
@@ -54,4 +58,65 @@ require("./cap.cjs")(async ({ page, sleep, click, OUT, LANG }) => {
   await page.mouse.move(0, 0);
   await page.screenshot({ path: OUT + `/goban-studio-whole-${LANG}.png` });
   console.log((await page.locator("body").innerText()).slice(0, 900));
+
+  // The quiet game (v25): "Play from here" on the classic, Black to move. The
+  // desktop app names KataGo as the opponent; a browser has none, so a small
+  // stand-in for the app's host answers that it is there and keeps the files
+  // in localStorage. It never answers an analysis: nothing on screen is one.
+  await page.evaluate(() => {
+    const key = "goban9:settings.json";
+    const settings = JSON.parse(localStorage.getItem(key));
+    localStorage.setItem(key, JSON.stringify({ ...settings, experience: "player", playerRank: 5, evalNote: false }));
+  });
+  await page.addInitScript(() => {
+    const at = "goban9:";
+    window.zero = {
+      on: () => () => {},
+      invoke: async (command, p) => {
+        const file = at + (p?.key ?? "");
+        if (command === "studio.katagoStatus")
+          return { available: true, engine: "KataGo", version: "KataGo", async: true };
+        if (command === "studio.katagoAnalyzeAsync") return new Promise(() => {});
+        if (command === "studio.katagoCancel") return { ok: true };
+        if (command === "studio.storeList")
+          return Object.keys(localStorage)
+            .filter((key) => key.startsWith(at + (p.prefix || "")))
+            .map((key) => key.slice(at.length));
+        if (command === "studio.storeRead") {
+          const text = localStorage.getItem(file);
+          if (text == null) return null;
+          const bytes = new TextEncoder().encode(text);
+          return { b64: btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join("")), size: bytes.length };
+        }
+        if (command === "studio.storeWrite") {
+          const text = new TextDecoder().decode(Uint8Array.from(atob(p.b64), (c) => c.charCodeAt(0)));
+          localStorage.setItem(file, (p.offset ? localStorage.getItem(file) || "" : "") + text);
+          return { ok: true };
+        }
+        if (command === "studio.storeRemove") {
+          localStorage.removeItem(file);
+          return { ok: true };
+        }
+        return null;
+      },
+    };
+  });
+  await page.reload();
+  await page.waitForSelector(".page");
+  await openClassic();
+  // Move 126: the ear-reddening move itself is the next to play.
+  for (let move = 60; move < 126; move += 1) await page.keyboard.press("ArrowRight");
+  await sleep(600);
+  await page.locator("button", { hasText: /^(Play from here|从这里继续下)$/ }).click();
+  const slider = page.locator(".sheet input[type=range]").first();
+  await slider.focus();
+  for (let i = 0; i < 40 && !/≈ 5 kyu|约 5 级/.test(await page.locator(".sheet").innerText()); i += 1)
+    await page.keyboard.press("ArrowRight");
+  await page.locator(".sheet .segmented button", { hasText: /^(Byo-yomi|读秒)$/ }).click();
+  await page.click(".sheet-foot .btn.primary");
+  await page.waitForFunction(() => !document.querySelector(".sheet"));
+  // Off the column, whose surroundings show only while the pointer is over it.
+  await page.mouse.move(400, 860);
+  await sleep(4000);
+  await page.screenshot({ path: OUT + `/goban-studio-quiet-${LANG}.png` });
 });
