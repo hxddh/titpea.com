@@ -106,6 +106,10 @@ for (const product of products) {
     .filter((line) => !line.trim().startsWith("//"))
     .join("\n");
   for (const platform of product.platforms) {
+    if (platform.intel !== undefined && platform.id !== "macos")
+      fail(`${product.slug}: platforms: intel is only for macos`);
+    if (platform.intel && !/^v\d+(\.\d+)+$/.test(platform.intel))
+      fail(`${product.slug}: platforms: intel is a release tag ("v7.0.0") or false, not "${platform.intel}"`);
     if (!platform.min) continue;
     const written = `${platformNames[platform.id]} ${platform.min}`;
     if (new RegExp(`${written.replace(/[.]/g, "\\.")}(?![\\d.])`).test(source))

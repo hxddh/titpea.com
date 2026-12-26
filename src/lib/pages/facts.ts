@@ -3,18 +3,35 @@
 // read them here, so no page words them on its own.
 import { ui } from "../../content/site";
 import { platformOrder, type Locale, type Product } from "../../content/schema";
-import { versionOf } from "./shared";
+import { releaseTags, versionOf } from "./shared";
 
 export type PlatformId = Product["platforms"][number]["id"];
 
-/** The platforms in the site's one order, each named for the locale ("macOS 14+"). */
+/** The platforms in the site's one order, each named for the locale ("macOS 14+ (Apple silicon)"). */
 export function platformLabels(product: Product, locale: Locale): string[] {
   const names = ui[locale].platforms;
   return [...product.platforms]
     .sort((a, b) => platformOrder.indexOf(a.id) - platformOrder.indexOf(b.id))
-    .map((platform) =>
-      platform.min ? names[platform.id].min.replace("{min}", platform.min) : names[platform.id].name,
-    );
+    .map((platform) => {
+      const name = platform.min ? names[platform.id].min.replace("{min}", platform.min) : names[platform.id].name;
+      return platform.intel === undefined ? name : ui[locale].intel.chip.replace("{name}", name);
+    });
+}
+
+/** The last release an Intel Mac can run, for a product that has moved on to Apple silicon. */
+export function intelRelease(
+  product: Product,
+  locale: Locale,
+): { text: string; label: string; href: string } | undefined {
+  const tag = product.platforms.find((platform) => platform.intel)?.intel;
+  if (!tag) return undefined;
+  const copy = ui[locale].intel;
+  const { repo, tagPrefix = "" } = releaseTags[product.slug] ?? {};
+  return {
+    text: copy.text,
+    label: copy.label.replace("{version}", tag),
+    href: `https://github.com/${repo ?? product.repo}/releases/tag/${tagPrefix}${tag}`,
+  };
 }
 
 export const kindLabel = (product: Product, locale: Locale) => ui[locale].kinds[product.type];

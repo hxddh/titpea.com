@@ -4,7 +4,7 @@ export default defineProduct({
   slug: "pulse",
   line: "agents",
   type: "mac",
-  platforms: [{ id: "macos", min: "26" }],
+  platforms: [{ id: "macos", min: "26", intel: false }],
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/Pulse",
@@ -20,7 +20,7 @@ export default defineProduct({
       "A macOS menu-bar lamp for eight coding agents: see which has finished, failed or is waiting for you, read its reply and diff, then jump to its terminal.",
     eyebrow: "Menu-bar lamp for coding agents",
     headline: "See which agents are done, and which need you.",
-    lead: "One lamp in the menu bar of an Apple silicon Mac, for eight coding agents. Read what each one said and changed, then go to its terminal with one key.",
+    lead: "One lamp in the menu bar for eight coding agents. Read what each one said and changed, then go to its terminal with one key.",
     summary: "A menu-bar lamp for eight coding agents: what finished, what failed and what is waiting for you.",
     primaryCta: {
       label: "Download",
@@ -210,7 +210,7 @@ export default defineProduct({
       "支持八个编码 Agent 的 macOS 菜单栏状态灯：哪个做完了、出错了、在等你，一眼看清；读完它的回复和改动，再一键回到终端。",
     eyebrow: "编码 Agent 菜单栏状态灯",
     headline: "哪个 Agent 做完了，哪个在等你",
-    lead: "Apple 芯片 Mac 的菜单栏里一枚灯，看住八个编码 Agent。先读它说了什么、改了什么，再按一个键回到它的终端。",
+    lead: "菜单栏里一枚灯，看住八个编码 Agent。先读它说了什么、改了什么，再按一个键回到它的终端。",
     summary: "八个编码 Agent 的菜单栏状态灯：谁做完了、谁出错了、谁在等你。",
     primaryCta: {
       label: "下载",

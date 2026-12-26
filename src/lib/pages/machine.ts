@@ -6,7 +6,7 @@ import { products } from "../../content/products";
 import { absoluteUrl, familyMembers, site, ui, workflows } from "../../content/site";
 import { lines, type Locale, type Product } from "../../content/schema";
 import { pathFor, productCopy, releaseTags, versionOf } from "./shared";
-import { firstOpenLines, productFacts } from "./facts";
+import { firstOpenLines, intelRelease, productFacts } from "./facts";
 import { familyFor } from "./catalog";
 import { currentHighlights, newestUpdate, updatedOf } from "./releases";
 
@@ -47,6 +47,8 @@ export function productMarkdown(product: Product, locale: Locale): string {
   const fact = (label: string, value?: string) => value && out.push(`- ${label}${colon(locale)}${value}`);
   fact(labels.kind, facts.kind);
   fact(labels.platforms, facts.platforms.length > 0 ? list(facts.platforms, locale) : undefined);
+  const intel = intelRelease(product, locale);
+  fact(labels.intel, intel && `[${intel.label}](${intel.href})`);
   fact(labels.license, product.license);
   fact(
     labels.version,

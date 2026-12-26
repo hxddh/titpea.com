@@ -23,7 +23,7 @@ export default defineProduct({
   slug: "chessboard",
   line: "games",
   type: "game",
-  platforms: [{ id: "macos", min: "13.3" }, { id: "windows" }],
+  platforms: [{ id: "macos", min: "13.3", intel: false }, { id: "windows" }],
   license: "GPL-3.0-or-later",
   firstOpen: { macos: "once" },
   repo: "hxddh/chessboard",
@@ -51,12 +51,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v36.0.0",
-      written: "2026-12-25",
+      version: "v37.0.0",
+      written: "2026-12-26",
       items: [
-        "The board takes over 96% of the window’s height, up from 80–86%, with larger pieces.",
-        "It keeps its size and place from playing to review to training.",
-        "A review explains three more kinds of mistake, such as a piece that is chased away at once.",
+        "Every opponent but the strongest now plays like a person, from beginner to master.",
+        "Play on from any position, in a review, the library or a puzzle, against an opponent you choose.",
+        "An endgame you were winning and let slip can be played again from just before the mistake.",
       ],
     },
     privacy: {
@@ -126,7 +126,7 @@ export default defineProduct({
           },
           {
             title: "Opponents that play like people",
-            body: "The fourteen easiest levels use Maia, a neural network that learned from human games on Lichess.",
+            body: "Every level but the strongest uses Maia, a neural network that learned from people’s games and plays to the rating you pick.",
           },
           {
             title: "Endgames and classics",
@@ -192,11 +192,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v36.0.0",
+      version: "v37.0.0",
       items: [
-        "棋盘占到窗口高度的 96% 以上，原来是 80–86%，棋子也跟着变大。",
-        "在下棋、复盘和训练之间切换，棋盘的大小和位置都不变。",
-        "复盘多了三种说得清的原因，比如子刚走到就被赶走。",
+        "除了最强的一档，对手现在都像真人一样下棋，从初学者到大师。",
+        "复盘、棋谱库或谜题里的任何局面，都能选个对手接着下。",
+        "本来赢着却没赢下来的残局，可以从走错之前重下。",
       ],
     },
     privacy: {
@@ -260,7 +260,10 @@ export default defineProduct({
         label: "从你自己的对局里练",
         items: [
           { title: "失着会再回来", body: "每次复盘收一道错题，隔 1 天、4 天、14 天再考；连着做对三次就算学会。" },
-          { title: "下得像人的对手", body: "最低的十四档用 Maia，一种从 Lichess 真人对局里学出来的神经网络。" },
+          {
+            title: "下得像人的对手",
+            body: "除了最强的一档，都用 Maia：一种从真人对局里学出来、按等级分走棋的神经网络。",
+          },
           { title: "残局与名局", body: "90 个残局和满强度的 Stockfish 下到出结果；40 局名局可以猜着走。" },
           { title: "你的开局书", body: "每方最多 5,000 条线，也可以从内置开局生成。" },
         ],

@@ -435,8 +435,17 @@ export type ProductCopy = {
   privacy: PrivacySummary;
 };
 
-/** Where a product runs; `min` is the oldest supported version ("14", "8.0"). */
-export type Platform = { id: "macos" | "windows" | "linux" | "chrome" | "android"; min?: string };
+/**
+ * Where a product runs; `min` is the oldest supported version ("14", "8.0").
+ * `intel` is for a macOS build that needs Apple silicon: the tag of the last
+ * release that runs on an Intel Mac, or false when there is none to offer.
+ * The page then says Apple silicon beside macOS, and links that release.
+ */
+export type Platform = {
+  id: "macos" | "windows" | "linux" | "chrome" | "android";
+  min?: string;
+  intel?: string | false;
+};
 export const platformOrder: Platform["id"][] = ["macos", "windows", "linux", "chrome", "android"];
 
 /**

@@ -1,14 +1,20 @@
 import { defineProduct } from "../schema";
 
+// Storage Agent, rewritten from nothing at v53.0.0: a command (`sagent`) where v52
+// had a desktop app. Facts: the repo's README and, where it is short, the source at
+// that tag (src/safety/policy.ts for what waits for approval, src/agent/model.ts for
+// the models, src/state/files.ts for what is kept, skills/ for what it knows). Its
+// approval check reads a command's text and has gaps, so no sentence here promises
+// that nothing changes without a yes. The install scripts are the repo's own.
 export default defineProduct({
   slug: "storage-agent-workbench",
   line: "storage",
-  type: "desktop",
+  type: "cli",
   platforms: [{ id: "macos" }, { id: "windows" }, { id: "linux" }],
   license: "Apache-2.0",
   repo: "hxddh/storage-agent-workbench",
   icon: "/assets/icons/storage-agent-workbench.webp",
-  agentAccess: [{ kind: "mcp", command: "sagent mcp" }],
+  agentAccess: [{ kind: "mcp", command: "sagent mcp" }, { kind: "json" }],
   og: "/assets/og-storage-agent-workbench.png",
   schema: {
     category: "DeveloperApplication",
@@ -17,76 +23,77 @@ export default defineProduct({
   en: {
     title: "Storage Agent",
     description:
-      "A local agent for object storage on S3, R2, MinIO, OSS, GCS and Azure: ask in plain words; it reads, and changes a setting only after you approve the plan.",
+      "An agent for object storage on S3, R2, GCS, Azure Blob and MinIO: ask in plain words, and it investigates with the cloud tools and logins already on your computer.",
     eyebrow: "Object storage agent",
-    headline: "Find storage problems, approve every fix.",
-    lead: "Ask in plain words about buckets, access and lakehouse tables. Every answer cites what it read, and every change waits for you.",
-    summary: "An agent for object storage; it reads, and a change runs only when you approve it.",
+    headline: "Ask your storage what went wrong.",
+    lead: "Ask in the terminal or the browser. It investigates with the cloud tools you already have, and asks before running a command it sees as a change.",
+    summary: "An agent that investigates object storage with the cloud tools and logins you already have.",
     primaryCta: {
-      label: "Download",
-      href: "https://github.com/hxddh/storage-agent-workbench/releases/latest",
+      label: "View on GitHub",
+      href: "https://github.com/hxddh/storage-agent-workbench",
     },
     secondaryCta: {
-      label: "View source",
-      href: "https://github.com/hxddh/storage-agent-workbench",
+      label: "Quick start",
+      href: "https://github.com/hxddh/storage-agent-workbench#quick-start",
     },
     privacy: {
       network: "onRequest",
       networkNote:
-        "Requests go to the model, MCP and storage endpoints you configure, and to a public address you ask it to probe. No telemetry.",
+        "Your questions and what the commands print go to the model you set; the commands reach your storage, and MCP servers only if you add them. No telemetry.",
       stays:
-        "Tasks and what they read stay in `~/.sagent` on this machine. Keys are encrypted there, or kept in the system keychain if you turn that on.",
+        "Sessions, notes and skills are plain files in `~/.sagent`. Cloud logins stay with your cloud tools, and secrets it recognises are blanked out of what commands print.",
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v52.0.0",
-      written: "2026-12-25",
+      version: "v53.0.0",
+      written: "2026-12-26",
       items: [
-        "Verify Live reads the settings again after an approved change and says whether each step took effect.",
-        "Charts and tables drawn in an answer are still there after a reload, and a forked thread keeps them.",
-        "Files a Delta Lake table removed lately, within its own retention time, are no longer reported as unused.",
+        "Rewritten as one command: `sagent` in the terminal, `sagent web` in the browser. There is no desktop app any more.",
+        "It works through the cloud tools and logins on your computer, so there are no accounts to add and no keys to store.",
+        "v52.0.0 is the last version with the desktop app, change plans you can roll back, and `sagent ci review`.",
       ],
     },
     visual: {
       kind: "screenshot",
       label: "Storage Agent",
       image: {
-        src: "/assets/storage-agent-change.webp",
-        alt: "Storage Agent after “Block public access on web-assets”: a change plan waiting for approval, with Approve & Apply, Simulate Impact and Reject, the simulated impact marked Caution, and the step it would run.",
+        src: "/assets/storage-agent-read.webp",
+        alt: "The question “Which buckets are public?” in Storage Agent’s browser window: four aws commands with what each printed, then the answer that only web-assets is public, because its policy lets anyone read and nothing blocks it.",
         width: 2560,
         height: 1600,
       },
-      caption: "On a test S3 server, answered by a demo model.",
-      asOf: "v52.0.0",
+      caption: "Real commands on a test S3 server, chosen by a demo model.",
+      asOf: "v53.0.0",
     },
     showcases: [
       {
-        src: "/assets/storage-agent-read.webp",
-        alt: "The question “Which buckets are public?”, a table of four buckets with their policy and public access block, the answer that web-assets is public with a citation, and the list of reads behind it.",
+        src: "/assets/storage-agent-change.webp",
+        alt: "After “Block public access on web-assets”: a card reading Permission required, with the exact aws command and the buttons Allow Once, Allow Category This Session and Deny.",
         width: 2560,
-        height: 1600,
-        asOf: "v52.0.0",
-        title: "Every answer cites its reads",
-        body: "Each claim links to the read behind it, and the calls that were made are listed under the answer.",
+        height: 1280,
+        asOf: "v53.0.0",
+        title: "It stops before a change",
+        body: "You see the exact command first. Allow it once, allow its kind for this session, or refuse; a deletion asks every time.",
       },
     ],
     commands: {
       title: "Get started",
-      sub: "GitHub Releases ships desktop builds for macOS (Apple silicon), Windows and Linux. The command-line install needs Node.js 22 or newer.",
+      sub: "Needs Node.js 22 or newer, a model’s API key such as `ANTHROPIC_API_KEY` (or a local Ollama), and your cloud’s own command-line tool. `sagent env` lists what it finds.",
       items: [
         {
-          comment: "Install the command line (Linux, macOS)",
+          comment: "Install (Linux, macOS)",
           command:
             "curl -fsSL https://raw.githubusercontent.com/hxddh/storage-agent-workbench/main/scripts/install.sh | sh",
           install: { on: ["linux", "macos"] },
         },
         {
-          comment: "Open the same window in your browser",
-          command: "sagent serve",
+          comment: "Install (Windows PowerShell)",
+          command: "irm https://raw.githubusercontent.com/hxddh/storage-agent-workbench/main/scripts/install.ps1 | iex",
+          install: { on: ["windows"] },
         },
         {
-          comment: "Check a Terraform plan before it merges",
-          command: "sagent ci review tfplan.json --fail-on high",
+          comment: "Open it in your browser; plain `sagent` stays in the terminal",
+          command: "sagent web",
         },
       ],
     },
@@ -95,31 +102,31 @@ export default defineProduct({
         kind: "cards",
         id: "features",
         nav: "Features",
-        label: "Reads widely, changes on approval",
+        label: "Knows storage, uses your tools",
         items: [
           {
+            title: "Your tools, your logins",
+            body: "It runs `aws`, `gcloud`, `az`, `rclone`, `mc` and DuckDB as you would, with the profiles they already have.",
+          },
+          {
             title: "Why was access denied?",
-            body: "It works through identity, bucket, organization and KMS policies in order and names the one that refused.",
-          },
-          {
-            title: "Simulated before, reversible after",
-            body: "A plan shows its impact before you approve, and keeps a snapshot to roll back to. It can also be exported as Terraform.",
-          },
-          {
-            title: "SQL over your data",
-            body: "DuckDB queries Parquet, CSV, JSON Lines, access logs and S3 Inventory where they lie, on S3, GCS or Azure.",
+            body: "A script it carries works through nine layers of AWS policy, from organization to KMS, and names the one that refused.",
           },
           {
             title: "Lakehouse table health",
-            body: "Checks Iceberg, Delta Lake and Hudi metadata for small files, old snapshots and files no table refers to.",
+            body: "Checks Iceberg, Delta Lake and Hudi for small files and old snapshots, and is careful before calling a file unused.",
           },
           {
-            title: "Storage review in CI",
-            body: "`sagent ci review` checks Terraform and CloudFormation without a model, and writes SARIF and a pull-request summary.",
+            title: "What storage really costs",
+            body: "Works out a lifecycle rule in money first, with the minimum sizes and fees that make small files dearer.",
+          },
+          {
+            title: "Keeps what it learned",
+            body: "`/learn` turns a solved problem into a skill it can use again, and a `STORAGE.md` file tells it about your project.",
           },
           {
             title: "For other agents",
-            body: "`sagent mcp` serves its reads, SQL and checks to coding agents, and never offers them a way to change anything.",
+            body: "`sagent mcp` gives coding agents its skills and a shell for reading; commands it sees as changes are refused.",
           },
         ],
       },
@@ -130,28 +137,33 @@ export default defineProduct({
         label: "FAQ",
         items: [
           {
-            title: "Does it need a model?",
-            body: "Yes, to ask questions. Anthropic, OpenAI, Gemini, any OpenAI-compatible endpoint and local Ollama models work.",
+            title: "Can it change or delete my data?",
+            body: "It can do whatever your cloud login can. It asks first, but it judges a command by its text and can miss one, so use a read-only login where nothing may change.",
             steps: [
-              "On first start it looks for AWS profiles, gcloud and Azure sign-ins, and a running Ollama.",
-              "`sagent ci review` needs no model.",
+              "Commands it sees as reading run without asking.",
+              "`sagent --plan` refuses every command it sees as a change.",
+              "`sagent --yolo` stops asking altogether. Keep it away from real data.",
+              "A `.sagent/policy.json` file lists commands to always allow, ask about or refuse.",
             ],
-            asOf: "v52.0.0",
+            asOf: "v53.0.0",
           },
           {
-            title: "What can it change?",
-            body: "Only what you approve. Connect storage read-only and it cannot propose changes at all.",
+            title: "Which models work?",
+            body: "Anthropic, OpenAI and Gemini with an API key, any OpenAI-compatible service, and local Ollama models.",
             steps: [
-              "Bucket, policy and KMS settings are changed step by step. Afterwards Verify Live checks each one, and a rollback undoes them in reverse order.",
-              "Jobs over many objects start with a dry run, then a small first batch.",
-              "The model cannot approve its own plan; approval comes from the window or from `sagent approve`.",
+              "`--model` picks one for a run; `/model` in the terminal switches and remembers it.",
+              "With a local model, what the commands print never leaves your computer.",
             ],
-            asOf: "v52.0.0",
+            asOf: "v53.0.0",
           },
           {
-            title: "Where are my keys?",
-            body: "Encrypted in `~/.sagent`, with the key to them in a file only you can read. Set `SAGENT_USE_KEYCHAIN=1` to keep that key in the system keychain.",
-            asOf: "v52.0.0",
+            title: "Where did the desktop app go?",
+            body: "It ended with v52.0.0, along with change plans, rollback and the Terraform check for CI. That version can still be downloaded, but gets no updates.",
+            link: {
+              label: "Get v52.0.0",
+              href: "https://github.com/hxddh/storage-agent-workbench/releases/tag/v52.0.0",
+            },
+            asOf: "v53.0.0",
           },
         ],
       },
@@ -160,73 +172,76 @@ export default defineProduct({
   zh: {
     title: "Storage Agent",
     description:
-      "本地运行的对象存储 Agent，支持 S3、R2、MinIO、OSS、GCS 和 Azure：用平常的话提问，它只读调查；任何改动都等你批准计划后再执行。",
+      "对象存储 Agent，支持 S3、R2、GCS、Azure Blob 和 MinIO：用平常的话提问，它用你电脑上已有的云命令行和登录去查。",
     eyebrow: "对象存储 Agent",
-    headline: "排查存储问题，任何改动都等你批准",
-    lead: "用平常的话问存储桶、访问权限和湖仓表。每个回答都写明读了什么，每次改动都等你点头。",
-    summary: "对象存储排查 Agent；它负责读取，改动要你批准才执行。",
+    headline: "存储出了什么问题，问一句就查",
+    lead: "在终端或浏览器里提问，它用你装好的云命令行去查；遇到它认为会改东西的命令，先问过你再执行。",
+    summary: "对象存储排查 Agent，用你已有的云命令行和登录去查。",
     primaryCta: {
-      label: "下载",
-      href: "https://github.com/hxddh/storage-agent-workbench/releases/latest",
+      label: "在 GitHub 查看",
+      href: "https://github.com/hxddh/storage-agent-workbench",
     },
     secondaryCta: {
-      label: "查看源码",
-      href: "https://github.com/hxddh/storage-agent-workbench",
+      label: "快速开始",
+      href: "https://github.com/hxddh/storage-agent-workbench#quick-start",
     },
     privacy: {
       network: "onRequest",
-      networkNote: "请求只发往你配置的模型、MCP 和存储服务，以及你让它探测的公网地址；没有遥测。",
-      stays: "任务和读取结果都在本机的 `~/.sagent` 里；密钥加密存放在那里，也可以改用系统钥匙串。",
+      networkNote:
+        "你的问题和命令的输出会发给你设置的模型；命令会访问你的存储，MCP 服务只有你添加了才会用到。没有遥测。",
+      stays:
+        "会话、笔记和技能都是 `~/.sagent` 里的普通文件。云账号的登录仍由你的云命令行保管；命令输出里认得出的密钥会被抹掉。",
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v52.0.0",
+      version: "v53.0.0",
       items: [
-        "批准的改动执行之后，点 Verify Live 会重新读取设置，告诉你每一步有没有生效。",
-        "画在回答里的图表和表格，刷新后还在；从对话分出的新对话也会带上它们。",
-        "Delta Lake 表刚移除、还在保留期内的文件，不再报成没有表引用的文件。",
+        "重写成一个命令：终端里用 `sagent`，浏览器里用 `sagent web`。不再有桌面应用。",
+        "直接用你电脑上的云命令行和登录，不用添加账号，也不用保存密钥。",
+        "桌面应用、可回滚的改动计划和 `sagent ci review` 到 v52.0.0 为止。",
       ],
     },
     visual: {
       kind: "screenshot",
       label: "Storage Agent",
       image: {
-        src: "/assets/storage-agent-change.webp",
-        alt: "让 Storage Agent 关掉 web-assets 的公开访问之后：一份等待批准的改动计划，有批准执行、模拟影响和拒绝三个按钮，模拟结果提示谨慎，下面是将要执行的步骤。界面为英文。",
+        src: "/assets/storage-agent-read.webp",
+        alt: "在 Storage Agent 的浏览器界面里问“哪些桶是公开的”：四条 aws 命令和各自的输出，下面回答只有 web-assets 公开，因为策略允许任何人读取，又没有设置阻止。界面为英文。",
         width: 2560,
         height: 1600,
       },
-      caption: "连接测试用 S3 服务，由演示模型作答；界面为英文。",
-      asOf: "v52.0.0",
+      caption: "在测试用 S3 服务上真实执行的命令，由演示模型选择；界面为英文。",
+      asOf: "v53.0.0",
     },
     showcases: [
       {
-        src: "/assets/storage-agent-read.webp",
-        alt: "问“哪些桶是公开的”：一张表列出四个存储桶的策略和公开访问设置，回答是 web-assets 公开并带引用，下面列出背后的各次读取。界面为英文。",
+        src: "/assets/storage-agent-change.webp",
+        alt: "让它关掉 web-assets 的公开访问之后：一张“需要批准”的卡片，写着完整的 aws 命令，有允许一次、本次会话允许这一类和拒绝三个按钮。界面为英文。",
         width: 2560,
-        height: 1600,
-        asOf: "v52.0.0",
-        title: "每个回答都能查到来源",
-        body: "每条结论都链接到背后的那次读取，发过哪些调用就列在回答下面。",
+        height: 1280,
+        asOf: "v53.0.0",
+        title: "改动之前，先停下来问你",
+        body: "先看到完整的命令，再决定允许一次、本次会话都允许这一类，还是拒绝；删除每次都会问。",
       },
     ],
     commands: {
       title: "开始使用",
-      sub: "GitHub Releases 提供 macOS（Apple 芯片）、Windows 和 Linux 桌面版；安装命令行需要 Node.js 22 或更高版本。",
+      sub: "需要 Node.js 22 或更高版本、一个模型的 API 密钥（如 `ANTHROPIC_API_KEY`，或本机的 Ollama），以及你所用云的命令行工具。`sagent env` 会列出它找到了什么。",
       items: [
         {
-          comment: "安装命令行（Linux、macOS）",
+          comment: "安装（Linux、macOS）",
           command:
             "curl -fsSL https://raw.githubusercontent.com/hxddh/storage-agent-workbench/main/scripts/install.sh | sh",
           install: { on: ["linux", "macos"] },
         },
         {
-          comment: "在浏览器里打开同一个界面",
-          command: "sagent serve",
+          comment: "安装（Windows PowerShell）",
+          command: "irm https://raw.githubusercontent.com/hxddh/storage-agent-workbench/main/scripts/install.ps1 | iex",
+          install: { on: ["windows"] },
         },
         {
-          comment: "合并之前检查 Terraform 计划",
-          command: "sagent ci review tfplan.json --fail-on high",
+          comment: "在浏览器里打开；只输入 `sagent` 就在终端里用",
+          command: "sagent web",
         },
       ],
     },
@@ -235,31 +250,31 @@ export default defineProduct({
         kind: "cards",
         id: "features",
         nav: "功能",
-        label: "放手去读，改动先批准",
+        label: "懂存储，用你的工具",
         items: [
           {
+            title: "你的工具，你的登录",
+            body: "像你一样运行 `aws`、`gcloud`、`az`、`rclone`、`mc` 和 DuckDB，用的就是它们现有的登录。",
+          },
+          {
             title: "访问为什么被拒绝",
-            body: "依次核对身份、存储桶、组织和 KMS 的策略，指出是哪一条拒绝了请求。",
-          },
-          {
-            title: "先模拟影响，之后能回滚",
-            body: "批准之前先看这份计划会影响什么，执行前留下快照供回滚；也可以导出成 Terraform。",
-          },
-          {
-            title: "直接用 SQL 查数据",
-            body: "用 DuckDB 原地查询 S3、GCS 或 Azure 上的 Parquet、CSV、JSON Lines、访问日志和 S3 清单。",
+            body: "自带脚本逐层核对 AWS 的九层策略，从组织一直到 KMS，指出是哪一层拒绝了请求。",
           },
           {
             title: "湖仓表体检",
-            body: "检查 Iceberg、Delta Lake 和 Hudi 的元数据：小文件、旧快照，以及没有表引用的文件。",
+            body: "检查 Iceberg、Delta Lake 和 Hudi 的小文件和旧快照；没把握时，不会说某个文件没人用。",
           },
           {
-            title: "在 CI 里审存储配置",
-            body: "`sagent ci review` 不用模型就能检查 Terraform 和 CloudFormation，输出 SARIF 和 PR 摘要。",
+            title: "存储到底花多少钱",
+            body: "先把生命周期规则折算成钱，连同让小文件更贵的最小计费大小和请求费一起算。",
+          },
+          {
+            title: "学到的留下来",
+            body: "`/learn` 把解决过的问题存成技能，下次接着用；项目里的 `STORAGE.md` 让它了解你的情况。",
           },
           {
             title: "也能给其他 Agent 用",
-            body: "`sagent mcp` 把读取、SQL 和检查能力提供给编码 Agent，但不给它们任何改动的途径。",
+            body: "`sagent mcp` 把它的技能和一个只读用途的终端交给编码 Agent；它认为会改东西的命令一律拒绝。",
           },
         ],
       },
@@ -270,28 +285,33 @@ export default defineProduct({
         label: "常见问题",
         items: [
           {
-            title: "需要模型吗？",
-            body: "提问需要。Anthropic、OpenAI、Gemini、任何兼容 OpenAI 的服务，以及本机的 Ollama 都可以。",
+            title: "它会改动或删掉我的数据吗？",
+            body: "你的云账号能做的，它都能做。它会先问你，但判断只看命令的文字，可能漏掉；不容出错的地方，请给它只读的登录。",
             steps: [
-              "第一次启动时，它会找出本机的 AWS 配置、gcloud 和 Azure 登录，以及正在运行的 Ollama。",
-              "`sagent ci review` 不需要模型。",
+              "它认为只是读取的命令，不问就执行。",
+              "`sagent --plan` 会拒绝所有它认为会改东西的命令。",
+              "`sagent --yolo` 完全不再询问，别用在真实数据上。",
+              "可以在 `.sagent/policy.json` 里列出总是允许、总是询问或总是拒绝的命令。",
             ],
-            asOf: "v52.0.0",
+            asOf: "v53.0.0",
           },
           {
-            title: "它能改动什么？",
-            body: "只有你批准的改动。以只读方式连接存储时，它连改动计划都提不了。",
+            title: "可以用哪些模型？",
+            body: "有 API 密钥的 Anthropic、OpenAI 和 Gemini，任何兼容 OpenAI 的服务，以及本机的 Ollama 模型。",
             steps: [
-              "存储桶、策略和 KMS 设置一步一步改；改完可用 Verify Live 逐项核对，也可以按相反的顺序回滚。",
-              "涉及大量对象的任务先演练，再从一小批开始。",
-              "模型不能批准自己的计划；批准只能在界面上点，或用 `sagent approve`。",
+              "`--model` 只对这一次生效；在终端界面里用 `/model` 切换，会记住你的选择。",
+              "用本机模型时，命令的输出不会离开你的电脑。",
             ],
-            asOf: "v52.0.0",
+            asOf: "v53.0.0",
           },
           {
-            title: "密钥存在哪里？",
-            body: "加密存放在 `~/.sagent`，解密用的钥匙在一个只有你能读的文件里。设置 `SAGENT_USE_KEYCHAIN=1` 后，这把钥匙改放进系统钥匙串。",
-            asOf: "v52.0.0",
+            title: "桌面应用去哪了？",
+            body: "到 v52.0.0 为止，改动计划、回滚和 CI 里的 Terraform 检查也一样。那个版本仍可下载，但不再更新。",
+            link: {
+              label: "下载 v52.0.0",
+              href: "https://github.com/hxddh/storage-agent-workbench/releases/tag/v52.0.0",
+            },
+            asOf: "v53.0.0",
           },
         ],
       },

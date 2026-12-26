@@ -146,6 +146,7 @@ type Ui = {
     source: string;
     agents: string;
     firstOpen: string;
+    intel: string;
     changed: string;
     family: string;
     workflows: string;
@@ -186,6 +187,8 @@ type Ui = {
   platforms: Record<"macos" | "windows" | "linux" | "chrome" | "android", { name: string; min: string }>;
   /** What kind of thing it is, by product type. */
   kinds: Record<"cli" | "pi" | "actions" | "desktop" | "mac" | "extension" | "game", string>;
+  /** Beside macOS when the build needs Apple silicon, and the last release for Intel Macs. */
+  intel: { chip: string; text: string; label: string };
   /** The first-open guide beside the download button for an unnotarized build. */
   firstOpen: {
     summary: string;
@@ -274,7 +277,7 @@ export const ui: Record<Locale, Ui> = {
         title: "Audit a large bucket",
         steps: [
           "Lists the bucket in parallel into a Parquet dataset.",
-          "Loads the Parquet into local SQLite for your questions; a change runs only after you approve it.",
+          "Queries the Parquet with DuckDB, and looks into the buckets behind it.",
         ],
       },
       briefing: {
@@ -312,6 +315,7 @@ export const ui: Record<Locale, Ui> = {
       source: "Source",
       agents: "For coding agents",
       firstOpen: "First open",
+      intel: "Intel Macs",
       changed: "What changed in {version}",
       family: "Works with",
       workflows: "Hands work on",
@@ -358,6 +362,11 @@ export const ui: Record<Locale, Ui> = {
       mac: "Mac app",
       extension: "Chrome extension",
       game: "Game",
+    },
+    intel: {
+      chip: "{name} (Apple silicon)",
+      text: "On an Intel Mac?",
+      label: "Last version for Intel: {version}",
     },
     firstOpen: {
       summary: "Not notarized: how to open it",
@@ -434,10 +443,7 @@ export const ui: Record<Locale, Ui> = {
     workflows: {
       bucket: {
         title: "盘点一个大桶",
-        steps: [
-          "并行列出整个桶，写成 Parquet 数据集。",
-          "把 Parquet 载入本地 SQLite 供你提问；任何改动都要你批准后才执行。",
-        ],
+        steps: ["并行列出整个桶，写成 Parquet 数据集。", "用 DuckDB 查这份 Parquet，再去看背后的存储桶。"],
       },
       briefing: {
         title: "把 Hacker News 当晨报读",
@@ -474,6 +480,7 @@ export const ui: Record<Locale, Ui> = {
       source: "源码",
       agents: "给编码 Agent 用",
       firstOpen: "首次打开",
+      intel: "Intel Mac",
       changed: "{version} 更新了什么",
       family: "配合使用",
       workflows: "前后衔接",
@@ -516,6 +523,11 @@ export const ui: Record<Locale, Ui> = {
       mac: "Mac 应用",
       extension: "Chrome 扩展",
       game: "游戏",
+    },
+    intel: {
+      chip: "{name}（Apple 芯片）",
+      text: "用 Intel Mac？",
+      label: "支持 Intel 的最后一版：{version}",
     },
     firstOpen: {
       summary: "未经公证：首次打开方法",

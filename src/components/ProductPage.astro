@@ -198,6 +198,14 @@ const showcaseLabels = showcases.map((showcase) => {
             ))}
           </div>
         )}
+        {model.intel && (
+          <p class="intel-note">
+            {model.intel.text}{" "}
+            <a href={model.intel.href} rel="noreferrer">
+              {model.intel.label}
+            </a>
+          </p>
+        )}
         {model.firstOpen && (
           <details class="first-open">
             <summary>{model.firstOpen.summary}</summary>

@@ -4,7 +4,7 @@ export default defineProduct({
   slug: "readout",
   line: "agents",
   type: "mac",
-  platforms: [{ id: "macos", min: "26" }],
+  platforms: [{ id: "macos", min: "26", intel: "v7.0.0" }],
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/readout",
@@ -20,7 +20,7 @@ export default defineProduct({
       "A native, read-only Markdown reader for macOS, made for what AI agents write: it opens their new documents, follows them live and marks what changed since you last read.",
     eyebrow: "Markdown reader for macOS",
     headline: "Read your agents’ Markdown as it changes.",
-    lead: "A reader for Apple silicon Macs that marks what changed and never edits the file.",
+    lead: "A Mac reader that marks what changed and never edits the file.",
     summary: "Read an agent’s Markdown as it changes, with edits marked.",
     primaryCta: {
       label: "Download",
@@ -116,15 +116,6 @@ export default defineProduct({
         label: "FAQ",
         items: [
           {
-            title: "Does it run on an Intel Mac?",
-            body: "The current version does not open there. v7.0.0 is the last one for Intel Macs: it keeps working, but gets no more updates.",
-            link: {
-              label: "Get v7.0.0 for Intel",
-              href: "https://github.com/hxddh/readout/releases/tag/v7.0.0",
-            },
-            asOf: "v8.0.0",
-          },
-          {
             title: "Can I open files from the terminal?",
             body: "Agents need no setup: the folders in Settings are enough. For a `readout` command in Terminal, link the script inside the app once, with `~/.local/bin` on your `PATH`.",
             steps: [
@@ -155,7 +146,7 @@ export default defineProduct({
       "为 AI Agent 写的文档打造的 macOS 原生只读 Markdown 阅读器：自动打开 Agent 新建的文档，跟随写入实时更新，标出自你上次阅读以来哪里变了。",
     eyebrow: "macOS Markdown 阅读器",
     headline: "Agent 改到哪，你就读到哪",
-    lead: "Apple 芯片 Mac 上的 Markdown 阅读器：标出改动，从不修改文件。",
+    lead: "Mac 上的 Markdown 阅读器：标出改动，从不修改文件。",
     summary: "边写边读 Agent 的 Markdown，改过的地方都标出来。",
     primaryCta: {
       label: "下载",
@@ -239,15 +230,6 @@ export default defineProduct({
         nav: "常见问题",
         label: "常见问题",
         items: [
-          {
-            title: "Intel Mac 能用吗？",
-            body: "当前版本在 Intel Mac 上打不开。v7.0.0 是最后一个支持 Intel 的版本，可以一直用，但不再更新。",
-            link: {
-              label: "下载 Intel 可用的 v7.0.0",
-              href: "https://github.com/hxddh/readout/releases/tag/v7.0.0",
-            },
-            asOf: "v8.0.0",
-          },
           {
             title: "能从终端打开文件吗？",
             body: "配合 Agent 使用无需任何配置，设置里的文件夹就够了。想在终端里用 `readout` 命令，把 App 里自带的脚本链接出来一次即可，`~/.local/bin` 需要在 `PATH` 中。",

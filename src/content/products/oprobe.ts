@@ -12,7 +12,7 @@ export default defineProduct({
   slug: "oprobe",
   line: "storage",
   type: "desktop",
-  platforms: [{ id: "macos" }, { id: "windows" }, { id: "linux" }],
+  platforms: [{ id: "macos", intel: "v14.0.0" }, { id: "windows" }, { id: "linux" }],
   license: "Apache-2.0",
   firstOpen: { macos: "once", macosFrom: "15", windows: true },
   repo: "hxddh/oprobe",
@@ -47,12 +47,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v14.0.0",
-      written: "2026-12-25",
+      version: "v15.0.0",
+      written: "2026-12-26",
       items: [
-        "`oprobe prove` tries every remedy, keeps what helps, then proves the result as a whole.",
-        "New charts show which stage a run’s time went to, and each stage before and after a proof.",
-        "Trials no longer undercount goodput, which made a queueing remedy look slower.",
+        "Wrap what someone waits for in `oprobe_trace::label`, and its profile and proofs are given for that unit of work.",
+        "It points out reads that waited for one another and may be able to run at once.",
+        "A replay keeps the order inside a unit, so a faster request makes the whole unit faster.",
       ],
     },
     visual: {
@@ -199,11 +199,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v14.0.0",
+      version: "v15.0.0",
       items: [
-        "`oprobe prove` 逐个尝试每条发现的改法，留下有用的，再整体证明最终的 operator。",
-        "新图表画出一次运行的时间花在哪个阶段，以及证明前后各阶段的用时。",
-        "试验不再少算有效吞吐，针对排队的改法也就不会显得比实际慢。",
+        "用 `oprobe_trace::label` 包住用户真正在等的那件事，剖析和验证就按这件事来算。",
+        "指出一个接一个排队的读取，它们也许可以同时发出。",
+        "重放时保留一件事内部的先后顺序，单个请求变快，整件事也跟着变快。",
       ],
     },
     visual: {

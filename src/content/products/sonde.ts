@@ -12,7 +12,7 @@ export default defineProduct({
   slug: "sonde",
   line: "storage",
   type: "desktop",
-  platforms: [{ id: "macos" }, { id: "windows" }, { id: "linux" }],
+  platforms: [{ id: "macos", intel: "v46.2.0" }, { id: "windows" }, { id: "linux" }],
   license: "Apache-2.0",
   repo: "hxddh/sonde",
   icon: "/assets/icons/sonde.webp",
@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v46.2.0",
-      written: "2026-12-25",
+      version: "v47.0.0",
+      written: "2026-12-26",
       items: [
-        "Seven new findings, each with its fix, for code that gets data wrong or moves too much of it.",
-        "Time shows the order a run published in, and where a crash would lose data or let a reader take a part for the whole.",
-        "The crash trial tries the risky moments first, such as the gap between a delete and its replacement.",
+        "Five new findings, each with its fix, such as objects a program skips because it goes on from the last key it saw.",
+        "A new trial, `--trial=late-object`, lets an object turn up late and shows whether the program ever reads it.",
+        "Fewer false alarms, and every trial now starts where the clean run did.",
       ],
     },
     visual: {
@@ -197,11 +197,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v46.2.0",
+      version: "v47.0.0",
       items: [
-        "新增七类发现，专找会弄错数据或搬运过多数据的写法，每类都附改法。",
-        "“时间”页画出一次运行的发布顺序，标明哪些时段崩溃会丢数据，或让人把一部分当成全部。",
-        "崩溃试运行先挑危险的时刻，例如删除之后、替代内容写入之前。",
+        "新增五种发现，各附改法，比如程序从上次看到的键往后读，漏掉了排在前面的对象。",
+        "新试验 `--trial=late-object` 让一个对象晚到，看程序最后读没读到它。",
+        "误报更少；每次试验都从正常运行时的同一起点开始。",
       ],
     },
     visual: {

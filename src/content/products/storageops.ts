@@ -133,7 +133,7 @@ export default defineProduct({
           },
           {
             title: "When should I open Storage Agent?",
-            body: "Use StorageOps inside Pi with logs you already have; use Storage Agent for a desktop app that inspects your whole AWS account and awaits approval before any change.",
+            body: "Use StorageOps inside Pi with logs you already have; use Storage Agent, a command of its own, to look into live buckets with the cloud tools and logins on your computer.",
             link: {
               label: "Open Storage Agent",
               href: "/storage-agent-workbench/",
@@ -252,7 +252,7 @@ export default defineProduct({
           },
           {
             title: "什么时候改用 Storage Agent？",
-            body: "在 Pi 里用手头日志排障选 StorageOps；需要跨整个 AWS 账号排查并审差异审批时，用桌面端 Storage Agent。",
+            body: "在 Pi 里用手头日志排障选 StorageOps；要用电脑上的云命令行和登录直接查线上的存储桶，选独立运行的 Storage Agent。",
             link: {
               label: "打开 Storage Agent",
               href: "/zh/storage-agent-workbench/",

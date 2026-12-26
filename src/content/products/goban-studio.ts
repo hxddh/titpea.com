@@ -2,8 +2,8 @@ import { defineProduct } from "../schema";
 
 // Goban Studio, the Go app (围棋 · 바둑 · 囲碁), a separate app from Goban, the
 // Gomoku game. Facts: the repo's README, .github/release-notes/v7.0.0.md
-// to v20.0.0.md, docs/plan.md and docs/strength.md, rechecked at v20.0.0; macOS 13 from the
-// README's download table. Pictures were captured at v20.0.0. The
+// to v24.0.0.md and docs/strength.md, rechecked at v24.0.0; macOS 13 from the
+// README's download table. Pictures were captured at v24.0.0. The
 // brand is not translated (docs/feasibility-zh.md §10). Pictures: the app's
 // own interface rendered by its UI test harness (scripts/ui-test.mjs) at 2x,
 // with four analysed sample games seeded as its practice-focus test does. The
@@ -15,7 +15,7 @@ export default defineProduct({
   line: "games",
   type: "game",
   platforms: [
-    { id: "macos", min: "13" },
+    { id: "macos", min: "13", intel: "v23.0.0" },
     { id: "windows", min: "10" },
   ],
   license: "MIT",
@@ -44,18 +44,18 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v23.0.0",
-      written: "2026-12-25",
+      version: "v24.0.0",
+      written: "2026-12-26",
       items: [
-        "The board is quiet: faint grain and even light, so the eye goes to the stones.",
-        "80 more whole-board questions, 384 in all, from games of 15 to 20 kyu.",
-        "The two easiest levels now have whole-board questions too.",
+        "Opponents up to about 7 dan now play the moves people of that rank play, without the odd random ones.",
+        "A new strongest level, about 8 dan, thinks for a set time, so a faster computer plays better.",
+        "Time controls are yours to set, Rematch starts the same game again, and New game and Settings open beside the board.",
       ],
     },
     privacy: {
       network: "onRequest",
       networkNote:
-        "No account or telemetry; it goes online only when you ask, for updates or to download a neural network you choose.",
+        "No account or telemetry; it goes online only when you ask, for updates or for a neural network the download came without.",
       stays: "Games, progress, level and settings in the app’s storage on this computer.",
     },
     visual: {
@@ -68,7 +68,7 @@ export default defineProduct({
         height: 1800,
       },
       caption: "One of the 20 classics, with KataGo’s score after every move.",
-      asOf: "v23.0.0",
+      asOf: "v24.0.0",
     },
     showcases: [
       {
@@ -76,7 +76,7 @@ export default defineProduct({
         alt: "A whole-board question in Goban Studio, answered: Black to play, which of four lettered points is the biggest. K14 is marked best, the other three about 4.5 to 5 points less, with the line that follows it on the board.",
         width: 2880,
         height: 1800,
-        asOf: "v23.0.0",
+        asOf: "v24.0.0",
         title: "Which point is the biggest?",
         body: "384 whole-board questions, each kept because two KataGo networks agree on the answer. For reading there are 543 more problems, every answer proved by the app’s solver.",
       },
@@ -114,27 +114,27 @@ export default defineProduct({
           {
             title: "Can it sit beside Goban, the Gomoku app?",
             body: "Yes. Goban Studio is a separate app with its own name, so the two install and update independently.",
-            asOf: "v23.0.0",
+            asOf: "v24.0.0",
           },
           {
             title: "Which computers does it run on?",
-            body: "macOS {min:macos} or later on Apple Silicon or Intel, and Windows {min:windows} or later on x64.",
+            body: "A Mac with Apple silicon and macOS {min:macos} or later, or a 64-bit PC with Windows {min:windows} or later.",
             steps: [
               "Windows needs WebView2, which the supported versions of Windows usually include.",
               "Windows on ARM runs the x64 build under emulation; analysis is slower there.",
               "On macOS 14 or earlier, open it the first time by right-clicking the app and choosing “Open”.",
             ],
-            asOf: "v23.0.0",
+            asOf: "v24.0.0",
           },
           {
             title: "How strong is the computer?",
-            body: "From about 30 kyu to about 7 dan; the app picks the KataGo setting closest to your rank.",
+            body: "From about 30 kyu to about 8 dan; the app picks the KataGo setting closest to your rank.",
             steps: [
-              "Without the optional neural networks it stops at about 5 dan.",
+              "The strongest thinks for about two and a half seconds a move, so it is stronger on a faster computer.",
               "The ranks are approximate: they are calibrated against a model, not against people.",
-              "Settings → Engines shows which KataGo build runs and how fast.",
+              "Settings → Engine shows which KataGo build runs, how fast, and its networks.",
             ],
-            asOf: "v23.0.0",
+            asOf: "v24.0.0",
           },
         ],
       },
@@ -156,16 +156,16 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v23.0.0",
+      version: "v24.0.0",
       items: [
-        "棋盘安静了：木纹很淡，光线均匀，目光先落在棋子上。",
-        "新增 80 道全局题，共 384 道，取自 15 到 20 级的对局。",
-        "最容易的两档现在也有全局题了。",
+        "约 7 段以下的对手现在下的都是这个水平的人会下的棋，不再夹着奇怪的随手棋。",
+        "新增约 8 段的最强一档，按固定时间思考，电脑越快下得越好。",
+        "用时可以自己定，“再来一局”照原样重开；新对局和设置改在棋盘旁边打开。",
       ],
     },
     privacy: {
       network: "onRequest",
-      networkNote: "不要账号，没有遥测；只在你要求时联网：检查更新，或下载你选的神经网络（权重）。",
+      networkNote: "不要账号，没有遥测；只在你要求时联网：检查更新，或补下安装包里没带的神经网络。",
       stays: "对局、进度、棋力和设置都存在这台电脑上应用自己的存储里。",
     },
     visual: {
@@ -178,7 +178,7 @@ export default defineProduct({
         height: 1800,
       },
       caption: "20 局名局之一，每一手都带 KataGo 的目差。",
-      asOf: "v23.0.0",
+      asOf: "v24.0.0",
     },
     showcases: [
       {
@@ -186,7 +186,7 @@ export default defineProduct({
         alt: "Goban Studio 的一道全局题，已经答完：黑先，四个标了字母的点哪一处最大。K14 最好，另外三处少约 4.5 到 5 目；棋盘上摆出它之后的变化。",
         width: 2880,
         height: 1800,
-        asOf: "v23.0.0",
+        asOf: "v24.0.0",
         title: "全局题，找出最大的一处",
         body: "384 道全局题，两个 KataGo 网络答案一致才收录。练计算另有 543 道题，答案都由应用的求解器证明过。",
       },
@@ -215,27 +215,27 @@ export default defineProduct({
           {
             title: "能和五子棋应用 Goban 一起装吗？",
             body: "能。Goban Studio 是另一个应用，有自己的名字，两个应用各自安装、各自更新。",
-            asOf: "v23.0.0",
+            asOf: "v24.0.0",
           },
           {
             title: "能在哪些电脑上运行？",
-            body: "macOS {min:macos} 或更高版本，Apple Silicon 和 Intel 都行；以及 x64 的 Windows {min:windows} 或更高版本。",
+            body: "Apple 芯片的 Mac，macOS {min:macos} 或更高版本；或 64 位的 Windows {min:windows} 及以上。",
             steps: [
               "Windows 需要 WebView2，支持的 Windows 版本一般已预装。",
               "Windows on ARM 靠系统的 x64 模拟运行 x64 版，分析会慢一些。",
               "macOS 14 及更早版本第一次打开时，右键点应用，选“打开”。",
             ],
-            asOf: "v23.0.0",
+            asOf: "v24.0.0",
           },
           {
             title: "电脑有多强？",
-            body: "约 30 级到约 7 段；应用会选最接近你所选段位的 KataGo 设置。",
+            body: "约 30 级到约 8 段；应用会选最接近你所选段位的 KataGo 设置。",
             steps: [
-              "不装可选的神经网络（权重）时，最高约 5 段。",
+              "最强的一档每手想约两秒半，电脑越快就越强。",
               "段位是近似值：对照模型校准，而不是对照真人。",
-              "“设置 → 引擎”会显示正在用哪个 KataGo 版本、速度多快。",
+              "“设置 → 引擎”会显示正在用哪个 KataGo 版本、速度多快、装了哪些神经网络。",
             ],
-            asOf: "v23.0.0",
+            asOf: "v24.0.0",
           },
         ],
       },
