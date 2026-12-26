@@ -3,8 +3,8 @@ import { defineProduct } from "../schema";
 // Corecut: a read-only physical inspector for Parquet, Apache Iceberg v1–v3,
 // Delta Lake and Lance datasets. Facts: the repository's README.md, crates/
 // corecut-gui/nsh.json, locales/zh-CN.json, .github/workflows/release.yml and
-// the v4.0.0–v9.0.0 release notes; FAQs verified at v6.0.1. CLI output and
-// screenshots: the Linux v9.0.0 build, its GTK 4 window at 2x (2638×1718), on a
+// the v4.0.0–v10.0.0 release notes; FAQs verified at v10.0.0. CLI output and
+// screenshots: the Linux v10.0.0 build, its GTK 4 window at 2x (2638×1718), on a
 // sample 4-partition Hive Parquet table, in English and Simplified Chinese.
 export default defineProduct({
   slug: "corecut",
@@ -19,8 +19,8 @@ export default defineProduct({
     wide: true,
     frame: "window",
     image: {
-      en: { src: "/assets/corecut-zones-en.webp", width: 2638, height: 1718, asOf: "v9.0.0" },
-      zh: { src: "/assets/corecut-zones-zh.webp", width: 2638, height: 1718, asOf: "v9.0.0" },
+      en: { src: "/assets/corecut-zones-en.webp", width: 2638, height: 1718, asOf: "v10.0.0" },
+      zh: { src: "/assets/corecut-zones-zh.webp", width: 2638, height: 1718, asOf: "v10.0.0" },
     },
   },
   icon: "/assets/icons/corecut.webp",
@@ -73,7 +73,7 @@ export default defineProduct({
         height: 1718,
       },
       caption: "A sample Parquet table: one query reads it all, one sort fixes it.",
-      asOf: "v9.0.0",
+      asOf: "v10.0.0",
     },
     showcases: [
       {
@@ -81,7 +81,7 @@ export default defineProduct({
         alt: "Corecut’s Zone Maps view for event_time: short separate row-group spans for the first two days, then two stacks of overlapping spans for the last two, the overlap depth drawn underneath and the widest spans listed on the right.",
         width: 2638,
         height: 1718,
-        asOf: "v9.0.0",
+        asOf: "v10.0.0",
         title: "Zone-map overlap, drawn to scale",
         body: "Each row group’s min–max span sits on the column’s value axis, with overlap depth below and the widest spans listed beside it.",
       },
@@ -90,7 +90,7 @@ export default defineProduct({
         alt: "Corecut’s Fix Plan view sorted by user_id: the query drops from 67.0 to 24.9 MiB, 28 files become 4, 67.1 MiB becomes 37.3 MiB, two recommended plans are ranked by payback, and a DuckDB maintenance script waits at the bottom.",
         width: 2638,
         height: 1718,
-        asOf: "v9.0.0",
+        asOf: "v10.0.0",
         title: "Simulate a rewrite before touching data",
         body: "See what each query would read, the files, row groups and bytes left, and how soon the rewrite pays back, with every assumption listed. Then copy a DuckDB, Spark, Iceberg or Trino script, or a Lance maintenance script.",
       },
@@ -108,7 +108,7 @@ export default defineProduct({
           command: 'corecut inspect events.corecut --query "user_id = 424242"',
           capturedOutput:
             "What your queries read (bytes; every column unless SELECT names some)\n  user_id = ?\n    now       67.0 MiB of 67.0 MiB (100.0%), 80 row groups in 28 files\n    skips nothing by user_id",
-          asOf: "v9.0.0",
+          asOf: "v10.0.0",
         },
         {
           comment: "Plan a surgical rewrite of dirty partitions and emit SQL",
@@ -165,7 +165,7 @@ export default defineProduct({
               "When the catalog vends short-lived S3 keys for the table, Corecut reads with them; OAuth2 flows and SigV4-signed catalogs such as Glue or S3 Tables are not supported.",
               "`--no-orphans` lists only metadata directories on Iceberg, Delta and Lance tables with millions of objects.",
             ],
-            asOf: "v9.0.0",
+            asOf: "v10.0.0",
           },
           {
             title: "Does it ever modify my bucket or table?",
@@ -176,17 +176,17 @@ export default defineProduct({
               "S3 authentication follows the standard AWS chain, with `--profile`, `--endpoint`, `--region`, `--path-style` and `--no-sign` overrides.",
               "`--redact` anonymises names, paths and statistics in `.corecut` archives before you share them.",
             ],
-            asOf: "v9.0.0",
+            asOf: "v10.0.0",
           },
           {
             title: "Can I use it in CI or with coding agents?",
-            body: "Yes. Every CLI command accepts `--json`, returns documented exit codes, and can run unattended on scheduled scans.",
+            body: "Yes. Scans, checks and simulations accept `--json`, return documented exit codes, and can run unattended on a schedule.",
             steps: [
               "`--fail-on <low|medium|high|critical>` exits with code 6 when a finding reaches that severity; `--annotations github` prints GitHub Actions annotations.",
               "`--keep-history <dir>` builds a shared timeline that `corecut rank` and the desktop app’s History view read.",
               "`corecut mcp --allow-root <dir>` serves read-only inspection, simulation and SQL tools over stdio; local access stays inside `--allow-root` and loopback or private-IP hosts are refused unless `--allow-internal-hosts` is passed.",
             ],
-            asOf: "v9.0.0",
+            asOf: "v10.0.0",
           },
         ],
       },
@@ -234,7 +234,7 @@ export default defineProduct({
         height: 1718,
       },
       caption: "示例 Parquet 表：一条查询读了全表，以及能解决它的排序。",
-      asOf: "v9.0.0",
+      asOf: "v10.0.0",
     },
     showcases: [
       {
@@ -242,7 +242,7 @@ export default defineProduct({
         alt: "Corecut 中 event_time 列的 Zone Map 视图：前两天的行组区间短而互不重叠，后两天各堆成一摞重叠的长条，下方是取值范围上的重叠深度图，右侧列出最宽的区间。",
         width: 2638,
         height: 1718,
-        asOf: "v9.0.0",
+        asOf: "v10.0.0",
         title: "Zone Map 重叠按比例画出",
         body: "每个行组的上下界按值域排布，下方绘出重叠深度，右侧直接列出覆盖最宽的行组文件。",
       },
@@ -251,7 +251,7 @@ export default defineProduct({
         alt: "Corecut 按 user_id 排序的“修复计划”视图：查询从读 67.0 MiB 降到 24.9 MiB，文件从 28 个变成 4 个，体积从 67.1 MiB 降到 37.3 MiB。两个推荐方案按回本次数排列，底部是 DuckDB 维护脚本栏。",
         width: 2638,
         height: 1718,
-        asOf: "v9.0.0",
+        asOf: "v10.0.0",
         title: "动数据前先预估重写收益",
         body: "推算每条查询重写后读多少，剩下多少文件、行组和体积，几轮回本，并列明每条假设；然后生成 DuckDB、Spark、Iceberg、Trino 或 Lance 维护脚本。",
       },
@@ -269,7 +269,7 @@ export default defineProduct({
           command: 'corecut inspect events.corecut --query "user_id = 424242"',
           capturedOutput:
             "What your queries read (bytes; every column unless SELECT names some)\n  user_id = ?\n    now       67.0 MiB of 67.0 MiB (100.0%), 80 row groups in 28 files\n    skips nothing by user_id",
-          asOf: "v9.0.0",
+          asOf: "v10.0.0",
         },
         {
           comment: "只重写脏分区，预估范围查询裁剪并生成 Iceberg 脚本",
@@ -326,7 +326,7 @@ export default defineProduct({
               "catalog 为这张表签发临时 S3 密钥时，Corecut 就用它们读取；暂不支持 OAuth2 流程以及 Glue、S3 Tables 等 SigV4 签名 catalog。",
               "百万级对象的 Iceberg、Delta 或 Lance 表可加 `--no-orphans`，仅列举元数据目录而不扫描 `data/`。",
             ],
-            asOf: "v9.0.0",
+            asOf: "v10.0.0",
           },
           {
             title: "会改动我的存储桶或数据表吗？",
@@ -337,17 +337,17 @@ export default defineProduct({
               "S3 认证沿用标准 AWS 凭证链，可用命令行参数覆盖配置、自定义服务地址、区域、路径风格或匿名访问。",
               "分享 `.corecut` 快照前，可加 `--redact` 对表名、路径和统计值脱敏。",
             ],
-            asOf: "v9.0.0",
+            asOf: "v10.0.0",
           },
           {
             title: "可以接进 CI 或给编码 Agent 调用吗？",
-            body: "可以。所有命令行子命令都支持 `--json` 输出与约定退出码，适合定时巡检和自动化关卡。",
+            body: "可以。扫描、检查和模拟都支持 `--json` 输出与约定退出码，适合定时巡检和自动化关卡。",
             steps: [
               "`--fail-on <low|medium|high|critical>` 在命中对应严重级别时返回退出码 6；`--annotations github` 会输出 GitHub Actions 注解。",
               "`--keep-history <dir>` 把每次快照存进共享历史目录，供 `corecut rank` 和桌面端“历史”页读取。",
               "`corecut mcp --allow-root <dir>` 以 stdio 提供只读诊断、模拟与 SQL 工具；本地访问严格限制在 `--allow-root` 内，且默认拒绝回环和内网地址（需传 `--allow-internal-hosts` 才放行）。",
             ],
-            asOf: "v9.0.0",
+            asOf: "v10.0.0",
           },
         ],
       },
