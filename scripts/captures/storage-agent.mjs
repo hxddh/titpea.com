@@ -1,10 +1,10 @@
-// Storage Agent's own window (`sagent web`) on a local S3 server: a question with
-// the commands behind the answer, and a change waiting for approval.
-//   pnpm install && pnpm build                 (in the checkout)
+// Storage Agent's own window (`sagent web`) on a local S3 server: its
+// check of every bucket, which needs no model, and a change waiting for approval.
+//   the release's own `sagent`, unpacked        (sagent-linux-x64.tar.gz)
 //   pip install awscli 'moto[server]'          (aws and moto_server on PATH)
-//   APP_REPO=../storage-agent-workbench OUT=/tmp/sa node scripts/captures/storage-agent.mjs
-// The model is scripted here (an OpenAI-compatible server); the commands, their
-// output and the approval are the app's own, run with the real `aws`.
+//   SAGENT=./sagent OUT=/tmp/sa node scripts/captures/storage-agent.mjs
+// The model is scripted here (an OpenAI-compatible server); the check,
+// the difference, the Terraform and the approval are the app's own.
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright";
 
-const app = resolve(process.env.APP_REPO ?? "../storage-agent-workbench", "dist/index.js");
+const app = resolve(process.env.SAGENT ?? "sagent");
 const out = resolve(process.env.OUT ?? "/tmp/storage-agent");
 const port = "7461";
 const storePort = "7462";
@@ -55,27 +55,12 @@ const until = async (url) => {
   throw new Error(`${url} did not come up`);
 };
 
-// What the scripted model does for each question: commands, one step each, then its answer.
+// What the scripted model does for each question: one tool call, then its answer.
+const blocked = { BlockPublicAcls: true, IgnorePublicAcls: true, BlockPublicPolicy: true, RestrictPublicBuckets: true };
 const script = {
-  "Which buckets are public?": {
-    commands: [
-      "aws s3 ls",
-      ["app-logs", "db-backups", "media-uploads"]
-        .map(
-          (name) =>
-            `aws s3api get-public-access-block --bucket ${name} --query PublicAccessBlockConfiguration.BlockPublicPolicy`,
-        )
-        .join(" && "),
-      "aws s3api get-public-access-block --bucket web-assets",
-      "aws s3api get-bucket-policy --bucket web-assets --query Policy --output text",
-    ],
-    text: "Only web-assets is public. Its policy lets anyone read its objects, and no public access block is set to stop it.\n\nThe other three buckets block public policies.",
-  },
   "Block public access on web-assets": {
-    commands: [
-      "aws s3api get-bucket-policy --bucket web-assets --query Policy --output text",
-      "aws s3api put-public-access-block --bucket web-assets --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true",
-    ],
+    tool: "propose_bucket_change",
+    input: { bucket: "web-assets", kind: "public-access-block", proposed: blocked },
     text: "Done.",
   },
 };
@@ -86,9 +71,9 @@ const model = createServer(async (request, response) => {
   const last = messages.map((message) => message.role).lastIndexOf("user");
   const turn = messages.slice(last + 1).filter((message) => message.role === "assistant").length;
   const asked = JSON.stringify(messages[last].content);
-  const { commands, text } = script[Object.keys(script).find((question) => asked.includes(question))];
-  const command = commands[turn];
-  const delta = command
+  const { tool, input, text } = script[Object.keys(script).find((question) => asked.includes(question))];
+  const calling = turn === 0;
+  const delta = calling
     ? {
         role: "assistant",
         tool_calls: [
@@ -96,7 +81,7 @@ const model = createServer(async (request, response) => {
             index: 0,
             id: `call_${last}_${turn}`,
             type: "function",
-            function: { name: "bash", arguments: JSON.stringify({ command }) },
+            function: { name: tool, arguments: JSON.stringify(input) },
           },
         ],
       }
@@ -107,7 +92,7 @@ const model = createServer(async (request, response) => {
   response.write(chunk({ delta, finish_reason: null }));
   response.write(
     chunk(
-      { delta: {}, finish_reason: command ? "tool_calls" : "stop" },
+      { delta: {}, finish_reason: calling ? "tool_calls" : "stop" },
       { usage: { prompt_tokens: 900, completion_tokens: 80, total_tokens: 980 } },
     ),
   );
@@ -123,48 +108,104 @@ try {
   const aws = (...args) => execFileSync("aws", args, { env, stdio: ["ignore", "ignore", "inherit"] });
   const names = ["app-logs", "db-backups", "media-uploads", "web-assets"];
   for (const name of names) aws("s3api", "create-bucket", "--bucket", name);
-  const blocked = "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true";
-  for (const name of names.slice(0, 3))
-    aws("s3api", "put-public-access-block", "--bucket", name, "--public-access-block-configuration", blocked);
+  const flags = Object.keys(blocked)
+    .map((flag) => `${flag}=true`)
+    .join();
+  for (const name of names) {
+    aws(
+      "s3api",
+      "put-bucket-encryption",
+      "--bucket",
+      name,
+      "--server-side-encryption-configuration",
+      JSON.stringify({ Rules: [{ ApplyServerSideEncryptionByDefault: { SSEAlgorithm: "AES256" } }] }),
+    );
+    aws(
+      "s3api",
+      "put-bucket-ownership-controls",
+      "--bucket",
+      name,
+      "--ownership-controls",
+      JSON.stringify({ Rules: [{ ObjectOwnership: "BucketOwnerEnforced" }] }),
+    );
+    if (name !== "web-assets")
+      aws("s3api", "put-public-access-block", "--bucket", name, "--public-access-block-configuration", flags);
+  }
+  // The logs move to a cheaper class with no minimum size: small files then cost more.
+  const cleanUp = {
+    ID: "clean-up",
+    Status: "Enabled",
+    Filter: { Prefix: "" },
+    AbortIncompleteMultipartUpload: { DaysAfterInitiation: 7 },
+  };
+  const archive = {
+    ID: "archive-logs",
+    Status: "Enabled",
+    Filter: { Prefix: "" },
+    Transitions: [{ Days: 30, StorageClass: "STANDARD_IA" }],
+  };
+  for (const name of names)
+    aws(
+      "s3api",
+      "put-bucket-lifecycle-configuration",
+      "--bucket",
+      name,
+      "--lifecycle-configuration",
+      JSON.stringify({ Rules: name === "app-logs" ? [archive, cleanUp] : [cleanUp] }),
+    );
   const policy = {
     Version: "2012-10-17",
     Statement: [{ Effect: "Allow", Principal: "*", Action: "s3:GetObject", Resource: "arn:aws:s3:::web-assets/*" }],
   };
   aws("s3api", "put-bucket-policy", "--bucket", "web-assets", "--policy", JSON.stringify(policy));
 
-  agent = spawn("node", [app, "web", "--port", port, "--token", token], {
-    cwd: work,
-    env: {
-      ...env,
-      SAGENT_BASE_URL: `http://127.0.0.1:${model.address().port}/v1`,
-      SAGENT_API_KEY: "scripted",
-      SAGENT_MODEL: "compatible/demo-model",
-    },
-    stdio: ["ignore", "ignore", "inherit"],
-  });
-  await until(`${base}/api/health`);
+  // The check runs with no model set; the change is asked of the scripted one.
+  const start = async (model) => {
+    agent = spawn(app, ["web", "--port", port, "--token", token, "--no-open"], {
+      cwd: work,
+      env: { ...env, ...model },
+      stdio: ["ignore", "ignore", "inherit"],
+    });
+    await until(`${base}/api/health`);
+  };
+  const scripted = {
+    SAGENT_BASE_URL: `http://127.0.0.1:${model.address().port}/v1`,
+    SAGENT_API_KEY: "scripted",
+    SAGENT_MODEL: "compatible/demo-model",
+  };
 
   browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
   for (const [name, height, question, ready] of [
-    ["read", 800, "Which buckets are public?", "Only web-assets is public."],
-    ["change", 640, "Block public access on web-assets", "PERMISSION REQUIRED"],
+    ["audit", 800, null, "Health"],
+    ["change", 800, "Block public access on web-assets", "Allow & Apply"],
   ]) {
+    await start(question ? scripted : {});
     const page = await browser.newPage({ viewport: { width: 1280, height }, deviceScaleFactor: 2 });
     await page.goto(`${base}/#token=${token}`);
     await page.addStyleTag({ content: css });
-    await page.fill("#prompt", question);
-    await page.keyboard.press("Enter");
+    if (question) {
+      await page.fill("#prompt", question);
+      await page.keyboard.press("Enter");
+    } else await page.click("#runAuditBtn");
     await page.getByText(ready).first().waitFor({ timeout: 15000 });
-    await page.waitForTimeout(800);
+    // The note in the corner goes away by itself.
+    await page.waitForTimeout(6000);
     // The folder it works in is a temporary one; show it as a plain home folder.
     await page.evaluate((folder) => {
       document.activeElement?.blur?.();
       for (const node of document.querySelectorAll("aside div"))
         if (node.textContent === folder) node.textContent = "~/work";
+      document.querySelector("#stream").scrollTop = 0;
     }, work);
-    await page.screenshot({ path: join(out, `${name}.png`) });
+    // The change is taken from close up: the conversation, without the bars around it.
+    const { x, y, width: wide, height: high } = await page.locator("#stream").boundingBox();
+    const clip = question ? { x, y, width: wide, height: high } : undefined;
+    await page.screenshot({ path: join(out, `${name}.png`), clip });
     console.log(join(out, `${name}.png`));
     await page.close();
+    const stopped = new Promise((done) => agent.once("exit", done));
+    agent.kill();
+    await stopped;
   }
 } finally {
   await browser?.close();
