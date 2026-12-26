@@ -1,4 +1,4 @@
-// Capture Easier Bookmarks 5.0.0 side panel (store/release/easier-bookmarks-5.0.0-chrome.zip at hxddh/easier-bookmarks 13ef070, unzipped).
+// Capture Easier Bookmarks 6.1.0's side panel (the extension's release zip, unpacked into EXT_DIR).
 // Fresh profile; sample bookmarks created through chrome.bookmarks; favicons cached by
 // visiting local demo sites (repo's store/tools/demo-server.mjs). No API stubs, no font swaps.
 import fs from "node:fs";
@@ -74,10 +74,12 @@ async function save(buf, name) {
 const server = await startDemoServer(PORT);
 for (const [key, d] of Object.entries(DATA)) {
   for (const scheme of ["light", "dark"]) {
-    for (const scale of scheme === "light" ? [2, 3] : [2]) {
+    // 3x for the panel (the hero), 5x for the results, which are cut closer.
+    for (const scale of scheme === "light" ? [3, 5] : [5]) {
       const profile = fs.mkdtempSync(path.join(os.tmpdir(), "eb-"));
       const ctx = await chromium.launchPersistentContext(profile, {
-        channel: "chromium",
+        channel: process.env.CHROME_PATH ? undefined : "chromium",
+        executablePath: process.env.CHROME_PATH || undefined,
         headless: true,
         viewport: { width: 380, height: 660 },
         deviceScaleFactor: scale,
@@ -129,7 +131,11 @@ for (const [key, d] of Object.entries(DATA)) {
       await page.fill(".search-input", d.query);
       await page.waitForTimeout(400);
       await rest();
-      await save(await page.screenshot(), `easier-bookmarks-search-${tag}`);
+      // Only the results: the panel below them is empty.
+      await save(
+        await page.screenshot({ clip: { x: 0, y: 0, width: 380, height: 214 } }),
+        `easier-bookmarks-search-${tag}`,
+      );
       if (errors.length) console.log("  errors", errors);
       await ctx.close();
       fs.rmSync(profile, { recursive: true, force: true });

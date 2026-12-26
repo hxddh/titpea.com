@@ -51,23 +51,23 @@
     margin-top: 34px;
   }
 
-  /* The facts, on one line: where it runs, its network use, its licence. */
+  /* The facts, on one line: where it runs, its network use, its licence. Where they
+     take two, the lines come out even, so none stands alone. */
   .hero-facts {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 24px;
     margin: 20px 0 0;
     padding: 0;
     color: var(--ink-2);
     font-size: var(--text-small);
     list-style: none;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .hero-facts li {
     display: inline-flex;
     align-items: center;
     min-height: 32px;
+    margin: 0 12px;
   }
 
   .hero-facts a {

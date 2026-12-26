@@ -18,7 +18,7 @@ export default defineProduct({
     description: "Scheduled research on the agent industry, with sourced Markdown briefs and watchlists saved in Git.",
     eyebrow: "Scheduled Markdown research",
     headline: "Get sourced briefs on AI agents, kept in Git.",
-    lead: "A model drafts the Markdown reports from public sources on a GitHub Actions schedule.",
+    lead: "On a GitHub Actions schedule, a model drafts Markdown reports from public sources. Every change stays in Git.",
     summary: "Sourced Markdown briefs on AI agents, drafted on a GitHub Actions schedule.",
     primaryCta: {
       label: "View on GitHub",
@@ -39,8 +39,8 @@ export default defineProduct({
       version: "v0.26.3",
       written: "2026-11-12",
       items: [
-        "Invalid AI Gateway keys (HTTP 401) now stop the run immediately instead of retrying fallbacks.",
-        "HTTP 403/404 model unavailability still falls through to the next model.",
+        "A wrong model key now stops the run at once, instead of trying every other model with it.",
+        "A model that is not available is still skipped for the next one.",
         "`validate` now warns when a day publishes in English only because its Chinese half failed.",
       ],
     },
@@ -105,11 +105,11 @@ export default defineProduct({
           },
           {
             title: "Where does it run?",
-            body: "Daily, weekly and monthly GitHub Actions jobs publish bilingual reports (regenerating or labelling thin Chinese drafts); local runs work for debugging.",
+            body: "On GitHub Actions, daily, weekly and monthly, with reports in English and Chinese. You can also run it on your own computer.",
           },
           {
             title: "What if a check fails?",
-            body: "Checks repair or label missing sections instead of blocking commits; failures stay visible in run telemetry, `validate` warnings and GitHub issues.",
+            body: "The report is still saved, with the missing part repaired or marked. You see the failure in the run’s records, in `validate` and as a GitHub issue.",
           },
         ],
       },
@@ -120,7 +120,7 @@ export default defineProduct({
     description: "定时整理 Agent 产业动态，把带来源的 Markdown 报告与观察名单保存在 Git 中。",
     eyebrow: "定时 Markdown 调研",
     headline: "定时生成带来源的 Agent 调研报告",
-    lead: "模型在 GitHub Actions 上按计划从公开来源起草 Markdown 报告，每次改动都留在 Git 里。",
+    lead: "GitHub Actions 定时运行，模型从公开来源起草 Markdown 报告，每次改动都留在 Git 里。",
     summary: "GitHub Actions 定时跑，生成带来源的 Markdown 报告。",
     primaryCta: {
       label: "查看 GitHub",

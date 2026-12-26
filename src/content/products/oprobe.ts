@@ -124,7 +124,7 @@ export default defineProduct({
           },
           {
             title: "Profile production",
-            body: "Attach `oprobe-trace` to your own operator; its `.oprobe` file opens like any local run.",
+            body: "Add `oprobe-trace` to the operator in your own service; the `.oprobe` file it writes opens like any local run.",
           },
           {
             title: "A window or a terminal",

@@ -229,7 +229,7 @@
     --on-scene: #ffffff;
   }
   [data-product="lenslet"] {
-    --scene: #1a1d4a;
+    --scene: #37319f;
     --on-scene: #ffffff;
   }
   [data-product="oprobe"] {
@@ -241,8 +241,8 @@
     --on-scene: #1d2260;
   }
   [data-product="paper-sudoku"] {
-    --scene: #efe7da;
-    --on-scene: #3d1f1c;
+    --scene: #dfe4ea;
+    --on-scene: #1b2f4c;
   }
   [data-product="pressrun"] {
     --scene: #7a1230;
@@ -273,8 +273,25 @@
     --on-scene: #0b3631;
   }
   [data-product="world-clock"] {
-    --scene: #0f4a2c;
+    --scene: #423f78;
     --on-scene: #ffffff;
+    /* The popup's own colours, for its working copy: five stops of sky, night to day. */
+    --clock-bg: light-dark(#fafaf8, #0f1013);
+    --clock-fg: light-dark(#17181c, #f3f2ef);
+    --clock-muted: light-dark(#6c6d74, #8e9098);
+    --clock-line: light-dark(rgba(20, 22, 30, 0.09), rgba(255, 255, 255, 0.085));
+    --clock-rest: light-dark(rgba(20, 22, 30, 0.13), rgba(255, 255, 255, 0.13));
+    --clock-accent: light-dark(#c2410c, #ff9d6b);
+    --clock-sun: #ffffff;
+    /* Moved by the script: the sky, and the sun in a city's window. */
+    --clock-x: 0px;
+    --clock-orb-x: 0px;
+    --clock-orb-y: 0px;
+    --clock-s0: light-dark(#363f6c, #1e2549);
+    --clock-s1: light-dark(#7768a8, #5c4f90);
+    --clock-s2: light-dark(#f0a07c, #dc8763);
+    --clock-s3: light-dark(#fde8c6, #ecd0a8);
+    --clock-s4: light-dark(#a6cbee, #7fb0e2);
   }
   [data-product="world-machine"] {
     --scene: #285f67;

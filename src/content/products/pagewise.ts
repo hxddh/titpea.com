@@ -40,12 +40,12 @@ export default defineProduct({
       stays: "Files, chats, marks, recognised text and API keys stay on your computer. No telemetry.",
     },
     releaseHighlights: {
-      version: "v53.0.0",
+      version: "v54.0.0",
       written: "2026-12-26",
       items: [
-        "If another program holds the file with your marks and chats, PageWise says so and adds what you made meanwhile, instead of replacing it.",
-        "The first page comes sooner, and a selection in English text no longer runs past the words you dragged over.",
-        "Retry after a dropped connection goes on from the pages already read, and a question is saved as you send it.",
+        "Long conversations stay quick: typing and turning pages no longer slow down as they grow.",
+        "A document opens at the line where you left it, and on a Mac shows in about half a second.",
+        "Local models in Ollama read the whole page, and get up to 20 minutes to start.",
       ],
     },
     visual: {
@@ -66,7 +66,7 @@ export default defineProduct({
         width: 2560,
         height: 1600,
         alt: "PageWise searching the agreement for “warranty”: “This document, 5 matches”, the passages grouped by page, over the page",
-        title: "Search the whole document.",
+        title: "Search the whole document",
         body: "Every match names its page; search runs on your computer, with no model.",
         caption: "The sample agreement that comes with PageWise.",
         asOf: "v53.0.0",
@@ -199,11 +199,11 @@ export default defineProduct({
       stays: "文件、对话、批注、识别出的文字和 API 密钥都在你的电脑上。没有遥测。",
     },
     releaseHighlights: {
-      version: "v53.0.0",
+      version: "v54.0.0",
       items: [
-        "存标记和对话的文件被别的程序占用时，PageWise 会告诉你，并在能读取后补上这段时间的内容，不再把它覆盖掉。",
-        "第一页出来得更快；中文界面下选英文，不再多选出后面的字。",
-        "断线后重试，从已经读过的页接着来；问题一发出就保存。",
+        "对话再长，打字和翻页也不会变慢。",
+        "打开文档时，回到上次读到的那一行；在 Mac 上，大约半秒就能看到内容。",
+        "本机的 Ollama 模型会读完整页，启动最多等 20 分钟。",
       ],
     },
     visual: {

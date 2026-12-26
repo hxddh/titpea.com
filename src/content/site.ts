@@ -101,6 +101,8 @@ type Ui = {
   pauseVideo: string;
   commandOutput: string;
   releaseNotes: string;
+  /** The link for an extension, whose store keeps no release notes. */
+  storePage: string;
   playVideo: string;
   about: string;
   releases: string;
@@ -229,6 +231,7 @@ export const ui: Record<Locale, Ui> = {
     pauseVideo: "Pause",
     commandOutput: "Real output",
     releaseNotes: "Release notes",
+    storePage: "Chrome Web Store",
     playVideo: "Play",
     about: "About",
     releases: "Releases",
@@ -270,14 +273,14 @@ export const ui: Record<Locale, Ui> = {
       },
     },
     jobsTitle: "Start from the job",
-    handoffsTitle: "Tools that hand work on",
-    handoff: "hands on {format}",
+    handoffsTitle: "Tools that pass work on",
+    handoff: "passes on {format}",
     workflows: {
       bucket: {
         title: "Audit a large bucket",
         steps: [
           "Lists the bucket in parallel into a Parquet dataset.",
-          "Queries the Parquet with DuckDB, and looks into the buckets behind it.",
+          "Opens the Parquet in its window, and checks the bucket behind it.",
         ],
       },
       briefing: {
@@ -331,13 +334,13 @@ export const ui: Record<Locale, Ui> = {
     aboutAnalytics: "Page views are counted by Cloudflare Web Analytics: no cookies, no cross-site tracking.",
     releasesMetaTitle: "Releases — Titpea",
     releasesDescription:
-      "The latest release of every Titpea tool, newest first: the tag, the date, what changed, and a link to the full notes.",
+      "The latest release of every Titpea tool, newest first: the version, the date and what changed, with a link to its notes or its store page.",
     releasesHeadline: "What shipped, and when.",
     releasesLead: "The latest version of each tool, newest first.",
     releasesEarlier: "Earlier",
     releasesChangedIn: "What changed in {version}",
-    releasesUndatedTitle: "Version only.",
-    releasesUndatedSub: "These ship outside GitHub and PyPI, so there is no date to show.",
+    releasesUndatedTitle: "Not out yet",
+    releasesUndatedSub: "No release date until it is in its store.",
     privacyMetaTitle: "Privacy — Titpea",
     privacyDescription:
       "Which Titpea tools go online, when, and to whom, and where each keeps your data, with links to every privacy policy.",
@@ -396,6 +399,7 @@ export const ui: Record<Locale, Ui> = {
     pauseVideo: "暂停",
     commandOutput: "实际输出",
     releaseNotes: "发布说明",
+    storePage: "Chrome 网上应用店",
     playVideo: "播放",
     about: "关于",
     releases: "发布记录",
@@ -442,7 +446,7 @@ export const ui: Record<Locale, Ui> = {
     workflows: {
       bucket: {
         title: "盘点一个大桶",
-        steps: ["并行列出整个桶，写成 Parquet 数据集。", "用 DuckDB 查这份 Parquet，再去看背后的存储桶。"],
+        steps: ["并行列出整个桶，写成 Parquet 数据集。", "在窗口里打开这份 Parquet，再检查背后的存储桶。"],
       },
       briefing: {
         title: "把 Hacker News 当晨报读",
@@ -493,13 +497,14 @@ export const ui: Record<Locale, Ui> = {
     aboutFeed: "订阅发布（Atom，英文）",
     aboutAnalytics: "访问量由 Cloudflare Web Analytics 统计：不用 cookie，不做跨站追踪。",
     releasesMetaTitle: "发布记录 — Titpea",
-    releasesDescription: "Titpea 每个工具的最新发布，最新的在前：版本、日期、更新了什么，以及完整发布说明的链接。",
+    releasesDescription:
+      "Titpea 每个工具的最新发布，最新的在前：版本、日期、更新了什么，以及发布说明或商店页面的链接。",
     releasesHeadline: "最近发布了什么",
     releasesLead: "每个工具的最新版本，最新的在前。",
     releasesEarlier: "更早",
     releasesChangedIn: "{version} 的变化",
-    releasesUndatedTitle: "只有版本号的几个",
-    releasesUndatedSub: "它们不在 GitHub 或 PyPI 上发布，所以这里没有日期。",
+    releasesUndatedTitle: "还没上架",
+    releasesUndatedSub: "上架商店之后，才有发布日期。",
     privacyMetaTitle: "隐私 — Titpea",
     privacyDescription: "Titpea 的各个工具什么时候联网、发给谁、数据留在哪里，并链接到各自的隐私政策。",
     privacyHeadline: "哪些工具会联网",

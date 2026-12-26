@@ -73,7 +73,7 @@ export default defineProduct({
     ],
     commands: {
       title: "Get started",
-      sub: "Download from Releases (Linux needs GTK 4.14+). The built-in terminal pre-sets `AWS_ENDPOINT_URL` and placeholder keys; use File → Copy Environment for another shell.",
+      sub: "Download from Releases (Linux needs GTK 4.14+). Its terminal is already pointed at the local account, with placeholder keys; File → Copy Environment does the same for another shell.",
       items: [
         {
           comment: "In Lenslet’s terminal: make a queue",
@@ -110,7 +110,7 @@ export default defineProduct({
           },
           {
             title: "Every call, in full",
-            body: "Inspect raw payloads, retries and request IDs, or copy any call as AWS CLI, curl or boto3.",
+            body: "Read what was sent and answered, retries included, or copy any call as AWS CLI, curl or boto3.",
           },
           {
             title: "The tests you already have",
@@ -201,7 +201,7 @@ export default defineProduct({
         asOf: "v26.0.0",
         alt: "再跑一次同样的测试，标着“已修好：test_photo_is_resized”，只剩一张卡片。旁边打开了 orders.py，标出第 19 行；total 函数查的是 orders-，save 写入的却是 order-。",
         title: "一直指到你的那行代码",
-        body: "点一下行号，就在旁边读到那行代码。再跑一次，它会说哪些测试修好了，哪些是新坏的。",
+        body: "点行号，旁边就显示那行代码。再跑一次，它会说哪些测试修好了，哪些是新坏的。",
       },
     ],
     commands: {

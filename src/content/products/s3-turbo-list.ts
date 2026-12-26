@@ -17,7 +17,7 @@ export default defineProduct({
   en: {
     title: "s3-turbo-list",
     description:
-      "Lists a large S3-compatible bucket, or compares two, in parallel into a Parquet dataset you can query.",
+      "Lists a large S3-compatible bucket, or compares two, into Parquet files you can query. It works in parallel and picks up where it stopped.",
     eyebrow: "S3 inventory CLI",
     headline: "List or compare large S3 buckets into Parquet.",
     lead: "Run it against one bucket or two, with no config file; query the Parquet output in DuckDB.",
@@ -148,11 +148,11 @@ export default defineProduct({
           },
           {
             title: "Write straight to S3",
-            body: "Streams Parquet parts to S3 with `-o s3://bucket/prefix/`, and commits them atomically.",
+            body: "With `-o s3://bucket/prefix/` the Parquet goes straight to S3, and shows up only once it is complete.",
           },
           {
             title: "Other S3-compatible stores",
-            body: "Works with any S3-compatible endpoint, with no provider presets. The docs have MinIO, R2, B2 and OSS examples, and `s3tl check` probes anything else.",
+            body: "Any S3-compatible address works. The docs have examples for MinIO, R2, B2 and OSS, and `s3tl check` tries out anything else.",
           },
         ],
       },
@@ -178,10 +178,10 @@ export default defineProduct({
           },
           {
             title: "How does it fit with Storage Agent and Corecut?",
-            body: "s3-turbo-list writes the bucket inventory into Parquet; the other two pick up different questions after that.",
+            body: "s3-turbo-list writes the list of what is in a bucket; the other two take it from there.",
             steps: [
-              "Storage Agent queries that Parquet dataset with DuckDB and looks into the buckets and policies around it.",
-              "Corecut inspects Parquet, Iceberg, Delta and Lance footers to see why table queries read more than they need and plan rewrites.",
+              "Storage Agent opens those Parquet files in its window, and checks the buckets and policies around them.",
+              "Corecut shows why queries on tables read more than they need, and plans a rewrite.",
             ],
           },
         ],
@@ -219,7 +219,7 @@ export default defineProduct({
     stack: ["Rust", "S3 兼容"],
     commands: {
       title: "开始使用",
-      sub: "到 GitHub Releases 下载对应平台的程序，用 `SHA256SUMS` 校验，改名为 `s3tl` 放进 `PATH`。",
+      sub: "从 GitHub Releases 下载你的平台对应的程序，用 `SHA256SUMS` 校验，改名为 `s3tl` 放进 `PATH`。",
       items: [
         {
           comment: "查看配置，再用几个请求探测端点",
@@ -340,7 +340,7 @@ export default defineProduct({
             title: "它和 Storage Agent、Corecut 如何分工？",
             body: "s3-turbo-list 负责把大桶列成 Parquet 清单；另外两个工具各自回答不同的后续问题。",
             steps: [
-              "Storage Agent 用 DuckDB 查这份 Parquet，再结合存储桶和权限策略排查问题。",
+              "Storage Agent 能在窗口里直接打开这些 Parquet 文件，再检查存储桶和权限策略有没有问题。",
               "Corecut 只读 Parquet、Iceberg、Delta 和 Lance 的文件尾，诊断为什么表查询读了多余的数据，并预估重写收益。",
             ],
           },

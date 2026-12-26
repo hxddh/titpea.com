@@ -24,8 +24,9 @@ export type ReleaseItem = {
   items: string[];
   /** The earlier release `summary` and `items` describe, when the current one has none yet. */
   itemsVersion?: string;
-  /** The release's full notes on GitHub. */
+  /** The release's full notes on GitHub, or an extension's store page, and what to call the link. */
   notesUrl: string;
+  notesLabel: string;
   /** Up to four releases before this one, newest first: tag and date only. */
   earlier: Array<{ version: string; published: string; released?: string }>;
 };
@@ -51,6 +52,7 @@ export function releaseItems(locale: Locale): ReleaseItem[] {
         items,
         itemsVersion: highlights && highlights.version !== release.version ? highlights.version : undefined,
         notesUrl: notesUrlOf(product.slug),
+        notesLabel: notesLabelOf(product.slug, locale),
         earlier: (release.history ?? [])
           .filter((entry) => entry.version !== release.version)
           .slice(0, 4)
@@ -83,14 +85,19 @@ export function currentHighlights(product: (typeof products)[number], locale: Lo
   return highlights && highlights.version === versionOf(product.slug) ? highlights : undefined;
 }
 
-/** Where a release's full notes are: its GitHub release, or its PyPI page. */
+/** Where a release's full notes are: its GitHub release, its PyPI page, or an extension's store page. */
 export function notesUrlOf(slug: string): string {
   const release = releaseTags[slug];
   if (release.pypi) return `https://pypi.org/project/${release.pypi}/${release.version.replace(/^v/, "")}/`;
+  if (release.chrome) return `https://chromewebstore.google.com/detail/${release.chrome}`;
   return (
     release.notes?.url ?? `https://github.com/${release.repo}/releases/tag/${release.tagPrefix ?? ""}${release.version}`
   );
 }
+
+/** What the link to `notesUrlOf` is called: a store page holds no notes. */
+export const notesLabelOf = (slug: string, locale: Locale) =>
+  releaseTags[slug].chrome ? ui[locale].storePage : ui[locale].releaseNotes;
 
 export type ReleasesPageModel = {
   kind: "releases";
@@ -101,7 +108,6 @@ export type ReleasesPageModel = {
   seo: PageSeo;
   language: PageLanguageLink;
   hero: { eyebrow: string; title: string; lead: string };
-  notesLabel: string;
   earlierLabel: string;
   changedInLabel: string;
   /** Every product with a GitHub release, newest first. */
@@ -140,7 +146,6 @@ export function releasesPage(locale: Locale): ReleasesPageModel {
     }),
     language: languageLink(locale, alternatePath),
     hero: { eyebrow: site.brand, title: copy.releasesHeadline, lead: copy.releasesLead },
-    notesLabel: copy.releaseNotes,
     earlierLabel: copy.releasesEarlier,
     changedInLabel: copy.releasesChangedIn,
     items,
@@ -163,6 +168,7 @@ export type FeedEntry = {
   published: string;
   pageUrl: string;
   notesUrl: string;
+  notesLabel: string;
   /** When the entry last changed: the release, or its highlights if written later. */
   updated: string;
   summary: string;
@@ -206,6 +212,7 @@ export const feedEntries = (): FeedEntry[] =>
         updated: updatedOf(product.slug)!,
         pageUrl: absoluteUrl(pathFor("en", product.slug)),
         notesUrl: notesUrlOf(product.slug),
+        notesLabel: notesLabelOf(product.slug, "en"),
         summary: product.en.summary,
         releaseSummary: highlights?.summary,
         items: highlights?.items ?? [],

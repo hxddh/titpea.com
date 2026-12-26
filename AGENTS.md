@@ -10,21 +10,21 @@ Bilingual (`en` / `zh`) Astro 7 static site for [titpea.com](https://titpea.com/
 
 Settled design decisions in DESIGN.md are the owner's. Do not reverse them, and do not push design changes straight to `main`: open a pull request so CI and the owner review them.
 
-**One source per fact.** A product's platforms, licence, type and line are fields of its file; its version comes from `releases.json` (GitHub or PyPI, synced) or, when nothing syncs, its `version` field; the highest recent version wins when GitHub's "Latest" mark is on an older one (`markedLatest`, and the download then links the tag); never write a version, platform or licence into copy. Pages read facts through `src/lib/pages/facts.ts` (`productFacts`, `versionOf`).
+**One source per fact.** A product's platforms, licence, type and line are fields of its file; its version comes from `releases.json` (GitHub, PyPI or the Chrome Web Store, synced) or, when nothing syncs, its `version` field; the highest recent version wins when GitHub's "Latest" mark is on an older one (`markedLatest`, and the download then links the tag); never write a version, platform or licence into copy. Pages read facts through `src/lib/pages/facts.ts` (`productFacts`, `versionOf`).
 
 ## Where things live
 
-| Path                             | What it holds                                                                                   |
-| -------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `src/content/products/<slug>.ts` | Everything one product page shows, English and Chinese                                          |
-| `src/content/products/index.ts`  | Site order: one import and one list entry per product                                           |
-| `src/content/site.ts`            | Site facts and interface copy (nav, Home, About)                                                |
-| `src/content/releases.json`      | Latest release per product (GitHub `repo` or PyPI `pypi`); `npm run releases:sync` refreshes it |
-| `src/lib/pages.ts`               | Page models, SEO, nav, routes — derived, never hand-written                                     |
-| `src/lib/pages/facts.ts`         | Platforms, kind, licence, version, first-open lines for every view                              |
-| `src/lib/pages/machine.ts`       | The site for agents: each product as Markdown, `/llms.txt`, `/llms-full.txt`, `/catalog.json`   |
-| `src/components/product/`        | One component per section kind, plus `visuals/` for hero objects                                |
-| `src/styles/`                    | Cascade layers; each page loads only its own sheets (below)                                     |
+| Path                             | What it holds                                                                                                                      |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `src/content/products/<slug>.ts` | Everything one product page shows, English and Chinese                                                                             |
+| `src/content/products/index.ts`  | Site order: one import and one list entry per product                                                                              |
+| `src/content/site.ts`            | Site facts and interface copy (nav, Home, About)                                                                                   |
+| `src/content/releases.json`      | Latest release per product (GitHub `repo`, PyPI `pypi` or a Chrome extension's id, `chrome`); `npm run releases:sync` refreshes it |
+| `src/lib/pages.ts`               | Page models, SEO, nav, routes — derived, never hand-written                                                                        |
+| `src/lib/pages/facts.ts`         | Platforms, kind, licence, version, first-open lines for every view                                                                 |
+| `src/lib/pages/machine.ts`       | The site for agents: each product as Markdown, `/llms.txt`, `/llms-full.txt`, `/catalog.json`                                      |
+| `src/components/product/`        | One component per section kind, plus `visuals/` for hero objects                                                                   |
+| `src/styles/`                    | Cascade layers; each page loads only its own sheets (below)                                                                        |
 
 ### Styles
 
@@ -36,7 +36,7 @@ Everything else is imported by the component that renders it: `home` (HomePage),
 
 1. `npm run new:product <slug> -- --type <cli|pi|actions|desktop|mac|extension|game> --line <storage|agents|everyday|games>` writes `src/content/products/<slug>.ts` from a template, adds it to `src/content/products/index.ts` after the last product of its line, and adds a placeholder scene to `tokens.css`. Every placeholder is marked `TODO(new-product)`, and `npm run check` fails while one is left.
 2. Write both locales (the closest existing product is the best model; keep the section ids identical across locales) and take the scene from the icon: `--scene`, a flat ground, and `--on-scene`, the text that reads on it at 7:1.
-3. Set `platforms` (copy that names a minimum writes `{min:<platform>}`, filled from this field; `npm run check` fails on a written-out "Chrome 138"; a macOS build for Apple silicon only sets `intel`, the tag of the last release for Intel Macs or `false`, and the page says so), `license` and, for an unsigned macOS or Windows build, `firstOpen`. Mark a command that installs it with `install` (and `on`, the platforms its comment names), and set `agentAccess` when its docs give an agent a way in (an MCP server, JSON output, skills); a command named there must appear verbatim in its copy. If it ships GitHub releases, set `repo` and add an entry to `releases.json` (`npm run releases:sync` fills the tag); a PyPI package gets `{ "pypi": "<name>" }`; otherwise set `version: "v1.2.0"`. Write `releaseHighlights` for the current tag in both languages, or Releases shows only the tag and its notes link, and set its `written` date (English block) so the feed shows readers the entry changed.
+3. Set `platforms` (copy that names a minimum writes `{min:<platform>}`, filled from this field; `npm run check` fails on a written-out "Chrome 138"; a macOS build for Apple silicon only sets `intel`, the tag of the last release for Intel Macs or `false`, and the page says so), `license` and, for an unsigned macOS or Windows build, `firstOpen`. Mark a command that installs it with `install` (and `on`, the platforms its comment names), and set `agentAccess` when its docs give an agent a way in (an MCP server, JSON output, skills); a command named there must appear verbatim in its copy. If it ships GitHub releases, set `repo` and add an entry to `releases.json` (`npm run releases:sync` fills the tag); a PyPI package gets `{ "pypi": "<name>" }` and an extension on the Chrome Web Store `{ "chrome": "<id>" }`, the id its Install link ends with; otherwise set `version: "v1.2.0"`. Write `releaseHighlights` for the current tag in both languages, or Releases shows only the tag and its notes link, and set its `written` date (English block) so the feed shows readers the entry changed.
 4. Give it an icon: official artwork as `design/icons/<slug>-official.png`, or a site-designed `design/icons/<slug>.svg` (see `design/icons/README.md`), then `npm run assets:icons`.
 5. `npm run assets:og <slug>` renders its share image and records its inputs in `design/og-manifest.json`; `npm run check` fails when a product's title, headline, summary, icon, scene or hero screenshot changes without a redraw.
 6. New or replaced screenshots: save as WebP, then `npm run assets:images` writes the `-900w.webp` and `-1200w.webp` variants that `srcset` uses.

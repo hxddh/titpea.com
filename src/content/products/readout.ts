@@ -63,7 +63,7 @@ export default defineProduct({
         height: 1346,
         asOf: "v6.0.0",
         alt: "An edited front matter block in a “Changes since you last read” box, with “in progress” struck through and “ready to ship” added.",
-        title: "Marked until you read it.",
+        title: "Marked until you read it",
         body: "A bar in the margin marks the lines that changed; press D or click it to see which words.",
       },
       {
@@ -72,7 +72,7 @@ export default defineProduct({
         height: 1309,
         asOf: "v6.0.0",
         alt: "Three document tabs, two with a blue unread dot, above a plan.",
-        title: "Everything waiting, in one place.",
+        title: "Everything waiting, in one place",
         body: "A blue dot marks each tab with something new; N walks the changes, then on to the next.",
       },
     ],

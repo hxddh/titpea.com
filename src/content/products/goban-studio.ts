@@ -78,7 +78,7 @@ export default defineProduct({
         width: 2880,
         height: 1800,
         asOf: "v25.0.0",
-        title: "Classics, scored move by move.",
+        title: "Classics, scored move by move",
         body: "20 famous games, each with KataGo’s score after every move and the moments worth studying. Take over from any position.",
       },
       {
@@ -207,7 +207,7 @@ export default defineProduct({
         height: 1800,
         asOf: "v25.0.0",
         title: "全局题，找出最大的一处",
-        body: "384 道全局题，两个 KataGo 网络答案一致才收录。练计算另有 543 道题，答案都由应用的求解器证明过。",
+        body: "384 道全局题，两个 KataGo 网络答案一致的才收录。练计算另有 543 道题，答案都由应用的求解器证明过。",
       },
     ],
     sections: [

@@ -5,7 +5,6 @@ export default defineProduct({
   line: "everyday",
   type: "extension",
   platforms: [{ id: "chrome" }],
-  version: "v5.0.0",
   icon: "/assets/icons/easier-bookmarks.webp",
   og: "/assets/og-easier-bookmarks.png",
   schema: {
@@ -14,7 +13,8 @@ export default defineProduct({
   sectionIndex: false,
   en: {
     title: "Easier Bookmarks",
-    description: "Chrome side panel and address-bar search for the bookmark tree already in this browser.",
+    description:
+      "Find, save and tidy the bookmarks Chrome already has, from a side panel or the address bar. Nothing leaves your browser.",
     eyebrow: "Bookmark search for Chrome",
     headline: "Search and tidy Chrome’s bookmarks in a side panel.",
     lead: "Save bookmarks there too, or search from the address bar, all in the bookmarks Chrome already has. Nothing is sent to outside servers.",
@@ -30,11 +30,21 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote: "Nothing is sent: no servers, no analytics, no ads. Chrome Sync, if on, syncs bookmarks.",
-      stays: "Open folders, recent opens, last-picked folder and a local cache of recent rows stay in browser storage.",
+      stays:
+        "Which folders are open, what you open most, the folder you last picked and a copy of the last list on screen, all in the browser’s own storage.",
       policy: {
         label: "Privacy policy",
         href: "/easier-bookmarks/privacy/",
       },
+    },
+    releaseHighlights: {
+      version: "v6.1.0",
+      written: "2026-12-26",
+      items: [
+        "The row in highlight is the one Enter opens, and what you open often comes first, in the panel and in the address bar.",
+        "⌘/Ctrl+Z steps back through every change you made in the panel, even after it was closed.",
+        "A saved page lands beside others by the same author or from the same part of a site, and tracking codes in its address no longer make it look new.",
+      ],
     },
     visual: {
       kind: "screenshot",
@@ -46,26 +56,26 @@ export default defineProduct({
         height: 1980,
       },
       caption: "The side panel; bookmarks and site icons are examples.",
-      asOf: "v5.0.0",
+      asOf: "v6.1.0",
     },
     showcases: [
       {
         src: "/assets/easier-bookmarks-search-en.webp",
         alt: "The side panel searching “plan”: Q4 Product Plan, Kyoto Trip Plan and Weekly Meal Plan, each with “Plan” highlighted and its folder path under it",
         width: 1900,
-        height: 1425,
-        dark: { src: "/assets/easier-bookmarks-search-en-dark.webp", width: 1900, height: 1425 },
-        title: "Results as you type.",
-        body: "Each match shows the folder it lives in; Enter opens the first.",
+        height: 1070,
+        dark: { src: "/assets/easier-bookmarks-search-en-dark.webp", width: 1900, height: 1070 },
+        title: "Results as you type",
+        body: "What you open often comes first. Each match shows its folder, and Enter opens the highlighted one.",
         caption: "Searching “plan”; bookmarks are examples.",
-        asOf: "v5.0.0",
+        asOf: "v6.1.0",
       },
     ],
     sections: [
       {
         kind: "cards",
         id: "features",
-        label: "Finding, saving and tidying.",
+        label: "Finding, saving and tidying",
         items: [
           {
             title: "From the address bar",
@@ -77,11 +87,11 @@ export default defineProduct({
           },
           {
             title: "Save in one click",
-            body: "Saves beside that site’s existing bookmarks or in your last folder; clicking a filled star edits instead of duplicating.",
+            body: "A page goes beside others by the same author or from the same site, or into your last folder. If it is already saved, the star opens it for editing.",
           },
           {
-            title: "Pick several",
-            body: "Tick a few to drag, move or delete them together; one Undo restores them all.",
+            title: "Undo, step by step",
+            body: "Tick a few to move or delete them together. ⌘/Ctrl+Z takes back each change in turn, even after you close the panel, until Chrome quits.",
           },
           { title: "Tidy up", body: "Removes extra copies of an address, and empty folders, in one step." },
         ],
@@ -135,11 +145,19 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote: "不发送任何数据：没有服务器，没有分析服务，也没有广告；开启 Chrome 同步时书签照常同步。",
-      stays: "展开的文件夹、最近打开记录、上次选的文件夹与最近列表缓存都存在扩展本地存储中。",
+      stays: "哪些文件夹展开着、哪些书签常打开、上次选的文件夹，以及上次显示的列表，都只存在浏览器自己的存储里。",
       policy: {
         label: "隐私政策",
         href: "/zh/easier-bookmarks/privacy/",
       },
+    },
+    releaseHighlights: {
+      version: "v6.1.0",
+      items: [
+        "高亮的就是回车会打开的那一个；常打开的书签排在前面，侧边栏和地址栏都一样。",
+        "按 ⌘/Ctrl+Z 可以逐步撤销面板里的每一次改动，关掉再打开也行。",
+        "新收藏会放到同一作者或同一栏目的书签旁边；网址里的追踪参数不同，也认得出是同一页。",
+      ],
     },
     visual: {
       kind: "screenshot",
@@ -151,19 +169,19 @@ export default defineProduct({
         height: 1980,
       },
       caption: "侧边栏；书签和网站图标为示例。",
-      asOf: "v5.0.0",
+      asOf: "v6.1.0",
     },
     showcases: [
       {
         src: "/assets/easier-bookmarks-search-zh.webp",
         alt: "侧边栏用全拼“jingdu”搜索，找到“京都行程规划”和“京都赏枫地图”，下面写着所在文件夹：书签栏 › 旅行",
         width: 1900,
-        height: 1425,
-        dark: { src: "/assets/easier-bookmarks-search-zh-dark.webp", width: 1900, height: 1425 },
+        height: 1070,
+        dark: { src: "/assets/easier-bookmarks-search-zh-dark.webp", width: 1900, height: 1070 },
         title: "打全拼也能搜到",
-        body: "每个结果都写明所在文件夹；回车打开第一个。",
+        body: "常打开的排在前面。每个结果都写明所在文件夹，回车打开高亮的那一个。",
         caption: "搜索“jingdu”；书签为示例。",
-        asOf: "v5.0.0",
+        asOf: "v6.1.0",
       },
     ],
     sections: [
@@ -176,9 +194,12 @@ export default defineProduct({
           { title: "标题、网址、文件夹都能搜", body: "认简繁，也认全拼；字母带重音、错一个字也找得到。" },
           {
             title: "一键收藏",
-            body: "自动存进同站书签所在文件夹或上次选的文件夹；已收藏时再点直接编辑，不重复添加。",
+            body: "自动放到同一作者或同一网站的书签旁边，没有就放进上次选的文件夹。已经收藏过的，再点就是编辑。",
           },
-          { title: "一次处理一批", body: "勾选几项，一起拖动、移动或删除；撤销一次全部恢复。" },
+          {
+            title: "一步步撤销",
+            body: "可以勾选几项一起移动或删除。按 ⌘/Ctrl+Z 逐步撤销，关掉侧边栏也还在，直到退出 Chrome。",
+          },
           { title: "一键清理", body: "重复保存的网址和空文件夹，一步就能删掉。" },
         ],
       },

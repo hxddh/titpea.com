@@ -17,7 +17,6 @@ const { fallback } = demo;
 <div
   class="demo-clock"
   data-demo-clock
-  data-local={demo.local}
   data-tomorrow={demo.tomorrow}
   data-yesterday={demo.yesterday}
   data-now={demo.now}
@@ -43,28 +42,43 @@ const { fallback } = demo;
   </figure>
 
   <figure class="demo-figure demo-live" data-demo-live hidden={!hero}>
-    <div class="clock-popup" role="group" aria-label={demo.label} tabindex="-1">
-      <div class="clock-popup-top">
-        <p class="clock-popup-title">{demo.appTitle}</p>
-        <span class="clock-popup-shift" data-shift-chip aria-hidden="true" hidden></span>
+    <div class="clock-popup" role="group" aria-label={demo.label}>
+      <div class="clock-hero">
+        <p class="clock-name" data-name></p>
+        <p class="clock-time" data-time></p>
+        <div class="clock-under">
+          <span class="clock-date" data-date></span>
+          <span class="clock-tip" data-tip>
+            {demo.hint}
+          </span>
+          <button class="clock-reset" type="button" data-reset hidden>
+            <span data-shift></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span class="sr-only">{demo.reset}</span>
+          </button>
+        </div>
+      </div>
+      <div
+        class="clock-scrub"
+        role="slider"
+        tabindex="0"
+        aria-label={demo.slider}
+        aria-valuemin="-10080"
+        aria-valuemax="10080"
+        aria-valuenow="0"
+        data-scrub
+      >
+        <div class="clock-reel">
+          <div class="clock-strip clock-sky" data-sky></div>
+          <div class="clock-strip clock-shared" data-shared></div>
+          <div class="clock-strip clock-hours" data-hours></div>
+        </div>
+        <i class="clock-needle"></i>
       </div>
       <ol class="clock-rows" data-rows></ol>
-      <div class="clock-popup-foot">
-        <input
-          class="clock-slider"
-          type="range"
-          min="-72"
-          max="72"
-          step="1"
-          value="0"
-          aria-label={demo.slider}
-          data-slider
-        />
-        <button class="clock-now" type="button" data-now-button>
-          {demo.now}
-        </button>
-      </div>
-      <p class="clock-hint">{demo.hint}</p>
     </div>
     <figcaption class="shot-caption">
       <Prose text={caption} />

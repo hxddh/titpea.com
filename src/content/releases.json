@@ -219,5 +219,29 @@
       { "version": "v33.0.0", "published": "2026-12-24", "title": "v33.0.0" }
     ],
     "notes": { "url": "https://github.com/hxddh/chessboard/releases/tag/v37.0.0" }
+  },
+  "world-clock": {
+    "chrome": "mghphbjnicggehnhbjbpjddfidkepnfp",
+    "version": "v10.1.0",
+    "published": "2026-12-25",
+    "history": [{ "version": "v10.1.0", "published": "2026-12-25", "title": "v10.1.0" }]
+  },
+  "easier-bookmarks": {
+    "chrome": "polhblfkobplgbnklgkecpkpgollapbp",
+    "version": "v6.1.0",
+    "published": "2026-12-25",
+    "history": [{ "version": "v6.1.0", "published": "2026-12-25", "title": "v6.1.0" }]
+  },
+  "bilingual": {
+    "chrome": "fpdeaghfidcmigonjajbmllmcleoklip",
+    "version": "v7.3.0",
+    "published": "2026-12-25",
+    "history": [{ "version": "v7.3.0", "published": "2026-12-25", "title": "v7.3.0" }]
+  },
+  "douban-movie-rating": {
+    "chrome": "alhcfchcficmeggkhcpkojoipdkkgoif",
+    "version": "v2.2",
+    "published": "2026-12-25",
+    "history": [{ "version": "v2.2", "published": "2026-12-25", "title": "v2.2" }]
   }
 }

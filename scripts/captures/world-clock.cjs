@@ -1,156 +1,110 @@
-// Capture World Clock 9.0.0 (real extension loaded unpacked, fresh profile, fixed clock).
+// Capture World Clock 10.1.0 (the real extension loaded unpacked, a fresh profile, a fixed clock).
+//   APP_REPO=../world-clock [CHROME_PATH=…] OUT=… node scripts/captures/world-clock.cjs [en|zh]
+// Three pictures a language: the popup now, moved to an hour everyone shares, and an entry with a name.
 const { chromium } = require("playwright");
-const sharp = require("sharp");
 const fs = require("fs"),
   os = require("os"),
   path = require("path");
 const EXT = path.resolve(process.env.APP_REPO || "../world-clock", "extension");
 const OUT = process.env.OUT || "captures-out/world-clock";
+fs.mkdirSync(OUT, { recursive: true });
 
-// Fixed instants: en 2026-11-04 12:20 UTC, zh 01:20 UTC (shifted +3h → inside everyone's working hours; no DST change within 14 days).
+// Mid-November, so no clock change is near; 09:20 UTC puts dusk, day and night in one picture.
+const TIME = Date.parse("2026-11-18T09:20:00Z");
 const SETS = {
   en: {
     locale: "en-US",
-    lang: "en_US.UTF-8",
+    env: "en_US",
     tz: "Europe/London",
-    time: "2026-11-04T12:20:00Z",
-    cities: ["local", "paris", "berlin", "new-york", "toronto"],
-    searchCities: ["local", "new-york", "tokyo", "sydney", "san-francisco"],
-    query: "san",
+    cities: ["local", "new-york", "san-francisco", "berlin", "singapore", "tokyo"],
+    meet: ["local", "new-york", "berlin", "paris"],
+    steps: 5,
     person: "new-york",
-    label: "Alice",
     work: ["8", "16"],
   },
   zh: {
     locale: "zh-CN",
-    lang: "zh_CN.UTF-8",
+    env: "zh_CN",
     tz: "Asia/Shanghai",
-    time: "2026-11-04T01:20:00Z",
-    cities: ["local", "tokyo", "seoul", "singapore", "sydney"],
-    searchCities: ["local", "new-york", "london", "tokyo", "sydney", "singapore"],
-    query: "新",
+    cities: ["local", "tokyo", "singapore", "london", "berlin", "new-york"],
+    meet: ["local", "hong-kong", "singapore", "berlin"],
+    steps: 23,
     person: "london",
-    label: "Alice",
     work: ["10", "19"],
   },
 };
 const ONLY = process.argv[2];
 
-async function save(buf, name) {
-  fs.writeFileSync(path.join(OUT, name + ".png"), buf);
-  await sharp(buf)
-    .webp({ quality: 90 })
-    .toFile(path.join(OUT, name + ".webp"));
-  const m = await sharp(buf).metadata();
-  console.log(name, m.width + "x" + m.height);
-}
-
-async function open(S, scheme, list = S.searchCities) {
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "wc-"));
-  const ctx = await chromium.launchPersistentContext(profile, {
-    channel: "chromium",
-    headless: true,
-    locale: S.locale,
-    timezoneId: S.tz,
-    deviceScaleFactor: 2,
-    viewport: { width: 340, height: 600 },
-    colorScheme: scheme,
-    env: { ...process.env, LANG: S.lang, LANGUAGE: S.lang.split(".")[0] },
-    args: [`--lang=${S.locale}`, `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
-  });
-  await ctx.clock.setFixedTime(new Date(S.time));
-  const page = await ctx.newPage();
-  await page.goto("chrome://extensions");
-  await page.waitForTimeout(400);
-  const id = await page.evaluate(
-    () => new Promise((r) => chrome.developerPrivate.getExtensionsInfo((l) => r(l[0].id))),
-  );
-  const errors = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(`chrome-extension://${id}/popup.html`);
-  await page.waitForTimeout(300);
-  // Seed the city list in the extension's own storage, then reload.
-  await page.evaluate((c) => {
-    localStorage.clear();
-    return chrome.storage.sync.set({ v: 2, cities: c, theme: "default", scheme: "auto", people: {} });
-  }, list);
-  await page.reload();
-  await page.waitForTimeout(500);
-  console.log("  now in page:", await page.evaluate(() => new Date().toString()));
-  const fit = async () => {
-    await page.setViewportSize({ width: 340, height: 600 });
-    const h = Math.ceil(await page.evaluate(() => document.body.getBoundingClientRect().height));
-    await page.setViewportSize({ width: 340, height: Math.min(600, h) });
-    await page.waitForTimeout(150);
-  };
-  const done = async () => {
-    console.log("  errors", errors);
-    await ctx.close();
-    fs.rmSync(profile, { recursive: true, force: true });
-  };
-  await page.mouse.move(339, 1);
-  return { page, fit, done };
-}
-
 (async () => {
   for (const [key, S] of Object.entries(SETS)) {
     if (ONLY && ONLY !== key) continue;
-    // 1. scroll +3h
-    for (const scheme of key === "en" ? ["dark", "light"] : ["dark"]) {
-      const { page, fit, done } = await open(S, scheme, S.cities);
-      for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowDown");
-      await page.waitForTimeout(500);
-      await page.mouse.move(339, 1);
-      await fit();
-      await save(await page.screenshot(), `world-clock-scroll-${key}` + (scheme === "light" ? "-light" : ""));
-      console.log(
-        await page.evaluate(
-          () =>
-            [...document.querySelectorAll(".row")].map((r) => r.innerText.replace(/\s+/g, " ")).join(" | ") +
-            " || pill=" +
-            document.getElementById("shiftLabel").textContent +
-            " hint=" +
-            document.getElementById("hint").textContent,
-        ),
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), "wc-"));
+    const ctx = await chromium.launchPersistentContext(profile, {
+      channel: process.env.CHROME_PATH ? undefined : "chromium",
+      executablePath: process.env.CHROME_PATH || undefined,
+      headless: true,
+      locale: S.locale,
+      timezoneId: S.tz,
+      deviceScaleFactor: 3,
+      viewport: { width: 360, height: 600 },
+      env: { ...process.env, LANG: `${S.env}.UTF-8`, LANGUAGE: S.env },
+      args: [`--lang=${S.locale}`, `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
+    });
+    await ctx.clock.setFixedTime(new Date(TIME));
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto("chrome://extensions");
+    await page.waitForTimeout(400);
+    const id = await page.evaluate(
+      () => new Promise((done) => chrome.developerPrivate.getExtensionsInfo((list) => done(list[0].id))),
+    );
+    await page.goto(`chrome-extension://${id}/popup.html`);
+    await page.waitForTimeout(400);
+    const setup = async (extra) => {
+      await page.setViewportSize({ width: 360, height: 600 });
+      await page.evaluate(
+        (stored) => {
+          localStorage.clear();
+          return chrome.storage.sync.set(stored);
+        },
+        {
+          v: 2,
+          cities: S.cities,
+          hour12: null,
+          theme: "default",
+          scheme: "light",
+          people: {},
+          hintSeen: true,
+          copySeen: true,
+          ...extra,
+        },
       );
-      await done();
-    }
-    // 2. search
-    {
-      const { page, fit, done } = await open(S, "dark");
-      await page.click("#openSettings");
-      await page.fill("#search", S.query);
-      await page.waitForTimeout(300);
-      await page.evaluate(() => document.activeElement.blur());
-      await page.mouse.move(339, 1);
-      await fit();
-      await save(await page.screenshot(), `world-clock-search-${key}`);
-      console.log(await page.evaluate(() => document.getElementById("settings").innerText.replace(/\s+/g, " ")));
-      await done();
-    }
-    // 3. names + working hours
-    {
-      const { page, fit, done } = await open(S, "dark");
-      await page.click("#openSettings");
-      await page.click(`#cityList li[data-key="${S.person}"]`);
-      await page.waitForTimeout(200);
-      await page.fill("#cityList .edit input", S.label);
-      const sel = page.locator("#cityList .edit select");
-      await sel.nth(0).selectOption(S.work[0]);
-      await sel.nth(1).selectOption(S.work[1]);
-      await page.waitForTimeout(300);
-      await page.focus("#cityList .edit input");
-      await page.keyboard.press("Enter");
-      await page.waitForTimeout(300);
-      await page.click(`#cityList li[data-key="${S.person}"]`);
-      await page.waitForTimeout(300);
-      await page.evaluate(() => document.activeElement.blur());
-      await page.mouse.move(339, 1);
-      await fit();
-      await save(await page.screenshot(), `world-clock-names-${key}`);
-      console.log(await page.evaluate(() => document.getElementById("settings").innerText.replace(/\s+/g, " ")));
-      console.log("  storage", JSON.stringify(await page.evaluate(() => chrome.storage.sync.get(null))));
-      await done();
-    }
+      await page.reload();
+      await page.waitForTimeout(400);
+    };
+    // The popup at the height Chrome gives it, with the pointer out of the way.
+    const save = async (name) => {
+      await page.evaluate(() => document.activeElement?.blur());
+      await page.mouse.move(359, 1);
+      const height = Math.ceil(await page.evaluate(() => document.body.getBoundingClientRect().height));
+      await page.setViewportSize({ width: 360, height: Math.min(600, height) });
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: path.join(OUT, `world-clock-${name}-${key}.png`) });
+      console.log(`${name}-${key}`, 1080, "×", Math.min(600, height) * 3);
+    };
+
+    await setup({});
+    await save("now");
+    await setup({ scheme: "dark", cities: S.meet });
+    for (let i = 0; i < S.steps; i += 1) await page.keyboard.press("ArrowDown");
+    await save("meet");
+    await setup({ people: { [S.person]: { label: "Alice", work: S.work.map(Number) } } });
+    await page.click("#openSettings");
+    await page.click(`#cityList li[data-key="${S.person}"]`);
+    await save("names");
+    if (errors.length > 0) console.log("page errors:", errors);
+    await ctx.close();
+    fs.rmSync(profile, { recursive: true, force: true });
   }
 })();
