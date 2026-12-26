@@ -14,16 +14,16 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v53.0.0",
-    "published": "2026-12-25",
+    "version": "v54.0.0",
+    "published": "2026-12-26",
     "history": [
+      { "version": "v54.0.0", "published": "2026-12-26", "title": "v54.0.0" },
       { "version": "v53.0.0", "published": "2026-12-25", "title": "v53.0.0" },
       { "version": "v52.0.0", "published": "2026-12-25", "title": "v52.0.0" },
       { "version": "v51.0.0", "published": "2026-12-25", "title": "v51.0.0" },
-      { "version": "v50.0.0", "published": "2026-12-25", "title": "v50.0.0" },
-      { "version": "v49.0.0", "published": "2026-12-25", "title": "v49.0.0" }
+      { "version": "v50.0.0", "published": "2026-12-25", "title": "v50.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v53.0.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v54.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
@@ -144,16 +144,16 @@
   },
   "world-machine": {
     "repo": "hxddh/world-machine",
-    "version": "v2.1.0",
-    "published": "2026-12-25",
+    "version": "v3.0.0",
+    "published": "2026-12-26",
     "history": [
+      { "version": "v3.0.0", "published": "2026-12-26", "title": "World Machine v3.0.0" },
       { "version": "v2.1.0", "published": "2026-12-25", "title": "World Machine v2.1.0" },
       { "version": "v2.0.0", "published": "2026-12-25", "title": "World Machine v2.0.0" },
       { "version": "v1.1.0", "published": "2026-11-29", "title": "World Machine v1.1.0" },
-      { "version": "v1.0.0", "published": "2026-11-14", "title": "World Machine v1.0.0" },
-      { "version": "v0.30.0", "published": "2026-10-16", "title": "World Machine v0.30.0" }
+      { "version": "v1.0.0", "published": "2026-11-14", "title": "World Machine v1.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/world-machine/releases/tag/v2.1.0" }
+    "notes": { "url": "https://github.com/hxddh/world-machine/releases/tag/v3.0.0" }
   },
   "agent-radar": {
     "repo": "hxddh/agent-radar",
