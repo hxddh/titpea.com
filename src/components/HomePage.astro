@@ -177,7 +177,7 @@ const setup = model.jobs.mcpSetup;
                       {(item.facts.platforms.length > 0
                         ? item.facts.platforms.map((name) => name.replaceAll(" ", "\u00a0"))
                         : [item.facts.kind]
-                      ).join(", ")}
+                      ).join(model.locale === "zh" ? "、" : ", ")}
                     </span>
                   </span>
                 </span>

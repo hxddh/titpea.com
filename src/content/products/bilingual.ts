@@ -5,13 +5,12 @@ export default defineProduct({
   line: "everyday",
   type: "extension",
   platforms: [{ id: "chrome", min: "138" }],
-  version: "v4.0.0",
   featured: {
     order: 6,
     frame: "page",
     image: {
-      en: { src: "/assets/bilingual-lookup-en.webp", width: 2560, height: 1448, asOf: "v4.0.0" },
-      zh: { src: "/assets/bilingual-lookup-zh.webp", width: 2560, height: 1448, asOf: "v4.0.0" },
+      en: { src: "/assets/bilingual-lookup-en.webp", width: 2560, height: 1448, asOf: "v7.3.0" },
+      zh: { src: "/assets/bilingual-lookup-zh.webp", width: 2560, height: 1448, asOf: "v7.3.0" },
     },
   },
   icon: "/assets/icons/bilingual.webp",
@@ -47,6 +46,15 @@ export default defineProduct({
         href: "https://hxddh.github.io/bilingual-site/",
       },
     },
+    releaseHighlights: {
+      version: "v7.3.0",
+      written: "2026-12-26",
+      items: [
+        "Translations line up with their paragraphs in the margin, and a page that is slightly too wide makes room for them.",
+        "Paragraphs are found by how the page is laid out, so far more sites work, including those built with React or Vue.",
+        "The first translation appears sooner, and formulas, inline code and numbering are left as they were.",
+      ],
+    },
     visual: {
       kind: "demo",
       label: "Bilingual",
@@ -75,8 +83,8 @@ export default defineProduct({
         alt: "A French article on night trains in Chrome with its English translation in the margin; the pointer rests on the second English sentence of a paragraph, and that sentence and its French counterpart are both highlighted",
         width: 2560,
         height: 1448,
-        asOf: "v4.0.0",
-        title: "Each sentence has its pair.",
+        asOf: "v7.3.0",
+        title: "Each sentence has its pair",
         body: "Point at a sentence and its counterpart lights up in the other language.",
         caption: "A sample page; the translation was written for this image.",
       },
@@ -85,8 +93,8 @@ export default defineProduct({
         alt: "The same French article with the reveal key held over the word “attrait”: a small card reads “attrait · In this sentence”, “appeal, draw”, “here: what makes it attractive”, and that paragraph’s English translation sits in the margin",
         width: 2560,
         height: 1448,
-        asOf: "v4.0.0",
-        title: "Look up a word in context.",
+        asOf: "v7.3.0",
+        title: "Look up a word in context",
         body: "Hold the key over a word. With Precise translation, you get its meaning in this sentence, not a dictionary list.",
         caption: "A sample page; the note was written for this image.",
       },
@@ -95,19 +103,19 @@ export default defineProduct({
       {
         kind: "cards",
         id: "features",
-        label: "Layout, sites and languages.",
+        label: "Layout, sites and languages",
         items: [
           {
             title: "Margin or below",
-            body: "The translation sits in the margin when there is room, otherwise below each paragraph.",
+            body: "Each translation lines up with its paragraph in the margin. If the page can make room, it does; if not, translations go below.",
           },
           {
-            title: "Made for six sites",
-            body: "On X, Reddit, GitHub, Hacker News, Wikipedia and Stack Overflow it translates the content, not the buttons.",
+            title: "The text, not the buttons",
+            body: "It finds paragraphs by how a page is laid out, so it works on sites it has never seen and leaves menus and bylines alone.",
           },
           {
-            title: "38 target languages",
-            body: "If on-device translation lacks a language pair, switch to Precise translation.",
+            title: "Links and code survive",
+            body: "Inline code and formulas come through as written. Precise translation keeps links and bold text too.",
           },
         ],
       },
@@ -118,7 +126,7 @@ export default defineProduct({
         items: [
           {
             title: "What do I need to run it?",
-            body: "Desktop Chrome {min:chrome} or later.",
+            body: "Desktop Chrome {min:chrome} or later. It translates into 38 languages; where Chrome’s own translation lacks a pair, switch to Precise translation.",
             steps: [
               "Turning on a language pair downloads Chrome’s language pack once.",
               "After that the pair works on every site, because translation runs in the extension’s own hidden document.",
@@ -161,6 +169,14 @@ export default defineProduct({
         href: "https://hxddh.github.io/bilingual-site/",
       },
     },
+    releaseHighlights: {
+      version: "v7.3.0",
+      items: [
+        "译文在右侧和原文一段对一段；页面差一点放不下时，会自己腾出地方。",
+        "改为按网页的排版认段落，能用的网站多了很多，用 React 或 Vue 做的也可以。",
+        "第一段译文出得更快；公式、行内代码和编号都照原样保留。",
+      ],
+    },
     visual: {
       kind: "demo",
       label: "对读",
@@ -189,7 +205,7 @@ export default defineProduct({
         alt: "Chrome 里一篇讲夜行列车的英文文章，右侧边注是中文译文；指针停在一段译文的第二句末尾，这句中文和对应的英文原句同时高亮",
         width: 2560,
         height: 1448,
-        asOf: "v4.0.0",
+        asOf: "v7.3.0",
         title: "一句对一句",
         body: "指向任意一句，原文和译文里对应的那句同时高亮。",
         caption: "示例页面；译文为这张图预先写好。",
@@ -199,7 +215,7 @@ export default defineProduct({
         alt: "同一篇英文文章，按住键停在单词 draw 上：小卡片写着“draw · 在这句里”“吸引力，魅力”“名词，指吸引人的地方”，旁边是这一段的中文边注",
         width: 2560,
         height: 1448,
-        asOf: "v4.0.0",
+        asOf: "v7.3.0",
         title: "查词，看它在这句里的意思",
         body: "按住键停在词上。用精译时，给出的是它在这句话里的意思，而不是一串词典释义。",
         caption: "示例页面；释义为这张图预先写好。",
@@ -211,12 +227,15 @@ export default defineProduct({
         id: "features",
         label: "排版、网站和语言",
         items: [
-          { title: "边注或段下", body: "右侧有空位，译文就放在边注里，否则放在每段下方。" },
           {
-            title: "六个网站专门适配",
-            body: "在 X、Reddit、GitHub、Hacker News、维基百科和 Stack Overflow 上只译正文，不译按钮。",
+            title: "边注或段下",
+            body: "译文放在右侧，和原文一段对一段。页面能腾出地方就腾一点，腾不出来就放到每段下方。",
           },
-          { title: "38 种译文语言", body: "本地翻译不支持的语言组合，可以改用精译。" },
+          {
+            title: "只译正文，不译按钮",
+            body: "它按网页的排版认段落，没见过的网站也能用；菜单、按钮和署名不会动。",
+          },
+          { title: "链接和代码都还在", body: "行内代码和公式照原样保留；用精译时，链接和粗体也留着。" },
         ],
       },
       {
@@ -226,7 +245,7 @@ export default defineProduct({
         items: [
           {
             title: "需要什么环境？",
-            body: "桌面版 Chrome {min:chrome} 或更高版本。",
+            body: "桌面版 Chrome {min:chrome} 或更高版本。可以译成 38 种语言；Chrome 自带的翻译不支持某个组合时，改用精译。",
             steps: [
               "启用一个语言对时，Chrome 会下载一次语言包。",
               "之后这个语言对在所有网站上都能用，因为翻译在扩展自己的隐藏页面里运行。",

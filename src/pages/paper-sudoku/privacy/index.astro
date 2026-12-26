@@ -28,7 +28,7 @@ const seo = buildSeo({
         </a>
       </p>
       <h1>Privacy Policy</h1>
-      <p class="privacy-updated">Last updated: October 24, 2026 (policy version 8.0)</p>
+      <p class="privacy-updated">Last updated: December 26, 2026 (version 15.0)</p>
       <p class="lead">
         Paper Sudoku is an offline puzzle game. It does not require an account, does not contain ads or analytics, and
         does not request the <code>INTERNET</code> permission.
@@ -44,10 +44,15 @@ const seo = buildSeo({
             your games (board, notes, undo history, the digits written in order, time, how much the Coach helped),
             including puzzles you type in, in a local Room database;
           </li>
+          <li>
+            an unfinished draft of a puzzle you are typing in (<code>import-draft.txt</code>, private to the app, not
+            included in cloud backup, deleted once the puzzle is added or discarded);
+          </li>
           <li>finished-puzzle results (mode, difficulty, time, Coach use, date) for the notebook;</li>
           <li>
             settings (theme, note tidying, techniques you have met, and per technique how many pages you wrote with it
-            yourself and when, whether you have written your first digit) in Android DataStore.
+            yourself and when, whether you have written your first digit, and which first-time hints you have seen) in
+            Android DataStore.
           </li>
         </ul>
         <p>The home-screen widget reads today's page from the same local database.</p>
@@ -56,6 +61,11 @@ const seo = buildSeo({
           use Android's own backup or device-to-device transfer, the system may include the database and settings above
           in your backup, under your Google account and Android's backup encryption; the developer cannot access it. You
           can turn this off in Android settings.
+        </p>
+        <p>
+          “Save a copy” in Settings writes your pages, results and what you have learned to a file in the place you pick
+          with Android's own file screen; “Add from a copy” reads only the file you pick. The file is not encrypted, and
+          it stays wherever you put it: if you choose a cloud drive, that provider holds it.
         </p>
         <p>
           Sharing a result sends only the text you see in the share sheet to the app you choose. Printing uses Android's

@@ -33,11 +33,12 @@ export default defineProduct({
   en: {
     title: "Corecut",
     description:
-      "Read-only desktop app, CLI and MCP server for Parquet, Apache Iceberg, Delta Lake and Lance: inspect zone maps, encodings and orphans, and simulate rewrites.",
+      "Shows why queries on Parquet, Iceberg, Delta Lake and Lance read more than they need, and what a rewrite would save. A desktop app and a command, read-only.",
     eyebrow: "Parquet, Iceberg, Delta and Lance inspector",
     headline: "See what slows Parquet, Iceberg, Delta and Lance.",
     lead: "Reads only footers and table metadata to show why queries read more than they need, and simulates what a rewrite saves before touching data.",
-    summary: "Read-only layout inspector and rewrite planner for Parquet, Iceberg, Delta and Lance.",
+    summary:
+      "Why queries on your Parquet, Iceberg, Delta and Lance tables read too much, and what a rewrite would save.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/corecut/releases/latest",
@@ -97,7 +98,7 @@ export default defineProduct({
     ],
     commands: {
       title: "Get started",
-      sub: "Download the CLI or desktop app from GitHub Releases and verify against `SHA256SUMS`. The Linux desktop app needs GTK 4.14 and glibc 2.39.",
+      sub: "Download the command or the desktop app from GitHub Releases, and check it against `SHA256SUMS`. The Linux desktop app needs GTK 4.14 and glibc 2.39.",
       items: [
         {
           comment: "Scan a table on S3 or local disk into a .corecut snapshot",
@@ -183,7 +184,7 @@ export default defineProduct({
           },
           {
             title: "Can I use it in CI or with coding agents?",
-            body: "Yes. Scans, checks and simulations accept `--json`, return documented exit codes, and can run unattended on a schedule.",
+            body: "Yes. Scans, checks and simulations take `--json`, have documented exit codes, and run on a schedule with nobody watching.",
             steps: [
               "`--fail-on <low|medium|high|critical>` exits with code 6 when a finding reaches that severity; `--annotations github` prints GitHub Actions annotations.",
               "`--keep-history <dir>` builds a shared timeline that `corecut rank` and the desktop app’s History view read.",

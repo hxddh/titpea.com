@@ -41,9 +41,9 @@ export default defineProduct({
       version: "v5.2.0",
       written: "2026-12-19",
       items: [
-        "Failed requests name the exact phase (DNS, connect, TLS, send, wait or read) and timings reached so far.",
-        "Truncated bodies are flagged with who closed the stream and bytes received; `--diagnose` lists them.",
-        "`query --id` places server `Server-Timing` beside httpmon timings, and HAR exports keep TLS state.",
+        "A failed request says where it stopped, from the DNS lookup to reading the answer, and how long each step took.",
+        "When an answer is cut short, it says who hung up and how much had arrived; `--diagnose` lists them.",
+        "`query --id` puts the server’s own timings beside httpmon’s, so you can tell a slow server from a slow network.",
       ],
     },
     commands: {
@@ -131,7 +131,7 @@ export default defineProduct({
             title: "Does it still check certificates?",
             body: "Yes. httpmon opens the TLS connection and checks each server’s real certificate for the command.",
             steps: [
-              "A verification failure returns `502` (`tls_verify`) while recording the upstream chain, SANs and validity dates.",
+              "If a certificate fails, the command gets a `502`, and httpmon keeps the certificate’s chain, names and dates for you to read.",
               "`--insecure-upstream` turns the check off. Use it only against hosts you control.",
             ],
             asOf: "v5.1.0",

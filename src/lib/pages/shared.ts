@@ -29,9 +29,10 @@ type ReleaseHistoryEntry = { version: string; published: string; title: string }
 export const releaseTags = releases as Record<
   string,
   {
-    /** A GitHub repository, or a PyPI project (`pypi`) for a package without GitHub releases. */
+    /** One source: a GitHub repository, a PyPI project (`pypi`) or a Chrome Web Store extension id (`chrome`). */
     repo?: string;
     pypi?: string;
+    chrome?: string;
     /** A tag prefix for a repository that ships more than one product (`lenslet-`). */
     tagPrefix?: string;
     version: string;
@@ -45,7 +46,7 @@ export const releaseTags = releases as Record<
 
 /**
  * The current version of a product, from one place: its synced release
- * (releases.json, GitHub or PyPI), or the `version` its file states when no
+ * (releases.json: GitHub, PyPI or the Chrome Web Store), or the `version` its file states when no
  * release is synced. Every page that shows a version reads it here.
  */
 export const versionOf = (slug: string): string | undefined =>

@@ -87,7 +87,7 @@ export default defineProduct({
         asOf: "v3.0.0",
         // One scene in the app's own window (scripts/captures/world-machine.sh).
         video: { mp4: "/assets/world-machine-scene-en.mp4" },
-        title: "Then something happens.",
+        title: "Then something happens",
         body: "Most scenes are over in ten to twenty seconds, acted with hardly a word. This one took a postbox.",
       },
       {
@@ -96,7 +96,7 @@ export default defineProduct({
         width: 2880,
         height: 1800,
         asOf: "v3.0.0",
-        title: "Every scene is a page.",
+        title: "Every scene is a page",
         body: "A page you have not seen shows only the shape of what it takes. Any page you have can be played again, or saved as a picture.",
       },
     ],
@@ -105,7 +105,7 @@ export default defineProduct({
         kind: "cards",
         id: "features",
         nav: "Features",
-        label: "A small place with room for surprises.",
+        label: "A small place with room for surprises",
         items: [
           {
             title: "36 things, seven places",

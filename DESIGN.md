@@ -17,7 +17,7 @@ History: v6 each thing said once → v7 one source of facts → v8 washes, tiles
 | ----------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Name, summary, eyebrow, copy        | `products/<slug>.ts` (`en`, `zh`)                              | every page, menus, footer, share images                                                                  |
 | Line, type, platforms, licence      | `products/<slug>.ts` (product level)                           | the hero's facts line, Home's index, structured data                                                     |
-| Version and date                    | `releases.json` (GitHub or PyPI, synced), else `version`       | `versionOf()`: hero, Home, Releases, feed, sitemap                                                       |
+| Version and date                    | `releases.json` (synced), else `version`                       | `versionOf()`: hero, Home, Releases, feed, sitemap                                                       |
 | What changed                        | `releaseHighlights` with the tag they describe, both languages | Releases (under their own tag when it is an earlier one), feed (current tag only); never raw GitHub text |
 | First-open step for unsigned builds | `firstOpen` (product) + `ui.firstOpen` (wording)               | the note under the download                                                                              |
 | Network level, where data stays     | `privacy`                                                      | the hero's facts line, the Privacy index                                                                 |

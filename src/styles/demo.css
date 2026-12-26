@@ -41,10 +41,10 @@
     display: block;
   }
 
-  /* Room for the visitor's own row and the four default cities before the
+  /* Room for the default cities other than the visitor's own before the
    rows are filled in. */
   .hero-demo .clock-rows:empty {
-    min-height: 320px;
+    min-height: 242px;
   }
 
   /* Play / Pause for the looping demos, like the showcase recordings. */

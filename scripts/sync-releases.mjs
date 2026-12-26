@@ -1,5 +1,6 @@
 // Refresh src/content/releases.json from each repository's latest GitHub
-// release (or a package's latest PyPI version) (tag and publish date), so download buttons, meta lines, catalog
+// release, a package's latest PyPI version or an extension's version in the
+// Chrome Web Store (tag and publish date), so download buttons, meta lines, catalog
 // cards, and About carry the current tag and date without hand edits. Each
 // entry also keeps `history`: its last five published releases (tag, date,
 // title), newest first, for the releases page. CI runs this before every build and on a daily
@@ -10,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import * as prettier from "prettier";
 import { highlightsFrom, summaryFrom } from "./release-notes.mjs";
 import { compareVersions, currentRelease, newestFirst, withLatest } from "./release-history.mjs";
+import { storeDate, storeVersion } from "./chrome-store.mjs";
 
 const file = new URL("../src/content/releases.json", import.meta.url);
 const releases = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -131,7 +133,37 @@ async function syncPypi(slug, entry) {
   }
 }
 
+/**
+ * An extension in the Chrome Web Store (`chrome: "<extension id>"`): the version
+ * Chrome itself is told to install, and the store page's "Updated" date, or the
+ * day the version was first seen when the page cannot be read. The store keeps
+ * no older versions, so the history is what earlier syncs recorded.
+ */
+async function syncChrome(slug, entry) {
+  const query = new URLSearchParams({
+    response: "updatecheck",
+    acceptformat: "crx3",
+    prodversion: "140.0",
+    x: `id=${entry.chrome}&uc`,
+  });
+  const response = await fetch(`https://clients2.google.com/service/update2/crx?${query}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const version = storeVersion(await response.text());
+  if (!version) throw new Error("no published version");
+  if (version === entry.version) return;
+  const page = await fetch(`https://chromewebstore.google.com/detail/${entry.chrome}?hl=en`).catch(() => undefined);
+  const published = storeDate(page?.ok ? await page.text() : "") ?? new Date().toISOString().slice(0, 10);
+  changes.push(`${slug}: ${entry.version} → ${version} (${published}, Chrome Web Store)`);
+  entry.version = version;
+  entry.published = published;
+  entry.history = [{ version, published, title: version }, ...(entry.history ?? [])].slice(0, historyLength);
+}
+
 for (const [slug, entry] of Object.entries(releases)) {
+  if (entry.chrome) {
+    await syncChrome(slug, entry).catch((error) => problems.push(`${slug} (Chrome Web Store): ${error.message}`));
+    continue;
+  }
   if (entry.pypi) {
     await syncPypi(slug, entry).catch((error) => problems.push(`${slug} (PyPI ${entry.pypi}): ${error.message}`));
     continue;

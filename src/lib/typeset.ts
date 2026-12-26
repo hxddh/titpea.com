@@ -197,7 +197,11 @@ export function commandHtml(command: string): string {
     const parts = piece.split(/(?<=[^/]\/)(?=[^/])/);
     // What a URL is piped into stays with the file's name: never a line of `| sh`.
     const tail = parts.length > 1 && pieces[index + 1]?.startsWith("| ") ? `${parts.pop()} ${pieces[++index]}` : "";
-    out.push(parts.map(escaped).join("<wbr>") + (tail && `<wbr>${keep(tail)}`));
+    // Browsers break a line after a hyphen too; a part that fits stays whole.
+    out.push(
+      parts.map((part) => (part.length <= SHORT_PIECE ? keep(part) : escaped(part))).join("<wbr>") +
+        (tail && `<wbr>${keep(tail)}`),
+    );
   }
   return out.join(" ");
 }

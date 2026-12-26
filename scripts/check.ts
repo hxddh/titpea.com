@@ -141,6 +141,7 @@ const releaseTags = releases as unknown as Record<
   {
     repo?: string;
     pypi?: string;
+    chrome?: string;
     version: string;
     history?: Array<{ version: string; published: string; title: string }>;
   }
@@ -148,10 +149,12 @@ const releaseTags = releases as unknown as Record<
 for (const [slug, entry] of Object.entries(releaseTags)) {
   const product = products.find((item) => item.slug === slug);
   if (!product) fail(`releases.json: ${slug} is not a product`);
-  else if (!entry.pypi && product.repo !== entry.repo)
+  else if (entry.repo && product.repo !== entry.repo)
     fail(`releases.json: ${slug} repo ${entry.repo} differs from product ${product.repo}`);
-  if (Boolean(entry.repo) === Boolean(entry.pypi))
-    fail(`releases.json: ${slug} names one source, a repo or a pypi package`);
+  if ([entry.repo, entry.pypi, entry.chrome].filter(Boolean).length !== 1)
+    fail(`releases.json: ${slug} names one source: a repo, a pypi package or a chrome extension`);
+  if (entry.chrome && !product?.en.primaryCta.href.endsWith(`/${entry.chrome}`))
+    fail(`releases.json: ${slug} reads the store page of another extension than its Install button opens`);
   // History (sync-releases.mjs): at most five releases, newest first, the latest among them.
   const history = entry.history ?? [];
   if (history.length > 5) fail(`releases.json: ${slug} history has ${history.length} releases (max 5)`);

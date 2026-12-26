@@ -85,7 +85,7 @@ export default defineProduct({
         asOf: "v37.0.0",
         // Recorded from the app's own review (scripts/record-board-demos.mjs).
         video: { mp4: "/assets/chessboard-review-en.mp4", webm: "/assets/chessboard-review-en.webm" },
-        title: "The review starts with key moments.",
+        title: "The review starts with key moments",
         body: "One pass over the game gives a one-line summary, the win-chance curve, and moments you can try again.",
       },
     ],
@@ -94,7 +94,7 @@ export default defineProduct({
         kind: "demo",
         id: "try",
         nav: "Puzzle",
-        title: "Solve one here.",
+        title: "Solve one here",
         body: "Tap a piece, then the square to move it to, or use the arrow keys and Enter.",
         caption: "A position from Chessboard’s built-in Lichess puzzle set (puzzle GJsTC).",
         demo: {
@@ -297,7 +297,7 @@ export default defineProduct({
             steps: [
               "对局等级分从定级的分数起算。",
               "今天页列出最近四盘，每盘写着涨跌多少。",
-              "今天页有连续练习的天数和一个数：“你的水平”。",
+              "今天页有连续练习的天数，还有一个数“你的水平”。",
               "“我的”页有两个等级分和各自的曲线、练习日历，以及强项与弱项。",
             ],
             asOf: "v37.0.0",

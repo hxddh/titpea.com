@@ -2,97 +2,272 @@
 @layer tokens, base, chrome, components, demos, templates, locale, identity;
 
 @layer demos {
-  /* World Clock (public/scripts/demo-world-clock.js), loaded where it plays. */
+  /* World Clock (public/scripts/demo-world-clock.js), loaded where it plays: the
+     extension's popup in its default theme, at its own sizes. */
 
   .clock-popup {
-    max-width: 400px;
+    max-width: 380px;
     margin: 0 auto;
+    padding-top: 18px;
     overflow: hidden;
     border-radius: var(--radius-window);
-    background: var(--paper-raised);
+    background: var(--clock-bg);
     box-shadow:
       var(--shadow-panel),
-      0 0 0 1px var(--line);
+      0 0 0 1px var(--clock-line);
+    color: var(--clock-fg);
     text-align: left;
     user-select: none;
     -webkit-user-select: none;
   }
 
-  .clock-popup-top {
+  .clock-popup :focus-visible {
+    outline-color: var(--clock-accent);
+  }
+
+  .clock-hero {
+    padding: 0 20px;
+  }
+
+  .clock-popup p {
+    margin: 0;
+  }
+
+  .clock-name,
+  .clock-meta,
+  .clock-date {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .clock-name {
+    min-height: 20px;
+    color: var(--clock-fg);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .clock-time {
+    color: var(--clock-fg);
+    font-size: 27px;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+  }
+
+  .clock-hero .clock-time {
+    min-height: 76px;
+    margin: 6px 0 0 -4px;
+    font-size: 76px;
+    font-weight: 300;
+    letter-spacing: -0.045em;
+  }
+
+  .is-shifted .clock-hero .clock-time {
+    color: var(--clock-accent);
+  }
+
+  .clock-hm {
+    display: inline-block;
+  }
+
+  .is-tick .clock-hm {
+    animation: clock-tick 0.2s var(--ease);
+  }
+
+  @keyframes clock-tick {
+    from {
+      opacity: 0.35;
+      transform: translateY(2px);
+    }
+  }
+
+  .clock-ap {
+    margin-left: 4px;
+    color: var(--clock-muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .clock-ap.is-first {
+    margin: 0 4px 0 0;
+  }
+
+  .clock-hero .clock-ap {
+    margin-left: 10px;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .clock-hero .clock-ap.is-first {
+    margin: 0 10px 0 4px;
+  }
+
+  .clock-under {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 10px 14px 10px 20px;
+    justify-content: space-between;
+    gap: 10px;
+    height: 28px;
+    margin-top: 6px;
+    color: var(--clock-muted);
+    font-size: 13px;
   }
 
-  .clock-popup-title {
-    flex: 1;
-    margin: 0;
-    color: var(--muted);
-    font-size: var(--text-small);
-    font-weight: 600;
+  .clock-tip {
+    font-size: 12px;
+    white-space: nowrap;
   }
 
-  /* The shift chip, as in the popup header: +3h. */
-  .clock-popup-shift {
-    padding: 4px 10px;
+  /* How far from now; it is also the way back. The hit area is larger than the pill. */
+  .clock-reset {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 11px 0 12px;
+    border: 0;
     border-radius: var(--radius-pill);
-    background: var(--code-bg);
-    color: var(--app-link);
-    font-size: var(--text-meta);
+    background: var(--clock-accent);
+    color: var(--clock-bg);
+    font: inherit;
+    font-size: 12px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+    cursor: pointer;
   }
 
-  .clock-popup-shift[hidden] {
+  .clock-reset::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .clock-reset svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .clock-popup [hidden] {
     display: none;
   }
 
-  .clock-rows {
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--line);
-    list-style: none;
-    cursor: ew-resize;
+  /* 72 hours of sky under a fixed needle, 13px an hour. The script sets --clock-x; the
+     reel and every city's line move as one. */
+  .clock-scrub {
+    position: relative;
+    height: 60px;
+    margin-top: 14px;
+    cursor: grab;
     touch-action: pan-y;
+  }
+
+  .is-dragging .clock-scrub {
+    cursor: grabbing;
+  }
+
+  .clock-scrub:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .clock-reel {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, var(--ink) 44px calc(100% - 44px), transparent);
+  }
+
+  .clock-strip {
+    position: absolute;
+    left: 50%;
+    width: 936px;
+    margin-left: -468px;
+    transform: translateX(var(--clock-x));
+  }
+
+  .clock-sky {
+    top: 4px;
+    height: 30px;
+  }
+
+  .clock-sky::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 5px;
+    opacity: 0.5;
+    background: var(--clock-sun);
+    mask-image: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 13px);
+  }
+
+  .clock-shared {
+    top: 37px;
+    height: 2px;
+  }
+
+  .clock-hours {
+    top: 43px;
+    height: 14px;
+    color: var(--clock-muted);
+    font-size: 11px;
+    line-height: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .clock-hours > * {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .clock-hours b {
+    color: var(--clock-fg);
+    font-weight: 600;
+  }
+
+  .clock-needle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 38px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--clock-fg);
+    box-shadow: 0 0 0 2px var(--clock-bg);
+    transition: background-color 0.25s ease;
+    pointer-events: none;
+  }
+
+  .is-shifted .clock-needle {
+    background: var(--clock-accent);
+  }
+
+  .clock-rows {
+    margin: 4px 0 0;
+    padding: 0 0 10px;
+    list-style: none;
   }
 
   .clock-row {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 12px;
-    min-height: 64px;
-    padding: 10px 20px;
-  }
-
-  /* Hairline inset to the text edge. */
-  .clock-row + .clock-row::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 20px;
-    border-top: 1px solid var(--line);
-  }
-
-  /* Working-hours marker: lit while the city is inside 9–18 on a workday. */
-  .clock-row::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 3px;
-    height: 22px;
-    margin-top: -11px;
-    border-radius: 0 3px 3px 0;
-    background: var(--data-ref);
-    transition: opacity 0.25s ease;
-  }
-
-  .clock-row.is-off::before {
-    opacity: 0;
+    gap: 13px;
+    height: 58px;
+    padding: 0 20px;
   }
 
   .clock-who {
@@ -100,182 +275,121 @@
     min-width: 0;
   }
 
-  .clock-name,
   .clock-meta {
-    margin: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .clock-name {
-    color: var(--ink);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  .clock-meta {
-    margin-top: 2px;
-    color: var(--muted);
-    font-size: var(--text-meta);
+    color: var(--clock-muted);
+    font-size: 12px;
+    line-height: 1.35;
     font-variant-numeric: tabular-nums;
   }
 
   .clock-dst {
-    color: var(--app-link);
+    color: var(--clock-accent);
   }
 
-  .clock-time {
-    margin: 0;
-    color: var(--ink);
-    font-size: 28px;
-    line-height: 1;
-    letter-spacing: -0.025em;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    transition: color 0.2s ease;
+  /* Outside its working hours a city steps back, as in the popup. */
+  .clock-row.is-off .clock-name {
+    font-weight: 500;
   }
 
-  /* Outside working hours the city fades, as in the popup; --muted keeps AA. */
   .clock-row.is-off .clock-name,
   .clock-row.is-off .clock-time {
-    color: var(--muted);
+    color: var(--clock-muted);
   }
 
-  .demo-clock.is-shifted .clock-row:not(.is-off) .clock-time {
-    color: var(--app-link);
-  }
-
-  .clock-hm {
-    display: inline-block;
-  }
-
-  .clock-row.is-tick .clock-hm {
-    animation: clock-tick 0.16s ease-out;
-  }
-
-  @keyframes clock-tick {
-    from {
-      opacity: 0.3;
-      transform: translateY(3px);
-    }
-  }
-
-  .clock-ap {
-    margin-left: 4px;
-    color: var(--muted);
-    font-size: var(--text-meta);
-    font-weight: 500;
-    letter-spacing: 0;
-  }
-
-  .clock-ap.is-first {
-    margin: 0 4px 0 0;
-  }
-
-  .clock-popup-foot {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 12px 4px 20px;
-    border-top: 1px solid var(--line);
-  }
-
-  /* The hour slider: a native range, so keys, touch and screen readers work. */
-  .clock-slider {
-    flex: 1;
-    min-width: 0;
-    height: 44px;
-    margin: 0;
-    background: transparent;
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-  }
-
-  .clock-slider:focus-visible {
-    outline-offset: 0;
-    border-radius: var(--radius-pill);
-  }
-
-  .clock-slider::-webkit-slider-runnable-track {
-    height: 4px;
-    border-radius: var(--radius-pill);
-    background: var(--soft-line);
-  }
-
-  .clock-slider::-moz-range-track {
-    height: 4px;
-    border-radius: var(--radius-pill);
-    background: var(--soft-line);
-  }
-
-  .clock-slider::-webkit-slider-thumb {
-    width: 22px;
-    height: 22px;
-    margin-top: -9px;
-    border: 0;
+  /* A porthole on that city's sky: its colour, set by the script, and the sun or moon at its height. */
+  .clock-orb {
+    position: relative;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    overflow: hidden;
     border-radius: 50%;
-    background: var(--app-accent);
-    box-shadow: var(--app-knob);
-    appearance: none;
-    -webkit-appearance: none;
+    background: var(--clock-s4);
+    box-shadow: inset 0 0 0 1px var(--clock-line);
   }
 
-  .clock-slider::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
-    border: 0;
+  .clock-orb::before,
+  .clock-orb::after {
+    content: "";
+    position: absolute;
     border-radius: 50%;
-    background: var(--app-accent);
   }
 
-  .clock-now {
-    min-width: 64px;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: var(--code-bg);
-    color: var(--app-link);
-    font: inherit;
-    font-size: var(--text-small);
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease;
+  .clock-orb::before {
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px;
+    background: var(--clock-sun);
+    transform: translate(var(--clock-orb-x), var(--clock-orb-y));
+    transition: transform 0.3s ease;
   }
 
-  .clock-now:active {
-    transform: scale(0.98);
+  .clock-orb::after {
+    top: 8px;
+    left: 8px;
+    width: 10px;
+    height: 10px;
+    box-shadow: inset -3px -1.5px 0 0 var(--clock-sun);
+    opacity: 0;
+    transition: opacity 0.3s ease;
   }
 
-  .clock-hint {
-    margin: 0;
-    padding: 4px 20px 14px;
-    color: var(--muted);
-    font-size: var(--text-meta);
-    text-align: center;
+  .clock-orb.is-night::before {
+    opacity: 0;
   }
 
-  @media (max-width: 640px) {
-    .clock-row {
-      padding-inline: 16px;
-    }
+  .clock-orb.is-night::after {
+    opacity: 0.92;
+  }
 
-    .clock-time {
-      font-size: 26px;
+  /* The hairline under a city turns into its day while time moves: dark is at work. */
+  .clock-line {
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    left: 20px;
+    height: 2px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .clock-line::before {
+    content: "";
+    position: absolute;
+    inset: 1px 0 0;
+    background: var(--clock-line);
+    transition: opacity 0.25s ease;
+  }
+
+  .clock-row:last-child .clock-line::before,
+  .is-shifted .clock-line::before {
+    opacity: 0;
+  }
+
+  .clock-line .clock-strip {
+    top: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .is-shifted .clock-line .clock-strip {
+    opacity: 1;
+  }
+
+  @media (max-width: 380px) {
+    .clock-hero .clock-time {
+      font-size: 68px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .clock-row::before,
-    .clock-time,
-    .clock-now {
+    .clock-popup *,
+    .clock-popup ::before,
+    .clock-popup ::after {
       transition: none;
-    }
-
-    .clock-row.is-tick .clock-hm {
       animation: none;
     }
   }

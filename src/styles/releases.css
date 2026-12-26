@@ -144,7 +144,7 @@
 
   @media (max-width: 640px) {
     .release-entry {
-      grid-template-columns: 44px auto minmax(0, 1fr);
+      grid-template-columns: 44px auto minmax(min-content, 1fr);
       gap: 12px 14px;
     }
 

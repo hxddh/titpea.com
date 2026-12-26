@@ -3,19 +3,18 @@ import { defineProduct } from "../schema";
 // The app's repository is private and it is not on Google Play yet, so there is
 // no download link and no `repo` for releases:sync: the version is written in
 // the meta line, and the primary action stays an unlinked "coming" label until
-// the Play listing exists. Facts: the app's README, CHANGELOG (14.0.0), PRIVACY.md
-// and docs/store-listing.md. Pictures: the 14.0 captures of the app's own
+// the Play listing exists. Facts: the app's README, CHANGELOG (15.0.0), PRIVACY.md
+// and docs/store-listing.md. Pictures: the 15.0 captures of the app's own
 // StoreScreenshotsTest at Play's sizes (docs/store/, English UI), and for the
 // Chinese showcases its screenshot-matrix captures (app/src/androidTest/screenshots/
-// zh-*.png, 540×1200). The hero is the 14.0 phone page (docs/store/1-page.png): 14.0 did
-// not redraw docs/store/7-tablet.png (older than 13.0), so the tablet capture is retired. `asOf`
-// names the tag a capture or answer describes; check compares it with the meta line.
+// zh-*.png, 540×1200). `asOf` names the tag a capture or answer describes; check
+// compares it with the meta line.
 export default defineProduct({
   slug: "paper-sudoku",
   line: "games",
   type: "game",
   platforms: [{ id: "android", min: "8.0" }],
-  version: "v14.0",
+  version: "v15.0",
   // The store listing plans a paid app; no price is set yet.
   price: "unannounced",
   featured: { order: 3, frame: "phone" },
@@ -28,11 +27,11 @@ export default defineProduct({
   en: {
     title: "Paper Sudoku",
     description:
-      "A Sudoku notebook for Android: one page a day, a practice stack that grows harder as you learn, and a Coach in the margin. No network.",
+      "A Sudoku notebook for Android: one page a day, a practice stack that grows harder as you learn, and a Coach who writes hints under the board. No network.",
     eyebrow: "Sudoku notebook for Android",
     headline: "The notebook opens on today’s Sudoku page.",
-    lead: "Each day gets a fresh page. If you get stuck, a Coach writes hints in the margin. It has no network access.",
-    summary: "A Sudoku notebook for Android with one page a day and a Coach in the margin when you get stuck.",
+    lead: "Each day gets a fresh page. If you get stuck, a Coach writes hints under the board. It has no network access.",
+    summary: "A Sudoku notebook for Android with one page a day and a Coach who helps when you get stuck.",
     primaryCta: {
       label: "Coming to Google Play",
       href: "/paper-sudoku/",
@@ -45,7 +44,8 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote: "It does not ask Android for internet access: no ads, accounts, analytics or server.",
-      stays: "Games, results and settings in the app’s local database on your phone.",
+      stays:
+        "Games, results and settings in the app’s local database on your phone. A copy you save is a plain file, kept where you put it.",
       policy: {
         label: "Privacy policy",
         href: "/paper-sudoku/privacy/",
@@ -56,31 +56,31 @@ export default defineProduct({
       label: "Paper Sudoku",
       image: {
         src: "/assets/paper-sudoku-page.webp",
-        alt: "A 9×9 practice page, Page 1: printed digits in black, your own digits in oxblood and small pencil marks; under the grid “Tap cells to write 4. Tap 4 again to put it down.”, “4 in hand · tap to put down”, Undo, Pencil and Coach, and the bare digit keys with 4 underlined",
+        alt: "A 9×9 practice page, Page 1: printed digits in black, your own in slanted blue, and small pencil marks; under the grid “Tap cells to write 4. Tap 4 again to put it down.”, then Undo, Pencil and Coach on a grey desk, and digit keys that count how many of each are left, with 4 picked",
         width: 1080,
         height: 1920,
       },
-      caption: "A practice page: printed digits in black, yours in oxblood.",
-      asOf: "v14.0",
+      caption: "A practice page: printed digits in black, yours in blue.",
+      asOf: "v15.0",
     },
     showcases: [
       {
         src: "/assets/paper-sudoku-coach.webp",
-        alt: "A 6×6 daily page for Wednesday, October 21: the Coach has outlined the top-right box in oxblood, and its note above the tools reads “Hidden single. Look at the top-right box.”",
+        alt: "A 6×6 daily page for Wednesday, October 21: the Coach has shaded the top-right box in red, circled a cell in it and underlined two threes, and writes under the board “Look at the top-right box. Hidden single.” and why",
         width: 1080,
         height: 1920,
-        title: "Hints come in order.",
-        body: "The Coach writes first where to look, then why, and gives the answer only if you ask for it.",
-        asOf: "v14.0",
+        title: "Hints come in order",
+        body: "The Coach writes in red under the board: first where to look, then why. It gives the answer only if you ask.",
+        asOf: "v15.0",
       },
       {
         src: "/assets/paper-sudoku-notebook.webp",
-        alt: "The notebook: today’s date, 21, set large beside a thumbnail of its page and “Continue today’s page”; then rows for Continue (a 6×6 from October 15), Practice (“Learning: Naked pair · Known: 4 of 11”) and Type in a page, divided by hairlines; below, the October 2026 calendar, 5 pages solved",
+        alt: "The notebook: today’s date, 21, set large beside its page, “Continue today’s page” and “9 written, 17 to go”; then Continue, Practice (“Learning: Naked pair · Known: 4 of 11”) and Type in a page; below, October 2026 with 18 pages solved",
         width: 1080,
         height: 1920,
-        title: "Past days stay in the notebook.",
-        body: "Each day’s page is a 6×6 on weekdays and a 9×9 at the weekend.",
-        asOf: "v14.0",
+        title: "Every finished page leaves a mark",
+        body: "When a page is done, the places of your last digit become dots, and the calendar keeps them. Weekdays are 6×6, weekends 9×9.",
+        asOf: "v15.0",
       },
     ],
     sections: [
@@ -102,8 +102,8 @@ export default defineProduct({
             body: "See every digit again in order, with the technique behind it and where the Coach helped.",
           },
           {
-            title: "A loupe under your finger",
-            body: "Press and slide, and it shows the cell you aim at; lift to write.",
+            title: "A copy you keep",
+            body: "Save the whole notebook as a file, and add it to the one on another phone. Adding never removes a page.",
           },
         ],
       },
@@ -115,7 +115,7 @@ export default defineProduct({
           {
             title: "What does it need?",
             body: "Android {min:android} or later, on a phone, a tablet or a foldable. On a wide screen the notebook and the open page sit side by side.",
-            asOf: "v14.0",
+            asOf: "v15.0",
           },
           {
             title: "Where can I get it?",
@@ -124,7 +124,7 @@ export default defineProduct({
           {
             title: "Does it work with TalkBack and a keyboard?",
             body: "Yes. With TalkBack each cell can be written or erased from the cell itself, and the keys come straight after the board; a hardware keyboard writes digits too.",
-            asOf: "v14.0",
+            asOf: "v15.0",
           },
         ],
       },
@@ -132,11 +132,11 @@ export default defineProduct({
   },
   zh: {
     title: "纸上数独",
-    description: "Android 上的数独本：每天一页，练习本越做越难，卡住时教练在页边提示。不联网。",
+    description: "Android 上的数独本：每天一页，练习本越做越难，卡住时教练在棋盘下方写提示。不联网。",
     eyebrow: "Android 数独本",
     headline: "打开本子，就是今天这一页数独",
-    lead: "每天一页新数独。卡住时，教练会在页边提示。应用不联网。",
-    summary: "Android 上的数独本，每天一页，卡住时有教练在页边提示。",
+    lead: "每天一页新数独。卡住时，教练会在棋盘下方写提示。应用不联网。",
+    summary: "Android 上的数独本，每天一页，卡住时有教练提示。",
     primaryCta: {
       label: "即将上架 Google Play",
       href: "/zh/paper-sudoku/",
@@ -149,7 +149,7 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote: "不申请联网权限：没有广告、账号、统计分析，也没有服务器。",
-      stays: "对局、成绩和设置存在手机上应用自己的本地数据库里。",
+      stays: "对局、成绩和设置存在手机上应用自己的本地数据库里。你存出来的那一份是普通文件，放在哪里由你决定。",
       policy: {
         label: "隐私政策",
         href: "/zh/paper-sudoku/privacy/",
@@ -160,31 +160,31 @@ export default defineProduct({
       label: "纸上数独",
       image: {
         src: "/assets/paper-sudoku-page.webp",
-        alt: "纸上数独的 9×9 练习页（英文界面）“Page 1”：印刷数字为黑色，自己写的数字为暗红色，还有小号铅笔标记；棋盘下方提示“点格子写 4，再点 4 放下”，“手里拿着 4”，撤销、铅笔和教练按钮，以及选中 4 的数字键",
+        alt: "纸上数独的 9×9 练习页（英文界面）“Page 1”：印好的数字是黑色，自己写的是蓝色斜体，还有小号铅笔标记；棋盘下方提示“点格子写 4，再点 4 放下”，灰色桌面上是撤销、铅笔和教练，数字键下标着每个数字还剩几个，当前选中 4",
         width: 1080,
         height: 1920,
       },
-      caption: "一页练习：印好的数字是黑色，你写的是深红色；界面为英文。",
-      asOf: "v14.0",
+      caption: "一页练习：印好的数字是黑色，你写的是蓝色；界面为英文。",
+      asOf: "v15.0",
     },
     showcases: [
       {
         src: "/assets/paper-sudoku-coach-zh.webp",
-        alt: "10 月 21 日星期三的 6×6 每日一页：教练用暗红色框出右上宫，工具上方的提示写着“隐性唯一 · 看看右上宫”，说明 3 在右上宫只能放在一格，下面是“看答案”",
+        alt: "10 月 21 日星期三的 6×6 每日一页：教练把右上宫涂成淡红色，圈出一格，并在两个 3 下面画线；棋盘下方写着“看看右上宫，隐性唯一”，说明 3 为什么只能放在这一格，下面是“看答案”",
         width: 540,
         height: 1200,
         title: "提示一步一步来",
-        body: "教练先写看哪里，再写为什么，你要了才给答案。",
-        asOf: "v14.0",
+        body: "教练用红笔写在棋盘下方：先写看哪里，再写为什么，你要了才给答案。",
+        asOf: "v15.0",
       },
       {
         src: "/assets/paper-sudoku-notebook-zh.webp",
-        alt: "数独本首页：大字的今天 21 日，旁边是这一页的缩略图和“接着做今天这一页”；细线隔开的几行：接着做 10 月 15 日的 6×6，练习“正在学：显性数对 · 已掌握 4 个，共 11 个”，抄一页题目；下面是 2026 年 10 月的日历，已完成 5 页",
+        alt: "数独本首页：大字的今天 21 日，旁边是这一页，写着“接着做今天这一页”和“写了 9 格，还剩 17 格”；下面依次是接着做、练习、抄一页题目，再往下是 2026 年 10 月的日历，已完成 18 页，每个做完的日子显示那一页的点",
         width: 540,
         height: 1200,
-        title: "过去的每一天都留在本子里",
-        body: "每天的一页，工作日是 6×6，周末是 9×9。",
-        asOf: "v14.0",
+        title: "做完的每一页都留下印记",
+        body: "做完一页，最后写下的那个数字所在的格子会变成圆点，日历里也留着。工作日是 6×6，周末是 9×9。",
+        asOf: "v15.0",
       },
     ],
     sections: [
@@ -196,7 +196,7 @@ export default defineProduct({
           { title: "越做越难的练习", body: "一叠 9×9 练习页，不看答案连做三页之后就变难一些。" },
           { title: "书上的题", body: "把题输进来，应用会检查、评级，教练照常帮忙。" },
           { title: "回看一页", body: "按顺序重看每个数字，以及当时用的技巧和教练帮过的地方。" },
-          { title: "手指下的放大镜", body: "按住滑动时，它显示你瞄准的格子，松手就写。" },
+          { title: "自己留一份", body: "整本可以存成一个文件，也能加进另一台手机的本子里。加入时不会删掉任何一页。" },
         ],
       },
       {
@@ -207,7 +207,7 @@ export default defineProduct({
           {
             title: "需要什么设备？",
             body: "Android {min:android} 或更高版本的手机、平板或折叠屏。宽屏上，数独本和打开的那一页并排显示。",
-            asOf: "v14.0",
+            asOf: "v15.0",
           },
           {
             title: "在哪里下载？",
@@ -216,7 +216,7 @@ export default defineProduct({
           {
             title: "能用 TalkBack 和键盘吗？",
             body: "能。开启 TalkBack 时，每一格都可以在格子上直接写入或擦除，数字键紧跟在棋盘之后；实体键盘也可以输入数字。",
-            asOf: "v14.0",
+            asOf: "v15.0",
           },
         ],
       },

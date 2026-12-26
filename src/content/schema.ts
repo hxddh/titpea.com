@@ -112,7 +112,8 @@ export type FaqItem = Card & AsOf & { steps?: string[] };
 export type FaqSection = { kind: "faq"; id: "faq"; label: string; items: FaqItem[] };
 
 /** A city in the World Clock demo: a real IANA zone, so daylight saving is real. */
-export type DemoCity = { name: string; zone: string; country: string };
+/** `at`: latitude and longitude, for the height of the sun over the city. */
+export type DemoCity = { name: string; zone: string; country: string; at: [number, number] };
 
 /**
  * A working copy of the World Clock popup's time scroll, run on the visitor's
@@ -121,17 +122,17 @@ export type DemoCity = { name: string; zone: string; country: string };
  */
 export type WorldClockDemo = {
   kind: "worldClock";
-  /** Popup header, as the extension titles it. */
-  appTitle: string;
   /** Accessible name of the popup copy. */
   label: string;
-  local: string;
   tomorrow: string;
   yesterday: string;
-  /** Accessible name of the hour slider. */
+  /** Accessible name of the strip of sky, a slider. */
   slider: string;
-  /** The reset action that returns to the current time. */
+  /** What a screen reader hears while the popup shows the current time. */
   now: string;
+  /** The button that returns to the current time. */
+  reset: string;
+  /** Beside the date until the reader moves the time. */
   hint: string;
   /** The cities after the visitor's own; one that shares the visitor's zone is skipped, as in the extension. */
   cities: DemoCity[];

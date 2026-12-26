@@ -25,7 +25,7 @@ export function GET() {
       const content = [
         `<p>${prose(entry.releaseSummary ?? entry.summary)}</p>`,
         entry.items.length > 0 ? `<ul>${entry.items.map((item) => `<li>${prose(item)}</li>`).join("")}</ul>` : "",
-        `<p><a href="${escapeXml(entry.notesUrl)}">Release notes</a></p>`,
+        `<p><a href="${escapeXml(entry.notesUrl)}">${escapeXml(entry.notesLabel)}</a></p>`,
       ].join("");
       return `  <entry>
     <id>tag:titpea.com,${entry.published}:${entry.slug}/${escapeXml(entry.version)}</id>
