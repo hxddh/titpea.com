@@ -20,6 +20,8 @@ const TAIL = 4;
 const LONG_WORD = 18;
 const hyphenated =
   /[(（][^()（）]{1,12}[)）]|\p{Script=Latin}+ \d[\d.]*\+?(?![\p{L}\d-])|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+|\d+ 年 \d+ 月(?: \d+ 日)?/gu;
+/** The same in English copy, where a range (「33–109×」) stays whole too; in Chinese its measure word holds it. */
+const hyphenatedLatin = new RegExp(`\\d[\\d.,]*–\\d[\\d.]*[×%]?|${hyphenated.source}`, "gu");
 const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
 
 /** Single characters the segmenter leaves alone that lean on the word before them, or on the one after. */
@@ -127,7 +129,7 @@ export function pieces(text: string, end = true): Piece[] {
   };
   const body = text.slice(0, cut);
   let at = 0;
-  for (const match of body.matchAll(hyphenated)) {
+  for (const match of body.matchAll(chinese ? hyphenated : hyphenatedLatin)) {
     if (match[0].length > LONG_WORD) continue;
     prose(body.slice(at, match.index));
     push(match[0], true);
