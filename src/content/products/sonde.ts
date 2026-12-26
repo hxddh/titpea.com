@@ -149,7 +149,7 @@ export default defineProduct({
             body: "Usually not. `sonde run` points the program at a local endpoint with `AWS_ENDPOINT_URL` and re-signs each request with your real credentials.",
             steps: [
               "CI tests boto3, the AWS SDKs for JavaScript v3, Go v2 and Java v2, the AWS CLI and polars.",
-              "sonde sets up Spark, Flink, rclone, the DuckDB CLI and `docker run` commands itself.",
+              "For Spark, Flink, rclone, the DuckDB CLI and `docker run`, sonde does the setup itself.",
               "When nothing reaches it, it says how to point that program’s client at it.",
               "For general HTTP/HTTPS traffic use httpmon; for profiling Apache OpenDAL operators with A/B tests use oprobe.",
             ],

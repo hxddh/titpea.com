@@ -36,7 +36,7 @@ const text = zh
       question: "买了什么，一共多少钱？",
       search: "违约金",
       open: /打开文档/,
-      ask: /问这份文档/,
+      ask: /向文档提问/,
       names: ["pagewise-analysis-zh", "pagewise-search-zh"],
     }
   : {
