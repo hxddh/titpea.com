@@ -95,7 +95,7 @@ export default defineProduct({
           },
           {
             title: "Sessions to query",
-            body: "`--session` keeps every exchange for `query` to search, `diff` to compare across runs and `replay` to re-send.",
+            body: "`--session` keeps every exchange: `query` searches it, `diff` compares runs and `replay` sends it again.",
           },
           {
             title: "Mocks and faults",
@@ -103,11 +103,11 @@ export default defineProduct({
           },
           {
             title: "Standing proxy",
-            body: "`httpmon proxy` captures browsers, phones, containers and running services that httpmon does not start.",
+            body: "`httpmon proxy` watches browsers, phones, containers and services that httpmon did not start.",
           },
           {
             title: "Output for agents",
-            body: "Off a terminal the output is compact, one line per exchange, and `httpmon mcp` serves sessions to an agent’s MCP client.",
+            body: "Outside a terminal each exchange is one line, and `httpmon mcp` lets a coding agent read your sessions.",
           },
         ],
       },
@@ -129,10 +129,10 @@ export default defineProduct({
           },
           {
             title: "Does it still check certificates?",
-            body: "Yes. httpmon terminates TLS and verifies each upstream certificate on the command’s behalf.",
+            body: "Yes. httpmon opens the TLS connection and checks each server’s real certificate for the command.",
             steps: [
               "A verification failure returns `502` (`tls_verify`) while recording the upstream chain, SANs and validity dates.",
-              "`--insecure-upstream` disables verification—use it only against hosts you control.",
+              "`--insecure-upstream` turns the check off. Use it only against hosts you control.",
             ],
             asOf: "v5.1.0",
           },
@@ -140,7 +140,7 @@ export default defineProduct({
             title: "Does it diagnose storage errors?",
             body: "No. httpmon shows the traffic and leaves the judgment to you. To diagnose S3-compatible storage errors in Pi, the open-source terminal coding agent, use StorageOps, which captures traces through httpmon.",
             steps: [
-              "To read a program’s S3 requests as operations, cost findings and fault trials, use sonde.",
+              "To read a program’s S3 requests as operations, see their cost and try it under faults, use sonde.",
               "To profile Apache OpenDAL operators and A/B-test layer changes, use oprobe.",
             ],
             link: {
@@ -176,9 +176,9 @@ export default defineProduct({
     releaseHighlights: {
       version: "v5.2.0",
       items: [
-        "失败请求精确标出卡在 DNS、建连、TLS、发送、等待或读取哪一阶段及耗时。",
-        "中途截断的正文会标明断开方和已收字节数，`--diagnose` 可单独列出。",
-        "`query --id` 并排显示服务端 `Server-Timing`，导出 HAR 保留 TLS 状态。",
+        "请求失败时，写明停在哪一步（DNS、建连、TLS、发送、等待或读取），以及走到那里用了多久。",
+        "响应没收完整时，写明是哪一方断开、收到了多少字节；`--diagnose` 可以单独列出。",
+        "`query --id` 把服务器自己报的 `Server-Timing` 和 httpmon 的计时并排显示；导出的 HAR 保留 TLS 信息。",
       ],
     },
     commands: {
@@ -230,13 +230,16 @@ export default defineProduct({
           },
           {
             title: "可查询的会话",
-            body: "`--session` 保存每次交换，供 `query` 检索、`diff` 对比两次运行、`replay` 重新发送。",
+            body: "`--session` 把每次请求和响应存下来：`query` 查找，`diff` 对比两次运行，`replay` 重新发送。",
           },
-          { title: "模拟与故障", body: "对匹配的请求直接应答、延迟、断开或改道，不碰服务器也能测失败路径。" },
-          { title: "常驻代理", body: "`httpmon proxy` 能抓浏览器、手机、容器和已在运行的服务这些不由它启动的流量。" },
+          { title: "模拟与故障", body: "匹配到的请求可以直接应答、延迟、断开或改道，不碰服务器就能试失败的情况。" },
+          {
+            title: "常驻代理",
+            body: "`httpmon proxy` 能看浏览器、手机、容器和已在运行的服务，它们不必由 httpmon 启动。",
+          },
           {
             title: "给 Agent 的输出",
-            body: "不在终端时输出精简，每次交换一行；`httpmon mcp` 把会话提供给 Agent 的 MCP 客户端。",
+            body: "输出不在终端里显示时，每次请求只占一行；`httpmon mcp` 让编码 Agent 直接查会话。",
           },
         ],
       },
@@ -258,19 +261,19 @@ export default defineProduct({
           },
           {
             title: "它还会校验证书吗？",
-            body: "会。httpmon 终止 TLS 后，会代替命令校验上游服务器的真实证书。",
+            body: "会。httpmon 解开 TLS 之后，替这条命令校验服务器的真实证书。",
             steps: [
-              "校验失败返回 `502`（`tls_verify`），同时记下上游证书链、SAN 与有效期。",
-              "`--insecure-upstream` 可关闭校验，仅限自己控制的主机。",
+              "校验失败时返回 `502`（`tls_verify`），并记下对方的证书链、域名（SAN）和有效期。",
+              "`--insecure-upstream` 会关掉校验，只对你自己控制的主机用。",
             ],
             asOf: "v5.1.0",
           },
           {
             title: "它能诊断存储故障吗？",
-            body: "不能。httpmon 只展示流量，判断交给你。想在开源终端编码 Agent Pi 里诊断 S3 兼容存储的故障，请用 StorageOps，它会经 httpmon 采集 trace。",
+            body: "不能。httpmon 只把流量给你看，判断由你来做。要在开源终端编码 Agent Pi 里诊断 S3 兼容存储的故障，用 StorageOps，它会经 httpmon 抓取流量。",
             steps: [
-              "想把程序对 S3 的请求读成操作、费用发现并做故障试运行，用 sonde。",
-              "想剖析 Apache OpenDAL 的 operator 并用 A/B 测试验证层改动，用 oprobe。",
+              "想把程序对 S3 的请求读成一个个操作、看费用、试故障，用 sonde。",
+              "想剖析 Apache OpenDAL 的 operator，并用 A/B 测试证明改动有效，用 oprobe。",
             ],
             link: {
               label: "打开 StorageOps",

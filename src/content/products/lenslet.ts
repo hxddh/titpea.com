@@ -52,7 +52,7 @@ export default defineProduct({
       kind: "screenshot",
       label: "Lenslet",
       image: {
-        src: "/assets/lenslet-tests.webp",
+        src: "/assets/lenslet-tests-en.webp",
         alt: "Lenslet after pytest, with 2 of 3 tests failed. In the terminal both end in KeyError: 'Item'. Above it each has a card of its own: “resize-role may not dynamodb:PutItem”, reached from an upload through the resize function, with Allow and Run Again; and “orders has no item with id orders-1042”, though order-1042 was written. Each card names the file and line.",
         width: 2636,
         height: 1676,
@@ -62,7 +62,7 @@ export default defineProduct({
     },
     showcases: [
       {
-        src: "/assets/lenslet-line.webp",
+        src: "/assets/lenslet-line-en.webp",
         width: 2636,
         height: 1676,
         asOf: "v26.0.0",
@@ -94,7 +94,7 @@ export default defineProduct({
         items: [
           {
             title: "Every command is a run",
-            body: "See each command’s outcome, calls, first failure, resource diffs and required IAM policy.",
+            body: "How each command ended, what it called, what failed first, what it changed and the permissions it needed.",
           },
           {
             title: "What AWS did because of it",
@@ -171,7 +171,7 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote: "AWS 账户在应用内部模拟；只有你在它的终端里运行的命令会连到别处，终端里也不带你真实的 AWS 凭证。",
-      stays: "账户状态按项目存为仅本人可读的文件，下次启动询问是否打开；导出内容只存到你选的位置。",
+      stays: "每个项目的账户各存一个只有你能读的文件，下次启动时问你要不要打开。导出的内容只存到你选的地方。",
     },
     releaseHighlights: {
       version: "v26.0.0",
@@ -185,23 +185,23 @@ export default defineProduct({
       kind: "screenshot",
       label: "Lenslet",
       image: {
-        src: "/assets/lenslet-tests.webp",
-        alt: "在 Lenslet 里跑完 pytest（英文界面），3 个测试失败了 2 个。终端里两个都报 KeyError: 'Item'，上方却各有一张卡片。一个是 resize-role 没有写表权限，从一次上传经 resize 函数追到这里，附 Allow and Run Again。另一个是 orders 表里没有 orders-1042，写进去的是 order-1042。两张卡片都标出文件和行号。",
+        src: "/assets/lenslet-tests-zh.webp",
+        alt: "在 Lenslet 里跑完 pytest，3 个测试失败了 2 个。终端里两个都报 KeyError: 'Item'，上方却各有一张卡片。一个是 resize-role 没有写表权限，从一次上传经 resize 函数追到这里，附“允许并重新运行”。另一个是 orders 表里没有 orders-1042，写进去的是 order-1042。两张卡片都标出文件和行号。",
         width: 2636,
         height: 1676,
       },
-      caption: "两个测试报同一句 KeyError，原因却不一样；界面为英文。",
+      caption: "两个测试报同一句 KeyError，原因却不一样。",
       asOf: "v26.0.0",
     },
     showcases: [
       {
-        src: "/assets/lenslet-line.webp",
+        src: "/assets/lenslet-line-zh.webp",
         width: 2636,
         height: 1676,
         asOf: "v26.0.0",
-        alt: "再跑一次同样的测试：test_photo_is_resized 已修好，只剩一张卡片。旁边打开了 orders.py，标出第 19 行；total 函数查的是 orders-，save 写入的却是 order-。",
+        alt: "再跑一次同样的测试，标着“已修好：test_photo_is_resized”，只剩一张卡片。旁边打开了 orders.py，标出第 19 行；total 函数查的是 orders-，save 写入的却是 order-。",
         title: "一直指到你的那行代码",
-        body: "点一下行号，就在运行结果旁边读到那行代码。再跑一次，它会说哪些测试修好了，哪些是新坏的。",
+        body: "点一下行号，就在旁边读到那行代码。再跑一次，它会说哪些测试修好了，哪些是新坏的。",
       },
     ],
     commands: {
@@ -227,7 +227,7 @@ export default defineProduct({
         items: [
           {
             title: "每条命令都是一次运行",
-            body: "列出每条命令的结束状态、调用链、首个失败原因、资源变化与所需 IAM 策略。",
+            body: "每条命令怎么结束、调用了什么、先在哪里失败、改了哪些资源、需要哪些权限，都记在一起。",
           },
           {
             title: "AWS 因此做了什么",
@@ -239,11 +239,11 @@ export default defineProduct({
           },
           {
             title: "二十个服务，随时打开",
-            body: "覆盖存储桶、表、队列、Lambda、API Gateway 与 SES 等二十个服务；未实现调用标为“未模拟”。",
+            body: "存储桶、表、队列、函数、API 和邮件都能打开看。模拟器做不到的调用，标为“未模拟”。",
           },
           {
             title: "每次调用的全貌",
-            body: "查看原始请求响应、重试次数与请求 ID，并可一键复制为 AWS CLI、curl 或 boto3。",
+            body: "看完整的请求和响应、重试次数和请求 ID，也能复制成 AWS CLI、curl 或 boto3。",
           },
           {
             title: "就用你现有的测试",
@@ -262,7 +262,7 @@ export default defineProduct({
             body: "不是。它是在 Lenslet 内部运行的 AWS Emulator，账户 `000000000000`。请求签名不做校验，任何凭证都能用。",
             steps: [
               "默认区域是 `us-east-1`，代码调用别的区域时会自动跟上。",
-              "账户随改动存在磁盘上。新建空账户会丢掉它，除非先用 File → Save Account 存下来。",
+              "账户随改动存在磁盘上。新建空账户会丢掉它，除非先用“文件 → 保存账户”存下来。",
             ],
             asOf: "v26.0.0",
           },

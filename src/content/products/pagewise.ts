@@ -24,7 +24,7 @@ export default defineProduct({
       "Read and annotate PDFs on your desktop, ask questions, and check each citation, figure and contradiction on the original page, scanned pages included.",
     eyebrow: "PDF questions, with pages",
     headline: "Ask a PDF, then check each answer on its page.",
-    lead: "Every citation is marked “verified”, “check the page” or “not found”. Scanned pages are recognised locally, and large PDFs open by range.",
+    lead: "Every citation is marked “verified”, “check the page” or “not found”. Scans are read on your computer, and large PDFs open quickly.",
     summary: "Ask a PDF a question and follow each citation to its page.",
     primaryCta: {
       label: "Download",
@@ -37,8 +37,7 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote: "When you ask a question, extracted text goes to the model you configure, or Ollama.",
-      stays:
-        "Files, chats, marks and OCR text stay on your machine; API keys live in the system credential store or session memory; no telemetry.",
+      stays: "Files, chats, marks, recognised text and API keys stay on your computer. No telemetry.",
     },
     releaseHighlights: {
       version: "v53.0.0",
@@ -123,23 +122,19 @@ export default defineProduct({
         items: [
           {
             title: "Citations checked against the page",
-            body: "Verifies quotes, figures, units, dates and reversed prohibitions on the page, giving the model one pass to fix mismatches.",
+            body: "Quotes, figures, units, dates and “shall not” read as “may” are all checked on the page. Where one fails, the model re-reads the page and corrects it once.",
           },
           {
-            title: "200 MB PDFs without waiting",
-            body: "Files over 24 MB read by byte range (132 MB of memory on a 200 MB scan, not 485) so page one paints right away.",
-          },
-          {
-            title: "Resumable review checklists",
-            body: "Run built-in or saved checklists, track progress (`5/8 items`) and resume only unfinished items.",
+            title: "Checklists that pick up again",
+            body: "Run a built-in checklist or your own and see how far it is (`5/8 items`). After a break, it runs only what is left.",
           },
           {
             title: "Scanned pages, searchable locally",
-            body: "Local OCR lays selectable text over each scan for offline highlighting and full-document search.",
+            body: "Text is recognised on your computer and laid over the scan, so you can select, highlight and search it offline.",
           },
           {
-            title: "Cited tables and controlled exports",
-            body: "Export cited tables to CSV, or save Markdown reports and highlighted PDFs via your own save dialog.",
+            title: "Tables and reports to keep",
+            body: "Tables export to CSV with their page numbers. Reports save as Markdown and highlights as a PDF, where you choose.",
           },
         ],
       },
@@ -153,15 +148,15 @@ export default defineProduct({
             title: "Do I need an API key?",
             body: "Not to read, annotate or search. Questions need a model.",
             steps: [
-              "Connect OpenAI, DeepSeek, OpenRouter or any OpenAI-compatible service on one setup screen; PageWise tests the answer and vision roles before saving.",
+              "Connect OpenAI, DeepSeek, OpenRouter or any OpenAI-compatible service on one screen. PageWise tries it on a question and a picture before saving.",
               "Or use Ollama on your machine.",
-              "Keys are bound to each connection’s origin and stored in Windows Credential Manager or the Linux Secret Service, or an owner-only file on macOS (kept in session memory only if the store refuses).",
+              "A key goes only to the service it was entered for. It is kept in the system’s credential store, or on macOS in a file only you can read.",
             ],
             asOf: "v53.0.0",
           },
           {
             title: "Can it miss something?",
-            body: "Yes. Each answer reads within a token and step budget, so a search miss does not mean the document contains no relevant information.",
+            body: "Yes. Each answer can read only so many pages, so not finding something does not mean it is not there.",
             steps: [
               "In the background, PageWise reads at most 50 pages that have no text; the rest are read when needed, or all at once with “Read pages with no text”.",
               "A single question recognises up to 10 scanned pages by default, and a sentence stating something is absent ends with a “not in the document” mark.",
@@ -185,10 +180,10 @@ export default defineProduct({
   },
   zh: {
     title: "PageWise",
-    description: "在桌面阅读和批注 PDF，围绕文档提问，逐条对照原页核对引用、数字与矛盾陈述，扫描页和大文档也不例外。",
+    description: "在桌面上读 PDF、做批注、向它提问。回答里的引文和数字都对照原页核对，扫描件也行。",
     eyebrow: "PDF 问答，附页码",
     headline: "向 PDF 提问，再到原页核对回答",
-    lead: "每条引用都会对照原页标为“已核对”、“请看原页”或“未找到”，扫描页在本机识别，大文档按需分块加载。",
+    lead: "每条引用都对照原页，标上“已核对”、“请看原页”或“未找到”。扫描件在本机识别，大文件也能很快打开。",
     summary: "向 PDF 提问，顺着每条引用回到原页。",
     primaryCta: {
       label: "下载",
@@ -201,7 +196,7 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote: "提问时，提取的文本发给你配置的模型或本机 Ollama。",
-      stays: "文件、会话、批注与识别文字都在本机；API 密钥存在系统凭据库或当前会话内存；没有遥测。",
+      stays: "文件、对话、批注、识别出的文字和 API 密钥都在你的电脑上。没有遥测。",
     },
     releaseHighlights: {
       version: "v53.0.0",
@@ -285,23 +280,19 @@ export default defineProduct({
         items: [
           {
             title: "引用与矛盾逐条核对原页",
-            body: "核对原页引文、数字、单位、年份与“不得/可以”反转；对不上时自动给模型一次重读改写。",
+            body: "引文、数字、单位和年份，以及“不得”有没有说成“可以”，都对照原页查。对不上的，让模型重读那一页，改一次。",
           },
           {
-            title: "200 MB 大文档不必干等",
-            body: "24 MB 以上 PDF 按字节范围读取（200 MB 扫描件占 132 MB 内存，整份载入要 485 MB），切换文档即画首页。",
+            title: "核查清单，中断了接着做",
+            body: "用内置的或你自己的清单逐项核查，随时看到做到哪了，比如“5/8 项”。中断之后，只补没做完的。",
           },
           {
-            title: "核查清单支持断点续跑",
-            body: "运行内置或自定义核查清单，追踪已完成项（如“5/8 项”），中断后只补跑未完成项。",
+            title: "扫描件也能选字和搜索",
+            body: "文字在本机识别，铺在扫描页上，可以选中、批注和搜索，不用联网。",
           },
           {
-            title: "扫描页本机识别、离线搜索",
-            body: "本机 OCR 将可选文字铺在扫描页上，离线完成高亮批注与全文检索。",
-          },
-          {
-            title: "带来源的表格与受控导出",
-            body: "核对过的表格连同页码导出 CSV；报告与带批注 PDF 只通过你的保存对话框写出。",
+            title: "带得走的表格和报告",
+            body: "核对过的表格连同页码导出成 CSV；报告和带批注的 PDF，存到你选的地方。",
           },
         ],
       },
@@ -315,28 +306,28 @@ export default defineProduct({
             title: "需要 API 密钥吗？",
             body: "阅读、批注和搜索不需要。提问需要模型。",
             steps: [
-              "在一个引导页里接入 OpenAI、DeepSeek、OpenRouter 或兼容服务，应用会先测通问答与识图模型再保存。",
+              "OpenAI、DeepSeek、OpenRouter 或兼容的服务，在一个页面里接好；保存之前，会先试问答和识图能不能用。",
               "也可以直接使用本机的 Ollama。",
-              "密钥与服务地址绑定，存在 Windows 凭据管理器或 Linux Secret Service 里，macOS 上存在仅本人可读的文件里；若系统拒存，仅留在本次会话内存，绝不明文落盘。",
+              "密钥只用于它对应的服务地址，存在 Windows 凭据管理器或 Linux Secret Service 里，macOS 上是一个只有你能读的文件。系统不让存时，只留到应用关闭。",
             ],
             asOf: "v53.0.0",
           },
           {
             title: "会漏掉内容吗？",
-            body: "会。每次回答都在 token 和步骤预算内阅读，因此搜不到不代表文档里没有相关内容。",
+            body: "会。每次回答能读多少页、走多少步都有上限，所以没搜到，不等于文档里没有。",
             steps: [
-              "后台最多自动识别 50 页没有文字层的扫描页，其余按需识别，也可手动触发“识别无文字页面”。",
-              "单次提问默认最多识别 10 页扫描页；文档里确实没写的内容会带“文档未提及”标记。",
+              "后台最多识别 50 页没有文字的扫描页，其余用到时再识别，也可以点“识别无文字页面”一次做完。",
+              "一次提问默认最多识别 10 页。说文档里没有某件事的句子，末尾会标“文档未提及”。",
             ],
             asOf: "v53.0.0",
           },
           {
             title: "找到原文的引用还会错吗？",
-            body: "会。PageWise 核对引文是否在原页且未被划掉、数字单位与年份是否一致，以及无条件“不得/可以”反转；更隐蔽的偏差仍可能放过。",
+            body: "会。PageWise 会查引文在不在那一页、有没有被划掉，数字、单位和年份对不对，以及“不得”有没有说成“可以”。更隐蔽的错仍可能漏过。",
             steps: [
-              "回答写完后，快速任务模型会把每个带引用的句子对照原文再读一遍。PageWise 用 Qwen 2.5 7B 自测时，240 句错的仍放过 20 句，248 句对的误标 12 句。",
+              "回答写完后，快速任务模型把每个带引用的句子对照原文再读一遍。用 Qwen 2.5 7B 自测时，240 句错的漏掉 20 句，248 句对的误标 12 句。",
               "引文对不上时，助手会在同一条回答里多走一步，重读那一页后改写这句话。",
-              "带例外条件的禁令（如“未经同意不得转让”）为避免误报暂不自动判矛盾，漏掉前提条件时仍可能放过。",
+              "带例外条件的禁令（如“未经同意不得转让”）不自动判断，免得误报；回答漏掉前提条件时，可能发现不了。",
               "扫描页识别出来的文字可能有误读，这类引用会标为“请看原页”。",
             ],
             asOf: "v53.0.0",

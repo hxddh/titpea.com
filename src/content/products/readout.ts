@@ -33,7 +33,7 @@ export default defineProduct({
     privacy: {
       network: "automatic",
       networkNote: "A weekly update check against GitHub Releases, which you can turn off in Settings.",
-      stays: "On your Mac: rendering a document sends no network request.",
+      stays: "All on your Mac. Showing a document sends nothing over the network.",
     },
     releaseHighlights: {
       version: "v8.0.0",
@@ -143,7 +143,7 @@ export default defineProduct({
   zh: {
     title: "Readout",
     description:
-      "为 AI Agent 写的文档打造的 macOS 原生只读 Markdown 阅读器：自动打开 Agent 新建的文档，跟随写入实时更新，标出自你上次阅读以来哪里变了。",
+      "macOS 原生的只读 Markdown 阅读器，专读 AI Agent 写的文档：自动打开新文档，边写边更新，标出你上次读过之后哪里变了。",
     eyebrow: "macOS Markdown 阅读器",
     headline: "Agent 改到哪，你就读到哪",
     lead: "Mac 上的 Markdown 阅读器：标出改动，从不修改文件。",
@@ -159,7 +159,7 @@ export default defineProduct({
     privacy: {
       network: "automatic",
       networkNote: "每周一次 GitHub Releases 更新检查，可在设置中关闭。",
-      stays: "在本机：渲染文档时不发出任何网络请求。",
+      stays: "都在这台 Mac 上，显示文档时不联网。",
     },
     releaseHighlights: {
       version: "v8.0.0",
@@ -210,9 +210,9 @@ export default defineProduct({
         nav: "功能",
         label: "边改边读",
         items: [
-          { title: "读到哪停在哪", body: "按段落增量更新；读到末尾时，像终端一样跟着走。" },
+          { title: "读到哪停在哪", body: "内容一段一段更新，你读到的位置不动；读到末尾时，像终端一样跟着往下走。" },
           { title: "与上次提交比较", body: "“显示 ▸ 与上次提交比较”标出提交之后的改动，⌘Z 可撤销。" },
-          { title: "带进度的大纲", body: "标题旁显示任务完成数，有未读变更的章节标出圆点。" },
+          { title: "带进度的大纲", body: "左边列出标题和每节完成了多少任务；圆点表示有没读过的改动。" },
           { title: "GitHub 风格 Markdown", body: "表格、提示块、脚注、代码高亮、KaTeX 公式和 Mermaid 图表。" },
           {
             title: "访达里按空格预览",
@@ -220,7 +220,7 @@ export default defineProduct({
           },
           {
             title: "自动打开新文档",
-            body: "Agent 文件夹里新建的 Markdown 作为标签页排在正在阅读的文档之后打开，终端保持焦点。",
+            body: "Agent 文件夹里出现新的 Markdown 时，开成标签页，排在你正在读的后面，不会抢走终端的焦点。",
           },
         ],
       },
@@ -232,7 +232,7 @@ export default defineProduct({
         items: [
           {
             title: "能从终端打开文件吗？",
-            body: "配合 Agent 使用无需任何配置，设置里的文件夹就够了。想在终端里用 `readout` 命令，把 App 里自带的脚本链接出来一次即可，`~/.local/bin` 需要在 `PATH` 中。",
+            body: "配合 Agent 用，设置里的文件夹就够了。想在终端里用 `readout` 命令，把应用里自带的脚本链接一次，并让 `~/.local/bin` 在 `PATH` 里。",
             steps: [
               "先建目录：`mkdir -p ~/.local/bin`；再链接：`ln -sf /Applications/Readout.app/Contents/Resources/readout ~/.local/bin/readout`。",
               "`readout plan.md` 打开文件，`readout plan.md#风险` 打开并跳到对应章节。",
@@ -243,7 +243,7 @@ export default defineProduct({
           },
           {
             title: "Readout 会监视哪些文件夹？",
-            body: "在设置里添加的“Agent 文件夹”，以及 Claude Code 的 `~/.claude/plans`：它从一开始就被监视，即使还不存在。用 Codex 的话，在设置里添加项目文件夹即可。",
+            body: "你在设置里添加的“Agent 文件夹”，以及 Claude Code 的 `~/.claude/plans`，后者不用设置，还没建也会等着。用 Codex 的话，把项目文件夹加进去。",
             steps: [
               "修改已有文件不会打开任何文档。",
               "同时出现超过三个新文档时，只打开最新的一个。",

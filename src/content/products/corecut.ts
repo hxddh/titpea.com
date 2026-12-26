@@ -49,7 +49,7 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote:
-        "No telemetry or update checks: it reads only the local paths, S3, Google Cloud or Azure storage and Iceberg REST catalog tables you open, using suffix Range requests and never writing to storage.",
+        "No telemetry or update checks. It reads only what you open: local paths, S3, Google Cloud or Azure storage, and tables in an Iceberg REST catalog. It never writes to them.",
       stays:
         "`.corecut` snapshots and scan history stay in folders you choose; preferences and recent locations stay in Corecut’s app data folder, and catalog tokens are never saved.",
     },
@@ -128,15 +128,15 @@ export default defineProduct({
         items: [
           {
             title: "Footers only, never writes",
-            body: "Reads Parquet footers, Iceberg manifests, Delta logs and Lance metadata with small Range requests. It never writes to storage.",
+            body: "A scan reads each file’s footer and the table’s metadata, not the data itself. It never writes to storage.",
           },
           {
             title: "Order judged on your query keys",
-            body: "Evaluates sort order only on the columns your queries filter on, per partition.",
+            body: "It looks only at the columns your queries filter on, one partition at a time.",
           },
           {
             title: "Ten rules, each with its SQL",
-            body: "Flags small files, overlap, PLAIN fallbacks, deletes, dead columns, old snapshots and orphans, each with read-only SQL to check it.",
+            body: "Small files, overlap, columns that fell back to PLAIN, piled-up deletes, dead columns, old snapshots, orphans. Each comes with read-only SQL to check it.",
           },
           {
             title: "Broken tables, brought back",
@@ -144,11 +144,11 @@ export default defineProduct({
           },
           {
             title: "Rewrite only what pays",
-            body: "Ranks dirty partitions by savings; simulate ORDER BY, Z-order, Hilbert or codec changes and copy the script.",
+            body: "Partitions are ranked by what a rewrite saves. Try a sort, Z-order, Hilbert or another codec first, then copy the script.",
           },
           {
             title: "In CI and for agents",
-            body: "`corecut rank` tracks history, `--fail-on` gates CI with GitHub annotations, and `corecut mcp` serves agents over stdio.",
+            body: "`corecut rank` puts the most wasteful tables first, `--fail-on` fails a build, and `corecut mcp` serves coding agents.",
           },
         ],
       },
@@ -171,7 +171,7 @@ export default defineProduct({
           },
           {
             title: "Does it ever modify my bucket or table?",
-            body: "No. Corecut is strictly read-only: it never writes to storage or runs maintenance statements on your behalf.",
+            body: "No. Corecut never writes to storage and never runs maintenance statements for you.",
             steps: [
               "`corecut undelete` only writes a script; you read it, then run it with your own permissions. It needs storage that keeps deleted files: S3 versioning, or soft delete on Google Cloud and Azure.",
               "`corecut rescue` writes the metadata of a new table to a local folder; the broken table is never touched. Keep its files: the new table still reads them.",
@@ -198,11 +198,11 @@ export default defineProduct({
   zh: {
     title: "Corecut",
     description:
-      "只读桌面应用、命令行与 MCP 服务：读取 Parquet、Apache Iceberg、Delta Lake 与 Lance 的 Footer 和元数据。诊断乱序、小文件与孤儿文件，预估重写收益并生成维护脚本。",
+      "查看 Parquet、Apache Iceberg、Delta Lake 和 Lance 表的桌面应用、命令行和 MCP 服务：找出查询为什么多读数据，先算清重写能省多少，再生成脚本。",
     eyebrow: "列存与湖仓表物理诊断",
     headline: "看清是什么拖慢了列存表",
-    lead: "只读文件尾与表元数据，看清查询为何多读数据，并在动数据前预估重写收益。",
-    summary: "只读诊断 Parquet、Iceberg、Delta 与 Lance 数据布局，预估重写收益。",
+    lead: "只读文件尾和表的元数据，就能看出查询为什么多读，也能在动数据之前算清重写能省多少。",
+    summary: "看清 Parquet、Iceberg、Delta 和 Lance 表为什么读得慢，重写之前先算清能省多少。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/corecut/releases/latest",
@@ -214,9 +214,9 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote:
-        "没有遥测，也不检查更新：只读取你指定的本地路径、S3、Google Cloud 或 Azure 存储，以及 Iceberg REST catalog 表。仅发送尾部 Range 请求，绝不写入存储。",
+        "没有遥测，也不检查更新。只读取你打开的内容：本地路径、S3、Google Cloud 或 Azure 存储，以及 Iceberg REST catalog 里的表。从不写入它们。",
       stays:
-        "`.corecut` 快照与扫描历史保存在你选定的目录里；偏好设置和最近打开记录存在本机应用数据目录，catalog 令牌从不保存。",
+        "`.corecut` 快照和扫描历史在你选的文件夹里，偏好设置和最近打开的位置在应用自己的文件夹里。catalog 令牌从不保存。",
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
@@ -247,7 +247,7 @@ export default defineProduct({
         height: 1718,
         asOf: "v10.0.0",
         title: "Zone Map 重叠按比例画出",
-        body: "每个行组的上下界按值域排布，下方绘出重叠深度，右侧直接列出覆盖最宽的行组文件。",
+        body: "每个行组从最小值到最大值画成一条，下面是重叠了多少层，右边列出跨度最宽的几个。",
       },
       {
         src: "/assets/corecut-fix-zh.webp",
@@ -255,8 +255,8 @@ export default defineProduct({
         width: 2638,
         height: 1718,
         asOf: "v10.0.0",
-        title: "动数据前先预估重写收益",
-        body: "推算每条查询重写后读多少，剩下多少文件、行组和体积，几轮回本，并列明每条假设；然后生成 DuckDB、Spark、Iceberg、Trino 或 Lance 维护脚本。",
+        title: "动数据之前，先看重写值不值",
+        body: "每条查询会读多少、剩多少文件、几轮回本，都先算出来，用了哪些假设也列明。满意了再生成 DuckDB、Spark、Iceberg、Trino 或 Lance 脚本。",
       },
     ],
     commands: {
@@ -292,15 +292,15 @@ export default defineProduct({
         items: [
           {
             title: "只读文件尾，从不写入",
-            body: "仅用尾部 Range 请求读 Parquet Footer、Iceberg Manifest、Delta 日志与 Lance 元数据，绝不写存储。",
+            body: "扫描只取每个文件末尾的说明信息和表的元数据，不下载数据本身。它从不写入存储。",
           },
           {
             title: "按查询键判断顺序",
-            body: "只在查询过滤列上逐分区评估顺序，避免无关列干扰判断。",
+            body: "只看你的查询用来筛选的列排得好不好，每个分区分开看。",
           },
           {
             title: "十条规则，各附 SQL",
-            body: "检查小文件、乱序、PLAIN 退化、删除堆积、死列、旧快照与孤儿文件，每条都附复核 SQL。",
+            body: "小文件、乱序、退回 PLAIN 的编码、堆积的删除、死列、旧快照、孤儿文件。每条发现都附只读 SQL，可以自己核对。",
           },
           {
             title: "坏掉的表，救得回来",
@@ -308,11 +308,11 @@ export default defineProduct({
           },
           {
             title: "只重写值得的",
-            body: "按重写收益排序脏分区，模拟 ORDER BY、Z-order、Hilbert 或换编码并直接复制脚本。",
+            body: "先修最省的分区。先试算排序、Z-order、Hilbert 或换压缩方式的效果，满意了再复制脚本。",
           },
           {
             title: "接入 CI 和编码 Agent",
-            body: "`corecut rank` 追踪历史，`--fail-on` 配合 GitHub 注解守 CI，`corecut mcp` 供 Agent 只读调用。",
+            body: "`corecut rank` 把浪费最多的表排在前面，`--fail-on` 能让构建失败，`corecut mcp` 供编码 Agent 使用。",
           },
         ],
       },
@@ -327,31 +327,31 @@ export default defineProduct({
             body: "支持普通与 Hive 分区 Parquet、Apache Iceberg v1–v3、Delta Lake 与 Lance。表可以在本地磁盘、S3 兼容存储、Google Cloud、Azure、Hugging Face 或 Iceberg REST catalog 中。",
             steps: [
               "带 `_delta_log/` 的目录按 Delta 表从日志读取；加 `--as-parquet` 则当作普通 Parquet 文件读取。",
-              "传入 Iceberg REST catalog 的表地址，并将令牌放在 `CORECUT_CATALOG_TOKEN` 环境变量里（仅发给 catalog，从不落盘）。",
-              "catalog 为这张表签发临时 S3 密钥时，Corecut 就用它们读取；暂不支持 OAuth2 流程以及 Glue、S3 Tables 等 SigV4 签名 catalog。",
-              "百万级对象的 Iceberg、Delta 或 Lance 表可加 `--no-orphans`，仅列举元数据目录而不扫描 `data/`。",
+              "Iceberg REST catalog 里的表，直接给出地址，令牌放在 `CORECUT_CATALOG_TOKEN` 里：只发给 catalog，从不保存。",
+              "catalog 为这张表签发临时 S3 密钥时，Corecut 会直接用。暂不支持 OAuth2，也不支持 Glue、S3 Tables 这类用 SigV4 签名的 catalog。",
+              "表里有上百万个对象时，加 `--no-orphans` 只列元数据目录。适用于 Iceberg、Delta 和 Lance。",
             ],
             asOf: "v11.0.0",
           },
           {
             title: "会改动我的存储桶或数据表吗？",
-            body: "不会。Corecut 严格只读，从不向存储写入数据，也不会替你执行任何维护语句。",
+            body: "不会。Corecut 从不写入存储，也不会替你运行维护语句。",
             steps: [
               "`corecut undelete` 只写出脚本，由你看过之后用自己的权限运行。前提是存储会保留已删除的文件：S3 要开版本控制，Google Cloud 和 Azure 要开软删除。",
               "`corecut rescue` 把新表的元数据写到本地文件夹，坏掉的原表不动。原来的文件要留着，新表仍然读它们。",
-              "先用 `--dry-run` 只列举并估算请求数，再用 `--max-requests` 或 `--max-transfer-mb` 设好硬性预算。",
-              "S3 认证沿用标准 AWS 凭证链，可用命令行参数覆盖配置、自定义服务地址、区域、路径风格或匿名访问。",
-              "分享 `.corecut` 快照前，可加 `--redact` 对表名、路径和统计值脱敏。",
+              "`--dry-run` 先列出并估算请求数，不读任何文件尾；`--max-requests` 和 `--max-transfer-mb` 是硬上限。",
+              "S3 登录沿用标准的 AWS 方式，也可以用命令行参数另外指定配置、服务地址、区域、路径风格或匿名访问。",
+              "分享 `.corecut` 快照之前，加 `--redact` 可以隐去名称、路径和统计值。",
             ],
             asOf: "v11.0.0",
           },
           {
             title: "可以接进 CI 或给编码 Agent 调用吗？",
-            body: "可以。扫描、检查和模拟都支持 `--json` 输出与约定退出码，适合定时巡检和自动化关卡。",
+            body: "可以。扫描、检查和模拟都能输出 `--json`，退出码固定，可以定时自动运行。",
             steps: [
-              "`--fail-on <low|medium|high|critical>` 在命中对应严重级别时返回退出码 6；`--annotations github` 会输出 GitHub Actions 注解。",
-              "`--keep-history <dir>` 把每次快照存进共享历史目录，供 `corecut rank` 和桌面端“历史”页读取。",
-              "`corecut mcp --allow-root <dir>` 以 stdio 提供只读诊断、模拟与 SQL 工具；本地访问严格限制在 `--allow-root` 内，且默认拒绝回环和内网地址（需传 `--allow-internal-hosts` 才放行）。",
+              "`--fail-on <low|medium|high|critical>`：发现的问题达到这个级别时，以退出码 6 结束；`--annotations github` 输出 GitHub Actions 注解。",
+              "`--keep-history <dir>` 把每次扫描存进同一个文件夹，`corecut rank` 和桌面端的“历史”页都从这里读。",
+              "`corecut mcp --allow-root <dir>` 通过 stdio 提供只读的查看、模拟和 SQL 工具。本地只能访问 `--allow-root` 里的内容；本机和内网地址默认拒绝，除非加上 `--allow-internal-hosts`。",
             ],
             asOf: "v11.0.0",
           },

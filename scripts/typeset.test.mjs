@@ -1,7 +1,7 @@
 // node --test scripts/typeset.test.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pieces } from "../src/lib/typeset.ts";
+import { commandHtml, pieces } from "../src/lib/typeset.ts";
 
 /** The copy with `|` where a Chinese line may break between two characters. */
 const marked = (text) =>
@@ -44,4 +44,17 @@ test("an English paragraph does not end on one short word, nor split a short asi
     wraps: false,
   });
   assert.ok(pieces("It runs each remedy (A B A B) and keeps what helps.").some((piece) => piece.text === "(A B A B)"));
+});
+
+test("a number after a clause mark starts a phrase of its own", () => {
+  const texts = pieces("240 句错的漏掉 20 句，248 句对的误标 12 句，都算进去。").map((piece) => piece.text);
+  assert.ok(texts.every((text) => !text.includes("，248")));
+});
+
+test("a Latin name does not carry a whole phrase to the last line", () => {
+  assert.equal(pieces("表可以在 Hugging Face 或 Iceberg REST catalog 中。").at(-1).text, "catalog 中。");
+});
+
+test("what follows a command's -- stays with it", () => {
+  assert.ok(commandHtml("claude mcp add corecut -- corecut mcp").includes(">-- corecut mcp<"));
 });

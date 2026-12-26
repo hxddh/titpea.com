@@ -15,7 +15,7 @@ export default defineProduct({
   sectionIndex: true,
   en: {
     title: "StorageOps",
-    description: "A Pi Coding Agent extension and skill pack for diagnosing S3-compatible object storage.",
+    description: "Adds tools and skills for diagnosing S3-compatible object storage to the Pi coding agent.",
     eyebrow: "Storage troubleshooting for Pi",
     headline: "Diagnose object storage problems without leaving Pi.",
     lead: "Troubleshoot object storage inside Pi, the open-source coding agent, using the logs and traces you bring. No cloud account is needed.",
@@ -145,7 +145,7 @@ export default defineProduct({
   },
   zh: {
     title: "StorageOps",
-    description: "面向 S3 兼容对象存储的 Pi Coding Agent 扩展与技能包。",
+    description: "给编码 Agent Pi 加上排查 S3 兼容对象存储的工具和技能。",
     eyebrow: "Pi 存储排障扩展",
     headline: "不离开 Pi 就能排查对象存储问题",
     lead: "在开源编码 Agent Pi 里，用你提供的日志和 trace 排查对象存储问题，不需要云账号。",
@@ -168,7 +168,7 @@ export default defineProduct({
       items: [
         "作为一个扩展包支持 Pi 1.0 及以上版本；`storageops install` 会清掉 0.8.x 留下的零散文件。",
         "只读排查模式默认关闭 `bash`、`edit` 和 `write`，改用 `run_analyzer`。",
-        "`search_cases` 取代 `search_memory` 检索脱敏案例，所有技能统一根因名称。",
+        "`search_cases` 取代 `search_memory`；各个技能对同一种故障用同一个名称。",
       ],
     },
     stack: ["Python", "Pi", "S3 兼容"],
@@ -232,8 +232,11 @@ export default defineProduct({
             title: "覆盖的故障",
             body: "AccessDenied、SignatureDoesNotMatch、SlowDown、校验和不匹配，以及读到过期数据。",
           },
-          { title: "以往的诊断可检索", body: "`search_cases` 检索以往的诊断；存的是脱敏后的案例记录，不是对话原文。" },
-          { title: "不动你的存储", body: "它最多 trace 一条你给的命令，任何改动都由你自己来做。" },
+          {
+            title: "以前的诊断，查得到",
+            body: "`search_cases` 查找以前的诊断。存下来的是抹去敏感信息的案例，不是对话原文。",
+          },
+          { title: "不动你的存储", body: "它最多抓取一条命令的流量，而且就是你给的那条。要改什么，由你自己来改。" },
         ],
       },
       {
