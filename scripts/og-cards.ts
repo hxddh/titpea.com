@@ -10,7 +10,7 @@ import { site, ui } from "../src/content/site.ts";
 import { type ImageShowcase, type Product } from "../src/content/schema.ts";
 
 /** Bump when the drawing in generate-og-images.ts changes, so every card is redrawn. */
-export const OG_GENERATOR_VERSION = 2;
+export const OG_GENERATOR_VERSION = 3;
 
 export const ogManifestPath = new URL("../design/og-manifest.json", import.meta.url);
 

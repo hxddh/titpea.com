@@ -1,99 +1,98 @@
 #!/usr/bin/env bash
-# World Machine's own window at 2x under Xvfb, in English and Chinese, driven the
-# way its scripts/release-shots.sh drives it (that script shoots at 1x only).
-#   (in the checkout) SKIP_BUILD= scripts/release-shots.sh /tmp/x first   builds it
+# World Machine's own window under Xvfb, in English and Chinese: the harbour with a
+# thing about to be put down (where), the album (album) and one scene from start to
+# finish (scene: a picture at 2x and the recording), and its key art for Home (keyart).
 #   APP_REPO=../world-machine OUT=/tmp/wm scripts/captures/world-machine.sh [en|zh ...]
-# Needs xvfb, xdotool, x11-utils, x11-apps, ImageMagick and a Vulkan software driver.
+# Needs xvfb, xdotool, ImageMagick, ffmpeg, GPUI's Linux libraries (its
+# .github/workflows/release-shots.yml) and a Vulkan software driver. That driver paints
+# about five frames a second, so the build made here can slow the game's clock
+# (WM_SLOW) and the recording is sped up by as much: every frame is the game's own.
 set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "${APP_REPO:-../world-machine}" && pwd)"
-BIN="${BIN:-$REPO/target/release}"
 OUT="${OUT:-/tmp/world-machine}"
-mkdir -p "$OUT"
-SCREEN="${SHOTS_DISPLAY:-93}"
+BIN="$REPO/target/release"
 WORK="$(mktemp -d)"
-Xvfb ":$SCREEN" -noreset -screen 0 2600x2000x24 >/dev/null 2>&1 &
-XVFB=$!
-APP=""
+mkdir -p "$OUT"
+APP="" XVFB=""
 trap 'kill $APP $XVFB 2>/dev/null || true; rm -rf "$WORK"' EXIT
+
+if [ -z "${SKIP_BUILD:-}" ]; then
+  clock="$REPO/apps/world-machine-desktop/src/window.rs"
+  cp "$clock" "$WORK/window.rs"
+  sed -i 's/let seconds = now.duration_since(self.last).as_secs_f32().min(0.1);/let slow = std::env::var("WM_SLOW").ok().and_then(|n| n.parse::<f32>().ok()).unwrap_or(1.0); let seconds = (now.duration_since(self.last).as_secs_f32() \/ slow).min(0.1);/' "$clock"
+  cmp -s "$clock" "$WORK/window.rs" && { echo "the clock has moved in window.rs" >&2; exit 1; }
+  (cd "$REPO" && cargo build --locked --release -p world-machine-desktop --features linux-window --bins --examples) || built=no
+  cp "$WORK/window.rs" "$clock"
+  [ -z "${built:-}" ] || exit 1
+  cp "$HERE/world-machine-keyart.rs" "$REPO/worlds/harbour-art/examples/keyart.rs"
+  (cd "$REPO" && cargo run --locked --release -p harbour-art --example keyart -- "$OUT")
+  rm "$REPO/worlds/harbour-art/examples/keyart.rs"
+fi
+
+open() { # save, scale, window size in pixels, how slowly time goes
+  WM_SLOW="$4" WORLD_MACHINE_NO_UPDATE_CHECK=1 GPUI_X11_SCALE_FACTOR="$2" WORLD_MACHINE_FOLDER="$1" \
+    "$BIN/world-machine-desktop" >"$WORK/app.log" 2>&1 &
+  APP=$!
+  sleep 6
+  WINDOW="$(xdotool search --onlyvisible --name '^World Machine$' | head -n 1)"
+  # shellcheck disable=SC2086
+  xdotool windowmove "$WINDOW" 0 0 windowsize "$WINDOW" $3 windowfocus "$WINDOW" mousemove 2879 1799
+  sleep 8
+}
+close() {
+  kill "$APP"
+  wait "$APP" 2>/dev/null || true
+}
+shot() { import -window "$WINDOW" "$OUT/$1-$LOCALE.png"; }
+
+SCREEN="${SHOTS_DISPLAY:-94}"
+Xvfb ":$SCREEN" -noreset -screen 0 2880x1800x24 >/dev/null 2>&1 &
+XVFB=$!
 export DISPLAY=":$SCREEN"
 sleep 2
 
-# The app's windows are told apart by size: Home 760x760, a World 1100x900.
-window() {
-  timeout 5 xwininfo -root -tree | awk -v s="$1" 'index($0, " " s "+") {print $1; exit}'
-}
-wait_window() {
-  for _ in $(seq 1 300); do
-    [ -n "$(window "$1")" ] && return 0
-    sleep 0.2
-  done
-  echo "no $1 window" >&2
-  tail -5 "$WORK/app.log" >&2
-  return 1
-}
-press() {
-  local w
-  w=$(window 2200x1800)
-  xdotool windowfocus "$w"
-  xdotool key --window "$w" "$1"
-  sleep "$2"
-}
-# Every look painted for the hour: the last frame in the app's own frame log says so.
-settle() {
-  for _ in $(seq 1 90); do
-    sleep 2
-    [ "$(tail -n 1 "$WORK/frames.log" | awk '{print $5}')" = 1 ] && break
-  done
-  sleep 3
-}
-shot() {
-  settle
-  xwd -id "$(window 2200x1800)" -silent | convert xwd:- -alpha off "$OUT/$1-$LOCALE.png"
-  echo "$1-$LOCALE.png"
-}
-open_world() { # days lived, hour of the day, hours away
-  mkdir -p "$WORK/$LOCALE/home" "$WORK/$LOCALE/Worlds" "$WORK/$LOCALE/packs"
-  rm -f "$WORK/$LOCALE/Worlds/"*
-  "$BIN/examples/harness_world" "$WORK/$LOCALE/Worlds" "harbour-$1" "$1" >/dev/null
-  [ -z "${3:-}" ] || "$BIN/examples/pretend_away" "$WORK/$LOCALE/Worlds" "$3" >/dev/null
-  xdotool mousemove 2590 1990
-  : >"$WORK/frames.log"
-  HOME="$WORK/$LOCALE/home" WORLD_MACHINE_LIBRARY_DIR="$WORK/$LOCALE/Worlds" \
-    WORLD_MACHINE_INCLUDED_PACKS_DIR="$WORK/$LOCALE/packs" WORLD_MACHINE_NO_UPDATE_CHECK=1 \
-    WORLD_MACHINE_APPEARANCE=light WORLD_MACHINE_HOUR="$2" WORLD_MACHINE_LANGUAGE="$LOCALE_ID" \
-    GPUI_X11_SCALE_FACTOR=2 WORLD_GPUI_FRAME_LOG="$WORK/frames.log" "$BIN/world-machine-desktop" >"$WORK/app.log" 2>&1 &
-  APP=$!
-  wait_window 1520x1520
-  sleep 4
-  local home
-  home=$(window 1520x1520)
-  xdotool windowfocus "$home"
-  xdotool key --window "$home" Return
-  wait_window 2200x1800
-  sleep 12
-}
-close_world() {
-  kill "$APP"
-  wait "$APP" 2>/dev/null || true
-  APP=""
-}
-
 for LOCALE in "${@:-en}"; do
-  LOCALE_ID=$([ "$LOCALE" = zh ] && echo zh-Hans || echo en)
-  open_world 34 12 # day 35: chapter 3 ends
-  press Return 8
-  shot chapter
-  close_world
-  open_world 20 19 # dusk, with the day begun
-  press Return 8
-  shot dusk
-  close_world
-  open_world 1001 12 # the third year, from further out
-  press Return 6
-  for _ in 1 2 3 4; do press minus 5; done
-  xdotool mousemove --window "$(window 2200x1800)" 1815 167 click 1 # the first-use hint, closed
+  LANGUAGE_ID=$([ "$LOCALE" = zh ] && echo zh-Hans || echo en)
+  "$BIN/examples/harbour" "$WORK/spring-$LOCALE" 96 "$LANGUAGE_ID"
+  open "$WORK/spring-$LOCALE" 2 "2880 1800" 1
+  xdotool key a
+  sleep 9 # its photographs are painted one by one
+  shot album
+  close
+
+  "$BIN/examples/harbour" "$WORK/autumn-$LOCALE" 40 "$LANGUAGE_ID"
+  open "$WORK/autumn-$LOCALE" 2 "2880 1800" 1
+  xdotool key 3
   sleep 1
-  xdotool mousemove 2590 1990
-  shot years
-  close_world
+  shot where
+  xdotool key Return # the bottle's scene, and its page
+  sleep 30
+  xdotool key Return # the next day, which brings a postbox
+  sleep 6
+  close
+
+  cp -r "$WORK/autumn-$LOCALE" "$WORK/again"
+  open "$WORK/again" 2 "2880 1800" 4
+  xdotool key 3
+  sleep 4
+  xdotool key Return
+  sleep "${BUBBLE:-20}"
+  shot scene
+  close
+  rm -r "$WORK/again"
+
+  open "$WORK/autumn-$LOCALE" 1.25 "1500 938" 10
+  sleep 6
+  ffmpeg -v error -y -f x11grab -draw_mouse 0 -framerate 30 -video_size 1500x938 -i ":$SCREEN" -t 134 \
+    -c:v libx264 -preset ultrafast -qp 0 "$WORK/$LOCALE.mkv" &
+  RECORDER=$!
+  sleep 5
+  xdotool key 3
+  sleep 14
+  xdotool key Return
+  wait "$RECORDER"
+  close
+  ffmpeg -v error -y -i "$WORK/$LOCALE.mkv" -vf "setpts=PTS/10,fps=30" -an -c:v libx264 -preset slow -crf 24 \
+    -pix_fmt yuv420p -movflags +faststart "$OUT/scene-$LOCALE.mp4"
 done

@@ -5,15 +5,27 @@
 // Home shows the shelf of app icons in two rows. The ground is the
 // product's own (tokens.css, --scene). `npm run assets:og [slug ...]` rewrites them
 // and records their input fingerprints in design/og-manifest.json (og-cards.ts).
+// Chromium sets the text in the site's own Inter (PW_CHROMIUM names another binary).
 import fs from "node:fs/promises";
+import { chromium } from "playwright";
 import sharp, { type OverlayOptions } from "sharp";
 import { cards, ogFingerprint, ogManifestPath, readOgManifest, type Card } from "./og-cards.ts";
 
 const escape = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
-/** Greedy word wrap; resvg has no text layout of its own. */
+/** Word wrap (SVG text has no layout of its own), with lines as even as their number allows. */
 function wrap(text: string, maxChars: number) {
+  const lines = greedyWrap(text, maxChars);
+  for (let chars = maxChars - 1; chars > 0; chars -= 1) {
+    const evener = greedyWrap(text, chars);
+    if (evener.length > lines.length) break;
+    lines.splice(0, lines.length, ...evener);
+  }
+  return lines;
+}
+
+function greedyWrap(text: string, maxChars: number) {
   const lines: string[] = [];
   let line = "";
   for (const word of text.split(" ")) {
@@ -28,9 +40,27 @@ function wrap(text: string, maxChars: number) {
   return lines;
 }
 
-const sans = "-apple-system, 'SF Pro Display', Inter, 'Helvetica Neue', Arial, sans-serif";
+const sans = "Inter";
 const W = 1200;
 const H = 630;
+
+const interFile = (await fs.readdir("public/fonts")).find((name) => name.startsWith("inter-"))!;
+const inter = (await fs.readFile(`public/fonts/${interFile}`)).toString("base64");
+const browser = await chromium.launch(
+  process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : undefined,
+);
+const page = await browser.newPage({ viewport: { width: W, height: H } });
+
+/** The drawing as a picture, its text in Inter. */
+async function rasterize(svg: string) {
+  await page.setContent(`<style>
+    @font-face { font-family: Inter; font-weight: 100 900; src: url(data:font/woff2;base64,${inter}); }
+    body { margin: 0; }
+    svg { display: block; }
+  </style>${svg}`);
+  await page.evaluate(() => document.fonts.ready);
+  return page.screenshot();
+}
 
 /** The product's flat ground, and the shadow under its screenshot. */
 const ground = (card: Card) => `<defs>
@@ -56,7 +86,7 @@ async function roundedImage(file: string, width: number, height: number, radius:
 }
 
 // The split card's copy column ends above the footer (titpea.com at y 578).
-const splitBodyBottom = 540;
+const splitBodyBottom = 510;
 
 /**
  * The headline and the summary whole, never cut: the headline at 62px when it
@@ -104,7 +134,7 @@ async function splitCard(card: Card) {
   ${ground(card)}
   <rect x="${shotX + 20}" y="${shotY + 34}" width="${shotWidth - 40}" height="${shotHeight}" rx="18" fill="#000000" fill-opacity=".36" filter="url(#shadow)"/>
   <text x="72" y="${eyebrowY}" fill="${card.ink}" fill-opacity=".84" font-family="${sans}" font-size="30" font-weight="600">${escape(card.eyebrow)}</text>
-  <text fill="${card.ink}" font-family="${sans}" font-size="${titleSize}" font-weight="600" letter-spacing="-2.2">${textLines(titleLines, 72, titleTop, titleStep)}</text>
+  <text fill="${card.ink}" font-family="${sans}" font-size="${titleSize}" font-weight="600" letter-spacing="-.03em">${textLines(titleLines, 72, titleTop, titleStep)}</text>
   <text fill="${card.ink}" fill-opacity=".84" font-family="${sans}" font-size="26">${textLines(bodyLines, 72, bodyTop, 36)}</text>
   <text x="72" y="578" fill="${card.ink}" font-family="${sans}" font-size="22" font-weight="600">titpea.com</text>
 </svg>`;
@@ -112,7 +142,10 @@ async function splitCard(card: Card) {
   const visible = await sharp(shot).extract({ left: 0, top: 0, width: visibleWidth, height: visibleHeight }).toBuffer();
   const layers: OverlayOptions[] = [{ input: visible, left: shotX, top: shotY }];
   if (hasIcon) layers.push({ input: await roundedImage(card.icons![0], 96, 96, 22), left: 72, top: 96 });
-  return sharp(Buffer.from(svg)).composite(layers).png().toBuffer();
+  return sharp(await rasterize(svg))
+    .composite(layers)
+    .png()
+    .toBuffer();
 }
 
 /** Centered card: icons (if any), eyebrow, headline, and body over the wash. */
@@ -137,7 +170,7 @@ async function centeredCard(card: Card) {
   <text x="600" y="82" text-anchor="middle" fill="${card.ink}" font-family="${sans}" font-size="24" font-weight="600">titpea.com</text>`
   }
   <text x="600" y="${titleTop - 88}" text-anchor="middle" fill="${card.ink}" fill-opacity=".84" font-family="${sans}" font-size="30" font-weight="600">${escape(card.eyebrow)}</text>
-  <text text-anchor="middle" fill="${card.ink}" font-family="${sans}" font-size="${titleSize}" font-weight="600" letter-spacing="-3">${textLines(titleLines, 600, titleTop, titleSize * 1.04)}</text>
+  <text text-anchor="middle" fill="${card.ink}" font-family="${sans}" font-size="${titleSize}" font-weight="600" letter-spacing="-.03em">${textLines(titleLines, 600, titleTop, titleSize * 1.04)}</text>
   <text text-anchor="middle" fill="${card.ink}" fill-opacity=".84" font-family="${sans}" font-size="30">${textLines(bodyLines, 600, bodyTop, 42)}</text>
   ${icons.length ? `<text x="600" y="586" text-anchor="middle" fill="${card.ink}" font-family="${sans}" font-size="22" font-weight="600">titpea.com</text>` : ""}
 </svg>`;
@@ -149,7 +182,10 @@ async function centeredCard(card: Card) {
       top: 60 + Math.floor(index / perRow) * (iconSize + iconGap),
     })),
   );
-  return sharp(Buffer.from(svg)).composite(layers).png().toBuffer();
+  return sharp(await rasterize(svg))
+    .composite(layers)
+    .png()
+    .toBuffer();
 }
 
 export const renderOg = (card: Card) => (card.screenshot ? splitCard(card) : centeredCard(card));
@@ -168,6 +204,7 @@ for (const card of selected) {
   manifest[card.file] = ogFingerprint(card);
   console.log(`generated ${card.file}`);
 }
+await browser.close();
 // Keyed by image file, in site order; npm run check compares it with the cards.
 const ordered = Object.fromEntries(
   cards.filter((card) => manifest[card.file]).map((card) => [card.file, manifest[card.file]]),
