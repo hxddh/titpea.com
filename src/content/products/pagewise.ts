@@ -1,9 +1,8 @@
 import { defineProduct } from "../schema";
 
-// Pictures: the app's UI harness at 25.0.0. The hero closes the assistant
-// panel, asks from the margin bar, and shows the scripted answer's three
-// cards beside page 1; the search showcase was captured at 24.0.0, and the
-// chart's numbers are the 200 MB scenario of its own probe (scripts/perf-probe.mjs)
+// Pictures: the app's UI harness at 53.0.0 (scripts/captures/pagewise.mjs).
+// The hero closes the assistant panel, asks from the margin bar, and shows the
+// scripted answer's notes beside page 1; the showcase is a search. The chart's numbers are the 200 MB scenario of its own probe (scripts/perf-probe.mjs)
 // at 53.0.0 (medians; memory is the renderer process’s own, RssAnon), beside the same build made to read whole files.
 export default defineProduct({
   slug: "pagewise",
@@ -60,7 +59,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "Illustration: a sample agreement and a scripted answer, checked against the page.",
-      asOf: "v51.0.0",
+      asOf: "v53.0.0",
     },
     showcases: [
       {
@@ -71,7 +70,7 @@ export default defineProduct({
         title: "Search the whole document.",
         body: "Every match names its page; search runs on your computer, with no model.",
         caption: "The sample agreement that comes with PageWise.",
-        asOf: "v51.0.0",
+        asOf: "v53.0.0",
       },
       {
         kind: "chart",
@@ -158,7 +157,7 @@ export default defineProduct({
               "Or use Ollama on your machine.",
               "Keys are bound to each connection’s origin and stored in Windows Credential Manager or the Linux Secret Service, or an owner-only file on macOS (kept in session memory only if the store refuses).",
             ],
-            asOf: "v51.0.0",
+            asOf: "v53.0.0",
           },
           {
             title: "Can it miss something?",
@@ -167,7 +166,7 @@ export default defineProduct({
               "In the background, PageWise reads at most 50 pages that have no text; the rest are read when needed, or all at once with “Read pages with no text”.",
               "A single question recognises up to 10 scanned pages by default, and a sentence stating something is absent ends with a “not in the document” mark.",
             ],
-            asOf: "v51.0.0",
+            asOf: "v53.0.0",
           },
           {
             title: "Can a found citation still be wrong?",
@@ -178,7 +177,7 @@ export default defineProduct({
               "A prohibition with an exception, such as “without consent”, is intentionally left unjudged to avoid false alarms, so leaving out a condition can still pass.",
               "Text read from a scan can be misread, so a citation on a scanned page may say “check the page”.",
             ],
-            asOf: "v52.0.0",
+            asOf: "v53.0.0",
           },
         ],
       },
@@ -222,7 +221,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "示意图：示例协议与预设的回答，引用已与原文核对。",
-      asOf: "v51.0.0",
+      asOf: "v53.0.0",
     },
     showcases: [
       {
@@ -233,7 +232,7 @@ export default defineProduct({
         title: "整份文档都能搜",
         body: "每处匹配都标明页码；搜索在本机进行，不需要模型。",
         caption: "示例协议，内容为虚构。",
-        asOf: "v51.0.0",
+        asOf: "v53.0.0",
       },
       {
         kind: "chart",
@@ -320,7 +319,7 @@ export default defineProduct({
               "也可以直接使用本机的 Ollama。",
               "密钥与服务地址绑定，存在 Windows 凭据管理器或 Linux Secret Service 里，macOS 上存在仅本人可读的文件里；若系统拒存，仅留在本次会话内存，绝不明文落盘。",
             ],
-            asOf: "v51.0.0",
+            asOf: "v53.0.0",
           },
           {
             title: "会漏掉内容吗？",
@@ -329,7 +328,7 @@ export default defineProduct({
               "后台最多自动识别 50 页没有文字层的扫描页，其余按需识别，也可手动触发“识别无文字页面”。",
               "单次提问默认最多识别 10 页扫描页；文档里确实没写的内容会带“文档未提及”标记。",
             ],
-            asOf: "v51.0.0",
+            asOf: "v53.0.0",
           },
           {
             title: "找到原文的引用还会错吗？",
@@ -340,7 +339,7 @@ export default defineProduct({
               "带例外条件的禁令（如“未经同意不得转让”）为避免误报暂不自动判矛盾，漏掉前提条件时仍可能放过。",
               "扫描页识别出来的文字可能有误读，这类引用会标为“请看原页”。",
             ],
-            asOf: "v52.0.0",
+            asOf: "v53.0.0",
           },
         ],
       },

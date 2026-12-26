@@ -183,29 +183,29 @@
   },
   "goban": {
     "repo": "hxddh/goban",
-    "version": "v12.0.0",
+    "version": "v13.0.0",
     "published": "2026-12-26",
     "history": [
+      { "version": "v13.0.0", "published": "2026-12-26", "title": "v13.0.0" },
       { "version": "v12.0.0", "published": "2026-12-26", "title": "v12.0.0" },
       { "version": "v11.0.0", "published": "2026-12-25", "title": "v11.0.0" },
       { "version": "v10.0.0", "published": "2026-12-25", "title": "v10.0.0" },
-      { "version": "v9.0.1", "published": "2026-12-24", "title": "v9.0.1" },
-      { "version": "v9.0.0", "published": "2026-12-24", "title": "v9.0.0" }
+      { "version": "v9.0.1", "published": "2026-12-24", "title": "v9.0.1" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v12.0.0" }
+    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v13.0.0" }
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",
-    "version": "v24.0.0",
-    "published": "2026-12-25",
+    "version": "v25.0.0",
+    "published": "2026-12-26",
     "history": [
+      { "version": "v25.0.0", "published": "2026-12-26", "title": "Goban Studio v25.0.0" },
       { "version": "v24.0.0", "published": "2026-12-25", "title": "Goban Studio v24.0.0" },
       { "version": "v23.0.0", "published": "2026-12-25", "title": "Goban Studio v23.0.0" },
       { "version": "v22.0.0", "published": "2026-12-24", "title": "Goban Studio v22.0.0" },
-      { "version": "v21.0.0", "published": "2026-12-24", "title": "Goban Studio v21.0.0" },
-      { "version": "v20.0.0", "published": "2026-12-24", "title": "Goban Studio v20.0.0" }
+      { "version": "v21.0.0", "published": "2026-12-24", "title": "Goban Studio v21.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v24.0.0" }
+    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v25.0.0" }
   },
   "chessboard": {
     "repo": "hxddh/chessboard",

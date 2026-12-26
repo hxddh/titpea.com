@@ -6,7 +6,7 @@
  *
  *   git clone https://github.com/hxddh/goban /tmp/board-apps/goban
  *   git clone https://github.com/hxddh/chessboard /tmp/board-apps/chessboard
- *   git -C /tmp/board-apps/goban checkout v12.0.0
+ *   git -C /tmp/board-apps/goban checkout v13.0.0
  *   git -C /tmp/board-apps/chessboard checkout v37.0.0
  *   (chessboard) npm ci && node scripts/gen-engine-src.mjs && node scripts/gen-maia-src.mjs && node scripts/bundle.mjs
  *   (gen-maia-src writes the Maia nets the app ships since 13.0, as its own scripts/sync-dist.mjs does)
@@ -19,7 +19,7 @@ import path from "node:path";
 export const appsRoot = process.env.BOARD_APPS ?? "/tmp/board-apps";
 
 /** Bump these, re-check out, and re-run both scripts when a new release ships. */
-export const pinned = { goban: "v12.0.0", chessboard: "v37.0.0" };
+export const pinned = { goban: "v13.0.0", chessboard: "v37.0.0" };
 
 export function assertPinned(app) {
   const dir = path.join(appsRoot, app);
@@ -39,10 +39,21 @@ export function assertPinned(app) {
   return path.join(dir, "src/web");
 }
 
-// Black completes five down the g file on move 11; the record ends there.
+// The app's own engine playing both sides, Black at Hard and White at Even:
+// Black completes five down the e file on move 29.
 export const GOMOKU_SGF = `(;GM[1]FF[4]SZ[15]AP[Goban:capture]
-;B[hh];W[ih];B[gh];W[hg];B[gi];W[ig];B[gj];W[jh];B[gk];W[kh]
-;B[gl]
+;B[hh];W[ig];B[hf];W[hg];B[gg];W[ii];B[gf];W[if];B[ie];W[fh]
+;B[he];W[je];B[gh];W[ge];B[fg];W[id];B[ef];W[ij];B[ih];W[de]
+;B[ff];W[df];B[ee];W[dd];B[eh];W[di];B[eg];W[ed];B[ei]
+)`;
+
+// The engine again, Black at Beginner and White at Normal: Black gives up the
+// initiative at move 17 and leaves an open three unblocked at move 27, so the
+// review has something to name.
+export const GOMOKU_REVIEW_SGF = `(;GM[1]FF[4]SZ[15]AP[Goban:capture]
+;B[hh];W[ig];B[gi];W[hi];B[hj];W[gg];B[fh];W[eg];B[fg];W[gh]
+;B[fj];W[fi];B[ej];W[gj];B[fk];W[ih];B[ek];W[dl];B[ik];W[jl]
+;B[hk];W[gk];B[if];W[ji];B[gf];W[jk];B[di];W[jj];B[jh];W[jm]
 )`;
 
 // Short decisive miniature with enough moves for a review curve.
