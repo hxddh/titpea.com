@@ -36,12 +36,12 @@ export default defineProduct({
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
     releaseHighlights: {
-      version: "v5.0.2",
-      written: "2026-12-25",
+      version: "v5.0.3",
+      written: "2026-12-26",
       items: [
-        "`diff` over many small directories is several times faster, with far fewer listing requests.",
-        "When S3 leaves a checkpoint write unanswered, a part already committed is no longer deleted.",
-        "Damaged XML from a store stops the run at once instead of being retried.",
+        "Resumable runs that write to S3 now work on stores without conditional writes.",
+        "A part that was saved just before an error is recognised and kept, not deleted.",
+        "A bucket in another region stops the run at once and names the region to use; secrets in a store’s error messages are blanked out.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -209,11 +209,11 @@ export default defineProduct({
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
     },
     releaseHighlights: {
-      version: "v5.0.2",
+      version: "v5.0.3",
       items: [
-        "`diff` 对比大量小目录时快了好几倍，列举请求也少得多。",
-        "S3 没有明确答复检查点是否写成时，不再误删已经提交的分片。",
-        "存储返回损坏的 XML 时立即报错停下，不再反复重试。",
+        "直接写入 S3 的可续传任务，现在也能用在不支持条件写入的存储上。",
+        "出错前其实已经存好的分片会被认出来并保留，不再误删。",
+        "存储桶在别的区域时立刻停下，并告诉你该用哪个区域；存储返回的错误信息里的密钥会被抹掉。",
       ],
     },
     stack: ["Rust", "S3 兼容"],

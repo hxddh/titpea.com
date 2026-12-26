@@ -3,7 +3,8 @@ import { defineProduct } from "../schema";
 // Pictures: the app's UI harness at 25.0.0. The hero closes the assistant
 // panel, asks from the margin bar, and shows the scripted answer's three
 // cards beside page 1; the search showcase was captured at 24.0.0, and the
-// opening-probe chart showcase records the measured numbers from v45–v46.
+// chart's numbers are the 200 MB scenario of its own probe (scripts/perf-probe.mjs)
+// at 53.0.0, median of four runs, beside the same build made to read whole files.
 export default defineProduct({
   slug: "pagewise",
   line: "everyday",
@@ -74,17 +75,17 @@ export default defineProduct({
       },
       {
         kind: "chart",
-        title: "0.55 s and 16 MB on a 200 MB scan",
-        body: "Large PDFs (24 MB and up) read by byte range instead of loading the whole file, and a shared PDF worker paints regular documents sooner.",
-        caption: "Measured in PageWise’s own opening probes; lower is better.",
-        asOf: "v46.0.0",
+        title: "A 200 MB scan opens in 17 MB of memory",
+        body: "PDFs of 24 MB or more are read piece by piece as you turn pages, never loaded whole, so the first page also shows sooner.",
+        caption: "Median of four runs of PageWise’s own speed test, on Linux; lower is better.",
+        asOf: "v53.0.0",
         chart: {
           groups: [
             {
               label: "200 MB scanned PDF · first page",
               rows: [
-                { label: "Byte-range", seconds: 0.55, display: "0.55 s", fast: true },
-                { label: "Whole-file", seconds: 1.0, display: "1.00 s" },
+                { label: "Byte-range", seconds: 0.39, display: "0.39 s", fast: true },
+                { label: "Whole-file", seconds: 0.54, display: "0.54 s" },
               ],
               resources: {
                 title: "Memory on the 200 MB scan",
@@ -93,8 +94,8 @@ export default defineProduct({
                     label: "Byte-range",
                     fast: true,
                     values: [
-                      { value: "16 MB", label: "page memory" },
-                      { value: "0.55 s", label: "first page" },
+                      { value: "17 MB", label: "page memory" },
+                      { value: "0.39 s", label: "first page" },
                       { value: "On demand", label: "file reads" },
                     ],
                   },
@@ -102,22 +103,13 @@ export default defineProduct({
                     label: "Whole-file",
                     values: [
                       { value: "215 MB", label: "page memory" },
-                      { value: "1.00 s", label: "first page" },
+                      { value: "0.54 s", label: "first page" },
                       { value: "Full load", label: "file reads" },
                     ],
                   },
                 ],
                 note: "PDFs of 24 MB or more read only the byte ranges needed for the pages you view.",
               },
-            },
-            {
-              label: "Regular PDF · shared worker vs before",
-              rows: [
-                { label: "Page · now", seconds: 0.18, display: "0.18 s", fast: true },
-                { label: "Page · prev", seconds: 0.49, display: "0.49 s" },
-                { label: "Text · now", seconds: 0.285, display: "0.29 s", fast: true },
-                { label: "Text · prev", seconds: 0.58, display: "0.58 s" },
-              ],
             },
           ],
         },
@@ -136,7 +128,7 @@ export default defineProduct({
           },
           {
             title: "200 MB PDFs without waiting",
-            body: "Files over 24 MB read by byte range (0.55 s and 16 MB on a 200 MB scan) so page one paints right away.",
+            body: "Files over 24 MB read by byte range (17 MB of memory on a 200 MB scan) so page one paints right away.",
           },
           {
             title: "Resumable review checklists",
@@ -245,17 +237,17 @@ export default defineProduct({
       },
       {
         kind: "chart",
-        title: "200 MB 扫描件 0.55 秒开首屏",
-        body: "24 MB 以上的大 PDF 按需分块读取而不整份载入，共享的 PDF worker 也让常规文档更快出字。",
-        caption: "取自 PageWise 自身的打开速度实测；越短越好。",
-        asOf: "v46.0.0",
+        title: "打开 200 MB 扫描件，只占 17 MB 内存",
+        body: "24 MB 以上的 PDF 翻到哪里读到哪里，不整份载入，第一页也出来得更快。",
+        caption: "PageWise 自带的速度测试，在 Linux 上跑四次取中位数；越短越好。",
+        asOf: "v53.0.0",
         chart: {
           groups: [
             {
               label: "200 MB 扫描件 · 首屏耗时",
               rows: [
-                { label: "按需分块", seconds: 0.55, display: "0.55 s", fast: true },
-                { label: "整份载入", seconds: 1.0, display: "1.00 s" },
+                { label: "按需分块", seconds: 0.39, display: "0.39 s", fast: true },
+                { label: "整份载入", seconds: 0.54, display: "0.54 s" },
               ],
               resources: {
                 title: "200 MB 扫描件内存占用",
@@ -264,8 +256,8 @@ export default defineProduct({
                     label: "按需分块",
                     fast: true,
                     values: [
-                      { value: "16 MB", label: "页面内存" },
-                      { value: "0.55 s", label: "首屏绘制" },
+                      { value: "17 MB", label: "页面内存" },
+                      { value: "0.39 s", label: "首屏绘制" },
                       { value: "按字节范围", label: "读取方式" },
                     ],
                   },
@@ -273,22 +265,13 @@ export default defineProduct({
                     label: "整份载入",
                     values: [
                       { value: "215 MB", label: "页面内存" },
-                      { value: "1.00 s", label: "首屏绘制" },
+                      { value: "0.54 s", label: "首屏绘制" },
                       { value: "一次性全读", label: "读取方式" },
                     ],
                   },
                 ],
                 note: "24 MB 以上的 PDF 只按需读取当前翻到页面所需的字节范围。",
               },
-            },
-            {
-              label: "常规 PDF · 共享 worker 对比",
-              rows: [
-                { label: "首屏 · 现版", seconds: 0.18, display: "0.18 s", fast: true },
-                { label: "首屏 · 此前", seconds: 0.49, display: "0.49 s" },
-                { label: "文字 · 现版", seconds: 0.285, display: "0.29 s", fast: true },
-                { label: "文字 · 此前", seconds: 0.58, display: "0.58 s" },
-              ],
             },
           ],
         },
@@ -307,7 +290,7 @@ export default defineProduct({
           },
           {
             title: "200 MB 大文档不必干等",
-            body: "24 MB 以上 PDF 按字节范围读取（200 MB 扫描件首屏 0.55 秒、仅占 16 MB），切换文档即画首页。",
+            body: "24 MB 以上 PDF 按字节范围读取（200 MB 扫描件只占 17 MB 内存），切换文档即画首页。",
           },
           {
             title: "核查清单支持断点续跑",

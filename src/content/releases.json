@@ -1,16 +1,16 @@
 {
   "s3-turbo-list": {
     "repo": "hxddh/s3-turbo-list",
-    "version": "v5.0.2",
-    "published": "2026-12-25",
+    "version": "v5.0.3",
+    "published": "2026-12-26",
     "history": [
+      { "version": "v5.0.3", "published": "2026-12-26", "title": "v5.0.3" },
       { "version": "v5.0.2", "published": "2026-12-25", "title": "v5.0.2" },
       { "version": "v5.0.1", "published": "2026-12-25", "title": "v5.0.1" },
       { "version": "v5.0.0", "published": "2026-12-24", "title": "v5.0.0" },
-      { "version": "v4.2.1", "published": "2026-12-23", "title": "v4.2.1" },
-      { "version": "v4.2.0", "published": "2026-12-22", "title": "v4.2.0" }
+      { "version": "v4.2.1", "published": "2026-12-23", "title": "v4.2.1" }
     ],
-    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v5.0.2" }
+    "notes": { "url": "https://github.com/hxddh/s3-turbo-list/releases/tag/v5.0.3" }
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
