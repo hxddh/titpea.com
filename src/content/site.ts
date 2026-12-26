@@ -60,7 +60,7 @@ export const about: { person: Partial<Record<Locale, AboutPerson>> } = {
   person: {
     en: {
       paragraphs: [
-        "I’m hxddh. I build and maintain every tool on this shelf on my own—local-first software for storage, coding agents, everyday reading and board games, without accounts, subscriptions or telemetry.",
+        "I’m hxddh. I build and maintain every tool on this shelf on my own: local-first software for storage, coding agents, everyday reading and board games, without accounts, subscriptions or telemetry.",
         "I like reading, good food and digital gadgets. What I love most is making interesting things, and this site is where they live.",
         "Most of the code is on GitHub. The privacy page says plainly what each tool touches on your machine and on the network; they update often, and the releases page shows what shipped and when.",
       ],
@@ -336,9 +336,8 @@ export const ui: Record<Locale, Ui> = {
     releasesLead: "The latest version of each tool, newest first.",
     releasesEarlier: "Earlier",
     releasesChangedIn: "What changed in {version}",
-    releasesUndatedTitle: "Without synced releases.",
-    releasesUndatedSub:
-      "Their releases are not synced from GitHub or PyPI, so they carry no date. The version is the one each page shows.",
+    releasesUndatedTitle: "Version only.",
+    releasesUndatedSub: "These ship outside GitHub and PyPI, so there is no date to show.",
     privacyMetaTitle: "Privacy — Titpea",
     privacyDescription:
       "Which Titpea tools go online, when, and to whom, and where each keeps your data, with links to every privacy policy.",
@@ -499,8 +498,8 @@ export const ui: Record<Locale, Ui> = {
     releasesLead: "每个工具的最新版本，最新的在前。",
     releasesEarlier: "更早",
     releasesChangedIn: "{version} 的变化",
-    releasesUndatedTitle: "未自动同步版本的工具",
-    releasesUndatedSub: "它们的版本不从 GitHub 或 PyPI 同步，所以没有日期。版本号与各自页面一致。",
+    releasesUndatedTitle: "只有版本号的几个",
+    releasesUndatedSub: "它们不在 GitHub 或 PyPI 上发布，所以这里没有日期。",
     privacyMetaTitle: "隐私 — Titpea",
     privacyDescription: "Titpea 的各个工具什么时候联网、发给谁、数据留在哪里，并链接到各自的隐私政策。",
     privacyHeadline: "哪些工具会联网",

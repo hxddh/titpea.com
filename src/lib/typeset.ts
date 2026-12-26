@@ -54,7 +54,9 @@ function words(text: string): string[] {
     const run = out.at(-1) ?? "";
     const spaced = /\s$/.test(run);
     const measured = amount.test(run) && han.test(segment);
-    const latin = !han.test(segment) && !han.test(last);
+    // A clause mark ends its phrase: the number after it (「20 句，248 句」) starts another.
+    const latin =
+      !han.test(segment) && !han.test(last) && !(CLOSES.test(last) && /\p{Script=Han}[^\p{L}\p{N}]*$/u.test(run));
     const single = segment.length === 1 && han.test(segment);
     const leans = (single && (LEANS_BACK.has(segment) || (last.length === 1 && han.test(last)))) || LEANS_ON.has(last);
     const joins =
@@ -94,6 +96,11 @@ function tailStart(text: string): number {
     if (count > 1 && /[\s，。；：、！？]$/.test(word)) break;
     start -= word.length;
     count += word.replace(/[^\p{L}\p{N}]/gu, "").length;
+  }
+  // A Latin name in the last word would carry a whole phrase to the last line; keep only its end.
+  if (text.length - start > LONG_WORD) {
+    const space = text.slice(0, -TAIL).lastIndexOf(" ") + 1;
+    return space > start ? space : start;
   }
   return start;
 }
@@ -165,7 +172,7 @@ function commandPieces(command: string): string[] {
     const joins =
       last !== undefined &&
       last.length + word.length < 26 &&
-      (last === "|" || last === "--" || (/^--?[\w-]+$/.test(last) && !word.startsWith("-")));
+      (last === "|" || last === "--" || last.startsWith("-- ") || (/^--?[\w-]+$/.test(last) && !word.startsWith("-")));
     if (joins) out[out.length - 1] = `${last} ${word}`;
     else out.push(word);
   }

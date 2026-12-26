@@ -112,11 +112,11 @@ export default defineProduct({
         items: [
           {
             title: "Every request, stage by stage",
-            body: "Splits each backend request into queue, connect, send, TTFB, body and retry backoff.",
+            body: "Each backend request is split into queue, connect, send, first byte, body and the wait before a retry.",
           },
           {
             title: "One remedy per finding",
-            body: "Names the cause and one `op.toml` remedy such as `layers.tail_cut`, leaving impact measurement to `prove`.",
+            body: "It names the cause and one `op.toml` change, such as `layers.tail_cut`. Whether it helps is for `prove` to measure.",
           },
           {
             title: "Proved before you ship",
@@ -128,7 +128,7 @@ export default defineProduct({
           },
           {
             title: "A window or a terminal",
-            body: "Run `oprobe` for a native window on desktop or the same TUI over SSH.",
+            body: "`oprobe` opens a window on a desktop, and the same views in the terminal over SSH.",
           },
           {
             title: "Compare runs side by side",
@@ -231,7 +231,7 @@ export default defineProduct({
     ],
     commands: {
       title: "开始使用",
-      sub: "安装脚本会一并装上应用与命令行；GitHub Releases 另提供 Windows `.msi`、`.deb`/`.rpm` 与纯命令行版。",
+      sub: "安装脚本会装好应用和命令行。GitHub Releases 另有 Windows `.msi`、`.deb`/`.rpm` 和只含命令行的版本。",
       items: [
         {
           comment: "安装（macOS、Linux）",
@@ -239,7 +239,7 @@ export default defineProduct({
           install: { on: ["macos", "linux"] },
         },
         {
-          comment: "在本机剖析一个“行为不良”的 S3 实验室，无需任何账号",
+          comment: "在本机一个故意有毛病的 S3 实验室上试，不用账号",
           command: "oprobe demo",
           capturedOutput:
             "[Attention] 2.5% of HeadObject, 2.6% of GetObject and 2.2% of PutObject requests wait far longer for\n  the server's first byte than their peers (stragglers).\n  lab://demo · small-files · 8.0 s · run 20261226-025214-8757\n  ▲ 1 tail_stragglers (high confidence)\n      20 HeadObject stragglers wait ~261ms for the first byte against ~9.56ms for a typical\n      HeadObject; 126 GetObject stragglers wait ~261ms for the first byte against ~9.58ms for a\n      typical GetObject; 53 PutObject stragglers wait ~261ms for the first byte against ~9.58ms for\n      a typical PutObject; operation p50 9.75ms · p99 261ms\n      remedy: layers.tail_cut + layers.retry.min_delay — re-issue requests far slower than their\n        peers, after a short retry backoff (TailCutLayer + RetryLayer::with_min_delay)\n      note: each cut request is sent again: more requests per operation, and more bytes when the cut\n        one had started its body\n      next: oprobe prove 20261226-025214-8757 tail_stragglers\n  998.1 ops/s · 56.2 MiB/s · p50 9.75ms · p99 261ms · errors 0.00%\n  full profile: oprobe show 20261226-025214-8757 --detail · terms: https://github.com/hxddh/oprobe/blob/v15.0.0/docs/concepts.md#glossary",
@@ -263,11 +263,11 @@ export default defineProduct({
         items: [
           {
             title: "逐阶段看每个请求",
-            body: "把每次后端请求拆成排队、建连、发送、首字节、传输与重试退避。",
+            body: "每个后端请求拆成排队、建连、发送、等首字节、传输和重试前的等待。",
           },
           {
             title: "每条发现只给一个改法",
-            body: "指明原因与一条 `op.toml` 改法（如 `layers.tail_cut`），实际收益交由 `prove` 实测。",
+            body: "说明原因，再给出一处 `op.toml` 改动，例如 `layers.tail_cut`。到底有没有用，由 `prove` 来测。",
           },
           {
             title: "上线之前先证明",
@@ -275,15 +275,15 @@ export default defineProduct({
           },
           {
             title: "剖析生产环境",
-            body: "给自己的 operator 挂上 `oprobe-trace` 层，存出的 `.oprobe` 文件可像本地运行一样打开。",
+            body: "给你自己的 operator 加上 `oprobe-trace` 层，存下的 `.oprobe` 文件和本地运行一样打开。",
           },
           {
             title: "原生窗口或终端",
-            body: "运行 `oprobe` 在桌面打开原生窗口，在无显示环境或 SSH 下打开同一 TUI。",
+            body: "在桌面上运行 `oprobe` 打开窗口；通过 SSH 或没有显示器时，同样的内容在终端里打开。",
           },
           {
             title: "并排对比运行",
-            body: "并排对照两次运行或多个 operator；两份生产记录还会得出结论：变好、没变或变差。",
+            body: "把两次运行或几个 operator 放在一起看。两份生产记录还会得出结论：变好、没变或变差。",
           },
         ],
       },
@@ -314,7 +314,7 @@ export default defineProduct({
           },
           {
             title: "能把它当作 CI 关卡吗？",
-            body: "要谨慎：oprobe 是性能剖析器，不是 CI 关卡，共享存储上的剖析结果每次运行都会有出入。",
+            body: "要谨慎。oprobe 是性能剖析器，不是 CI 关卡；共享存储上的结果，每次都会有出入。",
             steps: [
               "`-o json` 输出一份 JSON 文档，退出码是稳定的。",
               "改动让 operator 变差时，`oprobe prove` 以退出码 3 结束。",

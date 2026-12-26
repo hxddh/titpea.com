@@ -219,7 +219,7 @@ export default defineProduct({
     stack: ["Rust", "S3 兼容"],
     commands: {
       title: "开始使用",
-      sub: "到 GitHub Releases 下载对应平台的二进制文件，用 `SHA256SUMS` 校验，再以 `s3tl` 放进 `PATH`。",
+      sub: "到 GitHub Releases 下载对应平台的程序，用 `SHA256SUMS` 校验，改名为 `s3tl` 放进 `PATH`。",
       items: [
         {
           comment: "查看配置，再用几个请求探测端点",
@@ -308,11 +308,11 @@ export default defineProduct({
           { title: "方便脚本处理", body: "JSON 结果里的错误码和退出码都是固定的。" },
           {
             title: "直接写到 S3",
-            body: "用 `-o s3://` 前缀把 Parquet 分片流式写到 S3，成功后原子提交。",
+            body: "`-o s3://` 把 Parquet 边列边写进 S3，全部写完才算数。",
           },
           {
             title: "其他 S3 兼容存储",
-            body: "支持任何 S3 兼容端点，不需要针对服务商的预设。文档里有 MinIO、R2、B2 和 OSS 示例；其他服务先运行 `s3tl check`。",
+            body: "S3 兼容的端点都能用，不用选服务商。文档里有 MinIO、R2、B2 和 OSS 的例子，其他的先跑 `s3tl check`。",
           },
         ],
       },
@@ -324,7 +324,7 @@ export default defineProduct({
         items: [
           {
             title: "aws s3 ls 不够用吗？",
-            body: "看小桶通常够用；百万级对象看上方实测对比。限流明显的端点请显式设置 `-c`。",
+            body: "小桶通常够用；上百万个对象时，看上方的实测对比。端点限流明显的话，用 `-c` 指定并发数。",
             asOf: "v5.0.1",
           },
           {

@@ -202,11 +202,11 @@ export default defineProduct({
           },
           {
             title: "在哪里运行？",
-            body: "日报、周报和月报在 GitHub Actions 上输出双语报告（中文过薄时自动重生成或标注）；本地也可运行调试。",
+            body: "在 GitHub Actions 上。日报、周报和月报都是中英双语，中文写得太少时会重写或注明；也可以在本地运行。",
           },
           {
             title: "校验失败会怎样？",
-            body: "多数校验会修复或标明缺口，而不阻止提交；失败记录留在遥测、`validate` 警告和 GitHub issue 中。",
+            body: "多数情况下会补上或注明缺口，照常提交。失败记录在遥测、`validate` 的警告和 GitHub issue 里。",
           },
         ],
       },

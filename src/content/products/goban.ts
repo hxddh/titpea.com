@@ -92,7 +92,7 @@ export default defineProduct({
           },
           {
             title: "Practice puzzles",
-            body: "176 built-in puzzles—including multi-move VCF wins, Fork and 20 Renju Forbidden puzzles—plus new ones made from your own mistakes.",
+            body: "176 built-in puzzles, including multi-move VCF wins, Fork and 20 Renju Forbidden puzzles, plus new ones made from your own mistakes.",
           },
           {
             title: "Try lines and keep games",
@@ -207,11 +207,11 @@ export default defineProduct({
           { title: "跟你差不多的电脑", body: "“相当”跟着你的胜负调整强弱；也可以自己选入门、普通、困难或极限。" },
           {
             title: "做题练习",
-            body: "内置 176 道题——含连杀走完的 VCF、做杀与 20 道连珠禁手题——还会把你下错的棋生成新题。",
+            body: "内置 176 道题，包括连杀走完的 VCF、做杀和 20 道连珠禁手题，还会把你下错的棋变成新题。",
           },
           {
             title: "盘上试下与对局库",
-            body: "复盘时可直接在盘上试下并看即时判读，导出 SGF 时保留试下变着；所有下完的对局都连同战绩留档。",
+            body: "复盘时可以在盘上试着走，马上看到评价，导出 SGF 时试过的变化也在。下完的棋都留着，连同战绩。",
           },
         ],
       },

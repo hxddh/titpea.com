@@ -17,10 +17,10 @@ export default defineProduct({
   en: {
     title: "pressrun",
     description:
-      "A Hacker News briefing daemon that keeps bilingual digests in Markdown files, plus an MCP server that gives coding agents HN field reports.",
+      "Keeps a bilingual Hacker News briefing in Markdown files and refreshes it every hour. Its MCP server gives coding agents field reports from HN.",
     eyebrow: "Hacker News briefing CLI",
     headline: "Read Hacker News as a Markdown file in your editor.",
-    lead: "A daemon refreshes the Markdown briefing from bilingual digests; tick a box to expand comments, or query HN field reports over MCP.",
+    lead: "It refreshes the briefing every hour. Tick a box to read the comments, or let your coding agent look up field reports on HN.",
     summary: "Hacker News as a Markdown briefing, plus HN field reports for coding agents.",
     primaryCta: {
       label: "Download",
@@ -88,7 +88,7 @@ export default defineProduct({
           },
           {
             title: "Tick to expand comments",
-            body: "Change `[ ]` to `[x]` in any editor and pressrun fetches curated community comments inline, then saves the story to `saved.md`.",
+            body: "Change `[ ]` to `[x]` in any editor. pressrun fetches the best comments and saves the story to `saved.md`.",
           },
           {
             title: "Bookmarks that read offline",
@@ -104,7 +104,7 @@ export default defineProduct({
           },
           {
             title: "Built to run unattended",
-            body: "Single-instance lock, clean SQLite shutdown and wake backoff; on macOS, `service install-launchd` starts it at login.",
+            body: "Only one copy runs, it closes its database cleanly, and it holds back after the computer wakes. On macOS, `service install-launchd` starts it at login.",
           },
         ],
       },
@@ -120,8 +120,8 @@ export default defineProduct({
             asOf: "v1.0.0",
           },
           {
-            title: "What tools does the MCP server expose, and can it run offline?",
-            body: "`pressrun mcp` serves two Markdown tools over stdio; add `--offline` to answer from your local SQLite archive only.",
+            title: "Which tools does the MCP server have, and do they work offline?",
+            body: "`pressrun mcp` has two, and both answer in Markdown. With `--offline` they use only what is already on your machine.",
             steps: [
               "`hn_skeptic_audit` queries a library, service, URL or CVE (180 days by default).",
               "`hn_recent_radar` lists `all`, `show`, `papers` or `ratioed` threads (14 days by default).",
@@ -139,11 +139,11 @@ export default defineProduct({
   zh: {
     title: "pressrun",
     description:
-      "Hacker News 本地晨报守护进程，把双语日报写成 Markdown 文件；附带 MCP Server，为编码 Agent 查 HN 上的踩坑记录。",
+      "把 Hacker News 写成双语晨报，存成 Markdown 文件，每小时刷新。编码 Agent 还能通过它的 MCP 服务，查 HN 上的踩坑经验。",
     eyebrow: "Hacker News 晨报命令行工具",
     headline: "在你的编辑器里读 Hacker News 晨报",
-    lead: "守护进程按双语日报刷新晨报，勾选即展开长评，也可通过 MCP 查 HN 踩坑记录。",
-    summary: "Markdown 版 Hacker News 晨报，外加给编码 Agent 的 HN 踩坑核查。",
+    lead: "晨报每小时刷新，勾一下就展开评论。编码 Agent 也能用它查 HN 上的踩坑经验。",
+    summary: "Hacker News 晨报写成 Markdown，编码 Agent 也能查 HN 上的踩坑经验。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/pressrun/releases/latest",
@@ -169,7 +169,7 @@ export default defineProduct({
     },
     commands: {
       title: "开始使用",
-      sub: "从 GitHub Releases 下载预编译二进制并用 `SHA256SUMS.txt` 校验，或用 `cargo install` 安装。",
+      sub: "从 GitHub Releases 下载，用 `SHA256SUMS.txt` 校验；或者用 `cargo install` 安装。",
       items: [
         {
           comment: "写好 today.md，并持续刷新",
@@ -205,27 +205,27 @@ export default defineProduct({
         items: [
           {
             title: "阅读位置不乱跳",
-            body: "每篇帖子首次入库时就固定栏目和顺位，之后整点刷新只更新分数和热度徽章。",
+            body: "每篇帖子第一次出现时就定好栏目和位置，之后每小时刷新只改分数和热度。",
           },
           {
             title: "勾选展开长评",
-            body: "在任意编辑器里把 `[ ]` 改成 `[x]`，pressrun 就拉取精选长评译文，并把帖子存进 `saved.md`。",
+            body: "在任意编辑器里把 `[ ]` 改成 `[x]`，pressrun 就取来精选评论的译文，并把帖子存进 `saved.md`。",
           },
           {
             title: "收藏离线也能读",
-            body: "`saved.md` 的每条收藏都带着帖子的社区长评，折叠在一个区块里；在这里取消勾选才会移出收藏。",
+            body: "`saved.md` 里的每条收藏都带着评论，折叠起来。想移出收藏，就在这里取消勾选。",
           },
           {
             title: "给 Agent 的踩坑核查",
-            body: "`hn_skeptic_audit` 引用 HN 上点名谈到某个库、服务、URL 或 CVE 的评论，亲身经历排在前面。",
+            body: "`hn_skeptic_audit` 找出 HN 上点名谈到某个库、服务、URL 或 CVE 的评论，亲身经历排在前面。",
           },
           {
             title: "新项目雷达",
-            body: "`hn_recent_radar` 列出近期 Show HN 新项目、高争议讨论和每日论文，开源仓库排在前面。",
+            body: "`hn_recent_radar` 列出最近的 Show HN 新项目、争议大的讨论和每日论文，开源的排在前面。",
           },
           {
-            title: "为后台常驻而设计",
-            body: "单实例锁、退出前清理 SQLite、休眠唤醒退避；macOS 用 `service install-launchd` 设为登录时启动。",
+            title: "放在后台，不用管",
+            body: "同时只运行一个，退出时收好数据库，电脑唤醒后不会一拥而上地请求。macOS 上用 `service install-launchd` 设为登录时启动。",
           },
         ],
       },
@@ -241,8 +241,8 @@ export default defineProduct({
             asOf: "v1.0.0",
           },
           {
-            title: "MCP 服务提供哪些工具？能离线运行吗？",
-            body: "`pressrun mcp` 通过 stdio 提供两个返回 Markdown 的工具；加 `--offline` 仅查询本地 SQLite 归档。",
+            title: "MCP 服务有哪些工具？离线能用吗？",
+            body: "两个，都返回 Markdown。加 `--offline` 就只查本机已有的内容。",
             steps: [
               "`hn_skeptic_audit` 查询库、服务、URL 或 CVE（默认回溯 180 天）。",
               "`hn_recent_radar` 列出 `all`、`show`、`papers` 或 `ratioed` 讨论（默认 14 天）。",
