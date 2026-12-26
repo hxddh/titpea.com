@@ -313,9 +313,32 @@
       margin: 2px 0 0;
     }
 
+    /* The version beside the name, as on Releases; where it runs on a line of
+     its own, so every entry ends alike however long that line is. */
+    .row > span:has(.tag-version) {
+      display: grid;
+      justify-self: stretch;
+      grid-template-columns: fit-content(calc(100% - 4.5em)) minmax(0, 1fr);
+      column-gap: 8px;
+      align-items: baseline;
+    }
+
+    .row-text,
+    .row-meta > span {
+      grid-column: 1 / -1;
+    }
+
     .row-meta {
-      flex-flow: row wrap;
-      padding-top: 6px;
+      display: contents;
+    }
+
+    .row-meta > .tag-version {
+      grid-area: 1 / 2;
+      white-space: nowrap;
+    }
+
+    .row-meta > :not(.tag-version) {
+      margin-top: 4px;
     }
 
     .scene {

@@ -58,7 +58,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "Illustration: a sample agreement and a scripted answer, checked against the page.",
-      asOf: "v53.0.0",
+      asOf: "v54.0.0",
     },
     showcases: [
       {
@@ -69,7 +69,7 @@ export default defineProduct({
         title: "Search the whole document",
         body: "Every match names its page; search runs on your computer, with no model.",
         caption: "The sample agreement that comes with PageWise.",
-        asOf: "v53.0.0",
+        asOf: "v54.0.0",
       },
       {
         kind: "chart",
@@ -152,7 +152,7 @@ export default defineProduct({
               "Or use Ollama on your machine.",
               "A key goes only to the service it was entered for. It is kept in the system’s credential store, or on macOS in a file only you can read.",
             ],
-            asOf: "v53.0.0",
+            asOf: "v54.0.0",
           },
           {
             title: "Can it miss something?",
@@ -161,7 +161,7 @@ export default defineProduct({
               "In the background, PageWise reads at most 50 pages that have no text; the rest are read when needed, or all at once with “Read pages with no text”.",
               "A single question recognises up to 10 scanned pages by default, and a sentence stating something is absent ends with a “not in the document” mark.",
             ],
-            asOf: "v53.0.0",
+            asOf: "v54.0.0",
           },
           {
             title: "Can a found citation still be wrong?",
@@ -216,7 +216,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "示意图：示例协议与预设的回答，引用已与原文核对。",
-      asOf: "v53.0.0",
+      asOf: "v54.0.0",
     },
     showcases: [
       {
@@ -227,7 +227,7 @@ export default defineProduct({
         title: "整份文档都能搜",
         body: "每处匹配都标明页码；搜索在本机进行，不需要模型。",
         caption: "示例协议，内容为虚构。",
-        asOf: "v53.0.0",
+        asOf: "v54.0.0",
       },
       {
         kind: "chart",
@@ -310,7 +310,7 @@ export default defineProduct({
               "也可以直接使用本机的 Ollama。",
               "密钥只用于它对应的服务地址，存在 Windows 凭据管理器或 Linux Secret Service 里，macOS 上是一个只有你能读的文件。系统不让存时，只留到应用关闭。",
             ],
-            asOf: "v53.0.0",
+            asOf: "v54.0.0",
           },
           {
             title: "会漏掉内容吗？",
@@ -319,7 +319,7 @@ export default defineProduct({
               "后台最多识别 50 页没有文字的扫描页，其余用到时再识别，也可以点“识别无文字页面”一次做完。",
               "一次提问默认最多识别 10 页。说文档里没有某件事的句子，末尾会标“文档未提及”。",
             ],
-            asOf: "v53.0.0",
+            asOf: "v54.0.0",
           },
           {
             title: "找到原文的引用还会错吗？",
