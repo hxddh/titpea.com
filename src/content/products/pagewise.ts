@@ -41,12 +41,12 @@ export default defineProduct({
         "Files, chats, marks and OCR text stay on your machine; API keys live in the system credential store or session memory; no telemetry.",
     },
     releaseHighlights: {
-      version: "v52.0.0",
-      written: "2026-12-25",
+      version: "v53.0.0",
+      written: "2026-12-26",
       items: [
-        "Selecting text keeps to the nearest line through margins, gaps and columns, and one click anywhere opens a highlight.",
-        "A “PDF with evidence” that comes back with someone’s changes is merged with yours, and old conversations are no longer deleted.",
-        "Follow-ups remember the page and words you asked about; “Mark every deadline” marks them all, with one undo.",
+        "If another program holds the file with your marks and chats, PageWise says so and adds what you made meanwhile, instead of replacing it.",
+        "The first page comes sooner, and a selection in English text no longer runs past the words you dragged over.",
+        "Retry after a dropped connection goes on from the pages already read, and a question is saved as you send it.",
       ],
     },
     visual: {
@@ -213,11 +213,11 @@ export default defineProduct({
       stays: "文件、会话、批注与识别文字都在本机；API 密钥存在系统凭据库或当前会话内存；没有遥测。",
     },
     releaseHighlights: {
-      version: "v52.0.0",
+      version: "v53.0.0",
       items: [
-        "选字时跟着手走：拖过页边、空隙或另一栏，都贴着最近的一行；点高亮的任何一处都能打开它。",
-        "带批注的 PDF 被别人改过再传回来，会与你的内容合并；旧对话也不再被删除。",
-        "追问时记得你刚才问的是哪一页、哪几个字；说一句“标出每个截止日期”就全部标好，撤销一次全部收回。",
+        "存标记和对话的文件被别的程序占用时，PageWise 会告诉你，并在能读取后补上这段时间的内容，不再把它覆盖掉。",
+        "第一页出来得更快；中文界面下选英文，不再多选出后面的字。",
+        "断线后重试，从已经读过的页接着来；问题一发出就保存。",
       ],
     },
     visual: {

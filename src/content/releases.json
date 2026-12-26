@@ -105,16 +105,16 @@
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
-    "version": "v52.0.0",
-    "published": "2026-12-25",
+    "version": "v53.0.0",
+    "published": "2026-12-26",
     "history": [
+      { "version": "v53.0.0", "published": "2026-12-26", "title": "v53.0.0" },
       { "version": "v52.0.0", "published": "2026-12-25", "title": "v52.0.0" },
       { "version": "v51.0.0", "published": "2026-12-25", "title": "v51.0.0" },
       { "version": "v50.0.0", "published": "2026-12-24", "title": "v50.0.0" },
-      { "version": "v49.0.0", "published": "2026-12-24", "title": "v49.0.0" },
-      { "version": "v48.0.0", "published": "2026-12-23", "title": "v48.0.0" }
+      { "version": "v49.0.0", "published": "2026-12-24", "title": "v49.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v52.0.0" }
+    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v53.0.0" }
   },
   "pulse": {
     "repo": "hxddh/Pulse",
