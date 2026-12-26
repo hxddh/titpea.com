@@ -80,8 +80,9 @@ close_world() {
 
 for LOCALE in "${@:-en}"; do
   LOCALE_ID=$([ "$LOCALE" = zh ] && echo zh-Hans || echo en)
-  open_world 11 12 72 # back after three days: the morning's letter
-  shot morning
+  open_world 34 12 # day 35: chapter 3 ends
+  press Return 8
+  shot chapter
   close_world
   open_world 20 19 # dusk, with the day begun
   press Return 8
@@ -90,6 +91,9 @@ for LOCALE in "${@:-en}"; do
   open_world 1001 12 # the third year, from further out
   press Return 6
   for _ in 1 2 3 4; do press minus 5; done
+  xdotool mousemove --window "$(window 2200x1800)" 1815 167 click 1 # the first-use hint, closed
+  sleep 1
+  xdotool mousemove 2590 1990
   shot years
   close_world
 done
