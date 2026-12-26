@@ -4,7 +4,7 @@ import { defineProduct } from "../schema";
 // panel, asks from the margin bar, and shows the scripted answer's three
 // cards beside page 1; the search showcase was captured at 24.0.0, and the
 // chart's numbers are the 200 MB scenario of its own probe (scripts/perf-probe.mjs)
-// at 53.0.0, median of four runs, beside the same build made to read whole files.
+// at 53.0.0 (medians; memory is the renderer process’s own, RssAnon), beside the same build made to read whole files.
 export default defineProduct({
   slug: "pagewise",
   line: "everyday",
@@ -75,9 +75,9 @@ export default defineProduct({
       },
       {
         kind: "chart",
-        title: "A 200 MB scan opens in 17 MB of memory",
+        title: "A 200 MB scan, a quarter of the memory",
         body: "PDFs of 24 MB or more are read piece by piece as you turn pages, never loaded whole, so the first page also shows sooner.",
-        caption: "Median of four runs of PageWise’s own speed test, on Linux; lower is better.",
+        caption: "Medians from PageWise’s own speed test, on Linux; lower is better.",
         asOf: "v53.0.0",
         chart: {
           groups: [
@@ -94,7 +94,7 @@ export default defineProduct({
                     label: "Byte-range",
                     fast: true,
                     values: [
-                      { value: "17 MB", label: "page memory" },
+                      { value: "132 MB", label: "memory in use" },
                       { value: "0.39 s", label: "first page" },
                       { value: "On demand", label: "file reads" },
                     ],
@@ -102,7 +102,7 @@ export default defineProduct({
                   {
                     label: "Whole-file",
                     values: [
-                      { value: "215 MB", label: "page memory" },
+                      { value: "485 MB", label: "memory in use" },
                       { value: "0.54 s", label: "first page" },
                       { value: "Full load", label: "file reads" },
                     ],
@@ -128,7 +128,7 @@ export default defineProduct({
           },
           {
             title: "200 MB PDFs without waiting",
-            body: "Files over 24 MB read by byte range (17 MB of memory on a 200 MB scan) so page one paints right away.",
+            body: "Files over 24 MB read by byte range (132 MB of memory on a 200 MB scan, not 485) so page one paints right away.",
           },
           {
             title: "Resumable review checklists",
@@ -237,9 +237,9 @@ export default defineProduct({
       },
       {
         kind: "chart",
-        title: "打开 200 MB 扫描件，只占 17 MB 内存",
+        title: "打开 200 MB 扫描件，内存只用约四分之一",
         body: "24 MB 以上的 PDF 翻到哪里读到哪里，不整份载入，第一页也出来得更快。",
-        caption: "PageWise 自带的速度测试，在 Linux 上跑四次取中位数；越短越好。",
+        caption: "PageWise 自带的速度测试，在 Linux 上多次运行取中位数；越短越好。",
         asOf: "v53.0.0",
         chart: {
           groups: [
@@ -256,7 +256,7 @@ export default defineProduct({
                     label: "按需分块",
                     fast: true,
                     values: [
-                      { value: "17 MB", label: "页面内存" },
+                      { value: "132 MB", label: "页面进程内存" },
                       { value: "0.39 s", label: "首屏绘制" },
                       { value: "按字节范围", label: "读取方式" },
                     ],
@@ -264,7 +264,7 @@ export default defineProduct({
                   {
                     label: "整份载入",
                     values: [
-                      { value: "215 MB", label: "页面内存" },
+                      { value: "485 MB", label: "页面进程内存" },
                       { value: "0.54 s", label: "首屏绘制" },
                       { value: "一次性全读", label: "读取方式" },
                     ],
@@ -290,7 +290,7 @@ export default defineProduct({
           },
           {
             title: "200 MB 大文档不必干等",
-            body: "24 MB 以上 PDF 按字节范围读取（200 MB 扫描件只占 17 MB 内存），切换文档即画首页。",
+            body: "24 MB 以上 PDF 按字节范围读取（200 MB 扫描件占 132 MB 内存，整份载入要 485 MB），切换文档即画首页。",
           },
           {
             title: "核查清单支持断点续跑",
