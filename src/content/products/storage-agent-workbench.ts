@@ -1,6 +1,7 @@
 import { defineProduct } from "../schema";
 
-// Storage Agent, a command (`sagent`) that opens a window in the browser since v55.0.0.
+// Storage Agent, a command (`sagent`) that opens a window in the browser since v55.0.0,
+// and the same window as a Mac app since v55.5.0.
 // Facts: the repo's README at the tag and the source (src/engine/ops.ts for the checks,
 // fixes and restoring, src/drivers/ for the clouds, src/safety/policy.ts for approval),
 // tried with the release's own Linux build on its Sandbox and on a local S3 server:
@@ -46,12 +47,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v55.2.0",
-      written: "2026-12-26",
+      version: "v56.0.0",
+      written: "2026-12-27",
       items: [
-        "Ask a Parquet, CSV or JSON lines file, or a gzipped log, in SQL, with nothing to install.",
-        "Search a whole bucket, up to 5,000 files at a time, and create or set up buckets from the window.",
-        "A redrawn window, dark and light.",
+        "A Mac app again: the same window without a browser, for Macs with Apple silicon.",
+        "A calmer window with three places in it: Files, Insights and Guard. ⌘K finds a command or asks the AI.",
+        "Edit a JSON or text file in place and save it back to the cloud, or drop in a whole folder to upload it.",
       ],
     },
     visual: {
@@ -59,20 +60,20 @@ export default defineProduct({
       label: "Storage Agent",
       image: {
         src: "/assets/storage-agent-audit-en.webp",
-        alt: "Storage Agent’s window on its sample store: the bucket prod-datalake scores 41 out of 100, with two critical, two high and one medium finding. Each has a button that fixes it, such as Enable All 4 BPA Flags and Remove Public Wildcard Policy",
+        alt: "Storage Agent’s window on its sample store: the bucket prod-datalake scores 41 out of 100, with two critical, two high and one medium finding. Each has a button that fixes it, such as Enable All 4 BPA Flags and Remove Public Wildcard Policy; Files, Insights and Guard are on the left",
         width: 2560,
         height: 1600,
       },
       caption: "The check on the sample store that comes with it.",
-      asOf: "v55.2.0",
+      asOf: "v56.0.0",
     },
     showcases: [
       {
         src: "/assets/storage-agent-fix-en.webp",
         alt: "A dialog before a fix: the two public access settings about to change from false to true, as a coloured difference; the same change as Terraform; and the buttons Cancel and Apply & Keep Snapshot",
         width: 1092,
-        height: 1170,
-        asOf: "v55.2.0",
+        height: 1138,
+        asOf: "v56.0.0",
         title: "See the change before it is made",
         body: "Every fix shows the difference and the same change as Terraform. The old setting is kept, so you can roll back.",
       },
@@ -81,14 +82,14 @@ export default defineProduct({
         alt: "The SQL Query tab beside a list of four Parquet files: a query that adds up the paid orders of part-00000.parquet by region, and its result, four regions with 12 orders each and totals from 3078 down to 2778",
         width: 2560,
         height: 1600,
-        asOf: "v55.2.0",
+        asOf: "v56.0.0",
         title: "Query a Parquet file where it lies",
         body: "Look at its rows, or ask in SQL, without downloading it first. CSV, JSON lines and gzipped logs work too; a query reads one file, up to 5,000 rows.",
       },
     ],
     commands: {
       title: "Get started",
-      sub: "Nothing else to install. It opens on a sample store, so you can look around without an account, and imports the cloud logins already on your computer in one click.",
+      sub: "Nothing else to install. It opens on a sample store, so you can look around without an account, and imports the cloud logins already on your computer in one click. For Apple silicon there is also a Mac app on Releases.",
       items: [
         {
           comment: "Install (Linux, macOS)",
@@ -154,21 +155,21 @@ export default defineProduct({
               "The Copilot asks before a command that changes something, but judges it by its text and can miss one. Where nothing may change, use a read-only login.",
               "`sagent --plan` makes the Copilot refuse every command it sees as a change; `sagent --yolo` stops it asking altogether.",
             ],
-            asOf: "v55.2.0",
+            asOf: "v56.0.0",
           },
           {
             title: "Do I need an AI model?",
             body: "No, everything in the window works without one. To ask the Copilot questions, connect Anthropic, OpenAI, Gemini, DeepSeek, any OpenAI-compatible service, or a local Ollama model, which keeps it all on your computer.",
-            asOf: "v55.2.0",
+            asOf: "v56.0.0",
           },
           {
             title: "Is there a desktop app?",
-            body: "Not to download: this one runs in your browser. The old desktop app ended with v52.0.0, which you can still get, but it has no updates.",
-            link: {
-              label: "Get v52.0.0",
-              href: "https://github.com/hxddh/storage-agent-workbench/releases/tag/v52.0.0",
-            },
-            asOf: "v55.2.0",
+            body: "On a Mac with Apple silicon, yes: download the `.dmg` from Releases. On Windows and Linux, `sagent` opens the same window in your browser.",
+            steps: [
+              "It is not notarized by Apple. If macOS blocks the first launch, allow it in System Settings → Privacy & Security.",
+              "It keeps its files in `~/.sagent` too, so it shares connections and saved keys with the command.",
+            ],
+            asOf: "v56.0.0",
           },
         ],
       },
@@ -197,11 +198,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v55.2.0",
+      version: "v56.0.0",
       items: [
-        "Parquet、CSV、JSONL 和压缩过的日志，都能直接用 SQL 查，不用另装什么。",
-        "可以在整个桶里搜索，一次最多查 5,000 个文件；新建存储桶、改桶的设置，也都在窗口里完成。",
-        "界面重新画过，深色和浅色都有。",
+        "又有 Mac 应用了：同一个窗口，不用开浏览器，适用于 Apple 芯片的 Mac。",
+        "界面更清爽，只分文件、洞察和治理三处；按 ⌘K 找命令，也能直接问 AI。",
+        "JSON 和文本文件可以就地修改，存回云上；整个文件夹拖进来就能上传。",
       ],
     },
     visual: {
@@ -209,36 +210,36 @@ export default defineProduct({
       label: "Storage Agent",
       image: {
         src: "/assets/storage-agent-audit-zh.webp",
-        alt: "Storage Agent 打开自带的示例存储：prod-datalake 得 41 分（满分 100），有两个严重、两个高风险和一个中等问题，每个问题右边都有一个直接修复的按钮。菜单是中文，问题描述是英文",
+        alt: "Storage Agent 打开自带的示例存储：prod-datalake 得 41 分（满分 100），有两个严重、两个高风险和一个中等问题，每个问题右边都有一个直接修复的按钮。左侧是文件、洞察和治理",
         width: 2560,
         height: 1600,
       },
-      caption: "给自带的示例存储体检；问题描述目前是英文。",
-      asOf: "v55.2.0",
+      caption: "给自带的示例存储体检。",
+      asOf: "v56.0.0",
     },
     showcases: [
       {
-        src: "/assets/storage-agent-fix-en.webp",
-        alt: "修复之前的对话框：两项公开访问设置将从 false 改为 true，以彩色差异列出，下面是同一改动的 Terraform，有取消和应用并保留快照两个按钮，对话框是英文",
+        src: "/assets/storage-agent-fix-zh.webp",
+        alt: "修复之前的对话框：两项公开访问设置将从 false 改为 true，以彩色差异列出，下面是同一改动的 Terraform，底部有取消和“应用并保留回滚快照”两个按钮",
         width: 1092,
-        height: 1170,
-        asOf: "v55.2.0",
+        height: 1138,
+        asOf: "v56.0.0",
         title: "改动之前，先看清楚",
         body: "每次修复都先列出差异，以及对应的 Terraform。原来的设置会留底，随时可以回滚。",
       },
       {
         src: "/assets/storage-agent-sql-zh.webp",
-        alt: "左边是四个 Parquet 文件，右边是 SQL Query 页，用一条查询按地区汇总已付款的订单。结果列在下面：四个地区各 12 单，总额从 3078 到 2778",
+        alt: "左边是四个 Parquet 文件，右边是“SQL 查询”页，用一条查询按地区汇总已付款的订单。结果列在下面：四个地区各 12 单，总额从 3078 到 2778",
         width: 2560,
         height: 1600,
-        asOf: "v55.2.0",
+        asOf: "v56.0.0",
         title: "Parquet 文件原地查询",
         body: "不用先下载，可以直接看里面的行，也可以写 SQL 查。CSV、JSONL 和压缩过的日志同样能查；一次查一个文件，最多读 5,000 行。",
       },
     ],
     commands: {
       title: "开始使用",
-      sub: "不用先装别的。打开就有一份示例存储，没有账号也能先看看；电脑上已有的云登录，点一下就能导入。",
+      sub: "不用先装别的。打开就有一份示例存储，没有账号也能先看看；电脑上已有的云登录，点一下就能导入。Apple 芯片的 Mac 也可以在 Releases 里下载应用。",
       items: [
         {
           comment: "安装（Linux、macOS）",
@@ -301,21 +302,21 @@ export default defineProduct({
               "Copilot 要运行会改东西的命令时会先问你，但它只看命令的文字，可能漏掉。不容出错的地方，请给它只读的登录。",
               "用 `sagent --plan` 打开，Copilot 会拒绝所有它认为会改东西的命令；用 `sagent --yolo` 则完全不再询问。",
             ],
-            asOf: "v55.2.0",
+            asOf: "v56.0.0",
           },
           {
             title: "一定要接 AI 模型吗？",
             body: "不用，窗口里的功能没有模型也都能用。想问 Copilot，可以接 Anthropic、OpenAI、Gemini、DeepSeek、任何兼容 OpenAI 的服务，或本机的 Ollama 模型；用本机模型，内容不会离开你的电脑。",
-            asOf: "v55.2.0",
+            asOf: "v56.0.0",
           },
           {
             title: "有桌面应用吗？",
-            body: "没有可下载的，现在的界面在浏览器里。以前的桌面应用到 v52.0.0 为止，仍可下载，但不再更新。",
-            link: {
-              label: "下载 v52.0.0",
-              href: "https://github.com/hxddh/storage-agent-workbench/releases/tag/v52.0.0",
-            },
-            asOf: "v55.2.0",
+            body: "Apple 芯片的 Mac 上有，在 Releases 里下载 `.dmg`。Windows 和 Linux 上，`sagent` 会在浏览器里打开同样的窗口。",
+            steps: [
+              "它没有经过 Apple 公证。第一次打开被拦下时，在“系统设置 → 隐私与安全性”里允许。",
+              "它的文件同样放在 `~/.sagent`，和命令行共用连接和保存的密钥。",
+            ],
+            asOf: "v56.0.0",
           },
         ],
       },

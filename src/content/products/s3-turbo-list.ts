@@ -36,12 +36,12 @@ export default defineProduct({
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
     releaseHighlights: {
-      version: "v5.1.0",
-      written: "2026-12-26",
+      version: "v5.1.1",
+      written: "2026-12-27",
       items: [
-        "`s3tl check` now says when a store mishandles `start-after`; listing still works there, one page after another.",
-        "Comparing two buckets with no keys in common no longer fetches pages it does not need.",
-        "An upload counts as saved only when the store confirms its exact size.",
+        "`s3tl check` catches more stores that answer a listing wrongly, such as one that returns nothing after `start-after`.",
+        "When an upload’s outcome is unclear, it counts as saved only if the object is the right size and from this run.",
+        "Comparing overlapping buckets, or listing many folders, repeats far fewer requests.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -209,11 +209,11 @@ export default defineProduct({
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
     },
     releaseHighlights: {
-      version: "v5.1.0",
+      version: "v5.1.1",
       items: [
-        "存储处理 `start-after` 有误时，`s3tl check` 会指出来；在这种存储上仍能列举，只是要一页接一页。",
-        "对比两个毫无重合的桶时，不再多取用不上的列表页。",
-        "上传的文件，要等存储确认大小完全一致才算存好。",
+        "`s3tl check` 能查出更多应答有误的存储，比如用了 `start-after` 就什么都不返回的。",
+        "上传结果不明时，大小一致并确认出自这次运行，才算存好。",
+        "对比有重合的桶，或列举目录很多的桶时，重复请求少了很多。",
       ],
     },
     stack: ["Rust", "S3 兼容"],

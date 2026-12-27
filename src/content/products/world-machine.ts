@@ -38,11 +38,11 @@ export default defineProduct({
   en: {
     title: "World Machine",
     description:
-      "A small harbour game: every day the tide brings three things. Put one on the roof, the beach or the pier, see who comes and what happens, and fill an album of 120 scenes.",
+      "A small harbour game: every day the tide brings three things. Put one on the roof, the beach or the pier, see who comes and what happens, and fill an album of 156 scenes.",
     eyebrow: "Small harbour game",
     headline: "Put something down and see who comes.",
     lead: "Every day the tide brings three things. Put one somewhere in the harbour, and see who comes and what happens.",
-    summary: "A small harbour game with 120 short scenes to find.",
+    summary: "A small harbour game with 156 short scenes to find.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/world-machine/releases/latest",
@@ -52,12 +52,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v3.0.0",
-      written: "2026-12-26",
+      version: "v3.2.0",
+      written: "2026-12-27",
       items: [
-        "A new, smaller game under the same name: put down one of the three things the tide brings, and a short scene plays.",
-        "An album keeps every scene as a page. There are 120 to find, and any page can be played again or saved as a picture.",
-        "Old Worlds do not open in this version. v2.1.0 still opens those it made, and their files are left as they are.",
+        "Scenes now add up: a hundred of the 156 belong to 25 stories, and what comes of a story stays in your harbour.",
+        "The year ends with everyone in one picture, and a full album has an ending of its own.",
+        "The view moves in on a scene as it plays, and any page can be saved as a moving picture.",
       ],
     },
     privacy: {
@@ -71,33 +71,33 @@ export default defineProduct({
       label: "World Machine",
       image: {
         src: "/assets/world-machine-where-en.webp",
-        alt: "The harbour on day 12 of an autumn: a pub, a tall house with a ladder on its roof, a bakery and a red and white lighthouse, neighbours along the quay, a soup pot and a giant egg afloat, and a message bottle held over the end of the pier.",
+        alt: "The harbour on day 12 of an autumn: a pub, a tall house with a green door standing on its roof, a bakery, a red and white lighthouse with two gulls, and neighbours along the quay. A rug and a snowman are afloat, and a goat is held over the pub door.",
         width: 2880,
         height: 1800,
       },
-      caption: "A message bottle, about to go to the end of the pier.",
-      asOf: "v3.0.0",
+      caption: "A goat, about to go to the pub door.",
+      asOf: "v3.2.0",
     },
     showcases: [
       {
         src: "/assets/world-machine-scene-en.webp",
-        alt: "A postbox stands under the big orange tree. Emma has just posted a letter in one side, Evan is reading it on the other, and a bubble says: She writes: I’ll tell you when I see you.",
+        alt: "A snowy quay, seen close. The baker plays a piano at the end of the pier, an old man with a stick and a woman in purple stand listening, and his bubble says: I’ve heard harder pieces.",
         width: 2880,
         height: 1800,
-        asOf: "v3.0.0",
+        asOf: "v3.2.0",
         // One scene in the app's own window (scripts/captures/world-machine.sh).
         video: { mp4: "/assets/world-machine-scene-en.mp4" },
         title: "Then something happens",
-        body: "Most scenes are over in ten to twenty seconds, acted with hardly a word. This one took a postbox.",
+        body: "Most scenes are over in ten to twenty seconds, acted with hardly a word. This one took a piano, and a baker who knows one tune.",
       },
       {
         src: "/assets/world-machine-album-en.webp",
-        alt: "The album at 93 of 120 pages: small framed photographs such as Where is the ladder and The harbour ball, and between them grey shapes marked Not seen yet, with the things each one takes.",
+        alt: "The album at 93 of 156 pages: small framed photographs such as Where is the ladder and A new friend, each with a line under it, and between them brown shapes marked Not seen yet, each with a hint.",
         width: 2880,
         height: 1800,
-        asOf: "v3.0.0",
+        asOf: "v3.2.0",
         title: "Every scene is a page",
-        body: "A page you have not seen shows only the shape of what it takes. Any page you have can be played again, or saved as a picture.",
+        body: "A page you have not seen shows the shape of what it takes, and a hint. Any page you have can be played again, or saved as a picture or a GIF.",
       },
     ],
     sections: [
@@ -117,11 +117,11 @@ export default defineProduct({
           },
           {
             title: "Four seasons",
-            body: "Each has its own look and brings things of its own. After 28 days it ends with a picture.",
+            body: "Each has its own look and brings things of its own. After the fourth, everyone stands together for a picture.",
           },
           {
-            title: "Drawn as you play",
-            body: "Houses, people and weather are all drawn by the game itself, and so are the photographs.",
+            title: "What happens, stays",
+            body: "Stories run over several days and leave something behind: a table outside the bakery, a second gull.",
           },
           {
             title: "Mouse or keyboard",
@@ -140,23 +140,23 @@ export default defineProduct({
         label: "FAQ",
         items: [
           {
-            title: "Will my old Worlds open?",
-            body: "Not in this version. Each World opens in the release that made it, and updating leaves the files where they are.",
+            title: "Will my old harbour open?",
+            body: "Only one made in this version. Older harbours and Worlds open in the release that made them, and updating leaves their files on your computer.",
             link: {
-              label: "Get v2.1.0",
-              href: "https://github.com/hxddh/world-machine/releases/tag/v2.1.0",
+              label: "All releases",
+              href: "https://github.com/hxddh/world-machine/releases",
             },
-            asOf: "v3.0.0",
+            asOf: "v3.2.0",
           },
           {
-            title: "Where did the letters and the town go?",
-            body: "They belonged to the earlier game, which ended with v2.1.0. Its choices, chapters, World voice and free demo went with it.",
-            asOf: "v3.0.0",
+            title: "Does it ever end?",
+            body: "Yes. When the album is full, nobody goes home that night, and you take the last picture. After it you can stay on, or start over.",
+            asOf: "v3.2.0",
           },
           {
             title: "Does time pass while I am away?",
             body: "No. A day ends when you press Next day, and the harbour waits as you left it.",
-            asOf: "v3.0.0",
+            asOf: "v3.2.0",
           },
         ],
       },
@@ -165,11 +165,11 @@ export default defineProduct({
   zh: {
     title: "World Machine",
     description:
-      "海港小游戏：潮水每天送来三样东西，挑一样放到屋顶、沙滩或码头，看谁会来、会发生什么，慢慢攒满 120 页的画册。",
+      "海港小游戏：潮水每天送来三样东西，挑一样放到屋顶、沙滩或码头，看谁会来、会发生什么，慢慢攒满 156 页的画册。",
     eyebrow: "海港小游戏",
     headline: "放下一样东西，看看谁会来",
     lead: "潮水每天送来三样东西。挑一样放在港口的某个地方，看看谁会来，会发生什么。",
-    summary: "海港小游戏：放下潮水送来的东西，找齐 120 段小故事。",
+    summary: "海港小游戏：放下潮水送来的东西，找齐 156 段小故事。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/world-machine/releases/latest",
@@ -179,11 +179,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v3.0.0",
+      version: "v3.2.0",
       items: [
-        "换成了一个更小的新游戏，名字没变：从潮水送来的三样东西里挑一样放下，就会演一小段。",
-        "演过的每一段都收进画册，一共 120 页；每一页都能再看一遍，也能存成图片。",
-        "以前的世界在这一版里打不开。v2.1.0 仍能打开它自己建的世界，旧文件原样保留。",
+        "小故事连起来了：156 段里有 100 段分属 25 个长故事，每个故事都会在港口留下点什么。",
+        "过完一年，大家站在一起拍张合影；画册攒满，另有一个结局。",
+        "演的时候镜头会推近，画册里的每一页都能存成会动的图片。",
       ],
     },
     privacy: {
@@ -196,33 +196,33 @@ export default defineProduct({
       label: "World Machine",
       image: {
         src: "/assets/world-machine-where-zh.webp",
-        alt: "秋天第 12 天的港口：酒馆、屋顶架着梯子的高楼、面包房和红白灯塔，邻居们站在岸边；水上漂着汤锅和大蛋，漂流瓶正悬在码头尽头。",
+        alt: "秋天第 12 天的港口：酒馆、屋顶立着一扇绿门的高楼、面包房和停着两只海鸥的红白灯塔，邻居们站在岸边。水上漂着地毯和雪人，山羊正悬在酒馆门口。",
         width: 2880,
         height: 1800,
       },
-      caption: "漂流瓶，正要放到码头尽头。",
-      asOf: "v3.0.0",
+      caption: "山羊，正要放到酒馆门口。",
+      asOf: "v3.2.0",
     },
     showcases: [
       {
         src: "/assets/world-machine-scene-zh.webp",
-        alt: "橙色的大树下立着邮筒。艾玛刚从一边投进一封信，埃文就在另一边读，气泡里写着：她写：“见面再说。”",
+        alt: "镜头推近的雪天码头：面包师在码头尽头弹钢琴，拄着拐杖的老人和穿紫衣的女人站在旁边听，老人说：“我听过更难的。”",
         width: 2880,
         height: 1800,
-        asOf: "v3.0.0",
+        asOf: "v3.2.0",
         // One scene in the app's own window (scripts/captures/world-machine.sh).
         video: { mp4: "/assets/world-machine-scene-zh.mp4" },
         title: "然后，就有事发生",
-        body: "大多十几秒就演完，几乎不说话。这一段，只放了一个邮筒。",
+        body: "大多十几秒就演完，几乎不说话。这一段放了一架钢琴，面包师只会一首曲子。",
       },
       {
         src: "/assets/world-machine-album-zh.webp",
-        alt: "画册攒到 120 页中的 93 页：一格格带白边的照片，有“梯子呢”“码头舞会”等；中间夹着灰色剪影，写着“还没见过”和要用到的东西。",
+        alt: "画册攒到 156 页中的 93 页：一格格带白边的照片，有“梯子呢”“新朋友”等，下面各有一句话；中间夹着棕色剪影，写着“还没见过”和一点提示。",
         width: 2880,
         height: 1800,
-        asOf: "v3.0.0",
+        asOf: "v3.2.0",
         title: "每一段，都是一页",
-        body: "没见过的那页，只露出要用什么东西的剪影。见过的随时能再看一遍，也能存成图片。",
+        body: "没见过的那页，只露出剪影和一点风声。见过的随时能再看一遍，也能存成图片或动图。",
       },
     ],
     sections: [
@@ -242,11 +242,11 @@ export default defineProduct({
           },
           {
             title: "四个季节",
-            body: "每一季样子不同，送来的东西也不同；过完 28 天，留下一张画。",
+            body: "每一季样子不同，送来的东西也不同；过完四季，大家一起拍张合影。",
           },
           {
-            title: "边玩边画",
-            body: "房子、人和天气都由游戏现场画出来，画册里的照片也是。",
+            title: "发生过的，会留下",
+            body: "有的故事要演好几天，演完会留下点什么：面包房外的小桌，或第二只海鸥。",
           },
           {
             title: "鼠标或键盘",
@@ -265,23 +265,23 @@ export default defineProduct({
         label: "常见问题",
         items: [
           {
-            title: "以前的世界还能打开吗？",
-            body: "这一版不能。每个世界要用当初建它的版本打开；更新不会动这些文件。",
+            title: "以前的港口还能打开吗？",
+            body: "只能打开这一版建的。更早的港口和世界，要用当初建它的版本打开；更新后，旧文件仍留在你的电脑上。",
             link: {
-              label: "下载 v2.1.0",
-              href: "https://github.com/hxddh/world-machine/releases/tag/v2.1.0",
+              label: "所有版本",
+              href: "https://github.com/hxddh/world-machine/releases",
             },
-            asOf: "v3.0.0",
+            asOf: "v3.2.0",
           },
           {
-            title: "信件和小镇去哪了？",
-            body: "那是之前的游戏，到 v2.1.0 为止；选择、章节、世界之声和免费试玩版也随它结束了。",
-            asOf: "v3.0.0",
+            title: "会玩到头吗？",
+            body: "会。画册攒满的那晚，谁也不回家，由你拍下最后一张。之后可以接着住下去，也可以重新开始。",
+            asOf: "v3.2.0",
           },
           {
             title: "我不在时，时间会走吗？",
             body: "不会。你点“第二天”，这一天才结束；在那之前，港口一直是你离开时的样子。",
-            asOf: "v3.0.0",
+            asOf: "v3.2.0",
           },
         ],
       },

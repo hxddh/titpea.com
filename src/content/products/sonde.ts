@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v47.0.0",
-      written: "2026-12-26",
+      version: "v48.0.0",
+      written: "2026-12-27",
       items: [
-        "Five new findings, each with its fix, such as objects a program skips because it goes on from the last key it saw.",
-        "A new trial, `--trial=late-object`, lets an object turn up late and shows whether the program ever reads it.",
-        "Fewer false alarms, and every trial now starts where the clean run did.",
+        "A new trial refuses one request of each kind for good, and tells a program that stops from one that carries on as if nothing happened.",
+        "Eleven new findings, each with its fix, such as two copies of a program writing the same key.",
+        "Two new charts: what became of each failed request, and what wrote over what.",
       ],
     },
     visual: {
@@ -153,7 +153,7 @@ export default defineProduct({
               "When nothing reaches it, it says how to point that program’s client at it.",
               "For general HTTP/HTTPS traffic use httpmon; for profiling Apache OpenDAL operators with A/B tests use oprobe.",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
           {
             title: "Which stores does it work with?",
@@ -163,12 +163,12 @@ export default defineProduct({
               "A replay ends with what the program relies on, such as checksums, conditional writes and ranges, and how that store answers each.",
               "`sonde endpoints test --probes` runs the compatibility probes on an endpoint and sets each verdict beside AWS’s.",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
           {
             title: "Can it read production traffic?",
             body: "Yes, without running it through sonde: `sonde import` reads S3 access logs, CloudTrail, HAR files and OpenTelemetry traces as operations, with the same findings (CloudTrail has no timings). That is how to read a job on Kubernetes or serverless.",
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
         ],
       },
@@ -197,11 +197,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v47.0.0",
+      version: "v48.0.0",
       items: [
-        "新增五种发现，各附改法，比如程序从上次看到的键往后读，漏掉了排在前面的对象。",
-        "新试验 `--trial=late-object` 让一个对象晚到，看程序最后读没读到它。",
-        "误报更少；每次试验都从正常运行时的同一起点开始。",
+        "新试验会把每类请求各拒绝一个，重发也没用，看程序是停下报错，还是当作没事继续。",
+        "新增十一种发现，各附改法，比如两个程序同时写同一个键。",
+        "新增两张图：每个失败的请求后来怎样了，以及谁覆盖了谁。",
       ],
     },
     visual: {
@@ -300,7 +300,7 @@ export default defineProduct({
               "如果没有请求到达，它会说明怎样让这个程序的客户端指向它。",
               "若要看通用 HTTP/HTTPS 原始流量，用 httpmon；若要剖析 Apache OpenDAL 的 operator 并做 A/B 验证，用 oprobe。",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
           {
             title: "支持哪些存储？",
@@ -310,12 +310,12 @@ export default defineProduct({
               "重放结束时会列出程序依赖的功能（比如校验和、条件写入和范围读取），以及那个存储对每项的应答。",
               "`sonde endpoints test --probes` 会在一个端点上运行兼容性探测，并把每项结果和 AWS 的并列。",
             ],
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
           {
             title: "能看生产环境的流量吗？",
             body: "能，而且不用让它经过 sonde。`sonde import` 把 S3 访问日志、CloudTrail、HAR 文件和 OpenTelemetry 链路读成操作，给出同样的发现（CloudTrail 没有耗时）。跑在 Kubernetes 或无服务器平台上的任务就这样看。",
-            asOf: "v47.0.0",
+            asOf: "v48.0.0",
           },
         ],
       },

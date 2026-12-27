@@ -2,8 +2,8 @@ import { defineProduct } from "../schema";
 
 // Goban Studio, the Go app (围棋 · 바둑 · 囲碁), a separate app from Goban, the
 // Gomoku game. Facts: the repo's README, .github/release-notes/v7.0.0.md
-// to v25.0.0.md and docs/strength.md, rechecked at v25.0.0; macOS 13 from the
-// README's download table. Pictures were captured at v25.0.0. The
+// to v26.0.0.md and docs/strength.md, rechecked at v26.0.0; macOS 13 from the
+// README's download table. Pictures were captured at v26.0.0. The
 // brand is not translated (docs/feasibility-zh.md §10). Pictures: the app's
 // own interface rendered by its UI test harness (scripts/ui-test.mjs) at 2x,
 // with four analysed sample games seeded as its practice-focus test does. The
@@ -45,12 +45,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v25.0.0",
-      written: "2026-12-26",
+      version: "v26.0.0",
+      written: "2026-12-27",
       items: [
-        "While you play, the window holds only the board, the two players and four words; the rest waits for the pointer.",
-        "The balance and move verdicts are off during a game and wait for the review; Settings turns them back on.",
-        "Without a graphics card, the review of a long game takes about a fifth of the time it did.",
+        "Each key move in a review now has a heading that says what went wrong, then why, what it cost and the better line.",
+        "KataGo looks at each key move twice, and a reason is given only when both looks agree.",
+        "Key moves come one at a time, and the whole game is a single line at the foot to drag along.",
       ],
     },
     privacy: {
@@ -69,15 +69,15 @@ export default defineProduct({
         height: 1800,
       },
       caption: "A game against KataGo, taken over from a classic.",
-      asOf: "v25.0.0",
+      asOf: "v26.0.0",
     },
     showcases: [
       {
         src: "/assets/goban-studio-game-en.webp",
-        alt: "The Ear-Reddening Game of 1846 open in Goban Studio: the 19×19 board at move 60, and beside it a note on the game, three moments to study at moves 60, 127 and 191, the balance at this move with Black ahead by about 1, and Play from here.",
+        alt: "The Ear-Reddening Game of 1846 open in Goban Studio: the 19×19 board at move 60, and beside it a note on the game, three moments to study at moves 60, 127 and 191, the whole game as one line with Black ahead by about 1, and Play from here.",
         width: 2880,
         height: 1800,
-        asOf: "v25.0.0",
+        asOf: "v26.0.0",
         title: "Classics, scored move by move",
         body: "20 famous games, each with KataGo’s score after every move and the moments worth studying. Take over from any position.",
       },
@@ -86,7 +86,7 @@ export default defineProduct({
         alt: "A whole-board question in Goban Studio, answered: Black to play, which of four lettered points is the biggest. K14 is marked best, the other three about 4.5 to 5 points less, with the line that follows it on the board.",
         width: 2880,
         height: 1800,
-        asOf: "v25.0.0",
+        asOf: "v26.0.0",
         title: "Which point is the biggest?",
         body: "384 whole-board questions, each kept because two KataGo networks agree on the answer. For reading there are 543 more problems, every answer proved by the app’s solver.",
       },
@@ -99,7 +99,7 @@ export default defineProduct({
         items: [
           {
             title: "Mistakes marked by KataGo",
-            body: "Slack moves as well as mistakes, and up to three key moments picked for you to retry.",
+            body: "Up to three key moves a game, each saying what went wrong and why, for you to play again. The rest are marked along the game.",
           },
           {
             title: "This week’s focus",
@@ -124,7 +124,7 @@ export default defineProduct({
           {
             title: "Can it sit beside Goban, the Gomoku app?",
             body: "Yes. Goban Studio is a separate app with its own name, so the two install and update independently.",
-            asOf: "v25.0.0",
+            asOf: "v26.0.0",
           },
           {
             title: "Which computers does it run on?",
@@ -134,7 +134,7 @@ export default defineProduct({
               "Windows on ARM runs the x64 build under emulation; analysis is slower there.",
               "On macOS 14 or earlier, open it the first time by right-clicking the app and choosing “Open”.",
             ],
-            asOf: "v25.0.0",
+            asOf: "v26.0.0",
           },
           {
             title: "How strong is the computer?",
@@ -144,7 +144,7 @@ export default defineProduct({
               "The ranks are approximate: they are calibrated against a model, not against people.",
               "Settings → Engine shows which KataGo build runs, how fast, and its networks.",
             ],
-            asOf: "v25.0.0",
+            asOf: "v26.0.0",
           },
         ],
       },
@@ -166,11 +166,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/goban-studio",
     },
     releaseHighlights: {
-      version: "v25.0.0",
+      version: "v26.0.0",
       items: [
-        "下棋时窗口里只有棋盘、双方和四个词，其余的等指针移过来才出现。",
-        "形势和每一手的评价在对局中默认不显示，留到复盘再看；设置里可以打开。",
-        "没有独立显卡时，复盘一局长棋的时间缩短到原来的约五分之一。",
+        "复盘里的每个关键手都有标题，说明错在哪里，下面写着原因、损失和更好的下法。",
+        "每个关键手 KataGo 都看两遍，两遍结论一致才给出原因。",
+        "关键手一次只看一个；整盘棋收成底部的一条线，拖着看。",
       ],
     },
     privacy: {
@@ -188,15 +188,15 @@ export default defineProduct({
         height: 1800,
       },
       caption: "接着一局名局，和 KataGo 下完它。",
-      asOf: "v25.0.0",
+      asOf: "v26.0.0",
     },
     showcases: [
       {
         src: "/assets/goban-studio-game-zh.webp",
-        alt: "Goban Studio 打开 1846 年的耳赤之局：19 路棋盘停在第 60 手。旁边是这局棋的说明和第 60、127、191 手三个看点。下面写着黑领先约 1 目，还有“从这里继续下”。",
+        alt: "Goban Studio 打开 1846 年的耳赤之局：19 路棋盘停在第 60 手。旁边是这局棋的说明和第 60、127、191 手三个看点。下面是整盘棋的一条线，写着黑领先约 1 目，还有“从这里继续下”。",
         width: 2880,
         height: 1800,
-        asOf: "v25.0.0",
+        asOf: "v26.0.0",
         title: "名局，每一手都有目差",
         body: "20 局名局，每一手都带 KataGo 的目差，并标出值得研究的时刻；从任何一手都能接着下。",
       },
@@ -205,7 +205,7 @@ export default defineProduct({
         alt: "Goban Studio 的一道全局题，已经答完：黑先，四个标了字母的点哪一处最大。K14 最好，另外三处少约 4.5 到 5 目；棋盘上摆出它之后的变化。",
         width: 2880,
         height: 1800,
-        asOf: "v25.0.0",
+        asOf: "v26.0.0",
         title: "全局题，找出最大的一处",
         body: "384 道全局题，两个 KataGo 网络答案一致的才收录。练计算另有 543 道题，答案都由应用的求解器证明过。",
       },
@@ -216,7 +216,10 @@ export default defineProduct({
         id: "features",
         label: "课程、练习和复盘",
         items: [
-          { title: "KataGo 标出失着", body: "缓手和失误都会标出，并最多挑出三个关键时刻，让你从那个局面再下一次。" },
+          {
+            title: "KataGo 标出失着",
+            body: "每局最多挑三个关键手，写明错在哪里、为什么，让你从那里再下一次。其余的缓手和失误也标在棋局上。",
+          },
           { title: "本周重点", body: "从你的对局和做题里挑出一两个主题，并说明为什么挑它。" },
           { title: "课程", body: "23 个单元、104 课，从入门到约 1 段。" },
           {
@@ -234,7 +237,7 @@ export default defineProduct({
           {
             title: "能和五子棋应用 Goban 一起装吗？",
             body: "能。Goban Studio 是另一个应用，有自己的名字，两个应用各自安装、各自更新。",
-            asOf: "v25.0.0",
+            asOf: "v26.0.0",
           },
           {
             title: "能在哪些电脑上运行？",
@@ -244,7 +247,7 @@ export default defineProduct({
               "Windows on ARM 靠系统的 x64 模拟运行 x64 版，分析会慢一些。",
               "macOS 14 及更早版本第一次打开时，右键点应用，选“打开”。",
             ],
-            asOf: "v25.0.0",
+            asOf: "v26.0.0",
           },
           {
             title: "电脑有多强？",
@@ -254,7 +257,7 @@ export default defineProduct({
               "段位是近似值：对照模型校准，而不是对照真人。",
               "“设置 → 引擎”会显示正在用哪个 KataGo 版本、速度多快、装了哪些神经网络。",
             ],
-            asOf: "v25.0.0",
+            asOf: "v26.0.0",
           },
         ],
       },
