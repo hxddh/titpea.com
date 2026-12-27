@@ -57,7 +57,7 @@ try {
     console.log(join(out, `${name}-${locale}.png`));
   };
 
-  await tab(/^\s*(Guard|治理)\s*$/).click();
+  await tab(/^\s*(Guard|治理)\s*(⌘3)?\s*$/).click();
   const fix = page.getByText(/^(Enable All 4 BPA Flags|开启全部 4 项 BPA 保护)$/).first();
   await fix.waitFor();
   await save("audit");
