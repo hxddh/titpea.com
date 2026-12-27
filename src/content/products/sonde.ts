@@ -64,7 +64,7 @@ export default defineProduct({
         height: 1632,
       },
       caption: "A demo run: every moment named, from its start to its exit.",
-      asOf: "v47.0.0",
+      asOf: "v48.0.0",
     },
     showcases: [
       {
@@ -214,7 +214,7 @@ export default defineProduct({
         height: 1632,
       },
       caption: "一次演示运行：从启动到退出，每一刻都有名字。",
-      asOf: "v47.0.0",
+      asOf: "v48.0.0",
     },
     showcases: [
       {
