@@ -63,28 +63,25 @@ for LOCALE in "${@:-en}"; do
 
   "$BIN/examples/harbour" "$WORK/autumn-$LOCALE" 40 "$LANGUAGE_ID"
   open "$WORK/autumn-$LOCALE" 2 "2880 1800" 1
-  xdotool key 3
-  sleep 1
+  xdotool key 2 # the goat
+  sleep 2
   shot where
-  xdotool key Return # the bottle's scene, and its page
-  sleep 30
-  xdotool key Return # the next day, which brings a postbox
-  sleep 6
   close
 
-  cp -r "$WORK/autumn-$LOCALE" "$WORK/again"
+  "$BIN/examples/harbour" "$WORK/winter-$LOCALE" 68 "$LANGUAGE_ID"
+  cp -r "$WORK/winter-$LOCALE" "$WORK/again"
   open "$WORK/again" 2 "2880 1800" 4
-  xdotool key 3
+  xdotool key 3 # the piano
   sleep 4
   xdotool key Return
-  sleep "${BUBBLE:-20}"
+  sleep "${BUBBLE:-37}"
   shot scene
   close
   rm -r "$WORK/again"
 
-  open "$WORK/autumn-$LOCALE" 1.25 "1500 938" 10
+  open "$WORK/winter-$LOCALE" 1.25 "1500 938" 10
   sleep 6
-  ffmpeg -v error -y -f x11grab -draw_mouse 0 -framerate 30 -video_size 1500x938 -i ":$SCREEN" -t 134 \
+  ffmpeg -v error -y -f x11grab -draw_mouse 0 -framerate 30 -video_size 1500x938 -i ":$SCREEN" -t 162 \
     -c:v libx264 -preset ultrafast -qp 0 "$WORK/$LOCALE.mkv" &
   RECORDER=$!
   sleep 5

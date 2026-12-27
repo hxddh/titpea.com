@@ -48,9 +48,8 @@ try {
   await page.goto(url);
   await page.addStyleTag({ content: css });
   const tab = (name) => page.locator("button", { hasText: name }).first();
-  // The window opens in Chinese; the button that says 中 turns it to English.
+  // The window opens in Chinese; the button that says 中 turns it to English, and it remembers.
   if (locale === "en") await tab(/^\s*中\s*$/).click();
-  await tab(/^\s*Copilot\s*$/).click();
   const save = async (name, clip) => {
     await page.evaluate(() => document.activeElement?.blur());
     await page.mouse.move(1279, 799);
@@ -59,14 +58,15 @@ try {
     console.log(join(out, `${name}-${locale}.png`));
   };
 
-  await tab(/^\s*(Audit & Ops|审计与排障)\s*$/).click();
-  await page.getByText("Enable All 4 BPA Flags").first().waitFor();
+  await tab(/^\s*(Guard|治理)\s*$/).click();
+  const fix = page.getByText(/^(Enable All 4 BPA Flags|开启全部 4 项 BPA 保护)$/).first();
+  await fix.waitFor();
   await save("audit");
 
-  await page.getByText("Enable All 4 BPA Flags").first().click();
+  await fix.click();
   // The fix is taken from close up: the dialog, without the window behind it.
   const dialog = page
-    .getByText("Safe Mutation Protocol")
+    .getByText(/Safe Mutation Protocol|安全变更协议/)
     .first()
     .locator("xpath=ancestor::div[contains(@class,'rounded')][1]");
   await page.waitForTimeout(1200);
@@ -74,8 +74,6 @@ try {
   await page.keyboard.press("Escape");
   await page.reload();
   await page.addStyleTag({ content: css });
-  if (locale === "en") await tab(/^\s*中\s*$/).click();
-  await tab(/^\s*Copilot\s*$/).click();
 
   for (const name of ["warehouse", "orders_delta", "part-00000.parquet"]) {
     await page.getByText(name, { exact: true }).last().click();
@@ -85,7 +83,7 @@ try {
   await save("parquet");
 
   // The same file, asked a question in SQL.
-  await tab(/^\s*SQL Query\s*$/).click();
+  await tab(/SQL/).click();
   await page
     .locator("textarea")
     .first()

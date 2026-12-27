@@ -265,8 +265,8 @@
     --on-scene: #ffffff;
   }
   [data-product="storage-agent-workbench"] {
-    --scene: #1c1b17;
-    --on-scene: #f3f0e6;
+    --scene: #23264a;
+    --on-scene: #eef0ff;
   }
   [data-product="storageops"] {
     --scene: #cdebe4;
