@@ -36,12 +36,12 @@ export default defineProduct({
       stays: "Datasets and checkpoints in your output directory; credentials from your AWS profile or environment.",
     },
     releaseHighlights: {
-      version: "v5.0.3",
+      version: "v5.1.0",
       written: "2026-12-26",
       items: [
-        "Resumable runs that write to S3 now work on stores without conditional writes.",
-        "A part that was saved just before an error is recognised and kept, not deleted.",
-        "A bucket in another region stops the run at once and names the region to use; secrets in a store’s error messages are blanked out.",
+        "`s3tl check` now says when a store mishandles `start-after`; listing still works there, one page after another.",
+        "Comparing two buckets with no keys in common no longer fetches pages it does not need.",
+        "An upload counts as saved only when the store confirms its exact size.",
       ],
     },
     stack: ["Rust", "S3-compatible"],
@@ -209,11 +209,11 @@ export default defineProduct({
       stays: "数据集和 checkpoint 写在你的输出目录；凭据来自你的 AWS profile 或环境变量。",
     },
     releaseHighlights: {
-      version: "v5.0.3",
+      version: "v5.1.0",
       items: [
-        "直接写入 S3 的可续传任务，现在也能用在不支持条件写入的存储上。",
-        "出错前其实已经存好的分片会被认出来并保留，不再误删。",
-        "存储桶在别的区域时立刻停下，并告诉你该用哪个区域；存储返回的错误信息里的密钥会被抹掉。",
+        "存储处理 `start-after` 有误时，`s3tl check` 会指出来；在这种存储上仍能列举，只是要一页接一页。",
+        "对比两个毫无重合的桶时，不再多取用不上的列表页。",
+        "上传的文件，要等存储确认大小完全一致才算存好。",
       ],
     },
     stack: ["Rust", "S3 兼容"],
