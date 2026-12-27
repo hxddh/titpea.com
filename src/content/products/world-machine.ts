@@ -38,11 +38,11 @@ export default defineProduct({
   en: {
     title: "World Machine",
     description:
-      "A small harbour game: every day the tide brings three things. Put one on the roof, the beach or the pier, see who comes and what happens, and fill an album of 156 scenes.",
+      "A small harbour game: every day the tide brings three things. Put one on the roof, the beach or the pier, see who comes and what happens, and fill an album of 156 pages.",
     eyebrow: "Small harbour game",
     headline: "Put something down and see who comes.",
     lead: "Every day the tide brings three things. Put one somewhere in the harbour, and see who comes and what happens.",
-    summary: "A small harbour game with 156 short scenes to find.",
+    summary: "A small harbour game with an album of 156 pages to fill.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/world-machine/releases/latest",
@@ -52,12 +52,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v3.2.0",
+      version: "v3.3.0",
       written: "2026-12-27",
       items: [
-        "Scenes now add up: a hundred of the 156 belong to 25 stories, and what comes of a story stays in your harbour.",
-        "The year ends with everyone in one picture, and a full album has an ending of its own.",
-        "The view moves in on a scene as it plays, and any page can be saved as a moving picture.",
+        "Eight stories can now end one of two ways. Where you put the thing decides, and whichever ending you get stays in your harbour.",
+        "When someone hopes for a thing, bringing it now helps that day; if they need two, they think of both.",
+        "A harbour from v3.2.0 opens here and goes on.",
       ],
     },
     privacy: {
@@ -121,7 +121,7 @@ export default defineProduct({
           },
           {
             title: "What happens, stays",
-            body: "Stories run over several days and leave something behind: a table outside the bakery, a second gull.",
+            body: "Stories run over several days and leave something behind. Eight can end two ways, and no harbour gets both.",
           },
           {
             title: "Mouse or keyboard",
@@ -141,22 +141,22 @@ export default defineProduct({
         items: [
           {
             title: "Will my old harbour open?",
-            body: "Only one made in this version. Older harbours and Worlds open in the release that made them, and updating leaves their files on your computer.",
+            body: "One from v3.2.0 opens and goes on. Older harbours and Worlds open in the release that made them, and updating leaves their files on your computer.",
             link: {
               label: "All releases",
               href: "https://github.com/hxddh/world-machine/releases",
             },
-            asOf: "v3.2.0",
+            asOf: "v3.3.0",
           },
           {
             title: "Does it ever end?",
             body: "Yes. When the album is full, nobody goes home that night, and you take the last picture. After it you can stay on, or start over.",
-            asOf: "v3.2.0",
+            asOf: "v3.3.0",
           },
           {
             title: "Does time pass while I am away?",
             body: "No. A day ends when you press Next day, and the harbour waits as you left it.",
-            asOf: "v3.2.0",
+            asOf: "v3.3.0",
           },
         ],
       },
@@ -169,7 +169,7 @@ export default defineProduct({
     eyebrow: "海港小游戏",
     headline: "放下一样东西，看看谁会来",
     lead: "潮水每天送来三样东西。挑一样放在港口的某个地方，看看谁会来，会发生什么。",
-    summary: "海港小游戏：放下潮水送来的东西，找齐 156 段小故事。",
+    summary: "海港小游戏：放下潮水送来的东西，攒满 156 页的画册。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/world-machine/releases/latest",
@@ -179,11 +179,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v3.2.0",
+      version: "v3.3.0",
       items: [
-        "小故事连起来了：156 段里有 100 段分属 25 个长故事，每个故事都会在港口留下点什么。",
-        "过完一年，大家站在一起拍张合影；画册攒满，另有一个结局。",
-        "演的时候镜头会推近，画册里的每一页都能存成会动的图片。",
+        "有八个故事多了另一种结局：东西放在哪儿，决定故事怎么收场，留下的东西也不一样。",
+        "谁惦记着什么，当天送过去就有用；要两样才行的，会两样一起想。",
+        "v3.2.0 的港口能直接打开，接着玩。",
       ],
     },
     privacy: {
@@ -246,7 +246,7 @@ export default defineProduct({
           },
           {
             title: "发生过的，会留下",
-            body: "有的故事要演好几天，演完会留下点什么：面包房外的小桌，或第二只海鸥。",
+            body: "有的故事要演好几天，演完会留下点什么。其中八个有两种结局，一座港口只会遇上一种。",
           },
           {
             title: "鼠标或键盘",
@@ -266,22 +266,22 @@ export default defineProduct({
         items: [
           {
             title: "以前的港口还能打开吗？",
-            body: "只能打开这一版建的。更早的港口和世界，要用当初建它的版本打开；更新后，旧文件仍留在你的电脑上。",
+            body: "v3.2.0 建的可以，接着玩就行。更早的港口和世界，要用当初建它的版本打开；更新后，旧文件仍留在你的电脑上。",
             link: {
               label: "所有版本",
               href: "https://github.com/hxddh/world-machine/releases",
             },
-            asOf: "v3.2.0",
+            asOf: "v3.3.0",
           },
           {
             title: "会玩到头吗？",
             body: "会。画册攒满的那晚，谁也不回家，由你拍下最后一张。之后可以接着住下去，也可以重新开始。",
-            asOf: "v3.2.0",
+            asOf: "v3.3.0",
           },
           {
             title: "我不在时，时间会走吗？",
             body: "不会。你点“第二天”，这一天才结束；在那之前，港口一直是你离开时的样子。",
-            asOf: "v3.2.0",
+            asOf: "v3.3.0",
           },
         ],
       },

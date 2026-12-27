@@ -18,17 +18,13 @@ interface Props {
 const { showcases, labels, enlargeLabel, pauseLabel, playLabel } = Astro.props;
 // Each showcase has the page to itself: its claim, one line, the picture
 // whole. Tall captures (a phone, a popup) that follow one another share a row,
-// each on the product's own ground; so does a close-up (a 4:3 detail of a
+// each on the product's own ground; so does a close-up (a detail of a
 // window), alone, because at full width its type would be twice the page's.
 type Entry = { showcase: Showcase; label?: string };
 const isTall = (showcase: Showcase): showcase is ImageShowcase =>
   showcase.kind !== "chart" && showcase.height > showcase.width;
 const isClose = (showcase: Showcase): showcase is ImageShowcase =>
-  showcase.kind !== "chart" &&
-  !showcase.video &&
-  showcase.width <= 2048 &&
-  showcase.width >= showcase.height &&
-  showcase.width / showcase.height < 1.35;
+  showcase.kind !== "chart" && !showcase.video && showcase.width <= 2048 && showcase.width >= showcase.height;
 const closeShotSizes = "(max-width: 652px) calc(100vw - 84px), 600px";
 const blocks: Array<{ tall: boolean; entries: Entry[] }> = [];
 showcases.forEach((showcase, index) => {

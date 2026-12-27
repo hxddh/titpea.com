@@ -133,7 +133,7 @@ for (const [key, d] of Object.entries(DATA)) {
       await rest();
       // Only the results: the panel below them is empty.
       await save(
-        await page.screenshot({ clip: { x: 0, y: 0, width: 380, height: 214 } }),
+        await page.screenshot({ clip: { x: 0, y: 0, width: 380, height: key === "zh" ? 164 : 214 } }),
         `easier-bookmarks-search-${tag}`,
       );
       if (errors.length) console.log("  errors", errors);
