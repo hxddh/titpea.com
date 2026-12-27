@@ -52,12 +52,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v3.3.0",
+      version: "v3.4.0",
       written: "2026-12-27",
       items: [
-        "Eight stories can now end one of two ways. Where you put the thing decides, and whichever ending you get stays in your harbour.",
-        "When someone hopes for a thing, bringing it now helps that day; if they need two, they think of both.",
-        "A harbour from v3.2.0 opens here and goes on.",
+        "Put things down anywhere, and fewer days come to nothing: in the third season 15 in 100, down from 25.",
+        "The tide now chooses from everything there is, and favours what does something in more places.",
+        "A harbour from v3.2.0 or v3.3.0 opens here and goes on.",
       ],
     },
     privacy: {
@@ -179,11 +179,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v3.3.0",
+      version: "v3.4.0",
       items: [
-        "有八个故事多了另一种结局：东西放在哪儿，决定故事怎么收场，留下的东西也不一样。",
-        "谁惦记着什么，当天送过去就有用；要两样才行的，会两样一起想。",
-        "v3.2.0 的港口能直接打开，接着玩。",
+        "东西随便放，没事发生的日子也少了：第三季里，每 100 天从 25 天降到 15 天。",
+        "潮水现在从所有东西里挑，优先送来放在更多地方都有用的。",
+        "v3.2.0 和 v3.3.0 的港口能直接打开，接着玩。",
       ],
     },
     privacy: {

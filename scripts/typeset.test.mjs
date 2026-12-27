@@ -1,7 +1,7 @@
 // node --test scripts/typeset.test.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
-import { commandHtml, pieces } from "../src/lib/typeset.ts";
+import { commandHtml, pieces, typesetHtml } from "../src/lib/typeset.ts";
 
 /** The copy with `|` where a Chinese line may break between two characters. */
 const marked = (text) =>
@@ -57,4 +57,13 @@ test("a Latin name does not carry a whole phrase to the last line", () => {
 
 test("what follows a command's -- stays with it", () => {
   assert.ok(commandHtml("claude mcp add corecut -- corecut mcp").includes(">-- corecut mcp<"));
+});
+
+test("a hand-written page breaks between words, and its tags and code stay as they are", () => {
+  const html = typesetHtml(
+    "<p>\n  你编辑的内容还会保存在内存中（\n  <code>chrome.storage.session</code>）以便撤销，退出后即清除。\n</p>",
+  );
+  assert.ok(html.includes("（<code>chrome.storage.session</code>）"));
+  assert.ok(html.includes("<wbr>"));
+  assert.doesNotMatch(html, /撤<wbr>销|<wbr>[，。）]/);
 });

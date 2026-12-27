@@ -77,6 +77,12 @@
     line-height: 1.25;
   }
 
+  /* Items of two and three lines: a gap tells where each begins. */
+  .privacy-content li + li,
+  .privacy-content li > ul {
+    margin-top: 8px;
+  }
+
   .privacy-content p:last-child {
     margin-bottom: 0;
   }
