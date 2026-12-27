@@ -14,23 +14,23 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v56.0.0",
+    "version": "v57.0.0",
     "published": "2026-12-27",
     "history": [
+      { "version": "v57.0.0", "published": "2026-12-27", "title": "v57.0.0" },
       { "version": "v56.0.0", "published": "2026-12-27", "title": "v56.0.0" },
       { "version": "v55.5.0", "published": "2026-12-27", "title": "v55.5.0" },
       { "version": "v55.4.0", "published": "2026-12-27", "title": "v55.4.0" },
-      { "version": "v55.3.0", "published": "2026-12-27", "title": "v55.3.0" },
-      { "version": "v55.2.0", "published": "2026-12-26", "title": "v55.2.0" }
+      { "version": "v55.3.0", "published": "2026-12-27", "title": "v55.3.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v56.0.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v57.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
     "version": "v48.0.0",
-    "published": "2026-12-26",
+    "published": "2026-12-27",
     "history": [
-      { "version": "v48.0.0", "published": "2026-12-26", "title": "sonde 48.0.0" },
+      { "version": "v48.0.0", "published": "2026-12-27", "title": "sonde 48.0.0" },
       { "version": "v47.0.0", "published": "2026-12-25", "title": "sonde 47.0.0" },
       { "version": "v46.2.0", "published": "2026-12-25", "title": "sonde 46.2.0" },
       { "version": "v46.1.0", "published": "2026-12-25", "title": "sonde 46.1.0" },
@@ -144,16 +144,16 @@
   },
   "world-machine": {
     "repo": "hxddh/world-machine",
-    "version": "v3.2.0",
-    "published": "2026-12-26",
+    "version": "v3.3.0",
+    "published": "2026-12-27",
     "history": [
-      { "version": "v3.2.0", "published": "2026-12-26", "title": "World Machine v3.2.0" },
+      { "version": "v3.3.0", "published": "2026-12-27", "title": "World Machine v3.3.0" },
+      { "version": "v3.2.0", "published": "2026-12-27", "title": "World Machine v3.2.0" },
       { "version": "v3.0.0", "published": "2026-12-26", "title": "World Machine v3.0.0" },
       { "version": "v2.1.0", "published": "2026-12-25", "title": "World Machine v2.1.0" },
-      { "version": "v2.0.0", "published": "2026-12-25", "title": "World Machine v2.0.0" },
-      { "version": "v1.1.0", "published": "2026-11-29", "title": "World Machine v1.1.0" }
+      { "version": "v2.0.0", "published": "2026-12-25", "title": "World Machine v2.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/world-machine/releases/tag/v3.2.0" }
+    "notes": { "url": "https://github.com/hxddh/world-machine/releases/tag/v3.3.0" }
   },
   "agent-radar": {
     "repo": "hxddh/agent-radar",
@@ -196,23 +196,23 @@
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",
-    "version": "v26.0.0",
+    "version": "v27.0.0",
     "published": "2026-12-27",
     "history": [
+      { "version": "v27.0.0", "published": "2026-12-27", "title": "Goban Studio v27.0.0" },
       { "version": "v26.0.0", "published": "2026-12-27", "title": "Goban Studio v26.0.0" },
       { "version": "v25.0.0", "published": "2026-12-26", "title": "Goban Studio v25.0.0" },
       { "version": "v24.0.0", "published": "2026-12-25", "title": "Goban Studio v24.0.0" },
-      { "version": "v23.0.0", "published": "2026-12-25", "title": "Goban Studio v23.0.0" },
-      { "version": "v22.0.0", "published": "2026-12-24", "title": "Goban Studio v22.0.0" }
+      { "version": "v23.0.0", "published": "2026-12-25", "title": "Goban Studio v23.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v26.0.0" }
+    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v27.0.0" }
   },
   "chessboard": {
     "repo": "hxddh/chessboard",
     "version": "v38.0.0",
-    "published": "2026-12-26",
+    "published": "2026-12-27",
     "history": [
-      { "version": "v38.0.0", "published": "2026-12-26", "title": "v38.0.0" },
+      { "version": "v38.0.0", "published": "2026-12-27", "title": "v38.0.0" },
       { "version": "v37.0.0", "published": "2026-12-25", "title": "v37.0.0" },
       { "version": "v36.0.0", "published": "2026-12-25", "title": "v36.0.0" },
       { "version": "v35.0.0", "published": "2026-12-24", "title": "v35.0.0" },
