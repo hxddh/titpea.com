@@ -14,16 +14,16 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v55.1.0",
+    "version": "v55.2.0",
     "published": "2026-12-26",
     "history": [
+      { "version": "v55.2.0", "published": "2026-12-26", "title": "v55.2.0" },
       { "version": "v55.1.0", "published": "2026-12-26", "title": "v55.1.0" },
       { "version": "v55.0.0", "published": "2026-12-26", "title": "v55.0.0" },
       { "version": "v54.0.0", "published": "2026-12-26", "title": "v54.0.0" },
-      { "version": "v53.0.0", "published": "2026-12-25", "title": "v53.0.0" },
-      { "version": "v52.0.0", "published": "2026-12-25", "title": "v52.0.0" }
+      { "version": "v53.0.0", "published": "2026-12-25", "title": "v53.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v55.1.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v55.2.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",

@@ -1,6 +1,6 @@
 // Storage Agent's own window on the storage it brings along to try (its Sandbox
-// connection): the check with its fixes, one fix before it is applied, and a
-// Parquet file opened in place. No cloud account and no AI model are needed.
+// connection): the check with its fixes, one fix before it is applied, a
+// Parquet file opened in place, and an SQL query on it. No cloud account and no AI model are needed.
 //   SAGENT=./sagent OUT=/tmp/sa node scripts/captures/storage-agent.mjs [en|zh]
 // `sagent` is the release's own program, unpacked (sagent-linux-x64.tar.gz).
 import { spawn } from "node:child_process";
@@ -12,6 +12,10 @@ import { chromium } from "playwright";
 const app = resolve(process.env.SAGENT ?? "sagent");
 const out = resolve(process.env.OUT ?? "/tmp/storage-agent");
 const locale = process.argv[2] ?? "en";
+const query = `SELECT region, COUNT(*) AS orders, SUM(amount_usd) AS total
+FROM data
+WHERE status = 'paid'
+GROUP BY region ORDER BY total DESC`;
 mkdirSync(out, { recursive: true });
 // The app asks for the system's font; the site's Inter stands in for it, as on the other captures.
 const fonts = "public/fonts";
@@ -79,6 +83,16 @@ try {
   }
   await page.waitForTimeout(1500);
   await save("parquet");
+
+  // The same file, asked a question in SQL.
+  await tab(/^\s*SQL Query\s*$/).click();
+  await page
+    .locator("textarea")
+    .first()
+    .fill(process.env.SQL ?? query);
+  await page.keyboard.press("Control+Enter");
+  await page.waitForTimeout(1200);
+  await save("sql");
 } finally {
   await browser?.close();
   agent.kill();
