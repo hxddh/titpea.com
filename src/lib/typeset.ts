@@ -33,7 +33,7 @@ const OPENS = /[（《「『“‘]$/u;
 const CLOSES = /^[，。；：、！？）》」』”’…·—]/u;
 /** Words this copy uses that the segmenter does not know and would cut in two. */
 const KNOWN =
-  /(文件夹|命令行|二进制|提示词|退出码|第三方|时间线|烂番茄|不可用|百万级|存储桶|全局题|工作区|示意图|实验室|元数据|状态灯|自由式|棋谱库|做完|点一下|桌面端|工作流|标题|前缀|下方|桌面版|终端版|扩展包|技能包|证书链|凭证链|快捷键|方向键|数据库|数据流|违约金|搜索框|商店|服务商|服务端|客户端|空位|悬停|复盘|标签页|内置|内容|取决于|抢占|录制|响应流|森林图|子进程|逐字节|字节数|列存表|预编译|高对比|小时制|自定义|自适应|登录项|写入|加载|缓存|账号|乱序|失着|公式块|实例锁|扫描件|扫描页|大文档|穹顶|火星日|面包香|本机|离线|对弈)/u;
+  /(文件夹|命令行|二进制|提示词|退出码|错误码|任务栏|重写|没用|第三方|时间线|烂番茄|不可用|百万级|存储桶|全局题|工作区|示意图|实验室|元数据|状态灯|自由式|棋谱库|做完|点一下|桌面端|工作流|标题|前缀|下方|桌面版|终端版|扩展包|技能包|证书链|凭证链|快捷键|方向键|数据库|数据流|违约金|搜索框|商店|服务商|服务端|客户端|空位|悬停|复盘|标签页|内置|内容|取决于|抢占|录制|响应流|森林图|子进程|逐字节|字节数|列存表|预编译|高对比|小时制|自定义|自适应|登录项|写入|加载|缓存|账号|乱序|失着|公式块|实例锁|扫描件|扫描页|大文档|穹顶|火星日|面包香|本机|离线|对弈)/u;
 const segments = (text: string) =>
   text.split(KNOWN).flatMap((part, i) => (i % 2 ? [part] : [...segmenter.segment(part)].map(({ segment }) => segment)));
 /** A number waiting for its measure word, and one that has it. */
@@ -138,6 +138,34 @@ export function pieces(text: string, end = true): Piece[] {
   prose(body.slice(at));
   push(text.slice(cut), true);
   return out;
+}
+
+/** Text of one element; a comment, a tag, or a whole code span or address is passed over. */
+const markup = /(<!--email_off-->[\s\S]*?<!--\/email_off-->|<!--[\s\S]*?-->|<code[\s\S]*?<\/code>|<[^>]+>)/;
+
+/**
+ * A hand-written Chinese page (a privacy policy) as HTML, with the same breaks
+ * as product copy. A line end the source has beside a bracket is not a space.
+ */
+export function typesetHtml(html: string): string {
+  const parts = html.split(markup);
+  return parts
+    .map((part, i) => {
+      if (i % 2 || !han.test(part)) return part;
+      const text = part
+        .replace(/\s+/g, " ")
+        .replace(/(?<=[（《「『“‘]) $/u, "")
+        .replace(/^ (?=[，。；：、！？）》」』”’])/u, "");
+      const ends = /^<\/(?:p|li)>/.test(parts[i + 1] ?? "");
+      const lead = ends ? text.trimEnd() : text;
+      return pieces(lead, ends)
+        .map(
+          (piece) =>
+            (piece.wraps ? "<wbr>" : "") + (piece.keep ? `<span class="keep">${piece.text}</span>` : piece.text),
+        )
+        .join("");
+    })
+    .join("");
 }
 
 /**

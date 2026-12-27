@@ -1,0 +1,8 @@
+---
+/** A hand-written Chinese page's text, breaking between words as product copy does. */
+import { typesetHtml } from "../lib/typeset";
+
+const html = typesetHtml(await Astro.slots.render("default"));
+---
+
+<Fragment set:html={html} />
