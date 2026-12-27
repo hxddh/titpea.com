@@ -97,9 +97,15 @@
     list-style: none;
   }
 
-  /* A line that wraps splits evenly: `pretty` still left a last line of one word. */
+  /* English fills one measure, so an entry's lines end together; at the full
+     width a balanced pair stood half as wide as the single line below it. */
   .release-entry-items li {
     text-wrap: balance;
+  }
+
+  .release-entry-items li:lang(en) {
+    max-width: 34rem;
+    text-wrap: pretty;
   }
 
   .release-entry-summary + .release-entry-items {

@@ -348,7 +348,9 @@
     width: min(600px, 100% - 52px);
   }
 
+  /* Its own gutter on each side: auto margins alone let it touch the edge. */
   .showcase-tall[data-count="1"] .shot {
+    max-width: calc(54% - 2 * clamp(24px, 3vw, 44px));
     margin-block: clamp(32px, 4vw, 56px);
   }
 
@@ -858,6 +860,7 @@
     }
 
     .showcase-tall[data-count="1"] .shot {
+      max-width: none;
       margin-top: 0;
     }
 
