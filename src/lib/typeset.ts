@@ -16,10 +16,10 @@ export interface Piece {
 const han = /\p{Script=Han}/u;
 /** The shortest last line a Chinese paragraph may end on, in characters. */
 const TAIL = 4;
-/** A hyphenated word (or a name with its number, a short aside in brackets, a Chinese date) longer than this may break after its hyphen. */
+/** A hyphenated word (or a name with its number, a short aside in brackets, a Chinese date, a size with its unit) longer than this may break after its hyphen. */
 const LONG_WORD = 18;
 const hyphenated =
-  /[(（][^()（）]{1,12}[)）]|\p{Script=Latin}+ \d[\d.]*\+?(?![\p{L}\d-])|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+|\d+ 年 \d+ 月(?: \d+ 日)?/gu;
+  /[(（][^()（）]{1,12}[)）]|\p{Script=Latin}+ \d[\d.]*\+?(?![\p{L}\d-])|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+|\d+ 年 \d+ 月(?: \d+ 日)?|\d[\d.,]* (?:[KMGT]i?B|Gbps|ms|s)(?![\p{L}\d])/gu;
 /** The same in English copy, where a range (「33–109×」) stays whole too; in Chinese its measure word holds it. */
 const hyphenatedLatin = new RegExp(`\\d[\\d.,]*–\\d[\\d.]*[×%]?|${hyphenated.source}`, "gu");
 const segmenter = new Intl.Segmenter("zh", { granularity: "word" });

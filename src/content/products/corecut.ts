@@ -3,8 +3,8 @@ import { defineProduct } from "../schema";
 // Corecut: a read-only physical inspector for Parquet, Apache Iceberg v1–v3,
 // Delta Lake and Lance datasets. Facts: the repository's README.md, crates/
 // corecut-gui/nsh.json, locales/zh-CN.json, .github/workflows/release.yml and
-// the v4.0.0–v12.0.0 release notes; FAQs verified at v12.0.0. CLI output: the
-// Linux v12.0.0 build; screenshots: the same pixels in v12.0.0, its GTK 4 window at 2x (2638×1718), on a
+// the v4.0.0–v13.0.0 release notes; FAQs verified at v13.0.0. CLI output: the
+// Linux v13.0.0 build; screenshots: the same pixels in v13.0.0, its GTK 4 window at 2x (2638×1718), on a
 // sample 4-partition Hive Parquet table, in English and Simplified Chinese.
 export default defineProduct({
   slug: "corecut",
@@ -19,8 +19,8 @@ export default defineProduct({
     wide: true,
     frame: "window",
     image: {
-      en: { src: "/assets/corecut-zones-en.webp", width: 2638, height: 1718, asOf: "v12.0.0" },
-      zh: { src: "/assets/corecut-zones-zh.webp", width: 2638, height: 1718, asOf: "v12.0.0" },
+      en: { src: "/assets/corecut-zones-en.webp", width: 2638, height: 1718, asOf: "v13.0.0" },
+      zh: { src: "/assets/corecut-zones-zh.webp", width: 2638, height: 1718, asOf: "v13.0.0" },
     },
   },
   icon: "/assets/icons/corecut.webp",
@@ -56,12 +56,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v12.0.0",
+      version: "v13.0.0",
       written: "2026-12-26",
       items: [
-        "`corecut check` takes a whole bucket, folder or Iceberg REST catalog, and lists the tables that are broken.",
-        "Each broken table comes with the command to go on with: `undelete` or `rescue`.",
-        "A table it could not read is reported, never counted as intact.",
+        "`corecut undelete` takes a whole bucket: one script restores what every broken table in it needs.",
+        "`check`, `undelete`, `rescue` and the restore script each end with the next command, ready to paste.",
+        "Tables deleted whole are listed, not restored: they may have been dropped on purpose, so each has a command of its own.",
       ],
     },
     visual: {
@@ -74,7 +74,7 @@ export default defineProduct({
         height: 1718,
       },
       caption: "A sample Parquet table: one query reads it all, one sort fixes it.",
-      asOf: "v12.0.0",
+      asOf: "v13.0.0",
     },
     showcases: [
       {
@@ -82,7 +82,7 @@ export default defineProduct({
         alt: "Corecut’s Zone Maps view for event_time: short separate row-group spans for the first two days, then two stacks of overlapping spans for the last two, the overlap depth drawn underneath and the widest spans listed on the right.",
         width: 2638,
         height: 1718,
-        asOf: "v12.0.0",
+        asOf: "v13.0.0",
         title: "Zone-map overlap, drawn to scale",
         body: "Each row group’s min–max span sits on the column’s value axis, with overlap depth below and the widest spans listed beside it.",
       },
@@ -91,7 +91,7 @@ export default defineProduct({
         alt: "Corecut’s Fix Plan view sorted by user_id: the query drops from 67.0 to 24.9 MiB, 28 files become 4, 67.1 MiB becomes 37.3 MiB, two recommended plans are ranked by payback, and a DuckDB maintenance script waits at the bottom.",
         width: 2638,
         height: 1718,
-        asOf: "v12.0.0",
+        asOf: "v13.0.0",
         title: "Simulate a rewrite before touching data",
         body: "See what each query would read, the files, row groups and bytes left, and how soon the rewrite pays back, with every assumption listed. Then copy a DuckDB, Spark, Iceberg or Trino script, or a Lance maintenance script.",
       },
@@ -109,14 +109,14 @@ export default defineProduct({
           command: 'corecut inspect events.corecut --query "user_id = 424242"',
           capturedOutput:
             "What your queries read (bytes; every column unless SELECT names some)\n  user_id = ?\n    now       67.0 MiB of 67.0 MiB (100.0%), 80 row groups in 28 files\n    skips nothing by user_id",
-          asOf: "v12.0.0",
+          asOf: "v13.0.0",
         },
         {
-          comment: "A table deleted by mistake: find its files, and write the script that restores them",
-          command: "corecut undelete s3://lake/db/orders -o ./restore",
+          comment: "Files deleted by mistake: write one script that restores every broken table in the bucket",
+          command: "corecut undelete s3://lake -o ./restore",
           capturedOutput:
-            "RESTORABLE: 6 deleted file(s), 20.5 KiB, bring the whole table back\n\nthe table with them back:\ndelta table s3://lake/db/orders, version 2\nINTACT: 3 data file(s) with 3000 row(s)",
-          asOf: "v12.0.0",
+            "s3://lake: 2 table(s), 2 with files missing, 0 deleted whole\n\nRESTORABLE s3://lake/db/clicks: 1 deleted file(s), 5.9 KiB, bring it back whole\n\nRESTORABLE s3://lake/db/orders: 1 deleted file(s), 6.0 KiB, bring it back whole",
+          asOf: "v13.0.0",
         },
       ],
     },
@@ -141,7 +141,7 @@ export default defineProduct({
           },
           {
             title: "Broken tables, brought back",
-            body: "`corecut check` finds broken tables, one or a whole bucket, and `corecut undelete` what can return. `corecut rescue` builds a new table over what is left.",
+            body: "`corecut check` finds broken tables in a whole bucket, and `corecut undelete` writes one script that restores them. `corecut rescue` builds a new table over what is left.",
           },
           {
             title: "Rewrite only what pays",
@@ -168,7 +168,7 @@ export default defineProduct({
               "When the catalog vends short-lived S3 keys for the table, Corecut reads with them; OAuth2 flows and SigV4-signed catalogs such as Glue or S3 Tables are not supported.",
               "`--no-orphans` lists only metadata directories on Iceberg, Delta and Lance tables with millions of objects.",
             ],
-            asOf: "v12.0.0",
+            asOf: "v13.0.0",
           },
           {
             title: "Does it ever modify my bucket or table?",
@@ -180,7 +180,7 @@ export default defineProduct({
               "S3 authentication follows the standard AWS chain, with `--profile`, `--endpoint`, `--region`, `--path-style` and `--no-sign` overrides.",
               "`--redact` anonymises names, paths and statistics in `.corecut` archives before you share them.",
             ],
-            asOf: "v12.0.0",
+            asOf: "v13.0.0",
           },
           {
             title: "Can I use it in CI or with coding agents?",
@@ -191,7 +191,7 @@ export default defineProduct({
               "`--keep-history <dir>` builds a shared timeline that `corecut rank` and the desktop app’s History view read.",
               "`corecut mcp --allow-root <dir>` serves read-only inspection, simulation and SQL tools over stdio; local access stays inside `--allow-root` and loopback or private-IP hosts are refused unless `--allow-internal-hosts` is passed.",
             ],
-            asOf: "v12.0.0",
+            asOf: "v13.0.0",
           },
         ],
       },
@@ -222,11 +222,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v12.0.0",
+      version: "v13.0.0",
       items: [
-        "`corecut check` 可以直接查整个桶、文件夹或 Iceberg REST 目录，列出坏掉的表。",
-        "每张坏表都附上下一步该用的命令：`undelete` 或 `rescue`。",
-        "读不了的表会明确说出来，不会算作完好。",
+        "`corecut undelete` 能查整个桶：一个脚本就把里面所有坏表缺的文件恢复回来。",
+        "`check`、`undelete`、`rescue` 和恢复脚本都以下一条命令结尾，复制就能接着做。",
+        "整张被删的表只列出来，不自动恢复，因为可能是有意删的；每张各附一条恢复命令。",
       ],
     },
     visual: {
@@ -239,7 +239,7 @@ export default defineProduct({
         height: 1718,
       },
       caption: "示例 Parquet 表：一条查询读了全表，以及能解决它的排序。",
-      asOf: "v12.0.0",
+      asOf: "v13.0.0",
     },
     showcases: [
       {
@@ -247,7 +247,7 @@ export default defineProduct({
         alt: "Corecut 中 event_time 列的 Zone Map 视图：前两天的行组区间短而互不重叠，后两天各堆成一摞重叠的长条，下方是取值范围上的重叠深度图，右侧列出最宽的区间。",
         width: 2638,
         height: 1718,
-        asOf: "v12.0.0",
+        asOf: "v13.0.0",
         title: "Zone Map 重叠按比例画出",
         body: "每个行组从最小值到最大值画成一条，下面是重叠了多少层，右边列出跨度最宽的几个。",
       },
@@ -256,7 +256,7 @@ export default defineProduct({
         alt: "Corecut 按 user_id 排序的“修复计划”视图：查询从读 67.0 MiB 降到 24.9 MiB，文件从 28 个变成 4 个，体积从 67.1 MiB 降到 37.3 MiB。两个推荐方案按回本次数排列，底部是 DuckDB 维护脚本栏。",
         width: 2638,
         height: 1718,
-        asOf: "v12.0.0",
+        asOf: "v13.0.0",
         title: "动数据之前，先看重写值不值",
         body: "每条查询会读多少、剩多少文件、几轮回本，都先算出来，用了哪些假设也列明。满意了再生成 DuckDB、Spark、Iceberg、Trino 或 Lance 脚本。",
       },
@@ -274,14 +274,14 @@ export default defineProduct({
           command: 'corecut inspect events.corecut --query "user_id = 424242"',
           capturedOutput:
             "What your queries read (bytes; every column unless SELECT names some)\n  user_id = ?\n    now       67.0 MiB of 67.0 MiB (100.0%), 80 row groups in 28 files\n    skips nothing by user_id",
-          asOf: "v12.0.0",
+          asOf: "v13.0.0",
         },
         {
-          comment: "表被误删了：找出还能恢复的文件，写出恢复脚本",
-          command: "corecut undelete s3://lake/db/orders -o ./restore",
+          comment: "文件被误删了：写出一个脚本，恢复桶里所有缺文件的表",
+          command: "corecut undelete s3://lake -o ./restore",
           capturedOutput:
-            "RESTORABLE: 6 deleted file(s), 20.5 KiB, bring the whole table back\n\nthe table with them back:\ndelta table s3://lake/db/orders, version 2\nINTACT: 3 data file(s) with 3000 row(s)",
-          asOf: "v12.0.0",
+            "s3://lake: 2 table(s), 2 with files missing, 0 deleted whole\n\nRESTORABLE s3://lake/db/clicks: 1 deleted file(s), 5.9 KiB, bring it back whole\n\nRESTORABLE s3://lake/db/orders: 1 deleted file(s), 6.0 KiB, bring it back whole",
+          asOf: "v13.0.0",
         },
       ],
     },
@@ -306,7 +306,7 @@ export default defineProduct({
           },
           {
             title: "坏掉的表，救得回来",
-            body: "`corecut check` 能查一张表，也能查整个桶或目录服务，找出坏掉的；`corecut undelete` 找出还能恢复的。彻底没了的，用 `corecut rescue` 拿剩下的文件拼出一张新表。",
+            body: "`corecut check` 找出整个桶里坏掉的表，`corecut undelete` 写出一个脚本把它们都恢复。彻底没了的，用 `corecut rescue` 拿剩下的文件拼出一张新表。",
           },
           {
             title: "只重写值得的",
@@ -333,7 +333,7 @@ export default defineProduct({
               "catalog 为这张表签发临时 S3 密钥时，Corecut 会直接用。暂不支持 OAuth2，也不支持 Glue、S3 Tables 这类用 SigV4 签名的 catalog。",
               "表里有上百万个对象时，加 `--no-orphans` 只列元数据目录。适用于 Iceberg、Delta 和 Lance。",
             ],
-            asOf: "v12.0.0",
+            asOf: "v13.0.0",
           },
           {
             title: "会改动我的存储桶或数据表吗？",
@@ -345,7 +345,7 @@ export default defineProduct({
               "S3 登录沿用标准的 AWS 方式，也可以用命令行参数另外指定配置、服务地址、区域、路径风格或匿名访问。",
               "分享 `.corecut` 快照之前，加 `--redact` 可以隐去名称、路径和统计值。",
             ],
-            asOf: "v12.0.0",
+            asOf: "v13.0.0",
           },
           {
             title: "可以接进 CI 或给编码 Agent 调用吗？",
@@ -356,7 +356,7 @@ export default defineProduct({
               "`--keep-history <dir>` 把每次扫描存进同一个文件夹，`corecut rank` 和桌面端的“历史”页都从这里读。",
               "`corecut mcp --allow-root <dir>` 通过 stdio 提供只读的查看、模拟和 SQL 工具。本地只能访问 `--allow-root` 里的内容；本机和内网地址默认拒绝，除非加上 `--allow-internal-hosts`。",
             ],
-            asOf: "v12.0.0",
+            asOf: "v13.0.0",
           },
         ],
       },

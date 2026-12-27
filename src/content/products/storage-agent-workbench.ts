@@ -41,18 +41,18 @@ export default defineProduct({
     privacy: {
       network: "automatic",
       networkNote:
-        "It reaches only the storage you connect. If you set up a model, what you ask the Copilot and what it reads to answer go to that model.",
+        "It reaches the storage you connect, and each time its window opens it asks `api.github.com` for the latest release. If you set up a model, what you ask the Copilot and what it reads to answer go to that model.",
       stays:
         "Connections, snapshots, chats and saved keys are files in `~/.sagent`. Secrets it recognises are blanked out before a model sees them.",
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v58.0.1",
+      version: "v58.1.0",
       written: "2026-12-27",
       items: [
-        "Ask the AI about one finding or one file: the button is beside it, and the Copilot suggests questions that fit what is open.",
-        "Paste an `s3://`, `oss://` or `cos://` path in ⌘K, and it finds which of your accounts has the bucket.",
-        "On a narrow window the side list slides over the files instead of squeezing them.",
+        "Files over 100 MiB can be uploaded from the window, where they used to be refused.",
+        "On a Mac, drag files in from Finder to upload them; downloads go to your Downloads folder and never replace a file there.",
+        "The window says when a newer version is out. To know, it asks GitHub each time it opens.",
       ],
     },
     visual: {
@@ -65,7 +65,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "The check on the sample store that comes with it.",
-      asOf: "v58.0.1",
+      asOf: "v58.1.0",
     },
     showcases: [
       {
@@ -73,7 +73,7 @@ export default defineProduct({
         alt: "A dialog before a fix: the two public access settings about to change from false to true, as a coloured difference; the same change as Terraform; and the buttons Cancel and Apply & Keep Snapshot",
         width: 1092,
         height: 1138,
-        asOf: "v58.0.1",
+        asOf: "v58.1.0",
         title: "See the change before it is made",
         body: "Every fix shows the difference and the same change as Terraform. The old setting is kept, so you can roll back.",
       },
@@ -82,7 +82,7 @@ export default defineProduct({
         alt: "The SQL Query tab beside a list of four Parquet files: a query that adds up the paid orders of part-00000.parquet by region, and its result, four regions with 12 orders each and totals from 3078 down to 2778",
         width: 2560,
         height: 1600,
-        asOf: "v58.0.1",
+        asOf: "v58.1.0",
         title: "Query a Parquet file where it lies",
         body: "Look at its rows, or ask in SQL, without downloading it first. CSV, JSON lines and gzipped logs work too; a query reads one file, up to 5,000 rows.",
       },
@@ -155,12 +155,12 @@ export default defineProduct({
               "The Copilot asks before a command that changes something, but judges it by its text and can miss one. Where nothing may change, use a read-only login.",
               "`sagent --plan` makes the Copilot refuse every command it sees as a change; `sagent --yolo` stops it asking altogether.",
             ],
-            asOf: "v58.0.1",
+            asOf: "v58.1.0",
           },
           {
             title: "Do I need an AI model?",
             body: "No, everything in the window works without one. To ask the Copilot questions, connect Anthropic, OpenAI, Gemini, DeepSeek, any OpenAI-compatible service, or a local Ollama model, which keeps it all on your computer.",
-            asOf: "v58.0.1",
+            asOf: "v58.1.0",
           },
           {
             title: "Is there a desktop app?",
@@ -169,7 +169,7 @@ export default defineProduct({
               "It is not notarized by Apple. If macOS blocks the first launch, allow it in System Settings → Privacy & Security.",
               "It keeps its files in `~/.sagent` too, so it shares connections and saved keys with the command.",
             ],
-            asOf: "v58.0.1",
+            asOf: "v58.1.0",
           },
         ],
       },
@@ -193,16 +193,17 @@ export default defineProduct({
     },
     privacy: {
       network: "automatic",
-      networkNote: "只访问你连上的存储。接了模型的话，你问 Copilot 的问题和它为回答而读到的内容，会发给那个模型。",
+      networkNote:
+        "访问你连上的存储；每次打开窗口，会向 `api.github.com` 查询一次最新版本。接了模型的话，你问 Copilot 的问题和它为回答而读到的内容，会发给那个模型。",
       stays: "连接、快照、对话和你保存的密钥都是 `~/.sagent` 里的文件。认得出的密钥会先抹掉，再给模型看。",
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v58.0.1",
+      version: "v58.1.0",
       items: [
-        "每条问题、每个文件旁边都能直接问 AI；Copilot 会按你打开的内容给出几个现成的问题。",
-        "在 ⌘K 里粘贴 `s3://`、`oss://` 或 `cos://` 路径，它会找出这个桶在哪个账号里。",
-        "窗口很窄时，侧栏改为滑出，不再挤占文件列表。",
+        "窗口里现在能上传超过 100 MiB 的文件，以前会被拒绝。",
+        "在 Mac 上，从访达拖进来就能上传；下载的文件存到“下载”文件夹，不会覆盖同名文件。",
+        "有新版本时，窗口里会提示。为此，每次打开窗口都会问一次 GitHub。",
       ],
     },
     visual: {
@@ -215,7 +216,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "给自带的示例存储体检。",
-      asOf: "v58.0.1",
+      asOf: "v58.1.0",
     },
     showcases: [
       {
@@ -223,7 +224,7 @@ export default defineProduct({
         alt: "修复之前的对话框：两项公开访问设置将从 false 改为 true，以彩色差异列出，下面是同一改动的 Terraform，底部有取消和“应用并保留回滚快照”两个按钮",
         width: 1092,
         height: 1138,
-        asOf: "v58.0.1",
+        asOf: "v58.1.0",
         title: "改动之前，先看清楚",
         body: "每次修复都先列出差异，以及对应的 Terraform。原来的设置会留底，随时可以回滚。",
       },
@@ -232,7 +233,7 @@ export default defineProduct({
         alt: "左边是四个 Parquet 文件，右边是“SQL 查询”页，用一条查询按地区汇总已付款的订单。结果列在下面：四个地区各 12 单，总额从 3078 到 2778",
         width: 2560,
         height: 1600,
-        asOf: "v58.0.1",
+        asOf: "v58.1.0",
         title: "Parquet 文件原地查询",
         body: "不用先下载，可以直接看里面的行，也可以写 SQL 查。CSV、JSONL 和压缩过的日志同样能查；一次查一个文件，最多读 5,000 行。",
       },
@@ -302,12 +303,12 @@ export default defineProduct({
               "Copilot 要运行会改东西的命令时会先问你，但它只看命令的文字，可能漏掉。不容出错的地方，请给它只读的登录。",
               "用 `sagent --plan` 打开，Copilot 会拒绝所有它认为会改东西的命令；用 `sagent --yolo` 则完全不再询问。",
             ],
-            asOf: "v58.0.1",
+            asOf: "v58.1.0",
           },
           {
             title: "一定要接 AI 模型吗？",
             body: "不用，窗口里的功能没有模型也都能用。想问 Copilot，可以接 Anthropic、OpenAI、Gemini、DeepSeek、任何兼容 OpenAI 的服务，或本机的 Ollama 模型；用本机模型，内容不会离开你的电脑。",
-            asOf: "v58.0.1",
+            asOf: "v58.1.0",
           },
           {
             title: "有桌面应用吗？",
@@ -316,7 +317,7 @@ export default defineProduct({
               "它没有经过 Apple 公证。第一次打开被拦下时，在“系统设置 → 隐私与安全性”里允许。",
               "它的文件同样放在 `~/.sagent`，和命令行共用连接和保存的密钥。",
             ],
-            asOf: "v58.0.1",
+            asOf: "v58.1.0",
           },
         ],
       },

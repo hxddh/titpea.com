@@ -30,6 +30,7 @@ test("a number stays with its measure word, a name with its number", () => {
   const kept = (text) => pieces(text).flatMap((piece) => (piece.keep ? [piece.text] : []));
   assert.ok(kept("选好以后，在 356,164 个对象里挑出要看的那几个。").includes("在 356,164 个"));
   assert.ok(kept("See Section 5 of the file.").includes("Section 5"));
+  assert.ok(kept("窗口里现在能上传超过 100 MiB 的文件，以前会被拒绝。").includes("100 MiB"));
 });
 
 test("English copy gets no break marks", () => {
