@@ -13,8 +13,7 @@ const app = resolve(process.env.SAGENT ?? "sagent");
 const out = resolve(process.env.OUT ?? "/tmp/storage-agent");
 const locale = process.argv[2] ?? "en";
 const query = `SELECT region, COUNT(*) AS orders, SUM(amount_usd) AS total
-FROM data
-WHERE status = 'paid'
+FROM data WHERE status = 'paid'
 GROUP BY region ORDER BY total DESC`;
 mkdirSync(out, { recursive: true });
 // The app asks for the system's font; the site's Inter stands in for it, as on the other captures.
@@ -70,6 +69,8 @@ try {
     .first()
     .locator("xpath=ancestor::div[contains(@class,'rounded')][1]");
   await page.waitForTimeout(1200);
+  // Square corners, or the window shows through them; the site rounds the picture.
+  await dialog.evaluate((node) => (node.style.borderRadius = "0"));
   await save("fix", await dialog.boundingBox());
   await page.keyboard.press("Escape");
   await page.reload();
