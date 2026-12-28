@@ -40,12 +40,12 @@ export default defineProduct({
         "Account state is saved per project folder (readable only by you) and offered on next launch; IAM and session exports go only where you choose.",
     },
     releaseHighlights: {
-      version: "v26.0.0",
-      written: "2026-12-26",
+      version: "v27.0.0",
+      written: "2026-12-27",
       items: [
-        "Each failed test gets its own reason under Jest, Vitest, Mocha, `node:test` and `go test` too, not only `pytest` and `unittest`.",
-        "The line of your code is beside the reason; press it to read the file there.",
-        "Run a command again, and it says which tests are fixed, which are new, and which fail for another reason.",
+        "Under `vitest` and `jest --watch`, each save is a run of its own that says what it fixed or broke.",
+        "When a Lambda function fails, its own error is named in full, with the line of your code to press.",
+        "A server that stays up shows every reason its requests failed for, not only the last.",
       ],
     },
     visual: {
@@ -58,14 +58,14 @@ export default defineProduct({
         height: 1676,
       },
       caption: "Two tests end in the same KeyError, for two different reasons.",
-      asOf: "v26.0.0",
+      asOf: "v27.0.0",
     },
     showcases: [
       {
         src: "/assets/lenslet-line-en.webp",
         width: 2636,
         height: 1676,
-        asOf: "v26.0.0",
+        asOf: "v27.0.0",
         alt: "The same tests run again: “Fixed: test_photo_is_resized”, and one card left. Beside it orders.py is open with line 19 marked; the total function looks up orders-, while save writes order-.",
         title: "Down to the line of your code",
         body: "Press the line to read it beside the run. Run again, and it says which tests are fixed and which are new.",
@@ -114,7 +114,7 @@ export default defineProduct({
           },
           {
             title: "The tests you already have",
-            body: "Works with `pytest`, `unittest`, Jest, Vitest, Mocha, `node:test` and `go test`. Tests that fail for one reason share a card.",
+            body: "Works with `pytest`, `unittest`, Jest, Vitest, Mocha, `node:test` and `go test`. Under `vitest` and `jest --watch`, each save is a run of its own.",
           },
         ],
       },
@@ -131,7 +131,7 @@ export default defineProduct({
               "It starts in `us-east-1` and follows any other region your code calls.",
               "The account is kept on disk as it changes. Starting a new empty account throws it away, unless you save it first with File → Save Account.",
             ],
-            asOf: "v26.0.0",
+            asOf: "v27.0.0",
           },
           {
             title: "Which AWS services are there?",
@@ -143,7 +143,7 @@ export default defineProduct({
               "Identity and secrets: IAM, STS, KMS, Cognito user pools, Secrets Manager, SSM Parameter Store.",
               "Monitoring: CloudWatch metrics and alarms, CloudWatch Logs.",
             ],
-            asOf: "v26.0.0",
+            asOf: "v27.0.0",
           },
           {
             title: "Does my code need changes?",
@@ -152,7 +152,7 @@ export default defineProduct({
               "The AWS CLI v1 sends SQS commands to AWS whatever the endpoint says; the terminal’s placeholder keys keep those away from your account.",
               "Runs come from the terminal’s bash, zsh or fish; calls from other shells and programs appear under All Activity.",
             ],
-            asOf: "v26.0.0",
+            asOf: "v27.0.0",
           },
         ],
       },
@@ -174,11 +174,11 @@ export default defineProduct({
       stays: "每个项目的账户各存一个只有你能读的文件，下次启动时问你要不要打开。导出的内容只存到你选的地方。",
     },
     releaseHighlights: {
-      version: "v26.0.0",
+      version: "v27.0.0",
       items: [
-        "用 Jest、Vitest、Mocha、`node:test` 或 `go test` 跑测试，每个失败也有自己的原因。",
-        "原因旁边标出你的那行代码，点一下就能读到。",
-        "再跑一次，会说明哪些测试修好了，哪些是新坏的，哪些换了原因。",
+        "用 `vitest` 或 `jest --watch` 时，每存一次盘就是一次运行，说明修好了什么、弄坏了什么。",
+        "Lambda 函数出错时，写出完整的错误和出错的那行代码，点一下就能读到。",
+        "一直开着的服务，会列出请求失败的每个原因，不只是最后一个。",
       ],
     },
     visual: {
@@ -191,14 +191,14 @@ export default defineProduct({
         height: 1676,
       },
       caption: "两个测试报同一句 KeyError，原因却不一样。",
-      asOf: "v26.0.0",
+      asOf: "v27.0.0",
     },
     showcases: [
       {
         src: "/assets/lenslet-line-zh.webp",
         width: 2636,
         height: 1676,
-        asOf: "v26.0.0",
+        asOf: "v27.0.0",
         alt: "再跑一次同样的测试，标着“已修好：test_photo_is_resized”，只剩一张卡片。旁边打开了 orders.py，标出第 19 行；total 函数查的是 orders-，save 写入的却是 order-。",
         title: "一直指到你的那行代码",
         body: "点行号，旁边就显示那行代码。再跑一次，它会说哪些测试修好了，哪些是新坏的。",
@@ -247,7 +247,7 @@ export default defineProduct({
           },
           {
             title: "就用你现有的测试",
-            body: "支持 `pytest`、`unittest`、Jest、Vitest、Mocha、`node:test` 和 `go test`。因同一个原因失败的测试，合在一张卡片里。",
+            body: "支持 `pytest`、`unittest`、Jest、Vitest、Mocha、`node:test` 和 `go test`。`vitest` 和 `jest --watch` 每存一次盘，就是一次新的运行。",
           },
         ],
       },
@@ -264,7 +264,7 @@ export default defineProduct({
               "默认区域是 `us-east-1`，代码调用别的区域时会自动跟上。",
               "账户随改动存在磁盘上。新建空账户会丢掉它，除非先用“文件 → 保存账户”存下来。",
             ],
-            asOf: "v26.0.0",
+            asOf: "v27.0.0",
           },
           {
             title: "有哪些 AWS 服务？",
@@ -276,7 +276,7 @@ export default defineProduct({
               "身份与密钥：IAM、STS、KMS、Cognito 用户池、Secrets Manager、SSM Parameter Store。",
               "监控：CloudWatch 指标与告警、CloudWatch Logs。",
             ],
-            asOf: "v26.0.0",
+            asOf: "v27.0.0",
           },
           {
             title: "代码要改吗？",
@@ -285,7 +285,7 @@ export default defineProduct({
               "AWS CLI v1 不管端点怎么设，SQS 命令都发往 AWS；终端里的占位密钥让这些请求碰不到你的账户。",
               "运行来自终端里的 bash、zsh 或 fish；其他 shell 和程序的调用归在“全部活动”下。",
             ],
-            asOf: "v26.0.0",
+            asOf: "v27.0.0",
           },
         ],
       },
