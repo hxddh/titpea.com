@@ -39,7 +39,7 @@
   /* Icon, name and tag on one line; the changes under the name. */
   .release-entry {
     display: grid;
-    grid-template-columns: 56px auto minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr);
     gap: 8px 18px;
   }
 
@@ -53,23 +53,28 @@
     height: 56px;
   }
 
-  .release-entry-product strong {
+  /* The tag follows the name's last word, also where the name takes two lines. */
+  .release-name {
     align-self: center;
     font-size: var(--text-heading-s);
+    line-height: 1.35;
+  }
+
+  .release-name strong {
+    margin-right: 4px;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
 
   .release-version {
-    align-self: center;
-    margin-left: -6px;
     color: var(--muted);
     font-size: var(--text-small);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .release-entry-body {
-    grid-column: 2 / -1;
+    grid-column: 2;
     min-width: 0;
   }
 
@@ -150,7 +155,7 @@
 
   @media (max-width: 640px) {
     .release-entry {
-      grid-template-columns: 44px auto minmax(min-content, 1fr);
+      grid-template-columns: 44px minmax(0, 1fr);
       gap: 12px 14px;
     }
 

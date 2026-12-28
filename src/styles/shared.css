@@ -303,6 +303,11 @@
       text-align: left;
     }
 
+    /* A name with no line under it (Releases) stands beside its icon's middle. */
+    .row:not(:has(.row-text)) {
+      align-items: center;
+    }
+
     .row img {
       width: 56px;
       height: 56px;

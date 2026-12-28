@@ -235,7 +235,7 @@ export default defineProduct({
         height: 1600,
         asOf: "v58.2.0",
         title: "Parquet 文件原地查询",
-        body: "不用先下载，可以直接看里面的行，也可以写 SQL 查。CSV、JSONL 和压缩过的日志同样能查；一次查一个文件，最多读 5,000 行。",
+        body: "不用下载就能看里面的行，或写 SQL 查询。CSV、JSONL 和压缩过的日志也可以；一次查一个文件，最多读 5,000 行。",
       },
     ],
     commands: {

@@ -178,7 +178,7 @@ export default defineProduct({
       items: [
         "请求失败时，写明停在哪一步（DNS、建连、TLS、发送、等待或读取），以及走到那里用了多久。",
         "响应没收完整时，写明是哪一方断开、收到了多少字节；`--diagnose` 可以单独列出。",
-        "`query --id` 把服务器自己报的 `Server-Timing` 和 httpmon 的计时并排显示；导出的 HAR 保留 TLS 信息。",
+        "`query --id` 把服务器自己报的计时和 httpmon 的并排显示；导出的 HAR 保留 TLS 信息。",
       ],
     },
     commands: {

@@ -101,7 +101,7 @@ export default defineProduct({
       sub: "Download the command or the desktop app from GitHub Releases, and check it against `SHA256SUMS`. The Linux desktop app needs GTK 4.14 and glibc 2.39.",
       items: [
         {
-          comment: "Scan a table on S3 or local disk into a .corecut snapshot",
+          comment: "Scan a table on S3 or local disk into a `.corecut` snapshot",
           command: "corecut scan s3://bucket/warehouse/events --key event_time -o events.corecut",
         },
         {
@@ -266,7 +266,7 @@ export default defineProduct({
       sub: "从 GitHub Releases 下载命令行或桌面端，并用 `SHA256SUMS` 校验。Linux 桌面端需要 GTK 4.14 与 glibc 2.39。",
       items: [
         {
-          comment: "扫描 S3 或本地表，保存为 .corecut 快照",
+          comment: "扫描 S3 或本地表，保存为 `.corecut` 快照",
           command: "corecut scan s3://bucket/warehouse/events --key event_time -o events.corecut",
         },
         {

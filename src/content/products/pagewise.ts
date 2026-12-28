@@ -1,9 +1,11 @@
 import { defineProduct } from "../schema";
 
-// Pictures: the app's UI harness at 53.0.0 (scripts/captures/pagewise.mjs).
+// Pictures: the app's UI harness at 55.0.0 (scripts/captures/pagewise.mjs).
 // The hero closes the assistant panel, asks from the margin bar, and shows the
-// scripted answer's notes beside page 1; the showcase is a search. The chart's numbers are the 200 MB scenario of its own probe (scripts/perf-probe.mjs)
-// at 53.0.0 (medians; memory is the renderer process’s own, RssAnon), beside the same build made to read whole files.
+// scripted answer's notes beside page 1; the showcase is a search. The chart's
+// numbers are the 200 MB scenario of the app's own probe (scripts/perf-probe.mjs)
+// at 55.0.0: medians of five runs, beside the same build made to read whole
+// files; memory is the renderer process's own (RssAnon).
 export default defineProduct({
   slug: "pagewise",
   line: "everyday",
@@ -76,14 +78,14 @@ export default defineProduct({
         title: "A 200 MB scan, a quarter of the memory",
         body: "PDFs of 24 MB or more are read piece by piece as you turn pages, never loaded whole, so the first page also shows sooner.",
         caption: "Medians from PageWise’s own speed test, on Linux; lower is better.",
-        asOf: "v53.0.0",
+        asOf: "v55.0.0",
         chart: {
           groups: [
             {
               label: "200 MB scanned PDF · first page",
               rows: [
-                { label: "Byte-range", seconds: 0.39, display: "0.39 s", fast: true },
-                { label: "Whole-file", seconds: 0.54, display: "0.54 s" },
+                { label: "Byte-range", seconds: 0.48, display: "0.48 s", fast: true },
+                { label: "Whole-file", seconds: 0.74, display: "0.74 s" },
               ],
               resources: {
                 title: "Memory on the 200 MB scan",
@@ -92,16 +94,16 @@ export default defineProduct({
                     label: "Byte-range",
                     fast: true,
                     values: [
-                      { value: "132 MB", label: "memory in use" },
-                      { value: "0.39 s", label: "first page" },
+                      { value: "129 MB", label: "memory in use" },
+                      { value: "0.48 s", label: "first page" },
                       { value: "On demand", label: "file reads" },
                     ],
                   },
                   {
                     label: "Whole-file",
                     values: [
-                      { value: "485 MB", label: "memory in use" },
-                      { value: "0.54 s", label: "first page" },
+                      { value: "483 MB", label: "memory in use" },
+                      { value: "0.74 s", label: "first page" },
                       { value: "Full load", label: "file reads" },
                     ],
                   },
@@ -234,14 +236,14 @@ export default defineProduct({
         title: "打开 200 MB 扫描件，内存只用约四分之一",
         body: "24 MB 以上的 PDF 翻到哪里读到哪里，不整份载入，第一页也出来得更快。",
         caption: "PageWise 自带的速度测试，在 Linux 上多次运行取中位数；越短越好。",
-        asOf: "v53.0.0",
+        asOf: "v55.0.0",
         chart: {
           groups: [
             {
               label: "200 MB 扫描件 · 首屏耗时",
               rows: [
-                { label: "按需分块", seconds: 0.39, display: "0.39 s", fast: true },
-                { label: "整份载入", seconds: 0.54, display: "0.54 s" },
+                { label: "按需分块", seconds: 0.48, display: "0.48 s", fast: true },
+                { label: "整份载入", seconds: 0.74, display: "0.74 s" },
               ],
               resources: {
                 title: "200 MB 扫描件内存占用",
@@ -250,16 +252,16 @@ export default defineProduct({
                     label: "按需分块",
                     fast: true,
                     values: [
-                      { value: "132 MB", label: "页面进程内存" },
-                      { value: "0.39 s", label: "首屏绘制" },
+                      { value: "129 MB", label: "页面进程内存" },
+                      { value: "0.48 s", label: "首屏绘制" },
                       { value: "按字节范围", label: "读取方式" },
                     ],
                   },
                   {
                     label: "整份载入",
                     values: [
-                      { value: "485 MB", label: "页面进程内存" },
-                      { value: "0.54 s", label: "首屏绘制" },
+                      { value: "483 MB", label: "页面进程内存" },
+                      { value: "0.74 s", label: "首屏绘制" },
                       { value: "一次性全读", label: "读取方式" },
                     ],
                   },

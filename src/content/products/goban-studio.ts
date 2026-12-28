@@ -211,7 +211,7 @@ export default defineProduct({
         height: 1800,
         asOf: "v27.0.0",
         title: "全局题，找出最大的一处",
-        body: "384 道全局题，两个 KataGo 网络答案一致的才收录。练计算另有 543 道题，答案都由应用的求解器证明过。",
+        body: "384 道全局题，只收两个 KataGo 网络答案一致的。练计算另有 543 道题，答案都由应用的求解器证明过。",
       },
     ],
     sections: [

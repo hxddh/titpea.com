@@ -51,7 +51,7 @@ export default defineProduct({
       sub: "Install a prebuilt binary from GitHub Releases, checked against its `SHA256SUMS.txt`, or with `cargo install`.",
       items: [
         {
-          comment: "Write today.md, then keep it fresh",
+          comment: "Write `today.md`, then keep it fresh",
           command: "pressrun",
         },
         {
@@ -172,7 +172,7 @@ export default defineProduct({
       sub: "从 GitHub Releases 下载，用 `SHA256SUMS.txt` 校验；或者用 `cargo install` 安装。",
       items: [
         {
-          comment: "写好 today.md，并持续刷新",
+          comment: "写好 `today.md`，并持续刷新",
           command: "pressrun",
         },
         {
