@@ -152,6 +152,11 @@
     text-wrap: balance;
   }
 
+  /* A clause moves to the next line whole, and wraps only if it is longer than one. */
+  .row-text .clause {
+    display: inline-block;
+  }
+
   .row > span {
     display: flex;
     flex-direction: column;

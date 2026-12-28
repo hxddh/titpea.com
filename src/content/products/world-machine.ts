@@ -42,7 +42,7 @@ export default defineProduct({
     eyebrow: "Small harbour game",
     headline: "Put something down and see who comes.",
     lead: "Every day the tide brings three things. Put one somewhere in the harbour, and see who comes and what happens.",
-    summary: "A small harbour game with an album of 156 pages to fill.",
+    summary: "A small harbour game with a 156-page album to fill.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/world-machine/releases/latest",
@@ -169,7 +169,7 @@ export default defineProduct({
     eyebrow: "海港小游戏",
     headline: "放下一样东西，看看谁会来",
     lead: "潮水每天送来三样东西。挑一样放在港口的某个地方，看看谁会来，会发生什么。",
-    summary: "海港小游戏：放下潮水送来的东西，攒满 156 页的画册。",
+    summary: "放下潮水送来的东西，攒满 156 页的画册。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/world-machine/releases/latest",

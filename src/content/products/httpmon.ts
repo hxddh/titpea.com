@@ -21,7 +21,7 @@ export default defineProduct({
     eyebrow: "HTTP traffic CLI",
     headline: "See what a command sends and gets back over HTTP.",
     lead: "Put httpmon in front of a command like curl to see its HTTP traffic; keep it in a session to query, diff or replay.",
-    summary: "See what a command actually sent.",
+    summary: "Records a command’s HTTP traffic, to search and replay.",
     primaryCta: {
       label: "View on GitHub",
       href: "https://github.com/hxddh/https-traffic-inspector",
@@ -159,7 +159,7 @@ export default defineProduct({
     eyebrow: "HTTP 流量命令行工具",
     headline: "看清一条命令收发的 HTTP 流量",
     lead: "把 httpmon 放在 curl 这类命令前面，就能看到它的 HTTP 流量；存进会话，之后还能查询、对比或重放。",
-    summary: "看这条命令实际发出的请求。",
+    summary: "记录一条命令的 HTTP 流量，可查询、对比和重放。",
     primaryCta: {
       label: "查看 GitHub",
       href: "https://github.com/hxddh/https-traffic-inspector",

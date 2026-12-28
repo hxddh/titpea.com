@@ -1,0 +1,21 @@
+---
+/** A product's line on a shelf: a Chinese one breaks at a colon or semicolon, or else at its commas (shared.css). */
+import Prose from "./product/Prose.astro";
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const clauses = text.split(/[；：]/u.test(text) ? /(?<=[；：])/u : /(?<=，)/u);
+---
+
+{clauses.length > 1 ? (
+  clauses.map((clause) => (
+    <span class="clause">
+      <Prose text={clause} />
+    </span>
+  ))
+) : (
+  <Prose text={text} />
+)}

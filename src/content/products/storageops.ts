@@ -19,7 +19,7 @@ export default defineProduct({
     eyebrow: "Storage troubleshooting for Pi",
     headline: "Diagnose object storage problems without leaving Pi.",
     lead: "Troubleshoot object storage inside Pi, the open-source coding agent, using the logs and traces you bring. No cloud account is needed.",
-    summary: "S3 troubleshooting in the Pi coding agent, from logs and traces you already have.",
+    summary: "Troubleshoots S3 in the Pi coding agent, from your logs and traces.",
     primaryCta: {
       label: "View on GitHub",
       href: "https://github.com/hxddh/storageops",
@@ -149,7 +149,7 @@ export default defineProduct({
     eyebrow: "Pi 存储排障扩展",
     headline: "不离开 Pi 就能排查对象存储问题",
     lead: "在开源编码 Agent Pi 里，用你提供的日志和 trace 排查对象存储问题，不需要云账号。",
-    summary: "在编码 Agent Pi 里，用你手头已有的日志和 trace 排查 S3 问题。",
+    summary: "在编码 Agent Pi 里，用已有的日志和 trace 排查 S3。",
     primaryCta: {
       label: "查看 GitHub",
       href: "https://github.com/hxddh/storageops",

@@ -28,8 +28,7 @@ export default defineProduct({
     eyebrow: "Parquet, Iceberg, Delta and Lance inspector",
     headline: "See what slows Parquet, Iceberg, Delta and Lance.",
     lead: "Reads only footers and table metadata to show why queries read more than they need, and simulates what a rewrite saves before touching data.",
-    summary:
-      "Why queries on your Parquet, Iceberg, Delta and Lance tables read too much, and what a rewrite would save.",
+    summary: "Shows why columnar tables read slowly, and what a rewrite saves.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/corecut/releases/latest",
@@ -195,7 +194,7 @@ export default defineProduct({
     eyebrow: "列存与湖仓表物理诊断",
     headline: "看清是什么拖慢了列存表",
     lead: "只读文件尾和表的元数据，就能看出查询为什么多读，也能在动数据之前算清重写能省多少。",
-    summary: "看清 Parquet、Iceberg、Delta 和 Lance 表为什么读得慢，重写之前先算清能省多少。",
+    summary: "看清列存表为什么读得慢，重写前先算能省多少。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/corecut/releases/latest",

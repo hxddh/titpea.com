@@ -19,7 +19,7 @@ export default defineProduct({
     eyebrow: "Scheduled Markdown research",
     headline: "Get sourced briefs on AI agents, kept in Git.",
     lead: "On a GitHub Actions schedule, a model drafts Markdown reports from public sources. Every change stays in Git.",
-    summary: "Sourced Markdown briefs on AI agents, drafted on a GitHub Actions schedule.",
+    summary: "Sourced Markdown briefs on AI agents, written on a schedule.",
     primaryCta: {
       label: "View on GitHub",
       href: "https://github.com/hxddh/agent-radar",
@@ -121,7 +121,7 @@ export default defineProduct({
     eyebrow: "定时 Markdown 调研",
     headline: "定时生成带来源的 Agent 调研报告",
     lead: "GitHub Actions 定时运行，模型从公开来源起草 Markdown 报告，每次改动都留在 Git 里。",
-    summary: "GitHub Actions 定时跑，生成带来源的 Markdown 报告。",
+    summary: "GitHub Actions 定时运行，写出带来源的调研报告。",
     primaryCta: {
       label: "查看 GitHub",
       href: "https://github.com/hxddh/agent-radar",

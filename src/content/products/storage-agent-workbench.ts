@@ -28,8 +28,7 @@ export default defineProduct({
     eyebrow: "Object storage workbench",
     headline: "See what is wrong with your buckets, and fix it.",
     lead: "One window for the files in all your clouds. It checks for public access and waste, and shows each fix before making it. You need no AI model.",
-    summary:
-      "One window for your cloud storage: browse it, check it for public access and waste, and fix what turns up.",
+    summary: "Finds public access and waste in your buckets, then fixes it.",
     primaryCta: {
       label: "View on GitHub",
       href: "https://github.com/hxddh/storage-agent-workbench",
@@ -52,7 +51,7 @@ export default defineProduct({
       items: [
         "When a login may not read a setting, the check says so, and offers no fix for what it could not see.",
         "It no longer looks for a new version by itself: check in Settings, or turn automatic checks on there.",
-        "An upload stops at 512 MiB a file; `SAGENT_MAX_UPLOAD_BYTES` raises that.",
+        "An upload stops at 512 MiB a file; `SAGENT_MAX_UPLOAD_BYTES` raises the limit.",
       ],
     },
     visual: {
@@ -182,7 +181,7 @@ export default defineProduct({
     eyebrow: "对象存储工作台",
     headline: "查出存储桶的问题，当场修好",
     lead: "几个云上的文件，在一个窗口里看。它会检查有没有对外公开、白花钱，修之前先给你看要改什么。不用 AI 模型。",
-    summary: "在一个窗口里浏览云存储，检查有没有对外公开、白花钱，查出问题直接修。",
+    summary: "查出存储桶里的公开访问和浪费，当场就能修好。",
     primaryCta: {
       label: "在 GitHub 查看",
       href: "https://github.com/hxddh/storage-agent-workbench",

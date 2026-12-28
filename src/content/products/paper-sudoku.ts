@@ -30,7 +30,7 @@ export default defineProduct({
     eyebrow: "Sudoku notebook for Android",
     headline: "The notebook opens on today’s Sudoku page.",
     lead: "Each day gets a fresh page. If you get stuck, a Coach writes hints under the board. It has no network access.",
-    summary: "A Sudoku notebook for Android with one page a day and a Coach who helps when you get stuck.",
+    summary: "A page of Sudoku a day on Android.",
     primaryCta: {
       label: "Coming to Google Play",
       href: "/paper-sudoku/",
@@ -135,7 +135,7 @@ export default defineProduct({
     eyebrow: "Android 数独本",
     headline: "打开本子，就是今天这一页数独",
     lead: "每天一页新数独。卡住时，教练会在棋盘下方写提示。应用不联网。",
-    summary: "Android 上的数独本，每天一页，卡住时有教练提示。",
+    summary: "Android 上的数独本：每天一页，卡住时有教练。",
     primaryCta: {
       label: "即将上架 Google Play",
       href: "/zh/paper-sudoku/",

@@ -21,7 +21,7 @@ export default defineProduct({
     eyebrow: "Menu-bar lamp for coding agents",
     headline: "See which agents are done, and which need you.",
     lead: "One lamp in the menu bar for eight coding agents. Read what each one said and changed, answer Claude Code’s requests, or go to the terminal with one key.",
-    summary: "A menu-bar lamp for eight coding agents: what finished, what failed and what is waiting for you.",
+    summary: "Shows which coding agents finished, failed or wait for you.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/Pulse/releases/latest",

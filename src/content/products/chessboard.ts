@@ -41,7 +41,7 @@ export default defineProduct({
     eyebrow: "Desktop chess",
     headline: "Play chess, and Stockfish marks your mistakes.",
     lead: "The Stockfish engine reviews each game on your computer, and the moves you got wrong come back to practise. Lessons and 40,000 puzzles cover the rest.",
-    summary: "Play the computer or a friend, get a Stockfish review of each game, and practise your mistakes.",
+    summary: "Play chess, then practise your mistakes.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/chessboard/releases/latest",
@@ -182,7 +182,7 @@ export default defineProduct({
     eyebrow: "桌面国际象棋",
     headline: "下完一局，Stockfish 标出你的失着",
     lead: "Stockfish 引擎在你的电脑上复盘每一盘，走错的棋会回来让你再练。另有课程和四万道谜题。",
-    summary: "和电脑或同屏的朋友下棋，每盘由 Stockfish 复盘，再把失着练回来。",
+    summary: "和电脑或朋友下棋，再把复盘出的失着练好。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/chessboard/releases/latest",
