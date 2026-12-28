@@ -179,7 +179,7 @@ const setup = model.jobs.mcpSetup;
                     {/* Where it runs; its kind, for a tool no platform names. */}
                     <span>
                       {(item.facts.platforms.length > 0
-                        ? item.facts.platforms.map((name) => name.replaceAll(" ", "\u00a0"))
+                        ? item.facts.platforms.map((name) => name.replaceAll(" ", "\u00a0").replace("（", "\u2060（"))
                         : [item.facts.kind]
                       ).join(model.locale === "zh" ? "、" : ", ")}
                     </span>

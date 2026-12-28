@@ -175,6 +175,9 @@
     color: var(--muted);
     font-size: var(--text-meta);
     line-height: 1.5;
+    /* A platform's name stays whole: 「Apple 芯片」 never breaks inside. */
+    text-wrap: balance;
+    word-break: keep-all;
   }
 
   /* Room for platforms on two lines, so the versions of a shelf stand on one line too. */
@@ -285,6 +288,17 @@
     }
 
     .rows[data-count="4"] > li {
+      flex-basis: calc((100% - 12px) / 2);
+    }
+
+    /* A third of a tablet is narrow: the line takes the tile's own margins. */
+    .row {
+      padding-inline: 4px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .rows:not([data-count="3"]) > li {
       flex-basis: calc((100% - 12px) / 2);
     }
   }
