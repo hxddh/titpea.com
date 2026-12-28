@@ -7,6 +7,11 @@ export default defineProduct({
   platforms: [{ id: "macos" }, { id: "linux" }],
   license: "Apache-2.0",
   repo: "hxddh/s3-turbo-list",
+  featured: {
+    order: 6,
+    frame: "chart",
+    chart: { group: 1, caption: { en: "Measured December 2026", zh: "2026 年 12 月实测" } },
+  },
   icon: "/assets/icons/s3-turbo-list.webp",
   agentAccess: [{ kind: "json" }],
   og: "/assets/og-s3-turbo-list.png",

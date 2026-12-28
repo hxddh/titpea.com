@@ -46,6 +46,7 @@ for (const product of products) {
   if (
     product.featured &&
     !product.featured.image &&
+    !product.featured.chart &&
     locales.some((locale) => product[locale].visual.kind !== "screenshot")
   ) {
     fail(`${product.slug}: featured without an image, and its hero is not a screenshot`);

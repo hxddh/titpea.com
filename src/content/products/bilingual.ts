@@ -6,7 +6,7 @@ export default defineProduct({
   type: "extension",
   platforms: [{ id: "chrome", min: "138" }],
   featured: {
-    order: 6,
+    order: 3,
     frame: "page",
     image: {
       en: { src: "/assets/bilingual-lookup-en.webp", width: 2560, height: 1448, asOf: "v7.3.0" },

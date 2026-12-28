@@ -510,10 +510,12 @@ export type Product = {
     order: number;
     /** Across the page; otherwise half of it. Halves come in pairs. */
     wide?: true;
-    /** How the picture sits (home.css): a whole window, a chess board, a page in a browser, a phone, a popup, or key art to the edge. */
-    frame: "window" | "board" | "page" | "phone" | "popup" | "art";
+    /** How the picture sits (home.css): a whole window, a chess board, a page in a browser, a document in a small window, a measured chart, or key art to the edge. */
+    frame: "window" | "board" | "page" | "document" | "chart" | "art";
     /** The picture per language; omitted, the hero screenshot. A caption is required when it is not a plain capture. */
     image?: Record<Locale, { src: string; width: number; height: number; caption?: string } & AsOf>;
+    /** For `chart`, in place of a picture: one group (from 0) of the page's chart, drawn from the same figures, and when it was measured. */
+    chart?: { group: number; caption: Record<Locale, string> };
   };
   /**
    * App icon: hero, local nav, catalog, About, 404, share image. Required

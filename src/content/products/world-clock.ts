@@ -5,14 +5,6 @@ export default defineProduct({
   line: "everyday",
   type: "extension",
   platforms: [{ id: "chrome", min: "123" }],
-  featured: {
-    order: 5,
-    frame: "popup",
-    image: {
-      en: { src: "/assets/world-clock-meet-en.webp", width: 1080, height: 1224, asOf: "v10.1.0" },
-      zh: { src: "/assets/world-clock-meet-zh.webp", width: 1080, height: 1224, asOf: "v10.1.0" },
-    },
-  },
   icon: "/assets/icons/world-clock.webp",
   og: "/assets/og-world-clock.png",
   schema: {
