@@ -31,8 +31,8 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote:
-        "What you give Pi goes to the model you configure; install, doctor and --version check PyPI and npm for updates.",
-      stays: "Pi sessions under ~/.storageops on this machine; no object storage access keys needed.",
+        "What you give Pi goes to the model you configure; `install`, `doctor` and `--version` check PyPI and npm for updates.",
+      stays: "Pi sessions under `~/.storageops` on this machine; no object storage access keys needed.",
     },
     releaseHighlights: {
       version: "v2.0.0",
@@ -160,8 +160,8 @@ export default defineProduct({
     },
     privacy: {
       network: "onRequest",
-      networkNote: "你交给 Pi 的内容发往你配置的模型；install、doctor 和 --version 会向 PyPI 与 npm 查询新版本。",
-      stays: "Pi 会话留在本机 ~/.storageops 下；不需要对象存储的访问密钥。",
+      networkNote: "你交给 Pi 的内容发往你配置的模型；`install`、`doctor` 和 `--version` 会向 PyPI 与 npm 查询新版本。",
+      stays: "Pi 会话留在本机 `~/.storageops` 下；不需要对象存储的访问密钥。",
     },
     releaseHighlights: {
       version: "v2.0.0",

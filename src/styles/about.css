@@ -40,7 +40,6 @@
 
   /* The analytics disclosure: one quiet line under the words. */
   .about-analytics {
-    max-width: 42em;
     margin: 32px 0 0;
     color: var(--muted);
     font-size: var(--text-meta);

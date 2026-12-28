@@ -42,9 +42,10 @@ for (const item of model.items) {
             <li class="release-entry">
               <a class="release-entry-product" href={item.href}>
                 <img src={item.icon} alt="" width="56" height="56" loading="lazy" />
-                <strong>{item.name}</strong>
+                <span class="release-name">
+                  <strong>{item.name}</strong> <span class="release-version">{item.version}</span>
+                </span>
               </a>
-              <span class="release-version">{item.version}</span>
               <div class="release-entry-body">
                 {item.itemsVersion && (item.summary || item.items.length > 0) && (
                   <p class="release-entry-of">{model.changedInLabel.replace("{version}", item.itemsVersion)}</p>

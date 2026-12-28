@@ -49,7 +49,7 @@ export default defineProduct({
       version: "v49.0.0",
       written: "2026-12-27",
       items: [
-        "It lists what must hold for a run to be right and the program never makes sure of, such as that no one else writes `state.json` meanwhile.",
+        "It lists what a run relies on but the program never makes sure of, such as no one else writing `state.json` meanwhile.",
         "Two trials break such an assumption on purpose: another program writes first, or a new file appears between two listings.",
         "It names files that arrived and were never read, and shows when each file came and when it was read.",
       ],
@@ -199,7 +199,7 @@ export default defineProduct({
     releaseHighlights: {
       version: "v49.0.0",
       items: [
-        "列出一次运行要做对，有哪些事必须成立，而程序自己没有保证，比如期间没有别人改写 `state.json`。",
+        "列出运行依赖、程序却没有保证的前提，比如期间没有别人改写 `state.json`。",
         "两种试验专门打破这类假设：别的程序抢先写入，或者两次列举之间来了新文件。",
         "指出到了却一直没被读取的文件，并画出每个文件什么时候到、什么时候被读。",
       ],

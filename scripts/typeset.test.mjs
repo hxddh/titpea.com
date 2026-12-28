@@ -78,3 +78,18 @@ test("what cannot be done is one word", () => {
   const texts = pieces("第 12–42 课重写过，读不了几句就能动手走子。").map((piece) => piece.text);
   assert.ok(texts.some((text) => text.includes("读不了")));
 });
+
+test("who does something stays with what they do", () => {
+  const texts = pieces("八个编码 Agent 的菜单栏状态灯：谁做完了、谁出错了、谁在等你。").map((piece) => piece.text);
+  assert.ok(texts.every((text) => !/谁$/.test(text)));
+});
+
+test("a place word stays with the Latin name before it", () => {
+  const kept = pieces("PageWise 自带的速度测试，在 Linux 上多次运行取中位数。").filter((piece) => piece.keep);
+  assert.ok(kept.some((piece) => piece.text.includes("Linux 上")));
+  assert.ok(
+    !pieces("用 Chrome 下载后打开，再把它放进文件夹里。").some(
+      (piece) => piece.keep && piece.text.includes("Chrome 下"),
+    ),
+  );
+});

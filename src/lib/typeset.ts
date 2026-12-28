@@ -27,7 +27,7 @@ const segmenter = new Intl.Segmenter("zh", { granularity: "word" });
 /** Single characters the segmenter leaves alone that lean on the word before them, or on the one after. */
 const LEANS_BACK = new Set("的了着过们吗呢吧地得里上下中后前时内外间处栏器性度化者页版次个种条");
 const LEANS_ON = new Set(
-  "不没把被在从向和与或对给按为由每第各再就都也才最更很这那你我它是会要让用无未可单多全新旧已并只仅先另若及想请仍还且则跨非自",
+  "不没把被在从向和与或对给按为由每第各再就都也才最更很这那你我它是会要让用无未可单多全新旧已并只仅先另若及想请仍还且则跨非自谁",
 );
 const OPENS = /[（《「『“‘]$/u;
 const CLOSES = /^[，。；：、！？）》」』”’…·—]/u;
@@ -39,6 +39,9 @@ const segments = (text: string) =>
 /** A number waiting for its measure word, and one that has it. */
 const amount = /(?<![\p{L}\d.,-])[\d.,–−]+ ?$/u;
 const counted = /(?<![\p{L}\d.,-])[\d.,–−]+ \p{Script=Han}/u;
+/** A place word or 的 after a Latin name (「在 Linux 上」), which the space between them would let go. */
+const PLACED = /^[上里中下内的]$/;
+const placed = /[\p{Script=Latin}\d] [上里中下内的]/u;
 const hanEnd = (text: string) => text.match(/\p{Script=Han}*$/u)?.[0].length ?? 0;
 /** A run of glued words longer than this may break between two of them. */
 const LONG_RUN = 6;
@@ -68,6 +71,7 @@ function words(text: string): string[] {
         OPENS.test(run) ||
         measured ||
         latin ||
+        (PLACED.test(segment) && /[\p{Script=Latin}\d] $/u.test(run)) ||
         (!spaced && !CLOSES.test(last) && leans && hanEnd(run) + segment.length <= LONG_RUN));
     if (joins) out[out.length - 1] = run + segment;
     else if (LEANS_ON.has(last) && run.length > 1 && !spaced) {
@@ -125,7 +129,7 @@ export function pieces(text: string, end = true): Piece[] {
   };
   const prose = (part: string) => {
     if (!han.test(part)) return push(part, false);
-    for (const word of words(part)) push(word, word.length <= LONG_WORD && counted.test(word));
+    for (const word of words(part)) push(word, word.length <= LONG_WORD && (counted.test(word) || placed.test(word)));
   };
   const body = text.slice(0, cut);
   let at = 0;

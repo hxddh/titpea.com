@@ -176,7 +176,7 @@ export default defineProduct({
     releaseHighlights: {
       version: "v26.0.0",
       items: [
-        "除了 `pytest` 和 `unittest`，用 Jest、Vitest、Mocha、`node:test` 或 `go test` 跑测试，每个失败也有自己的原因。",
+        "用 Jest、Vitest、Mocha、`node:test` 或 `go test` 跑测试，每个失败也有自己的原因。",
         "原因旁边标出你的那行代码，点一下就能读到。",
         "再跑一次，会说明哪些测试修好了，哪些是新坏的，哪些换了原因。",
       ],
