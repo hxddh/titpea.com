@@ -73,50 +73,50 @@ export default defineProduct({
     showcases: [
       {
         kind: "chart",
-        title: "2.73 s for 2,763,919 objects",
-        body: "Median of five runs (2.59–2.95 s) on one 32-core spot instance against a production S3-compatible store, December 2026; 73× faster than 40 boto3 chains. Export: 3.16 s for 2,763,919 rows.",
+        title: "2.44 s for 2,763,919 objects",
+        body: "Median of four default runs (2.26–2.87 s) on one 32-core spot instance against a production S3-compatible store, December 2026; 0 throttles; 89× faster than 40 boto3 chains. Export: 2.92 s for 2,763,919 rows.",
         caption: "Time, lower is better.",
-        asOf: "v3.3.6",
+        asOf: "v5.1.1",
         chart: {
           groups: [
             {
               label: "Elapsed time · 2,763,919 objects",
               rows: [
-                { label: "s3tl -c 128", seconds: 2.727, display: "2.73 s", fast: true },
-                { label: "boto3 40 chains", seconds: 198.3, display: "198.3 s" },
+                { label: "s3tl default", seconds: 2.438, display: "2.44 s", fast: true },
+                { label: "boto3 40 chains", seconds: 217.55, display: "217.6 s" },
               ],
               resources: {
                 title: "Resources",
                 rows: [
                   {
-                    label: "s3tl -c 128",
+                    label: "s3tl default",
                     fast: true,
                     values: [
-                      { value: "0.94 / 1.89", label: "CPU avg / peak" },
-                      { value: "308 MB", label: "peak memory" },
-                      { value: "2.39 Gbps", label: "receive avg" },
+                      { value: "2.33 / 12.58", label: "CPU avg / peak" },
+                      { value: "573 MB", label: "peak memory" },
+                      { value: "2.99 Gbps", label: "receive avg" },
                     ],
                   },
                   {
                     label: "boto3 40 chains",
                     values: [
                       { value: "1.10 / 32.1", label: "CPU avg / peak" },
-                      { value: "138 MB", label: "peak memory" },
+                      { value: "138–141 MB", label: "peak memory" },
                       { value: "0.03 Gbps", label: "receive avg" },
                     ],
                   },
                 ],
-                note: "On the 356,164-object prefix, the single-chain tools used 0.5–0.8 cores (0.9–1.3 at peak) and 39–87 MB; s3tl used 1.59 cores at peak and 186 MB for 33–109× the speed.",
+                note: "On the 356,164-object prefix, the single-chain tools used 0.5–0.8 cores (1.0–1.4 at peak) and 39–87 MB; s3tl used 4.38 cores at peak and 216 MB for 35–108× the speed.",
               },
             },
             {
               label: "Elapsed time · 356,164 objects",
               rows: [
-                { label: "s3tl -c 128", seconds: 0.755, display: "0.76 s", fast: true },
-                { label: "s5cmd", seconds: 25.285, display: "25.3 s" },
-                { label: "rclone", seconds: 28.293, display: "28.3 s" },
-                { label: "boto3", seconds: 42.694, display: "42.7 s" },
-                { label: "aws s3 ls", seconds: 82.639, display: "82.6 s" },
+                { label: "s3tl default", seconds: 0.781, display: "0.78 s", fast: true },
+                { label: "s5cmd", seconds: 27.401, display: "27.4 s" },
+                { label: "rclone", seconds: 28.711, display: "28.7 s" },
+                { label: "boto3", seconds: 43.435, display: "43.4 s" },
+                { label: "aws s3 ls", seconds: 84.595, display: "84.6 s" },
               ],
             },
           ],
@@ -245,50 +245,50 @@ export default defineProduct({
     showcases: [
       {
         kind: "chart",
-        title: "2,763,919 个对象 2.73 秒",
-        body: "取 5 轮的中位数，各轮在 2.59–2.95 秒之间（一台 32 核抢占实例，生产环境的 S3 兼容存储，2026 年 12 月）；比 boto3 的 40 条并发链快 73 倍。导出 2,763,919 行用了 3.16 秒。",
+        title: "2,763,919 个对象 2.44 秒",
+        body: "默认参数 4 次中位 2.26–2.87 秒（一台 32 核抢占实例，生产环境的 S3 兼容存储，2026 年 12 月），0 次限流；比 boto3 的 40 条并发链快 89 倍。导出 2,763,919 行用了 2.92 秒。",
         caption: "耗时，越短越好。",
-        asOf: "v3.3.6",
+        asOf: "v5.1.1",
         chart: {
           groups: [
             {
               label: "耗时 · 2,763,919 个对象",
               rows: [
-                { label: "s3tl -c 128", seconds: 2.727, display: "2.73 秒", fast: true },
-                { label: "boto3 40 条链", seconds: 198.3, display: "198.3 秒" },
+                { label: "s3tl 默认", seconds: 2.438, display: "2.44 秒", fast: true },
+                { label: "boto3 40 条链", seconds: 217.55, display: "217.6 秒" },
               ],
               resources: {
                 title: "资源",
                 rows: [
                   {
-                    label: "s3tl -c 128",
+                    label: "s3tl 默认",
                     fast: true,
                     values: [
-                      { value: "0.94 / 1.89", label: "CPU 平均 / 峰值" },
-                      { value: "308 MB", label: "内存峰值" },
-                      { value: "2.39 Gbps", label: "接收平均" },
+                      { value: "2.33 / 12.58", label: "CPU 平均 / 峰值" },
+                      { value: "573 MB", label: "内存峰值" },
+                      { value: "2.99 Gbps", label: "接收平均" },
                     ],
                   },
                   {
                     label: "boto3 40 条链",
                     values: [
                       { value: "1.10 / 32.1", label: "CPU 平均 / 峰值" },
-                      { value: "138 MB", label: "内存峰值" },
+                      { value: "138–141 MB", label: "内存峰值" },
                       { value: "0.03 Gbps", label: "接收平均" },
                     ],
                   },
                 ],
-                note: "在 356,164 个对象的前缀上，单链工具平均 0.5–0.8 核（峰值 0.9–1.3）、39–87 MB；s3tl 峰值 1.59 核、186 MB，换来 33–109 倍速度。",
+                note: "在 356,164 个对象的前缀上，单链工具平均 0.5–0.8 核（峰值 1.0–1.4）、39–87 MB；s3tl 峰值 4.38 核、216 MB，换来 35–108 倍速度。",
               },
             },
             {
               label: "耗时 · 356,164 个对象",
               rows: [
-                { label: "s3tl -c 128", seconds: 0.755, display: "0.76 秒", fast: true },
-                { label: "s5cmd", seconds: 25.285, display: "25.3 秒" },
-                { label: "rclone", seconds: 28.293, display: "28.3 秒" },
-                { label: "boto3", seconds: 42.694, display: "42.7 秒" },
-                { label: "aws s3 ls", seconds: 82.639, display: "82.6 秒" },
+                { label: "s3tl 默认", seconds: 0.781, display: "0.78 秒", fast: true },
+                { label: "s5cmd", seconds: 27.401, display: "27.4 秒" },
+                { label: "rclone", seconds: 28.711, display: "28.7 秒" },
+                { label: "boto3", seconds: 43.435, display: "43.4 秒" },
+                { label: "aws s3 ls", seconds: 84.595, display: "84.6 秒" },
               ],
             },
           ],
