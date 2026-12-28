@@ -2,6 +2,7 @@
 import Title from "./Title.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/home.css";
+import RowText from "./RowText.astro";
 import Prose from "./product/Prose.astro";
 import SceneChart from "./SceneChart.astro";
 import { headingText } from "../lib/heading";
@@ -167,7 +168,7 @@ const setup = model.jobs.mcpSetup;
                 <span>
                   <strong>{item.name}</strong>
                   <span class="row-text">
-                    <Prose text={item.text} />
+                    <RowText text={item.text} />
                   </span>
                   <span class="row-meta">
                     {item.facts.version && (

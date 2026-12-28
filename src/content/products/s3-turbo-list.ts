@@ -26,7 +26,7 @@ export default defineProduct({
     eyebrow: "S3 inventory CLI",
     headline: "List or compare large S3 buckets into Parquet.",
     lead: "Run it against one bucket or two, with no config file; query the Parquet output in DuckDB.",
-    summary: "Lists a large S3 bucket, or compares two, into a Parquet file you can query.",
+    summary: "Turns a whole S3 bucket into Parquet you can query.",
     primaryCta: {
       label: "View on GitHub",
       href: "https://github.com/hxddh/s3-turbo-list",
@@ -199,7 +199,7 @@ export default defineProduct({
     eyebrow: "S3 清单命令行工具",
     headline: "列举或对比大存储桶，结果写成 Parquet",
     lead: "一个或两个大桶都能并行处理，不需要配置文件；输出 Parquet，可直接用 DuckDB 查询。",
-    summary: "并行列举和对比 S3 对象，输出可继续分析的 Parquet。",
+    summary: "并行列举或对比大存储桶，写成可查询的 Parquet。",
     primaryCta: {
       label: "查看 GitHub",
       href: "https://github.com/hxddh/s3-turbo-list",

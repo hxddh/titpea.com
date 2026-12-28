@@ -41,7 +41,7 @@ export default defineProduct({
     eyebrow: "PDF questions, with pages",
     headline: "Ask a PDF, then check each answer on its page.",
     lead: "Every citation is marked “verified”, “check the page” or “not found”. Scans are read on your computer, and large PDFs open quickly.",
-    summary: "Ask a PDF a question and follow each citation to its page.",
+    summary: "Ask a PDF, and follow each citation to its page.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/pagewise/releases/latest",
@@ -200,7 +200,7 @@ export default defineProduct({
     eyebrow: "PDF 问答，附页码",
     headline: "向 PDF 提问，再到原页核对回答",
     lead: "每条引用都对照原页，标上“已核对”、“请看原页”或“未找到”。扫描件在本机识别，大文件也能很快打开。",
-    summary: "向 PDF 提问，顺着每条引用回到原页。",
+    summary: "向 PDF 提问，顺着引用回到原页核对。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/pagewise/releases/latest",

@@ -344,14 +344,17 @@
     text-align: left;
   }
 
-  .showcase-tall .shot[data-close] {
-    width: min(600px, 100% - 52px);
-  }
-
-  /* Its own gutter on each side: auto margins alone let it touch the edge. */
+  /* A dialog at the size its app draws it (Storage Agent's is 546px), with its
+   own gutter on each side: auto margins alone let it touch the edge. */
   .showcase-tall[data-count="1"] .shot {
+    width: min(546px, 100% - 52px);
     max-width: calc(54% - 2 * clamp(24px, 3vw, 44px));
     margin-block: clamp(32px, 4vw, 56px);
+  }
+
+  .showcase-tall .shot[data-close],
+  .showcase-tall[data-count="1"] .shot[data-close] {
+    width: min(600px, 100% - 52px);
   }
 
   /* Features: a claim and what stands behind it, each on a quiet tile. Every

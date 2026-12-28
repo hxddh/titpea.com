@@ -181,7 +181,7 @@ export default defineProduct({
     eyebrow: "S3 流量记录器",
     headline: "看清你的程序对 S3 做了什么",
     lead: "让程序经过 sonde 运行，把它发给 S3 的请求读成一个个操作：哪里值得一看，花了多少钱，存储出故障时能否扛住。",
-    summary: "让程序经过它运行，把 S3 流量读成操作。",
+    summary: "让程序经过它运行，看清对 S3 的每个操作。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/sonde/releases/latest",

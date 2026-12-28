@@ -26,6 +26,7 @@ const isTall = (showcase: Showcase): showcase is ImageShowcase =>
 const isClose = (showcase: Showcase): showcase is ImageShowcase =>
   showcase.kind !== "chart" && !showcase.video && showcase.width <= 2048 && showcase.width >= showcase.height;
 const closeShotSizes = "(max-width: 652px) calc(100vw - 84px), 600px";
+const dialogShotSizes = "(max-width: 760px) calc(100vw - 84px), 546px";
 const blocks: Array<{ tall: boolean; entries: Entry[] }> = [];
 showcases.forEach((showcase, index) => {
   const entry = { showcase, label: labels[index] };
@@ -65,7 +66,9 @@ showcases.forEach((showcase, index) => {
               <img
                 src={image.src}
                 srcset={srcsetFor(image.src, image.width)}
-                sizes={isClose(image) ? closeShotSizes : portraitShotSizes}
+                sizes={
+                  isClose(image) ? closeShotSizes : block.entries.length === 1 ? dialogShotSizes : portraitShotSizes
+                }
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
@@ -76,7 +79,9 @@ showcases.forEach((showcase, index) => {
                 <img
                   src={image.dark.src}
                   srcset={srcsetFor(image.dark.src, image.dark.width)}
-                  sizes={isClose(image) ? closeShotSizes : portraitShotSizes}
+                  sizes={
+                    isClose(image) ? closeShotSizes : block.entries.length === 1 ? dialogShotSizes : portraitShotSizes
+                  }
                   alt={image.alt}
                   width={image.dark.width}
                   height={image.dark.height}

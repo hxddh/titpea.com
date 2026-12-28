@@ -18,7 +18,7 @@ export default defineProduct({
     eyebrow: "Bookmark search for Chrome",
     headline: "Search and tidy Chrome’s bookmarks in a side panel.",
     lead: "Save bookmarks there too, or search from the address bar, all in the bookmarks Chrome already has. Nothing is sent to outside servers.",
-    summary: "Search the bookmarks Chrome already has, from the side panel or the address bar.",
+    summary: "Search Chrome bookmarks from the side panel.",
     primaryCta: {
       label: "Install",
       href: "https://chromewebstore.google.com/detail/easier-bookmarks/polhblfkobplgbnklgkecpkpgollapbp",

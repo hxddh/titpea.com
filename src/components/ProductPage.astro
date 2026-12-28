@@ -16,6 +16,7 @@ import DemoSection from "./product/DemoSection.astro";
 import FaqSection from "./product/FaqSection.astro";
 import LocalNav from "./product/LocalNav.astro";
 import CommandLine from "./product/CommandLine.astro";
+import RowText from "./RowText.astro";
 import Prose from "./product/Prose.astro";
 import Showcases from "./product/Showcases.astro";
 import Visual from "./product/Visual.astro";
@@ -327,7 +328,7 @@ const showcaseLabels = showcases.map((showcase) => {
                 <span>
                   <strong>{member.name}</strong>
                   <span class="row-text">
-                    <Prose text={member.role} />
+                    <RowText text={member.role} />
                   </span>
                 </span>
               </Tag>
@@ -341,7 +342,7 @@ const showcaseLabels = showcases.map((showcase) => {
               <span>
                 <strong>{item.name}</strong>
                 <span class="row-text">
-                  <Prose text={item.text} />
+                  <RowText text={item.text} />
                 </span>
               </span>
             </a>

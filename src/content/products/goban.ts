@@ -21,7 +21,7 @@ export default defineProduct({
     eyebrow: "Desktop Gomoku game",
     headline: "Play Gomoku, then review your mistakes.",
     lead: "Five in a row on a 15×15 board, against the computer or a friend. Games stay on your computer.",
-    summary: "Gomoku under freestyle, swap2 or Renju rules, with a review whenever you want one.",
+    summary: "Gomoku under three rule sets, with reviews.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/goban/releases/latest",
@@ -141,7 +141,7 @@ export default defineProduct({
     eyebrow: "桌面五子棋",
     headline: "下完五子棋，复盘你的失着",
     lead: "在 15×15 的棋盘上连五，对手可以是电脑，也可以是朋友。对局都存在你自己的电脑上。",
-    summary: "按自由式、swap2 或连珠规则下五子棋，想复盘时随时复盘。",
+    summary: "三种规则的五子棋，想复盘时随时复盘。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/goban/releases/latest",

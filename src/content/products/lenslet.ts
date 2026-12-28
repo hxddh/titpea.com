@@ -29,7 +29,7 @@ export default defineProduct({
     eyebrow: "A local AWS account in a window",
     headline: "See what AWS did with each command you run.",
     lead: "An empty local AWS account and a terminal wired to it: every call, what AWS did next, and why it failed.",
-    summary: "A local AWS account in a window: each command’s calls, and what AWS did because of them.",
+    summary: "A local AWS account that shows what each command sets off.",
     primaryCta: { label: "Download", href: "https://github.com/hxddh/lenslet/releases/latest" },
     secondaryCta: { label: "View source", href: "https://github.com/hxddh/lenslet" },
     privacy: {
@@ -165,7 +165,7 @@ export default defineProduct({
     eyebrow: "窗口里的本地 AWS 账户",
     headline: "看清每条命令在 AWS 里引发了什么",
     lead: "一个空的本地 AWS 账户，加一个连着它的终端：看到每次调用、AWS 随后做了什么、为什么失败。",
-    summary: "窗口里的本地 AWS 账户：看清每条命令的调用，以及 AWS 因此做了什么。",
+    summary: "窗口里的本地 AWS 账户，看清每条命令引发了什么。",
     primaryCta: { label: "下载", href: "https://github.com/hxddh/lenslet/releases/latest" },
     secondaryCta: { label: "查看源码", href: "https://github.com/hxddh/lenslet" },
     privacy: {

@@ -18,7 +18,7 @@ export default defineProduct({
     eyebrow: "Time zone extension for Chrome",
     headline: "Drag the sky to find an hour that suits everyone.",
     lead: "One popup shows the time in all your cities. A strip of sky runs from night to day; drag it, and every clock moves along.",
-    summary: "The time in the cities you choose, and a strip of sky you drag to any hour.",
+    summary: "The time in your cities, and a strip of sky to drag.",
     primaryCta: {
       label: "Install",
       href: "https://chromewebstore.google.com/detail/world-clock/mghphbjnicggehnhbjbpjddfidkepnfp",

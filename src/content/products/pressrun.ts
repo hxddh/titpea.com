@@ -21,7 +21,7 @@ export default defineProduct({
     eyebrow: "Hacker News briefing CLI",
     headline: "Read Hacker News as a Markdown file in your editor.",
     lead: "It refreshes the briefing every hour. Tick a box to read the comments, or let your coding agent look up field reports on HN.",
-    summary: "Hacker News as a Markdown briefing, plus HN field reports for coding agents.",
+    summary: "Hacker News as a Markdown briefing, for you and your agents.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/pressrun/releases/latest",
@@ -143,7 +143,7 @@ export default defineProduct({
     eyebrow: "Hacker News 晨报命令行工具",
     headline: "在你的编辑器里读 Hacker News 晨报",
     lead: "晨报每小时刷新，勾一下就展开评论。编码 Agent 也能用它查 HN 上的踩坑经验。",
-    summary: "把 Hacker News 写成 Markdown 晨报，也供编码 Agent 查踩坑经验。",
+    summary: "Hacker News 的 Markdown 晨报，也供编码 Agent 查踩坑经验。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/pressrun/releases/latest",

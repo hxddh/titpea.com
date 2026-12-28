@@ -36,7 +36,7 @@ export default defineProduct({
     eyebrow: "Desktop Go game",
     headline: "Learn Go, play KataGo, and review every game.",
     lead: "Lessons start from the first stone, and the KataGo engine plays at the rank you choose, all on your computer.",
-    summary: "Go lessons and problems, with KataGo to play and review your games, all offline.",
+    summary: "Learn Go offline, and play KataGo.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/goban-studio/releases/latest",
@@ -161,7 +161,7 @@ export default defineProduct({
     eyebrow: "桌面围棋",
     headline: "学围棋，和 KataGo 下，每局都复盘",
     lead: "课程从第一颗子教起；KataGo 围棋引擎按你选的段位陪你下，全在你的电脑上。",
-    summary: "围棋课程和题目，再加上陪你对弈、帮你复盘的 KataGo，全部离线。",
+    summary: "离线学围棋，也和 KataGo 对弈、复盘。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/goban-studio/releases/latest",

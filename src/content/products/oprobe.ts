@@ -190,7 +190,7 @@ export default defineProduct({
     eyebrow: "OpenDAL operator 性能剖析器",
     headline: "找出 OpenDAL 的修复，再证明它有效",
     lead: "oprobe 按阶段记录 OpenDAL operator 发出的每个请求，为每条发现指出一个改动，并在上线之前用 A/B 测试证明它。",
-    summary: "剖析 OpenDAL operator，并证明每一处修复。",
+    summary: "剖析 OpenDAL operator，逐一证明修复有效。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/oprobe/releases/latest",

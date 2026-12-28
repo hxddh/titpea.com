@@ -18,7 +18,7 @@ export default defineProduct({
     eyebrow: "Ratings extension for Douban",
     headline: "See IMDb and other scores while you browse Douban.",
     lead: "Film pages get IMDb, Rotten Tomatoes and Metacritic. Lists such as Top 250 can show IMDb too, and sort by it.",
-    summary: "IMDb, Rotten Tomatoes and Metacritic scores on Douban’s film pages and lists.",
+    summary: "IMDb and other scores, right on Douban.",
     primaryCta: {
       label: "Install",
       href: "https://chromewebstore.google.com/detail/%E8%B1%86%E7%93%A3%E7%94%B5%E5%BD%B1%E8%AF%84%E5%88%86%E5%8A%A9%E6%89%8B/alhcfchcficmeggkhcpkojoipdkkgoif",
@@ -123,7 +123,7 @@ export default defineProduct({
     eyebrow: "豆瓣评分扩展",
     headline: "逛豆瓣时看到 IMDb 等评分",
     lead: "影片页补上 IMDb、烂番茄和 Metacritic 评分。Top 250 这样的列表也能直接显示 IMDb 评分，还能按它排序。",
-    summary: "在豆瓣的影片页和列表里，显示 IMDb、烂番茄和 Metacritic 评分。",
+    summary: "在豆瓣的影片页和列表里，直接看 IMDb 等评分。",
     primaryCta: {
       label: "安装",
       href: "https://chromewebstore.google.com/detail/%E8%B1%86%E7%93%A3%E7%94%B5%E5%BD%B1%E8%AF%84%E5%88%86%E5%8A%A9%E6%89%8B/alhcfchcficmeggkhcpkojoipdkkgoif",
