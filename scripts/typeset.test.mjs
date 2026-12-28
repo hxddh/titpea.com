@@ -68,3 +68,13 @@ test("a hand-written page breaks between words, and its tags and code stay as th
   assert.ok(html.includes("<wbr>"));
   assert.doesNotMatch(html, /撤<wbr>销|<wbr>[，。）]/);
 });
+
+test("a quoted menu path stays on one line", () => {
+  const kept = pieces("可选的同步要先在“设置 → 数据”里允许联网，能把对局导入棋谱库。").filter((piece) => piece.keep);
+  assert.ok(kept.some((piece) => piece.text === "“设置 → 数据”"));
+});
+
+test("what cannot be done is one word", () => {
+  const texts = pieces("第 12–42 课重写过，读不了几句就能动手走子。").map((piece) => piece.text);
+  assert.ok(texts.some((text) => text.includes("读不了")));
+});
