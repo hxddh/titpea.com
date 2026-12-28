@@ -1,7 +1,7 @@
 // Home: the title and the shelf, the scenes, the handoffs, then every product by line.
 import { products } from "../../content/products";
 import { absoluteUrl, site, ui, workflows } from "../../content/site";
-import { lines, type Line, type Locale, type Product } from "../../content/schema";
+import { type BenchmarkGroup, lines, type Line, type Locale, type Product } from "../../content/schema";
 import { otherLocale, pathFor, versionOf } from "./shared";
 import { type PageLanguageLink, type PageSeo, buildSeo, languageLink } from "./seo";
 import { type CatalogItem, catalogItem } from "./catalog";
@@ -34,7 +34,9 @@ export type HomePageModel = {
       headline: string;
       wide: boolean;
       frame: NonNullable<Product["featured"]>["frame"];
-      image: { src: string; width: number; height: number };
+      image?: { src: string; width: number; height: number };
+      /** In place of a picture: one group of the product page's chart. */
+      chart?: BenchmarkGroup;
       /** What the picture is, when it is not a plain capture, and the release it shows, when not the current one. */
       notes: string[];
     }>;
@@ -118,13 +120,18 @@ export function homePage(locale: Locale): HomePageModel {
     scenes: {
       label: copy.featuredTitle,
       items: featured.map((product) => {
-        const { wide = false, frame, image: own } = product.featured!;
+        const { wide = false, frame, image: own, chart: measured } = product.featured!;
         const visual = product[locale].visual;
         const hero =
           visual.kind === "screenshot" ? { ...visual.image, asOf: visual.asOf, caption: undefined } : undefined;
-        const image = own?.[locale] ?? hero;
-        if (!image) throw new Error(`${product.slug}: a scene needs an image where the hero is not a screenshot`);
-        const stale = image.asOf && image.asOf !== versionOf(product.slug);
+        const chart = measured
+          ? product[locale].showcases?.flatMap((item) => ("chart" in item ? item.chart.groups : []))[measured.group]
+          : undefined;
+        if (measured && !chart) throw new Error(`${product.slug}: no chart group ${measured.group} for its scene`);
+        const image = chart ? undefined : (own?.[locale] ?? hero);
+        if (!chart && !image)
+          throw new Error(`${product.slug}: a scene needs an image where the hero is not a screenshot`);
+        const stale = image?.asOf && image.asOf !== versionOf(product.slug);
         return {
           slug: product.slug,
           name: product[locale].title,
@@ -133,10 +140,13 @@ export function homePage(locale: Locale): HomePageModel {
           headline: product[locale].headline,
           wide,
           frame,
-          image: { src: image.src, width: image.width, height: image.height },
-          notes: [image.caption, stale ? copy.capturedAt.replace("{version}", image.asOf!) : undefined].filter(
-            (note): note is string => Boolean(note),
-          ),
+          image: image && { src: image.src, width: image.width, height: image.height },
+          chart,
+          notes: [
+            measured?.caption[locale],
+            image?.caption,
+            stale ? copy.capturedAt.replace("{version}", image!.asOf!) : undefined,
+          ].filter((note): note is string => Boolean(note)),
         };
       }),
     },

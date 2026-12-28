@@ -3,6 +3,7 @@ import Title from "./Title.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import "../styles/home.css";
 import Prose from "./product/Prose.astro";
+import SceneChart from "./SceneChart.astro";
 import { headingText } from "../lib/heading";
 import { srcsetFor } from "../lib/images";
 import type { HomePageModel } from "../lib/pages";
@@ -14,11 +15,10 @@ interface Props {
 const { model } = Astro.props;
 // How wide each frame draws its whole picture; a window shows part of it (home.css).
 const sceneSizes = {
-  window: "(max-width: 760px) 165vw, 1120px",
+  window: "(max-width: 760px) 260vw, 1120px",
   board: "(max-width: 760px) 152vw, 1030px",
   page: "(max-width: 760px) 152vw, 1030px",
-  phone: "(max-width: 760px) 63vw, 380px",
-  popup: "(max-width: 760px) 84vw, 460px",
+  document: "(max-width: 760px) 98vw, 590px",
   art: "(max-width: 760px) 180vw, 1400px",
 };
 const setup = model.jobs.mcpSetup;
@@ -73,16 +73,19 @@ const setup = model.jobs.mcpSetup;
               </strong>
             </span>
             <span class="scene-picture">
-              <img
-                src={item.image.src}
-                srcset={srcsetFor(item.image.src, item.image.width)}
-                sizes={sceneSizes[item.frame]}
-                alt=""
-                width={item.image.width}
-                height={item.image.height}
-                loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
-              />
+              {item.chart && <SceneChart group={item.chart} />}
+              {item.image && (
+                <img
+                  src={item.image.src}
+                  srcset={srcsetFor(item.image.src, item.image.width)}
+                  sizes={sceneSizes[item.frame as keyof typeof sceneSizes]}
+                  alt=""
+                  width={item.image.width}
+                  height={item.image.height}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              )}
             </span>
           </a>
         </li>

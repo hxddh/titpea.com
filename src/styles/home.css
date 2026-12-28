@@ -174,6 +174,11 @@
     max-width: 24em;
   }
 
+  /* Half a scene takes a two-line title, so a pair's pictures start level. */
+  :lang(zh) :not([data-wide]) > .scene .scene-title {
+    max-width: 12.5em;
+  }
+
   :lang(zh) .scene-title {
     font-synthesis: none;
     line-height: 1.24;
@@ -215,18 +220,82 @@
   /* A page in a browser: its text column, cut in the margin beside it. */
   [data-frame="page"] .scene-picture img {
     width: 176%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
   }
 
-  [data-frame="phone"] .scene-picture {
-    width: 56%;
-    max-width: 380px;
-    border-radius: 30px 30px 0 0;
+  /* A document in a small window: where the scene is tall it fills the height
+   and gives up the margins beside the page. */
+  [data-frame="document"] .scene-picture img {
+    min-height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
   }
 
-  [data-frame="popup"] .scene-picture {
-    width: 66%;
-    max-width: 460px;
-    border-radius: 20px 20px 0 0;
+  /* A measured chart: the scene's two colours changed over, in both themes.
+   The rows share the window's height and the last one ends inside it. */
+  [data-frame="chart"] .scene-picture {
+    background: var(--on-scene);
+    color: var(--scene);
+  }
+
+  .scene-chart {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(20px, 2.2vw, 32px) clamp(20px, 2.5vw, 36px) clamp(26px, 2.4vw, 36px);
+    text-align: left;
+  }
+
+  .scene-chart-label {
+    padding-bottom: 6px;
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .scene-chart-row {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    gap: 7px 16px;
+    font-size: var(--text-small);
+    line-height: 1.3;
+  }
+
+  .scene-chart-row > span {
+    font-family: var(--mono);
+    font-size: var(--text-meta);
+  }
+
+  .scene-chart-row strong {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scene-chart-row[data-fast] :is(span, strong) {
+    font-weight: 700;
+  }
+
+  .scene-chart svg {
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .scene-chart-track {
+    fill: color-mix(in srgb, var(--scene) 10%, var(--on-scene));
+  }
+
+  .scene-chart-fill {
+    fill: color-mix(in srgb, var(--scene) 38%, var(--on-scene));
+  }
+
+  [data-fast] .scene-chart-fill {
+    fill: var(--scene);
   }
 
   /* Key art: the whole scene is the picture, and the text stands on its sky,
@@ -440,10 +509,21 @@
     text-align: center;
   }
 
-  /* Half a tablet is a tall scene: the popup widens to reach its edge. */
   @media (max-width: 1000px) {
-    [data-frame="popup"] .scene-picture {
-      width: 88%;
+    /* Half a tablet is narrow: a shorter scene, and more of it for the claim,
+     so a pair's claims still take two lines each. */
+    .scenes :not([data-wide]) > .scene {
+      height: 450px;
+    }
+
+    .scenes :not([data-wide]) .scene-text {
+      padding-inline: 12px;
+    }
+
+    /* From the page down, without the toolbar, whose ends would be cut. */
+    [data-frame="document"] .scene-picture img {
+      min-height: 108.6%;
+      transform: translateY(-7.9%);
     }
   }
 
@@ -457,13 +537,13 @@
       gap: 12px;
     }
 
-    .scenes .scene,
-    .scenes [data-wide] .scene {
+    .scenes li > .scene,
+    .scenes [data-wide] > .scene {
       height: 500px;
     }
 
     /* These pictures are wide for their height: the scene ends where they do. */
-    .scenes :is([data-frame="board"], [data-frame="page"], [data-frame="popup"]) .scene {
+    .scenes :is([data-frame="board"], [data-frame="page"]) > .scene {
       height: 420px;
     }
 
@@ -476,17 +556,15 @@
       width: 86%;
     }
 
-    /* A whole window is too small to read here: its left part. */
+    /* A whole window is too small to read here: its main pane, past the
+     sidebar and the header (sonde). */
     [data-frame="window"] .scene-picture img {
-      width: 190%;
+      width: 300%;
+      transform: translate(-21.4%, -25.7%);
     }
 
-    [data-frame="phone"] .scene-picture {
-      width: 68%;
-    }
-
-    [data-frame="popup"] .scene-picture {
-      width: 90%;
+    .scenes [data-frame="document"] > .scene {
+      height: 440px;
     }
 
     /* A tall scene has more sky, and keeps the picture's lower edge. */

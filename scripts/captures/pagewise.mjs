@@ -37,7 +37,7 @@ const text = zh
       search: "违约金",
       open: /打开文档/,
       ask: /向文档提问/,
-      names: ["pagewise-analysis-zh", "pagewise-search-zh"],
+      names: ["pagewise-analysis-zh", "pagewise-search-zh", "pagewise-answer-zh"],
     }
   : {
       path: "/Documents/Equipment & Service Brief.pdf",
@@ -56,7 +56,7 @@ const text = zh
       search: "warranty",
       open: /open document/i,
       ask: /ask about this document/i,
-      names: ["pagewise-analysis", "pagewise-search-en"],
+      names: ["pagewise-analysis", "pagewise-search-en", "pagewise-answer-en"],
     };
 const { harnessModels, installTauriMock } = await import(
   pathToFileURL(path.join(repo, "scripts/ui-harness/tauri-mock.mjs")).href
@@ -128,7 +128,11 @@ const answer =
   chunk({}, "stop") +
   done;
 
-const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+// SCENE=1 takes only Home's picture: the same answer in a window small enough
+// that the page, the answer and the question bar fill half a row.
+const scene = process.env.SCENE === "1";
+const size = scene ? { width: 760, height: 590 } : { width: 1280, height: 800 };
+const page = await browser.newPage({ viewport: size, deviceScaleFactor: scene ? 3 : 2 });
 await page.addInitScript(installTauriMock, {
   pdfB64: bytes.toString("base64"),
   doc,
@@ -171,9 +175,13 @@ await composer.fill(text.question);
 await page.keyboard.press("Enter");
 await page.waitForTimeout(5000);
 await page.evaluate(() => document.activeElement?.blur());
-await page.mouse.move(5, 795);
+await page.mouse.move(5, size.height - 5);
 await page.waitForTimeout(400);
-await save(text.names[0]);
+await save(text.names[scene ? 2 : 0]);
+if (scene) {
+  await browser.close();
+  process.exit(0);
+}
 
 await page.reload({ waitUntil: "networkidle" });
 await page.waitForTimeout(1000);

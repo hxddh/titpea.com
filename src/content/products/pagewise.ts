@@ -14,6 +14,20 @@ export default defineProduct({
   license: "MIT",
   firstOpen: { macos: "eachRelease" },
   repo: "hxddh/pagewise",
+  featured: {
+    order: 5,
+    frame: "document",
+    image: {
+      en: {
+        src: "/assets/pagewise-answer-en.webp",
+        width: 2280,
+        height: 1770,
+        asOf: "v55.0.0",
+        caption: "Illustration",
+      },
+      zh: { src: "/assets/pagewise-answer-zh.webp", width: 2280, height: 1770, asOf: "v55.0.0", caption: "示意图" },
+    },
+  },
   icon: "/assets/icons/pagewise.webp",
   og: "/assets/og-pagewise.png",
   schema: {
