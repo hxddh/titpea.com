@@ -69,8 +69,9 @@
     height: 44px;
   }
 
+  /* A block of its own, so it stands on the line of the product's name. */
   .privacy-level {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 8px;
     color: var(--ink);
@@ -119,6 +120,14 @@
   :lang(zh) .privacy-table tbody th,
   :lang(zh) .privacy-table td {
     line-height: 1.7;
+  }
+
+  /* Its taller lines hold the text lower. */
+  @media (min-width: 901px) {
+    :lang(zh) .privacy-table td:nth-child(2),
+    :lang(zh) .privacy-table td:nth-child(3) {
+      padding-top: 30px;
+    }
   }
 
   @media (max-width: 900px) {

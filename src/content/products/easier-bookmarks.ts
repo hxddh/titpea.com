@@ -133,7 +133,7 @@ export default defineProduct({
     eyebrow: "Chrome 书签搜索",
     headline: "在侧边栏搜索整理书签",
     lead: "也能在那里收藏，或在地址栏里搜，用的就是 Chrome 已有的书签。数据不发往任何外部服务器。",
-    summary: "在侧边栏或地址栏搜索 Chrome 里已有的书签。",
+    summary: "在侧边栏或地址栏里，搜索 Chrome 已有的书签。",
     primaryCta: {
       label: "安装",
       href: "https://chromewebstore.google.com/detail/easier-bookmarks/polhblfkobplgbnklgkecpkpgollapbp",
