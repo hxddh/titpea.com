@@ -120,7 +120,7 @@ const setup = model.jobs.mcpSetup;
           <div>
             <h3 class="flow-title">{setup.summary}</h3>
             <p class="sub">
-              {setup.note} <a href="/llms.txt">{setup.llmsLink}</a>
+              <Prose text={setup.note} /> <a href="/llms.txt">{setup.llmsLink}</a>
             </p>
           </div>
           <div class="jobs-setup-code-wrap">

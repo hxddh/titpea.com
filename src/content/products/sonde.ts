@@ -192,7 +192,7 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote:
-        "没有遥测，也没有后台请求：它只为你启动的事访问你的 S3 端点（扮演角色时还有 STS），只在你要求时检查更新。",
+        "没有遥测，也没有后台请求。它只为你启动的事访问你的 S3 端点，扮演角色时还会访问 STS；你要求时才检查更新。",
       stays: "运行记录、它们的索引、存储桶大小的缓存和审计日志，都存在这台电脑上 sonde 的数据目录里。",
     },
     stack: ["S3 兼容"],

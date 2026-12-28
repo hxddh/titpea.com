@@ -143,7 +143,7 @@ export default defineProduct({
     eyebrow: "Hacker News 晨报命令行工具",
     headline: "在你的编辑器里读 Hacker News 晨报",
     lead: "晨报每小时刷新，勾一下就展开评论。编码 Agent 也能用它查 HN 上的踩坑经验。",
-    summary: "Hacker News 晨报写成 Markdown，编码 Agent 也能查 HN 上的踩坑经验。",
+    summary: "把 Hacker News 写成 Markdown 晨报，也供编码 Agent 查踩坑经验。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/pressrun/releases/latest",

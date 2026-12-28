@@ -160,6 +160,7 @@
   /* The version over where it runs, at the foot of the tile, so a shelf ends
    on one line whatever its summaries hold. */
   .row-meta {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -169,6 +170,11 @@
     color: var(--muted);
     font-size: var(--text-meta);
     line-height: 1.5;
+  }
+
+  /* Room for platforms on two lines, so the versions of a shelf stand on one line too. */
+  .row-meta:has(> .tag-version + span) {
+    min-height: calc(3 * 1.5em + 8px);
   }
 
   /* The page you are on, among its family: marked, not a link. */
