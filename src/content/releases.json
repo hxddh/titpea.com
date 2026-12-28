@@ -92,16 +92,16 @@
   "lenslet": {
     "repo": "hxddh/lenslet",
     "tagPrefix": "lenslet-",
-    "version": "v26.0.0",
-    "published": "2026-12-26",
+    "version": "v27.0.0",
+    "published": "2026-12-28",
     "history": [
+      { "version": "v27.0.0", "published": "2026-12-28", "title": "Lenslet 27.0.0" },
       { "version": "v26.0.0", "published": "2026-12-26", "title": "Lenslet 26.0.0" },
       { "version": "v25.0.0", "published": "2026-12-25", "title": "Lenslet 25.0.0" },
       { "version": "v24.0.0", "published": "2026-12-24", "title": "Lenslet 24.0.0" },
-      { "version": "v23.0.0", "published": "2026-12-24", "title": "Lenslet 23.0.0" },
-      { "version": "v22.0.0", "published": "2026-12-23", "title": "Lenslet 22.0.0" }
+      { "version": "v23.0.0", "published": "2026-12-24", "title": "Lenslet 23.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v26.0.0" }
+    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v27.0.0" }
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
@@ -183,16 +183,16 @@
   },
   "goban": {
     "repo": "hxddh/goban",
-    "version": "v17.0.0",
-    "published": "2026-12-27",
+    "version": "v17.1.0",
+    "published": "2026-12-28",
     "history": [
+      { "version": "v17.1.0", "published": "2026-12-28", "title": "v17.1.0" },
       { "version": "v17.0.0", "published": "2026-12-27", "title": "v17.0.0" },
       { "version": "v16.0.0", "published": "2026-12-27", "title": "v16.0.0" },
       { "version": "v15.1.0", "published": "2026-12-27", "title": "v15.1.0" },
-      { "version": "v15.0.0", "published": "2026-12-27", "title": "v15.0.0" },
-      { "version": "v14.0.0", "published": "2026-12-26", "title": "v14.0.0" }
+      { "version": "v15.0.0", "published": "2026-12-27", "title": "v15.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v17.0.0" }
+    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v17.1.0" }
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",
