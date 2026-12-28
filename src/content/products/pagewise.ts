@@ -40,12 +40,12 @@ export default defineProduct({
       stays: "Files, chats, marks, recognised text and API keys stay on your computer. No telemetry.",
     },
     releaseHighlights: {
-      version: "v54.0.0",
-      written: "2026-12-26",
+      version: "v55.0.0",
+      written: "2026-12-27",
       items: [
-        "Long conversations stay quick: typing and turning pages no longer slow down as they grow.",
-        "A document opens at the line where you left it, and on a Mac shows in about half a second.",
-        "Local models in Ollama read the whole page, and get up to 20 minutes to start.",
+        "Save a PDF again and your marks move with their words; one whose words changed stays as an empty outline.",
+        "Select a passage and type your question: up to 4,000 characters of it go along.",
+        "Documents with long conversations open at once, and colour scans turn pages without a wait.",
       ],
     },
     visual: {
@@ -58,7 +58,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "Illustration: a sample agreement and a scripted answer, checked against the page.",
-      asOf: "v54.0.0",
+      asOf: "v55.0.0",
     },
     showcases: [
       {
@@ -69,7 +69,7 @@ export default defineProduct({
         title: "Search the whole document",
         body: "Every match names its page; search runs on your computer, with no model.",
         caption: "The sample agreement that comes with PageWise.",
-        asOf: "v54.0.0",
+        asOf: "v55.0.0",
       },
       {
         kind: "chart",
@@ -152,7 +152,7 @@ export default defineProduct({
               "Or use Ollama on your machine.",
               "A key goes only to the service it was entered for. It is kept in the system’s credential store, or on macOS in a file only you can read.",
             ],
-            asOf: "v54.0.0",
+            asOf: "v55.0.0",
           },
           {
             title: "Can it miss something?",
@@ -161,18 +161,18 @@ export default defineProduct({
               "In the background, PageWise reads at most 50 pages that have no text; the rest are read when needed, or all at once with “Read pages with no text”.",
               "A single question recognises up to 10 scanned pages by default, and a sentence stating something is absent ends with a “not in the document” mark.",
             ],
-            asOf: "v54.0.0",
+            asOf: "v55.0.0",
           },
           {
             title: "Can a found citation still be wrong?",
             body: "Yes. PageWise checks that the quoted words are on the page and not struck out, that figures, units and dates match, and catches unconditional reversals such as “shall not” vs “may”. Subtler mistakes can still pass.",
             steps: [
-              "The Quick tasks model then reads each cited sentence again. In its test with Qwen 2.5 7B, 20 of 240 wrong ones got through and 12 of 248 right ones were marked.",
+              "The Quick tasks model then reads up to 40 cited sentences again. In its test with Qwen 2.5 7B, 20 of 240 wrong ones got through and 12 of 248 right ones were marked.",
               "When a quote does not hold, the assistant gets one extra step in the same answer to re-read the page and correct the sentence.",
               "A prohibition with an exception, such as “without consent”, is intentionally left unjudged to avoid false alarms, so leaving out a condition can still pass.",
               "Text read from a scan can be misread, so a citation on a scanned page may say “check the page”.",
             ],
-            asOf: "v53.0.0",
+            asOf: "v55.0.0",
           },
         ],
       },
@@ -199,11 +199,11 @@ export default defineProduct({
       stays: "文件、对话、批注、识别出的文字和 API 密钥都在你的电脑上。没有遥测。",
     },
     releaseHighlights: {
-      version: "v54.0.0",
+      version: "v55.0.0",
       items: [
-        "对话再长，打字和翻页也不会变慢。",
-        "打开文档时，回到上次读到的那一行；在 Mac 上，大约半秒就能看到内容。",
-        "本机的 Ollama 模型会读完整页，启动最多等 20 分钟。",
+        "PDF 改过再存，批注会跟着原来的字走；字变了的，留一个空框在原处。",
+        "选中一段话，直接打字就能问；选中的内容会一起发给模型，最多 4,000 字。",
+        "对话再长，文档也能马上打开；彩色扫描件翻页不用等。",
       ],
     },
     visual: {
@@ -216,7 +216,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "示意图：示例协议与预设的回答，引用已与原文核对。",
-      asOf: "v54.0.0",
+      asOf: "v55.0.0",
     },
     showcases: [
       {
@@ -227,7 +227,7 @@ export default defineProduct({
         title: "整份文档都能搜",
         body: "每处匹配都标明页码；搜索在本机进行，不需要模型。",
         caption: "示例协议，内容为虚构。",
-        asOf: "v54.0.0",
+        asOf: "v55.0.0",
       },
       {
         kind: "chart",
@@ -310,7 +310,7 @@ export default defineProduct({
               "也可以直接使用本机的 Ollama。",
               "密钥只用于它对应的服务地址，存在 Windows 凭据管理器或 Linux Secret Service 里，macOS 上是一个只有你能读的文件。系统不让存时，只留到应用关闭。",
             ],
-            asOf: "v54.0.0",
+            asOf: "v55.0.0",
           },
           {
             title: "会漏掉内容吗？",
@@ -319,18 +319,18 @@ export default defineProduct({
               "后台最多识别 50 页没有文字的扫描页，其余用到时再识别，也可以点“识别无文字页面”一次做完。",
               "一次提问默认最多识别 10 页。说文档里没有某件事的句子，末尾会标“文档未提及”。",
             ],
-            asOf: "v54.0.0",
+            asOf: "v55.0.0",
           },
           {
             title: "找到原文的引用还会错吗？",
             body: "会。PageWise 会查引文在不在那一页、有没有被划掉，数字、单位和年份对不对，以及“不得”有没有说成“可以”。更隐蔽的错仍可能漏过。",
             steps: [
-              "回答写完后，快速任务模型把每个带引用的句子对照原文再读一遍。用 Qwen 2.5 7B 自测时，240 句错的漏掉 20 句，248 句对的误标 12 句。",
+              "回答写完后，快速任务模型把带引用的句子对照原文再读一遍，最多 40 句。用 Qwen 2.5 7B 自测时，240 句错的漏掉 20 句，248 句对的误标 12 句。",
               "引文对不上时，助手会在同一条回答里多走一步，重读那一页后改写这句话。",
               "带例外条件的禁令（如“未经同意不得转让”）不自动判断，免得误报；回答漏掉前提条件时，可能发现不了。",
               "扫描页识别出来的文字可能有误读，这类引用会标为“请看原页”。",
             ],
-            asOf: "v53.0.0",
+            asOf: "v55.0.0",
           },
         ],
       },

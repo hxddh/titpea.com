@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v48.0.0",
+      version: "v49.0.0",
       written: "2026-12-27",
       items: [
-        "A new trial refuses one request of each kind for good, and tells a program that stops from one that carries on as if nothing happened.",
-        "Eleven new findings, each with its fix, such as two copies of a program writing the same key.",
-        "Two new charts: what became of each failed request, and what wrote over what.",
+        "It lists what must hold for a run to be right and the program never makes sure of, such as that no one else writes `state.json` meanwhile.",
+        "Two trials break such an assumption on purpose: another program writes first, or a new file appears between two listings.",
+        "It names files that arrived and were never read, and shows when each file came and when it was read.",
       ],
     },
     visual: {
@@ -197,11 +197,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v48.0.0",
+      version: "v49.0.0",
       items: [
-        "新试验会把每类请求各拒绝一个，重发也没用，看程序是停下报错，还是当作没事继续。",
-        "新增十一种发现，各附改法，比如两个程序同时写同一个键。",
-        "新增两张图：每个失败的请求后来怎样了，以及谁覆盖了谁。",
+        "列出一次运行要做对，有哪些事必须成立，而程序自己没有保证，比如期间没有别人改写 `state.json`。",
+        "两种试验专门打破这类假设：别的程序抢先写入，或者两次列举之间来了新文件。",
+        "指出到了却一直没被读取的文件，并画出每个文件什么时候到、什么时候被读。",
       ],
     },
     visual: {
