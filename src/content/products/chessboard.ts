@@ -51,12 +51,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v39.0.0",
-      written: "2026-12-27",
+      version: "v40.0.0",
+      written: "2026-12-28",
       items: [
-        "The review can say why more of your moves were mistakes. When it finds no reason, it says so and shows a better move.",
-        "Imported and synced games get a short lesson too: say which side you played, and it starts.",
-        "Lessons 12 to 42 are rewritten, so you move a piece before reading much.",
+        "Miss a puzzle, and the board plays the reply that refutes your move, without giving the answer away.",
+        "After a review’s lesson, practise three puzzles of the same kind, when there are any.",
+        "Next puzzle no longer brings back one you just skipped.",
       ],
     },
     privacy: {
@@ -74,7 +74,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v39.0.0",
+      asOf: "v40.0.0",
     },
     showcases: [
       {
@@ -82,7 +82,7 @@ export default defineProduct({
         alt: "Chessboard after a Stockfish review of a 17-move game: a one-line summary of the turning point, six key moments one by one with the win chance before and after, then the full report with each side's accuracy",
         width: 2446,
         height: 1536,
-        asOf: "v39.0.0",
+        asOf: "v40.0.0",
         // Recorded from the app's own review (scripts/record-board-demos.mjs).
         video: { mp4: "/assets/chessboard-review-en.mp4", webm: "/assets/chessboard-review-en.webm" },
         title: "The review starts with key moments",
@@ -122,7 +122,7 @@ export default defineProduct({
         items: [
           {
             title: "Your mistakes come back",
-            body: "Each review keeps one mistake to practise again, after 1, 4 and 14 days; three right in a row retire it.",
+            body: "Each review keeps one mistake to practise again, after 1, 4 and 14 days, and can go on with three puzzles of the same kind.",
           },
           {
             title: "Opponents that play like people",
@@ -147,7 +147,7 @@ export default defineProduct({
           {
             title: "Can I play online?",
             body: "No. There is no online matchmaking: you play the engine or a friend on the same screen. Optional sync, off until you allow the network in Settings → Data, imports your Lichess or Chess.com games into the library.",
-            asOf: "v39.0.0",
+            asOf: "v40.0.0",
           },
           {
             title: "What can I do with a PGN game file?",
@@ -159,7 +159,7 @@ export default defineProduct({
               "The library holds 10,000 games and asks before an import would push older ones out.",
               "Chess.com has no single-game link to fetch, so copy the PGN from its “Share” menu.",
             ],
-            asOf: "v39.0.0",
+            asOf: "v40.0.0",
           },
           {
             title: "Does it track my progress?",
@@ -170,7 +170,7 @@ export default defineProduct({
               "Today shows your streak and one number, “Your level”.",
               "The Me page has both ratings with their curves, a practice calendar, and your strengths and weaknesses.",
             ],
-            asOf: "v39.0.0",
+            asOf: "v40.0.0",
           },
         ],
       },
@@ -192,11 +192,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/chessboard",
     },
     releaseHighlights: {
-      version: "v39.0.0",
+      version: "v40.0.0",
       items: [
-        "复盘能说清原因的失着更多了；说不出时会直说，再演示更好的走法。",
-        "导入和同步来的棋也有短课：先说你是哪一方，就能开始。",
-        "第 12–42 课重写过，读不了几句就能动手走子。",
+        "谜题走错了，棋盘会演示对方怎么应，但不透露答案。",
+        "复盘讲完一步，可以接着练 3 道同类题；没有合适的题就不出现。",
+        "点“下一题”，不会再回到刚跳过的那道。",
       ],
     },
     privacy: {
@@ -214,7 +214,7 @@ export default defineProduct({
         width: 2446,
         height: 1536,
       },
-      asOf: "v39.0.0",
+      asOf: "v40.0.0",
     },
     showcases: [
       {
@@ -222,7 +222,7 @@ export default defineProduct({
         alt: "Chessboard 用 Stockfish 复盘完一局 17 回合的棋：一句话说出转折点，逐个翻看六个关键时刻和前后的胜率，再展开写着双方精准度的完整报告",
         width: 2446,
         height: 1536,
-        asOf: "v39.0.0",
+        asOf: "v40.0.0",
         video: { mp4: "/assets/chessboard-review-zh.mp4", webm: "/assets/chessboard-review-zh.webm" },
         title: "复盘先看关键时刻",
         body: "引擎把整局过一遍，给出一句总结、胜率曲线，以及能再试一次的局面。",
@@ -259,7 +259,7 @@ export default defineProduct({
         nav: "功能",
         label: "从你自己的对局里练",
         items: [
-          { title: "失着会再回来", body: "每次复盘收一道错题，隔 1 天、4 天、14 天再考；连着做对三次就算学会。" },
+          { title: "失着会再回来", body: "每次复盘收一道错题，隔 1 天、4 天、14 天再考，还可以接着练 3 道同类题。" },
           {
             title: "下得像人的对手",
             body: "除了最强的一档，都用 Maia：一种从真人对局里学出来、按等级分走棋的神经网络。",
@@ -277,7 +277,7 @@ export default defineProduct({
           {
             title: "能在线对战吗？",
             body: "不能，没有在线匹配，对手是引擎或同屏的朋友。可选的同步要先在“设置 → 数据”里允许联网，能把你在 Lichess 或 Chess.com 的对局导入棋谱库。",
-            asOf: "v39.0.0",
+            asOf: "v40.0.0",
           },
           {
             title: "PGN 棋谱文件能做什么？",
@@ -289,7 +289,7 @@ export default defineProduct({
               "棋谱库最多收 1 万局；导入会挤掉旧对局时，会先问你。",
               "Chess.com 没有单局接口，要去它的“分享”里复制 PGN。",
             ],
-            asOf: "v39.0.0",
+            asOf: "v40.0.0",
           },
           {
             title: "能看到自己的进步吗？",
@@ -300,7 +300,7 @@ export default defineProduct({
               "今天页有连续练习的天数，还有一个数“你的水平”。",
               "“我的”页有两个等级分和各自的曲线、练习日历，以及强项与弱项。",
             ],
-            asOf: "v39.0.0",
+            asOf: "v40.0.0",
           },
         ],
       },

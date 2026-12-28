@@ -47,12 +47,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v17.0.0",
-      written: "2026-12-27",
+      version: "v18.0.0",
+      written: "2026-12-28",
       items: [
-        "Label the requests of one query or job, and oprobe shows how often it sat waiting for a single slow request.",
-        "Replaying a recorded trace now repeats its listings, copies and missing files as well.",
-        "With too little data to decide, a proof says so and how long a run would settle it.",
+        "A replay keeps the program’s own pace, so a proof on a throttled service matches the real engine more closely.",
+        "It shows how many units of work are in progress, and whether they wait for storage, a retry or the program itself.",
+        "A healthy service is no longer said to have a bandwidth cap.",
       ],
     },
     visual: {
@@ -158,7 +158,7 @@ export default defineProduct({
               "Build from source with `--features all-services` to add the remaining OpenDAL services.",
               "oprobe profiles Apache OpenDAL operators; to record arbitrary SDKs or CLI tools against S3, use sonde.",
             ],
-            asOf: "v17.0.0",
+            asOf: "v18.0.0",
           },
           {
             title: "Is it safe to point at real storage?",
@@ -168,7 +168,7 @@ export default defineProduct({
               "`--read-only` refuses every write.",
               "`--max-requests`, `--max-bytes` and `--max-duration` are hard budgets; a first run on real storage gets a time budget unless you set one.",
             ],
-            asOf: "v17.0.0",
+            asOf: "v18.0.0",
           },
           {
             title: "Can I use it as a CI gate?",
@@ -177,7 +177,7 @@ export default defineProduct({
               "`-o json` prints one JSON document, and the exit codes are stable.",
               "`oprobe prove` exits with code 3 when a change makes the operator worse.",
             ],
-            asOf: "v17.0.0",
+            asOf: "v18.0.0",
           },
         ],
       },
@@ -208,11 +208,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Apache OpenDAL"],
     releaseHighlights: {
-      version: "v17.0.0",
+      version: "v18.0.0",
       items: [
-        "给同一次查询或任务的请求打上标签，就能看出它有多少次在干等某一个慢请求。",
-        "重放录下的记录时，列举、复制和读不存在的文件也会照做。",
-        "数据不够下结论时，会直说还定不了，以及要运行多久才够。",
+        "重放会照着程序自己的节奏来，在限流的服务上，证明的结果更接近真实引擎。",
+        "能看到同时有多少个任务在进行，以及它们在等存储、等重试，还是在等程序自己。",
+        "服务本身正常时，不再误报带宽上限。",
       ],
     },
     visual: {
@@ -318,7 +318,7 @@ export default defineProduct({
               "从源码构建时加 `--features all-services` 即可包含其余 OpenDAL 服务。",
               "oprobe 专门剖析 Apache OpenDAL 的 operator；想录制任意 SDK 或命令行对 S3 的流量，用 sonde。",
             ],
-            asOf: "v17.0.0",
+            asOf: "v18.0.0",
           },
           {
             title: "可以直接对真实存储运行吗？",
@@ -328,7 +328,7 @@ export default defineProduct({
               "`--read-only` 拒绝一切写入。",
               "`--max-requests`、`--max-bytes` 和 `--max-duration` 是硬性预算；第一次对真实存储运行时，如果你没设预算，它会自动加一个时间上限。",
             ],
-            asOf: "v17.0.0",
+            asOf: "v18.0.0",
           },
           {
             title: "能把它当作 CI 关卡吗？",
@@ -337,7 +337,7 @@ export default defineProduct({
               "`-o json` 输出一份 JSON 文档，退出码是稳定的。",
               "改动让 operator 变差时，`oprobe prove` 以退出码 3 结束。",
             ],
-            asOf: "v17.0.0",
+            asOf: "v18.0.0",
           },
         ],
       },
