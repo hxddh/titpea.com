@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # World Machine's own window under Xvfb, in English and Chinese: the harbour with a
-# thing about to be put down (where), the album (album) and one scene from start to
+# thing about to be put down (where), the album (album) and one day's run from start to
 # finish (scene: a picture at 2x and the recording), and its key art for Home (keyart).
 #   APP_REPO=../world-machine OUT=/tmp/wm scripts/captures/world-machine.sh [en|zh ...]
 # Needs xvfb, xdotool, ImageMagick, ffmpeg, GPUI's Linux libraries (its
@@ -44,6 +44,14 @@ close() {
   kill "$APP"
   wait "$APP" 2>/dev/null || true
 }
+to_the_lighthouse() { # the kite, along to the last place; seconds for each step
+  xdotool key 2
+  for _ in 1 2 3 4 5 6; do
+    sleep "$1"
+    xdotool key Right
+  done
+  sleep "$1"
+}
 shot() { import -window "$WINDOW" "$OUT/$1-$LOCALE.png"; }
 
 SCREEN="${SHOTS_DISPLAY:-94}"
@@ -54,39 +62,45 @@ sleep 2
 
 for LOCALE in "${@:-en}"; do
   LANGUAGE_ID=$([ "$LOCALE" = zh ] && echo zh-Hans || echo en)
-  "$BIN/examples/harbour" "$WORK/spring-$LOCALE" 96 "$LANGUAGE_ID"
+  # The number is how many days have gone by; what the tide brings follows from it.
+  "$BIN/examples/harbour" "$WORK/spring-$LOCALE" 95 "$LANGUAGE_ID"
   open "$WORK/spring-$LOCALE" 2 "2880 1800" 1
   xdotool key a
-  sleep 9 # its photographs are painted one by one
+  sleep 14 # its photographs are painted one by one
   shot album
   close
 
-  "$BIN/examples/harbour" "$WORK/autumn-$LOCALE" 40 "$LANGUAGE_ID"
+  "$BIN/examples/harbour" "$WORK/autumn-$LOCALE" 25 "$LANGUAGE_ID"
   open "$WORK/autumn-$LOCALE" 2 "2880 1800" 1
-  xdotool key 2 # the goat
-  sleep 2
+  xdotool key 1 # the goat, first over the pier
+  for _ in 1 2 3; do
+    sleep 1
+    xdotool key Right # the roof
+  done
+  sleep 4
   shot where
   close
 
-  "$BIN/examples/harbour" "$WORK/winter-$LOCALE" 68 "$LANGUAGE_ID"
-  cp -r "$WORK/winter-$LOCALE" "$WORK/again"
-  open "$WORK/again" 2 "2880 1800" 4
-  xdotool key 3 # the piano
-  sleep 4
+  "$BIN/examples/harbour" "$WORK/summer-$LOCALE" 7 "$LANGUAGE_ID"
+  cp -r "$WORK/summer-$LOCALE" "$WORK/again-$LOCALE"
+  open "$WORK/again-$LOCALE" 2 "2880 1800" 4
+  to_the_lighthouse 2
   xdotool key Return
-  sleep "${BUBBLE:-37}"
-  shot scene
+  sleep "${BUBBLE:-20}"
+  for n in 1 2 3; do
+    shot "scene$n"
+    sleep 3
+  done
   close
-  rm -r "$WORK/again"
 
-  open "$WORK/winter-$LOCALE" 1.25 "1500 938" 10
+  open "$WORK/summer-$LOCALE" 1.25 "1500 938" 10
   sleep 6
-  ffmpeg -v error -y -f x11grab -draw_mouse 0 -framerate 30 -video_size 1500x938 -i ":$SCREEN" -t 162 \
+  ffmpeg -v error -y -f x11grab -draw_mouse 0 -framerate 30 -video_size 1500x938 -i ":$SCREEN" -t "${SECONDS_SLOW:-400}" \
     -c:v libx264 -preset ultrafast -qp 0 "$WORK/$LOCALE.mkv" &
   RECORDER=$!
+  sleep 8
+  to_the_lighthouse 4
   sleep 5
-  xdotool key 3
-  sleep 14
   xdotool key Return
   wait "$RECORDER"
   close
