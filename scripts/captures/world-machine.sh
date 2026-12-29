@@ -95,7 +95,7 @@ for LOCALE in "${@:-en}"; do
 
   open "$WORK/summer-$LOCALE" 1.25 "1500 938" 10
   sleep 6
-  ffmpeg -v error -y -f x11grab -draw_mouse 0 -framerate 30 -video_size 1500x938 -i ":$SCREEN" -t "${SECONDS_SLOW:-400}" \
+  ffmpeg -v error -y -f x11grab -draw_mouse 0 -framerate 30 -video_size 1500x938 -i ":$SCREEN" -t "${SECONDS_SLOW:-320}" \
     -c:v libx264 -preset ultrafast -qp 0 "$WORK/$LOCALE.mkv" &
   RECORDER=$!
   sleep 8
