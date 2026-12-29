@@ -40,18 +40,18 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote:
-        "It reaches the storage you connect. It asks `api.github.com` for the latest release only when you check for updates, unless you turn on automatic checks. If you set up a model, what you ask the Agent and what it reads to answer go to that model.",
+        "It reaches the storage you connect. It asks `api.github.com` for the latest release only when you check for updates, unless you turn on automatic checks. If you set up a model, what you ask the Agent or for a query, and what it reads to answer, go to that model.",
       stays:
         "Connections, snapshots, chats and saved keys are files in `~/.sagent`. Secrets it recognises are blanked out before a model sees them.",
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v58.5.0",
-      written: "2026-12-28",
+      version: "v60.0.0",
+      written: "2026-12-29",
       items: [
-        "Lance tables join Delta Lake and Iceberg: columns, versions, vector indexes and what to tidy up.",
-        "The map of a huge bucket now samples every top folder it finds, or reads the bucket’s inventory instead of listing it.",
-        "The Copilot is now called the Agent.",
+        "The Agent can propose a fix, an undelete or a copy in the chat; you see it there and approve it before it runs.",
+        "Describe a query in plain words, and it writes the SQL. Without a model it manages the simple ones.",
+        "`sagent snapshots` now lists the fixes made in the window too, and can roll them back. A new icon, as well.",
       ],
     },
     visual: {
@@ -64,7 +64,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "The check on the sample store that comes with it.",
-      asOf: "v58.5.0",
+      asOf: "v60.0.0",
     },
     showcases: [
       {
@@ -72,7 +72,7 @@ export default defineProduct({
         alt: "A dialog before a fix: the two public access settings about to change from false to true, as a coloured difference; the same change as Terraform; and the buttons Cancel and Apply & Keep Snapshot",
         width: 1092,
         height: 1138,
-        asOf: "v58.5.0",
+        asOf: "v60.0.0",
         title: "See the change before it is made",
         body: "Every fix shows the difference and the same change as Terraform. The old setting is kept, so you can roll back.",
       },
@@ -81,9 +81,9 @@ export default defineProduct({
         alt: "The SQL Query tab beside a list of four Parquet files: a query that adds up the paid orders of part-00000.parquet by region, and its result, four regions with 12 orders each and totals from 3078 down to 2778",
         width: 2560,
         height: 1600,
-        asOf: "v58.5.0",
+        asOf: "v60.0.0",
         title: "Query a Parquet file where it lies",
-        body: "Look at its rows, or ask in SQL, without downloading it first. CSV, JSON lines and gzipped logs work too; a query reads one file, up to 5,000 rows.",
+        body: "Look at its rows, or ask in SQL, without downloading it first; say it in plain words, and it writes the SQL. CSV, JSON lines and gzipped logs work too; a query reads one file, up to 5,000 rows.",
       },
     ],
     commands: {
@@ -136,7 +136,7 @@ export default defineProduct({
           },
           {
             title: "In CI, and for agents",
-            body: "`sagent audit --fail-on critical` stops a build when a bucket is wide open. `sagent mcp` gives coding agents the checks and a shell for reading.",
+            body: "`sagent audit --fail-on critical` stops a build when a bucket is wide open. `sagent mcp` gives coding agents the checks, SQL and a preview of each fix.",
           },
         ],
       },
@@ -154,12 +154,12 @@ export default defineProduct({
               "The Agent asks before a command that changes something, but judges it by its text and can miss one. Where nothing may change, use a read-only login.",
               "`sagent --plan` makes the Agent refuse every command it sees as a change; `sagent --yolo` stops it asking altogether.",
             ],
-            asOf: "v58.5.0",
+            asOf: "v60.0.0",
           },
           {
             title: "Do I need an AI model?",
             body: "No, everything in the window works without one. To ask the Agent questions, connect Anthropic, OpenAI, Gemini, DeepSeek, any OpenAI-compatible service, or a local Ollama model, which keeps it all on your computer.",
-            asOf: "v58.5.0",
+            asOf: "v60.0.0",
           },
           {
             title: "Is there a desktop app?",
@@ -168,7 +168,7 @@ export default defineProduct({
               "It is not notarized by Apple. If macOS blocks the first launch, allow it in System Settings → Privacy & Security.",
               "It keeps its files in `~/.sagent` too, so it shares connections and saved keys with the command.",
             ],
-            asOf: "v58.5.0",
+            asOf: "v60.0.0",
           },
         ],
       },
@@ -193,16 +193,16 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote:
-        "访问你连上的存储。只有你点了检查更新，才会向 `api.github.com` 查询最新版本；也可以打开自动检查。接了模型的话，你问 Agent 的问题和它为回答而读到的内容，会发给那个模型。",
+        "访问你连上的存储。只有你点了检查更新，才会向 `api.github.com` 查询最新版本；也可以打开自动检查。接了模型的话，你问 Agent 的、要它写的查询，以及它为此读到的内容，会发给那个模型。",
       stays: "连接、快照、对话和你保存的密钥都是 `~/.sagent` 里的文件。认得出的密钥会先抹掉，再给模型看。",
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v58.5.0",
+      version: "v60.0.0",
       items: [
-        "除了 Delta Lake 和 Iceberg，现在也能看 Lance 表：有哪些列、版本和向量索引，哪里该整理。",
-        "桶特别大时，每个找到的一级文件夹都会抽样；也可以直接读桶的清单，不用逐个列出文件。",
-        "Copilot 改名叫 Agent。",
+        "Agent 可以直接在对话里提出修复、恢复误删或复制文件，你看过、点了同意才会执行。",
+        "用一句话说清想查什么，它来写 SQL；没接模型时，只写得出简单的。",
+        "窗口里做过的修复，`sagent snapshots` 现在也列得出、能回滚。图标也换了新的。",
       ],
     },
     visual: {
@@ -215,7 +215,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "给自带的示例存储体检。",
-      asOf: "v58.5.0",
+      asOf: "v60.0.0",
     },
     showcases: [
       {
@@ -223,7 +223,7 @@ export default defineProduct({
         alt: "修复之前的对话框：两项公开访问设置将从 false 改为 true，以彩色差异列出，下面是同一改动的 Terraform，底部有取消和“应用并保留回滚快照”两个按钮",
         width: 1092,
         height: 1138,
-        asOf: "v58.5.0",
+        asOf: "v60.0.0",
         title: "改动之前，先看清楚",
         body: "每次修复都先列出差异，以及对应的 Terraform。原来的设置会留底，随时可以回滚。",
       },
@@ -232,9 +232,9 @@ export default defineProduct({
         alt: "左边是四个 Parquet 文件，右边是“SQL 查询”页，用一条查询按地区汇总已付款的订单。结果列在下面：四个地区各 12 单，总额从 3078 到 2778",
         width: 2560,
         height: 1600,
-        asOf: "v58.5.0",
+        asOf: "v60.0.0",
         title: "Parquet 文件原地查询",
-        body: "不用下载就能看里面的行，或写 SQL 查询。CSV、JSONL 和压缩过的日志也可以；一次查一个文件，最多读 5,000 行。",
+        body: "不用下载就能看里面的行，或写 SQL 查询；说一句想查什么，它也能替你写。CSV、JSONL 和压缩过的日志也可以；一次查一个文件，最多读 5,000 行。",
       },
     ],
     commands: {
@@ -284,7 +284,7 @@ export default defineProduct({
           },
           {
             title: "放进 CI，或交给 Agent",
-            body: "`sagent audit --fail-on critical` 会在有桶敞开时让构建失败。`sagent mcp` 把体检和一个只读用途的终端交给编码 Agent。",
+            body: "`sagent audit --fail-on critical` 会在有桶敞开时让构建失败。编码 Agent 可以用 `sagent mcp` 体检、查 SQL、预览修复。",
           },
         ],
       },
@@ -302,12 +302,12 @@ export default defineProduct({
               "Agent 要运行会改东西的命令时会先问你，但它只看命令的文字，可能漏掉。不容出错的地方，请给它只读的登录。",
               "用 `sagent --plan` 打开，Agent 会拒绝所有它认为会改东西的命令；用 `sagent --yolo` 则完全不再询问。",
             ],
-            asOf: "v58.5.0",
+            asOf: "v60.0.0",
           },
           {
             title: "一定要接 AI 模型吗？",
             body: "不用，窗口里的功能没有模型也都能用。想问 Agent，可以接 Anthropic、OpenAI、Gemini、DeepSeek、任何兼容 OpenAI 的服务，或本机的 Ollama 模型；用本机模型，内容不会离开你的电脑。",
-            asOf: "v58.5.0",
+            asOf: "v60.0.0",
           },
           {
             title: "有桌面应用吗？",
@@ -316,7 +316,7 @@ export default defineProduct({
               "它没有经过 Apple 公证。第一次打开被拦下时，在“系统设置 → 隐私与安全性”里允许。",
               "它的文件同样放在 `~/.sagent`，和命令行共用连接和保存的密钥。",
             ],
-            asOf: "v58.5.0",
+            asOf: "v60.0.0",
           },
         ],
       },
