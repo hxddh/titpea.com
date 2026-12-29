@@ -52,12 +52,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v4.1.0",
-      written: "2026-12-29",
+      version: "v4.2.0",
+      written: "2026-12-30",
       items: [
-        "Hold a thing over a place, and whoever would act first looks up. What they will do is for you to find out.",
-        "People deal with a thing where it is instead of carrying it off, so more of what you put down stays put.",
-        "Your longest run is no longer kept: a short day is not a bad one.",
+        "Faces: people are surprised, puzzled, cross or delighted, and their eyes follow what is in your hand.",
+        "All 164 photographs are framed again, nearer to whoever they are about, and the album opens on the newest.",
+        "A harbour from 4.1 does not open here. It is put aside, and a new one begins.",
       ],
     },
     privacy: {
@@ -71,12 +71,12 @@ export default defineProduct({
       label: "World Machine",
       image: {
         src: "/assets/world-machine-where-en.webp",
-        alt: "The harbour on day 26, in autumn: a pub, a tall red house, a bakery and a red and white lighthouse with a gull on top. A cake with candles is held over the end of the pier, and Mia, in pink, has just looked up; Sofia sits in a bathtub. A telescope and a bed wait on the water.",
+        alt: "The harbour on day 26, in autumn: a pub, a tall red house, a bakery and a red and white lighthouse with a gull on top. A cake with candles is held over the end of the pier, and Mia, in pink, has turned to it with one eyebrow up; Sofia sits in a bathtub. A telescope and a bed wait on the water.",
         width: 2880,
         height: 1800,
       },
       caption: "A cake over the pier, and Mia has noticed.",
-      asOf: "v4.1.0",
+      asOf: "v4.2.0",
     },
     showcases: [
       {
@@ -84,7 +84,7 @@ export default defineProduct({
         alt: "The first summer day. A jar of jam and a bunch of balloons are up on the roof of the tall house, and the gull has flown over to the jam. Its bubble says: For me? You shouldn’t have. A label at the top reads 3 in a row.",
         width: 2880,
         height: 1800,
-        asOf: "v4.1.0",
+        asOf: "v4.2.0",
         // One scene in the app's own window (scripts/captures/world-machine.sh).
         video: { mp4: "/assets/world-machine-scene-en.mp4" },
         title: "Then it goes on by itself",
@@ -92,10 +92,10 @@ export default defineProduct({
       },
       {
         src: "/assets/world-machine-album-en.webp",
-        alt: "The album at 142 of 164 pages: rows of small framed photographs such as One end each and The jam is taken, each with a line under it, and three frames still empty, marked Later on.",
+        alt: "The album at 142 of 164 pages, newest first: two rows of four framed photographs, each with its title and a line under it. In A bit closer Evan holds a telescope at the top of a ladder at night; in Winter in a bottle Mia has found a snowman in a glass bottle.",
         width: 2880,
         height: 1800,
-        asOf: "v4.1.0",
+        asOf: "v4.2.0",
         title: "Every scene is a page",
         body: "When a run brings the right things together, there is a small scene, and it goes in the album. Watch any page again, or save it as a picture or a GIF.",
       },
@@ -141,22 +141,22 @@ export default defineProduct({
         items: [
           {
             title: "Will my old harbour open?",
-            body: "No, 4.0 is played by other rules. Your old harbour is put aside on your computer, not deleted, and the release that made it still opens it.",
+            body: "Only one begun in 4.2. An older one is put aside on your computer, not deleted, and the release that made it still opens it.",
             link: {
               label: "All releases",
               href: "https://github.com/hxddh/world-machine/releases",
             },
-            asOf: "v4.1.0",
+            asOf: "v4.2.0",
           },
           {
             title: "Does it ever end?",
             body: "Not by itself. When the album is full, nobody goes home that night; after it the days go on, or you can start over.",
-            asOf: "v4.1.0",
+            asOf: "v4.2.0",
           },
           {
             title: "Does time pass while I am away?",
             body: "No. A day ends when you press Tomorrow, and the harbour waits as you left it.",
-            asOf: "v4.1.0",
+            asOf: "v4.2.0",
           },
         ],
       },
@@ -179,11 +179,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v4.1.0",
+      version: "v4.2.0",
       items: [
-        "把东西悬在一个地方，最先坐不住的那位会抬起头来。至于他要做什么，放下才知道。",
-        "大家更爱就地折腾，不再动不动就搬走，所以放下的东西多半还在原处。",
-        "不再记最长的一次：短短的一天，也不算失败。",
+        "人有了表情：惊讶、疑惑、生气、高兴；你手里拿着什么，他们的眼睛就跟着看。",
+        "164 张照片都重新取了景，离主角更近；画册从最新的一页翻起。",
+        "4.1 的港口在这里打不开：它会被收在一边，另外开始一个新的。",
       ],
     },
     privacy: {
@@ -196,12 +196,12 @@ export default defineProduct({
       label: "World Machine",
       image: {
         src: "/assets/world-machine-where-zh.webp",
-        alt: "第 26 天，秋天的港口：酒馆、红色高楼、面包房，红白灯塔顶上站着一只海鸥。插着蜡烛的蛋糕正悬在码头尽头，穿粉衣的米娅抬起了头；索菲亚坐在浴缸里。水上漂着望远镜和床。",
+        alt: "第 26 天，秋天的港口：酒馆、红色高楼、面包房，红白灯塔顶上站着一只海鸥。插着蜡烛的蛋糕正悬在码头尽头，穿粉衣的米娅转过头，挑起一边眉毛；索菲亚坐在浴缸里。水上漂着望远镜和床。",
         width: 2880,
         height: 1800,
       },
-      caption: "蛋糕悬在码头上，米娅先抬起了头。",
-      asOf: "v4.1.0",
+      caption: "蛋糕悬在码头上，米娅先挑起了眉毛。",
+      asOf: "v4.2.0",
     },
     showcases: [
       {
@@ -209,7 +209,7 @@ export default defineProduct({
         alt: "第一天，夏天：一罐果酱和一束气球停在高楼的屋顶上，海鸥飞到果酱旁边，说：“这是给我的吧。”顶上写着“连着动了 3 下”。",
         width: 2880,
         height: 1800,
-        asOf: "v4.1.0",
+        asOf: "v4.2.0",
         // One scene in the app's own window (scripts/captures/world-machine.sh).
         video: { mp4: "/assets/world-machine-scene-zh.mp4" },
         title: "接下来，它自己会动",
@@ -217,10 +217,10 @@ export default defineProduct({
       },
       {
         src: "/assets/world-machine-album-zh.webp",
-        alt: "画册攒到 164 页中的 142 页：一格格带白边的照片，有“各坐一头”“果酱失窃”等，下面各有一句话；还空着三格，写着“后来的事”。",
+        alt: "画册攒到 164 页中的 142 页，最新的在前：两排八张带白边的照片，各有标题和一句话。《近一点》里埃文夜里站在梯子顶上举着望远镜，《瓶子里的冬天》里米娅发现玻璃瓶里住着一个雪人。",
         width: 2880,
         height: 1800,
-        asOf: "v4.1.0",
+        asOf: "v4.2.0",
         title: "每一段，都是一页",
         body: "该碰到一起的碰到一起，就会演一小段，收进画册。见过的随时能再看，也能存成图片或动图。",
       },
@@ -266,22 +266,22 @@ export default defineProduct({
         items: [
           {
             title: "以前的港口还能打开吗？",
-            body: "不能，4.0 的玩法不一样了。旧港口会收在你的电脑上，不会删掉，用当初的版本还能打开。",
+            body: "只有 4.2 开始的才能打开。更早的会收在你的电脑上，不会删掉，用当初的版本还能打开。",
             link: {
               label: "所有版本",
               href: "https://github.com/hxddh/world-machine/releases",
             },
-            asOf: "v4.1.0",
+            asOf: "v4.2.0",
           },
           {
             title: "会玩到头吗？",
             body: "它自己不会结束。画册攒满的那晚，谁也不回家；之后日子照常过，你也可以从头开始。",
-            asOf: "v4.1.0",
+            asOf: "v4.2.0",
           },
           {
             title: "我不在时，时间会走吗？",
             body: "不会。你点“明天”，这一天才结束；在那之前，港口一直是你离开时的样子。",
-            asOf: "v4.1.0",
+            asOf: "v4.2.0",
           },
         ],
       },

@@ -42,17 +42,17 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote:
-        "No telemetry or background requests: it talks to your S3 endpoints (and STS for an assumed role) for what you start, and checks for updates only when you ask. `sonde review` hands the run, its code and what it printed to the agent you name, with the secrets it finds masked.",
+        "No telemetry or background requests: it talks to your S3 endpoints (and STS for an assumed role) for what you start, and checks for updates only when you ask. `sonde review` hands the run, the program’s code and what it printed to the agent you name, with the secrets it finds masked.",
       stays: "Runs, their index, bucket size caches and the audit log, in sonde’s data folder on this computer.",
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v51.1.0",
-      written: "2026-12-29",
+      version: "v52.0.0",
+      written: "2026-12-30",
       items: [
-        "After a fix, `sonde review --since` says which mistakes are gone, still there or unknown, with the requests, bytes and time of both runs.",
-        "The app can ask a coding agent too, and shows everything it would send before it is sent.",
-        "`run` and `show` start with what to change; a run with no finding says what was not checked.",
+        "Time a request spent waiting for your program is no longer blamed on the store. Record older runs again before comparing them.",
+        "Requests that went to another store are named, with the client, its line and how to change it.",
+        "`sonde review` now takes in the whole program, following its imports, or a folder you name.",
       ],
     },
     visual: {
@@ -154,7 +154,7 @@ export default defineProduct({
               "When nothing reaches it, it says how to point that program’s client at it.",
               "For general HTTP/HTTPS traffic use httpmon; for profiling Apache OpenDAL operators with A/B tests use oprobe.",
             ],
-            asOf: "v51.1.0",
+            asOf: "v52.0.0",
           },
           {
             title: "Which stores does it work with?",
@@ -164,12 +164,12 @@ export default defineProduct({
               "A replay ends with what the program relies on, such as checksums, conditional writes and ranges, and how that store answers each.",
               "`sonde endpoints test --probes` runs the compatibility probes on an endpoint and sets each verdict beside AWS’s.",
             ],
-            asOf: "v51.1.0",
+            asOf: "v52.0.0",
           },
           {
             title: "Can it read production traffic?",
             body: "Yes, without running it through sonde: `sonde import` reads S3 access logs, CloudTrail, HAR files and OpenTelemetry traces as operations, with the same findings (CloudTrail has no timings). That is how to read a job on Kubernetes or serverless.",
-            asOf: "v51.1.0",
+            asOf: "v52.0.0",
           },
         ],
       },
@@ -198,11 +198,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v51.1.0",
+      version: "v52.0.0",
       items: [
-        "改完之后，`sonde review --since` 会说哪些错已经没了、哪些还在、哪些说不准，并列出前后两次的请求数、字节数和时间。",
-        "桌面应用里也能请 Agent 来看，发出之前先让你看到要发的全部内容。",
-        "`run` 和 `show` 先说该改什么；没有发现时，会说明哪些没有查。",
+        "请求在等你的程序时，不再算到存储头上。要和旧记录对比，请先重录一次。",
+        "请求发去了别的存储时会直说：是哪个客户端、在哪一行、怎么改。",
+        "`sonde review` 会顺着 import 读整个程序，也可以指定一个文件夹。",
       ],
     },
     visual: {
@@ -301,7 +301,7 @@ export default defineProduct({
               "如果没有请求到达，它会说明怎样让这个程序的客户端指向它。",
               "若要看通用 HTTP/HTTPS 原始流量，用 httpmon；若要剖析 Apache OpenDAL 的 operator 并做 A/B 验证，用 oprobe。",
             ],
-            asOf: "v51.1.0",
+            asOf: "v52.0.0",
           },
           {
             title: "支持哪些存储？",
@@ -311,12 +311,12 @@ export default defineProduct({
               "重放结束时会列出程序依赖的功能（比如校验和、条件写入和范围读取），以及那个存储对每项的应答。",
               "`sonde endpoints test --probes` 会在一个端点上运行兼容性探测，并把每项结果和 AWS 的并列。",
             ],
-            asOf: "v51.1.0",
+            asOf: "v52.0.0",
           },
           {
             title: "能看生产环境的流量吗？",
             body: "能，而且不用让它经过 sonde。`sonde import` 把 S3 访问日志、CloudTrail、HAR 文件和 OpenTelemetry 链路读成操作，给出同样的发现（CloudTrail 没有耗时）。跑在 Kubernetes 或无服务器平台上的任务就这样看。",
-            asOf: "v51.1.0",
+            asOf: "v52.0.0",
           },
         ],
       },

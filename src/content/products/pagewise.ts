@@ -56,12 +56,12 @@ export default defineProduct({
       stays: "Files, chats, marks, recognised text and API keys stay on your computer. No telemetry.",
     },
     releaseHighlights: {
-      version: "v56.0.0",
-      written: "2026-12-28",
+      version: "v57.0.0",
+      written: "2026-12-30",
       items: [
-        "A note is saved as you type it, even if you close the window.",
-        "A mark that lost its place can be put back: select its words on the page and press Keep.",
-        "The second check now reads the answer you see, corrections included, and catches more contradictions.",
+        "A right answer is no longer marked wrong because its passage also says something about another thing.",
+        "What you typed and did not send is still there after you quit or open another document.",
+        "A document whose text cannot be read stays open, and its text is recognised from the picture.",
       ],
     },
     visual: {
@@ -215,11 +215,11 @@ export default defineProduct({
       stays: "文件、对话、批注、识别出的文字和 API 密钥都在你的电脑上。没有遥测。",
     },
     releaseHighlights: {
-      version: "v56.0.0",
+      version: "v57.0.0",
       items: [
-        "批注边写边存，写到一半关掉窗口也不会丢。",
-        "位置丢了的批注可以放回去：在页面上选中原文，点“留存”。",
-        "第二遍核对看的就是你看到的回答，改过的句子也查，能查出的矛盾更多。",
+        "引文里顺带说了别的事时，正确的回答不再被误标成错的。",
+        "打了字还没发出去，退出或换一份文档再回来，都还在。",
+        "读不出文字的文档不再打不开，会改从画面上识别文字。",
       ],
     },
     visual: {
