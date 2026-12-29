@@ -38,11 +38,11 @@ export default defineProduct({
   en: {
     title: "World Machine",
     description:
-      "A small harbour game: every day the tide brings three things. Put one on the roof, the beach or the pier, see who comes and what happens, and fill an album of 156 pages.",
+      "A small harbour game: every day the tide brings three things. Put one on the roof, the beach or the pier, watch one thing lead to another, and fill an album of 164 pages.",
     eyebrow: "Small harbour game",
-    headline: "Put something down and see who comes.",
-    lead: "Every day the tide brings three things. Put one somewhere in the harbour, and see who comes and what happens.",
-    summary: "A small harbour game with a 156-page album to fill.",
+    headline: "Put one thing down and see what it starts.",
+    lead: "Every day the tide brings three things. Put one somewhere in the harbour, and one thing leads to another.",
+    summary: "A small harbour where one thing leads to another.",
     primaryCta: {
       label: "Download",
       href: "https://github.com/hxddh/world-machine/releases/latest",
@@ -52,12 +52,12 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v3.4.0",
-      written: "2026-12-27",
+      version: "v4.0.0",
+      written: "2026-12-28",
       items: [
-        "Put things down anywhere, and fewer days come to nothing: in the third season 15 in 100, down from 25.",
-        "The tide now chooses from everything there is, and favours what does something in more places.",
-        "A harbour from v3.2.0 or v3.3.0 opens here and goes on.",
+        "One thing now leads to another: what you put down can set off a whole run of small disasters.",
+        "Have the same day again and begin somewhere else, or send the day to a friend as a link.",
+        "All 164 scenes are pages of the album. A harbour from 3.x does not open here; 3.4 still opens it.",
       ],
     },
     privacy: {
@@ -71,33 +71,33 @@ export default defineProduct({
       label: "World Machine",
       image: {
         src: "/assets/world-machine-where-en.webp",
-        alt: "The harbour on day 12 of an autumn: a pub, a tall house with a green door standing on its roof, a bakery, a red and white lighthouse with two gulls, and neighbours along the quay. A rug and a snowman are afloat, and a goat is held over the pub door.",
+        alt: "The harbour on day 26, in autumn: a pub, a tall red house, a bakery and a red and white lighthouse with a gull in a straw hat on top, and eight neighbours along the quay. An easel and a tent wait on the water, and a goat is held over the roof.",
         width: 2880,
         height: 1800,
       },
-      caption: "A goat, about to go to the pub door.",
-      asOf: "v3.2.0",
+      caption: "A goat, about to go onto the roof.",
+      asOf: "v4.0.0",
     },
     showcases: [
       {
         src: "/assets/world-machine-scene-en.webp",
-        alt: "A snowy quay, seen close. The baker plays a piano at the end of the pier, an old man with a stick and a woman in purple stand listening, and his bubble says: I’ve heard harder pieces.",
+        alt: "A summer day, seen close. A piano and a kite stand on the roof of the tall house. A woman in purple has climbed up after the kite, and her bubble says: Did it frighten you? A label at the top reads 4 in a row.",
         width: 2880,
         height: 1800,
-        asOf: "v3.2.0",
+        asOf: "v4.0.0",
         // One scene in the app's own window (scripts/captures/world-machine.sh).
         video: { mp4: "/assets/world-machine-scene-en.mp4" },
-        title: "Then something happens",
-        body: "Most scenes are over in ten to twenty seconds, acted with hardly a word. This one took a piano, and a baker who knows one tune.",
+        title: "Then it goes on by itself",
+        body: "The kite lifts the piano onto the roof, and after that everyone wants the kite. Nobody acts twice in a day, so it always comes to an end.",
       },
       {
         src: "/assets/world-machine-album-en.webp",
-        alt: "The album at 93 of 156 pages: small framed photographs such as Where is the ladder and A new friend, each with a line under it, and between them brown shapes marked Not seen yet, each with a hint.",
+        alt: "The album at 95 of 164 pages: small framed photographs such as One end each and A new friend, each with a line under it, and between them brown shapes marked Not seen yet, each with a hint.",
         width: 2880,
         height: 1800,
-        asOf: "v3.2.0",
+        asOf: "v4.0.0",
         title: "Every scene is a page",
-        body: "A page you have not seen shows the shape of what it takes, and a hint. Any page you have can be played again, or saved as a picture or a GIF.",
+        body: "When a run brings the right things together, there is a small scene, and it goes in the album. Watch any page again, or save it as a picture or a GIF.",
       },
     ],
     sections: [
@@ -109,27 +109,27 @@ export default defineProduct({
         items: [
           {
             title: "36 things, seven places",
-            body: "A piano on the roof, a bathtub at the end of the pier. What already stands there counts too.",
+            body: "Anything can go anywhere. If a place is full, something there has to move, which is half the fun.",
           },
           {
             title: "Eight people and a gull",
-            body: "Each babbles in a voice of their own. The gull has plans for your ladder.",
+            body: "Everyone cares for one or two kinds of thing, so you can guess some of what comes. The gull wants your jam.",
           },
           {
-            title: "Four seasons",
-            body: "Each has its own look and brings things of its own. After the fourth, everyone stands together for a picture.",
+            title: "Today again",
+            body: "Have the same morning and the same three things again, and begin somewhere else. What you have seen stays in the album.",
           },
           {
-            title: "What happens, stays",
-            body: "Stories run over several days and leave something behind. Eight can end two ways, and no harbour gets both.",
+            title: "Your friend’s turn",
+            body: "Copy a day as a link. Your friend pastes it into the app, sees what you set off, and gets the same morning to do better.",
           },
           {
             title: "Mouse or keyboard",
             body: "Drag a thing to its place, or press `1` to `3`, the arrow keys and `Enter`. `A` opens the album.",
           },
           {
-            title: "Three languages",
-            body: "Every scene and page comes in English, Chinese and Japanese.",
+            title: "Four seasons",
+            body: "Each lasts fourteen days and has its own look. Every scene comes in English, Chinese and Japanese.",
           },
         ],
       },
@@ -141,22 +141,22 @@ export default defineProduct({
         items: [
           {
             title: "Will my old harbour open?",
-            body: "One from v3.2.0 opens and goes on. Older harbours and Worlds open in the release that made them, and updating leaves their files on your computer.",
+            body: "No, 4.0 is played by other rules. Your old harbour is put aside on your computer, not deleted, and the release that made it still opens it.",
             link: {
               label: "All releases",
               href: "https://github.com/hxddh/world-machine/releases",
             },
-            asOf: "v3.3.0",
+            asOf: "v4.0.0",
           },
           {
             title: "Does it ever end?",
-            body: "Yes. When the album is full, nobody goes home that night, and you take the last picture. After it you can stay on, or start over.",
-            asOf: "v3.3.0",
+            body: "Not by itself. When the album is full, nobody goes home that night; after it the days go on, or you can start over.",
+            asOf: "v4.0.0",
           },
           {
             title: "Does time pass while I am away?",
-            body: "No. A day ends when you press Next day, and the harbour waits as you left it.",
-            asOf: "v3.3.0",
+            body: "No. A day ends when you press Tomorrow, and the harbour waits as you left it.",
+            asOf: "v4.0.0",
           },
         ],
       },
@@ -165,11 +165,11 @@ export default defineProduct({
   zh: {
     title: "World Machine",
     description:
-      "海港小游戏：潮水每天送来三样东西，挑一样放到屋顶、沙滩或码头，看谁会来、会发生什么，慢慢攒满 156 页的画册。",
+      "海港小游戏：潮水每天送来三样东西，挑一样放到屋顶、沙滩或码头，看一件事怎样引出另一件，慢慢攒满 164 页的画册。",
     eyebrow: "海港小游戏",
-    headline: "放下一样东西，看看谁会来",
-    lead: "潮水每天送来三样东西。挑一样放在港口的某个地方，看看谁会来，会发生什么。",
-    summary: "放下潮水送来的东西，攒满 156 页的画册。",
+    headline: "放下一样东西，看它引出什么",
+    lead: "潮水每天送来三样东西。挑一样放进港口，接下来，一件事会引出另一件。",
+    summary: "放下一样东西，整个港口都跟着动起来。",
     primaryCta: {
       label: "下载",
       href: "https://github.com/hxddh/world-machine/releases/latest",
@@ -179,11 +179,11 @@ export default defineProduct({
       href: "https://github.com/hxddh/world-machine",
     },
     releaseHighlights: {
-      version: "v3.4.0",
+      version: "v4.0.0",
       items: [
-        "东西随便放，没事发生的日子也少了：第三季里，每 100 天从 25 天降到 15 天。",
-        "潮水现在从所有东西里挑，优先送来放在更多地方都有用的。",
-        "v3.2.0 和 v3.3.0 的港口能直接打开，接着玩。",
+        "现在一件事会引出另一件：放下一样东西，整个港口都可能跟着乱起来。",
+        "同一天可以重来，换个地方开始；也能把这一天做成链接，发给朋友。",
+        "164 段小戏都在画册里。3.x 的港口在这里打不开，用 3.4 还能打开。",
       ],
     },
     privacy: {
@@ -196,33 +196,33 @@ export default defineProduct({
       label: "World Machine",
       image: {
         src: "/assets/world-machine-where-zh.webp",
-        alt: "秋天第 12 天的港口：酒馆、屋顶立着一扇绿门的高楼、面包房和停着两只海鸥的红白灯塔，邻居们站在岸边。水上漂着地毯和雪人，山羊正悬在酒馆门口。",
+        alt: "第 26 天，秋天的港口：酒馆、红色高楼、面包房，红白灯塔顶上站着一只戴草帽的海鸥，八位邻居站在岸边。水上漂着画架和帐篷，山羊正悬在屋顶上。",
         width: 2880,
         height: 1800,
       },
-      caption: "山羊，正要放到酒馆门口。",
-      asOf: "v3.2.0",
+      caption: "山羊，正要放上屋顶。",
+      asOf: "v4.0.0",
     },
     showcases: [
       {
         src: "/assets/world-machine-scene-zh.webp",
-        alt: "镜头推近的雪天码头：面包师在码头尽头弹钢琴，拄着拐杖的老人和穿紫衣的女人站在旁边听，老人说：“我听过更难的。”",
+        alt: "镜头推近的夏天：高楼屋顶上立着一架钢琴和一只风筝，穿紫衣的女人追着风筝爬了上去，说：“吓着你了吧。”顶上写着“连着动了 4 下”。",
         width: 2880,
         height: 1800,
-        asOf: "v3.2.0",
+        asOf: "v4.0.0",
         // One scene in the app's own window (scripts/captures/world-machine.sh).
         video: { mp4: "/assets/world-machine-scene-zh.mp4" },
-        title: "然后，就有事发生",
-        body: "大多十几秒就演完，几乎不说话。这一段放了一架钢琴，面包师只会一首曲子。",
+        title: "接下来，它自己会动",
+        body: "风筝把钢琴吊上了屋顶，然后人人都想要那只风筝。一天里谁都只动一次，所以总会停下来。",
       },
       {
         src: "/assets/world-machine-album-zh.webp",
-        alt: "画册攒到 156 页中的 93 页：一格格带白边的照片，有“梯子呢”“新朋友”等，下面各有一句话；中间夹着棕色剪影，写着“还没见过”和一点提示。",
+        alt: "画册攒到 164 页中的 95 页：一格格带白边的照片，有“各坐一头”“新朋友”等，下面各有一句话；中间夹着棕色剪影，写着“还没见过”和一点提示。",
         width: 2880,
         height: 1800,
-        asOf: "v3.2.0",
+        asOf: "v4.0.0",
         title: "每一段，都是一页",
-        body: "没见过的那页，只露出剪影和一点风声。见过的随时能再看一遍，也能存成图片或动图。",
+        body: "该碰到一起的碰到一起，就会演一小段，收进画册。见过的随时能再看，也能存成图片或动图。",
       },
     ],
     sections: [
@@ -234,27 +234,27 @@ export default defineProduct({
         items: [
           {
             title: "36 样东西，七个地方",
-            body: "钢琴放上屋顶，浴缸摆到码头尽头。原来就在那儿的东西，也会掺和进来。",
+            body: "什么都能放，哪里都能放。地方满了，就得有东西让开，好戏多半从这里开始。",
           },
           {
             title: "八个人，一只海鸥",
-            body: "每个人都有自己的嘟囔声。海鸥惦记着你的梯子。",
+            body: "每个人都有一两样在意的东西，所以接下来的事能猜到一些。海鸥惦记着你的果酱。",
           },
           {
-            title: "四个季节",
-            body: "每一季样子不同，送来的东西也不同；过完四季，大家一起拍张合影。",
+            title: "今天重来",
+            body: "还是那个早晨，还是那三样东西，换个地方开始。看过的都留在画册里。",
           },
           {
-            title: "发生过的，会留下",
-            body: "有的故事要演好几天，演完会留下点什么。其中八个有两种结局，一座港口只会遇上一种。",
+            title: "换朋友来",
+            body: "把这一天复制成链接。朋友在应用里粘贴，先看你引出了什么，再从同一个早晨自己试一次。",
           },
           {
             title: "鼠标或键盘",
             body: "把东西拖过去，或者按 `1` 到 `3`、方向键和 `Enter`。按 `A` 打开画册。",
           },
           {
-            title: "三种语言",
-            body: "每一段、每一页都有中文、英文和日文。",
+            title: "四个季节",
+            body: "一季十四天，每季样子都不同。每一段都有中文、英文和日文。",
           },
         ],
       },
@@ -266,22 +266,22 @@ export default defineProduct({
         items: [
           {
             title: "以前的港口还能打开吗？",
-            body: "v3.2.0 建的可以，接着玩就行。更早的港口和世界，要用当初建它的版本打开；更新后，旧文件仍留在你的电脑上。",
+            body: "不能，4.0 的玩法不一样了。旧港口会收在你的电脑上，不会删掉，用当初的版本还能打开。",
             link: {
               label: "所有版本",
               href: "https://github.com/hxddh/world-machine/releases",
             },
-            asOf: "v3.3.0",
+            asOf: "v4.0.0",
           },
           {
             title: "会玩到头吗？",
-            body: "会。画册攒满的那晚，谁也不回家，由你拍下最后一张。之后可以接着住下去，也可以重新开始。",
-            asOf: "v3.3.0",
+            body: "它自己不会结束。画册攒满的那晚，谁也不回家；之后日子照常过，你也可以从头开始。",
+            asOf: "v4.0.0",
           },
           {
             title: "我不在时，时间会走吗？",
-            body: "不会。你点“第二天”，这一天才结束；在那之前，港口一直是你离开时的样子。",
-            asOf: "v3.3.0",
+            body: "不会。你点“明天”，这一天才结束；在那之前，港口一直是你离开时的样子。",
+            asOf: "v4.0.0",
           },
         ],
       },
