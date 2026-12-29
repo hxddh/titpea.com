@@ -42,17 +42,17 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote:
-        "No telemetry or background requests: it talks to your S3 endpoints (and STS for an assumed role) for what you start, and checks for updates only when you ask. `sonde review` hands the run and its code to the agent you name.",
+        "No telemetry or background requests: it talks to your S3 endpoints (and STS for an assumed role) for what you start, and checks for updates only when you ask. `sonde review` hands the run, its code and what it printed to the agent you name, with the secrets it finds masked.",
       stays: "Runs, their index, bucket size caches and the audit log, in sonde’s data folder on this computer.",
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v50.0.0",
-      written: "2026-12-28",
+      version: "v51.1.0",
+      written: "2026-12-29",
       items: [
-        "`sonde review` asks a coding agent you name to look for mistakes, then checks each claim against the recording.",
-        "Nineteen new findings, most of them about data lost or passed over while every answer was 200.",
-        "Each finding about data says whether it happened in this run or only could, with a picture of the objects.",
+        "After a fix, `sonde review --since` says which mistakes are gone, still there or unknown, with the requests, bytes and time of both runs.",
+        "The app can ask a coding agent too, and shows everything it would send before it is sent.",
+        "`run` and `show` start with what to change; a run with no finding says what was not checked.",
       ],
     },
     visual: {
@@ -131,7 +131,7 @@ export default defineProduct({
           },
           {
             title: "For coding agents",
-            body: "`show -f json` gives the plan as JSON, each change with its file and line. `sonde review` checks what an agent claims against the recording.",
+            body: "`show -f json` gives each change with its file and line. `sonde review` checks an agent’s claims against the recording, before and after the fix.",
           },
           {
             title: "Replay on another store",
@@ -154,7 +154,7 @@ export default defineProduct({
               "When nothing reaches it, it says how to point that program’s client at it.",
               "For general HTTP/HTTPS traffic use httpmon; for profiling Apache OpenDAL operators with A/B tests use oprobe.",
             ],
-            asOf: "v50.0.0",
+            asOf: "v51.1.0",
           },
           {
             title: "Which stores does it work with?",
@@ -164,12 +164,12 @@ export default defineProduct({
               "A replay ends with what the program relies on, such as checksums, conditional writes and ranges, and how that store answers each.",
               "`sonde endpoints test --probes` runs the compatibility probes on an endpoint and sets each verdict beside AWS’s.",
             ],
-            asOf: "v50.0.0",
+            asOf: "v51.1.0",
           },
           {
             title: "Can it read production traffic?",
             body: "Yes, without running it through sonde: `sonde import` reads S3 access logs, CloudTrail, HAR files and OpenTelemetry traces as operations, with the same findings (CloudTrail has no timings). That is how to read a job on Kubernetes or serverless.",
-            asOf: "v50.0.0",
+            asOf: "v51.1.0",
           },
         ],
       },
@@ -193,16 +193,16 @@ export default defineProduct({
     privacy: {
       network: "onRequest",
       networkNote:
-        "没有遥测，也没有后台请求。它只为你启动的事访问你的 S3 端点，扮演角色时还会访问 STS；你要求时才检查更新。`sonde review` 会把运行记录和代码交给你指定的 Agent。",
+        "没有遥测，也没有后台请求。它只为你启动的事访问你的 S3 端点，扮演角色时还会访问 STS；你要求时才检查更新。`sonde review` 会把运行记录、代码和程序的输出交给你指定的 Agent，认出的密钥会先遮住。",
       stays: "运行记录、它们的索引、存储桶大小的缓存和审计日志，都存在这台电脑上 sonde 的数据目录里。",
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v50.0.0",
+      version: "v51.1.0",
       items: [
-        "`sonde review` 让你指定的编码 Agent 来找错，再拿运行记录逐条核对它的说法。",
-        "新增十九类发现，多数是响应全是 200、数据却丢了或漏了的情况。",
-        "关于数据的发现会说明是已经发生，还是只是可能，并画出涉及的对象。",
+        "改完之后，`sonde review --since` 会说哪些错已经没了、哪些还在、哪些说不准，并列出前后两次的请求数、字节数和时间。",
+        "桌面应用里也能请 Agent 来看，发出之前先让你看到要发的全部内容。",
+        "`run` 和 `show` 先说该改什么；没有发现时，会说明哪些没有查。",
       ],
     },
     visual: {
@@ -278,7 +278,7 @@ export default defineProduct({
           },
           {
             title: "给编码 Agent 用",
-            body: "`show -f json` 以 JSON 给出计划，每项改动都附文件和行号；`sonde review` 拿运行记录核对 Agent 的说法。",
+            body: "`show -f json` 以 JSON 给出计划，每项改动都附文件和行号；`sonde review` 拿运行记录核对 Agent 的说法，改完再核对一遍。",
           },
           {
             title: "在另一个存储上重放",
@@ -301,7 +301,7 @@ export default defineProduct({
               "如果没有请求到达，它会说明怎样让这个程序的客户端指向它。",
               "若要看通用 HTTP/HTTPS 原始流量，用 httpmon；若要剖析 Apache OpenDAL 的 operator 并做 A/B 验证，用 oprobe。",
             ],
-            asOf: "v50.0.0",
+            asOf: "v51.1.0",
           },
           {
             title: "支持哪些存储？",
@@ -311,12 +311,12 @@ export default defineProduct({
               "重放结束时会列出程序依赖的功能（比如校验和、条件写入和范围读取），以及那个存储对每项的应答。",
               "`sonde endpoints test --probes` 会在一个端点上运行兼容性探测，并把每项结果和 AWS 的并列。",
             ],
-            asOf: "v50.0.0",
+            asOf: "v51.1.0",
           },
           {
             title: "能看生产环境的流量吗？",
             body: "能，而且不用让它经过 sonde。`sonde import` 把 S3 访问日志、CloudTrail、HAR 文件和 OpenTelemetry 链路读成操作，给出同样的发现（CloudTrail 没有耗时）。跑在 Kubernetes 或无服务器平台上的任务就这样看。",
-            asOf: "v50.0.0",
+            asOf: "v51.1.0",
           },
         ],
       },

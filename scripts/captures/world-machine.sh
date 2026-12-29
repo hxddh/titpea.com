@@ -44,14 +44,6 @@ close() {
   kill "$APP"
   wait "$APP" 2>/dev/null || true
 }
-to_the_lighthouse() { # the kite, along to the last place; seconds for each step
-  xdotool key 2
-  for _ in 1 2 3 4 5 6; do
-    sleep "$1"
-    xdotool key Right
-  done
-  sleep "$1"
-}
 shot() { import -window "$WINDOW" "$OUT/$1-$LOCALE.png"; }
 
 SCREEN="${SHOTS_DISPLAY:-94}"
@@ -63,8 +55,8 @@ sleep 2
 for LOCALE in "${@:-en}"; do
   LANGUAGE_ID=$([ "$LOCALE" = zh ] && echo zh-Hans || echo en)
   # The number is how many days have gone by; what the tide brings follows from it.
-  "$BIN/examples/harbour" "$WORK/spring-$LOCALE" 95 "$LANGUAGE_ID"
-  open "$WORK/spring-$LOCALE" 2 "2880 1800" 1
+  "$BIN/examples/harbour" "$WORK/late-$LOCALE" 180 "$LANGUAGE_ID"
+  open "$WORK/late-$LOCALE" 2 "2880 1800" 1
   xdotool key a
   sleep 14 # its photographs are painted one by one
   shot album
@@ -72,22 +64,19 @@ for LOCALE in "${@:-en}"; do
 
   "$BIN/examples/harbour" "$WORK/autumn-$LOCALE" 25 "$LANGUAGE_ID"
   open "$WORK/autumn-$LOCALE" 2 "2880 1800" 1
-  xdotool key 1 # the goat, first over the pier
-  for _ in 1 2 3; do
-    sleep 1
-    xdotool key Right # the roof
-  done
+  xdotool key 3 # the cake, over the pier; Mia looks up
   sleep 4
   shot where
   close
 
-  "$BIN/examples/harbour" "$WORK/summer-$LOCALE" 7 "$LANGUAGE_ID"
+  "$BIN/examples/harbour" "$WORK/summer-$LOCALE" 0 "$LANGUAGE_ID"
   cp -r "$WORK/summer-$LOCALE" "$WORK/again-$LOCALE"
   open "$WORK/again-$LOCALE" 2 "2880 1800" 4
-  to_the_lighthouse 2
+  xdotool key 3 # the jam, over the pier
+  sleep 3
   xdotool key Return
-  sleep "${BUBBLE:-20}"
-  for n in 1 2 3; do
+  sleep "${BUBBLE:-24}"
+  for n in 1 2 3 4 5; do
     shot "scene$n"
     sleep 3
   done
@@ -95,12 +84,12 @@ for LOCALE in "${@:-en}"; do
 
   open "$WORK/summer-$LOCALE" 1.25 "1500 938" 10
   sleep 6
-  ffmpeg -v error -y -f x11grab -draw_mouse 0 -framerate 30 -video_size 1500x938 -i ":$SCREEN" -t "${SECONDS_SLOW:-320}" \
+  ffmpeg -v error -y -f x11grab -draw_mouse 0 -framerate 30 -video_size 1500x938 -i ":$SCREEN" -t "${SECONDS_SLOW:-280}" \
     -c:v libx264 -preset ultrafast -qp 0 "$WORK/$LOCALE.mkv" &
   RECORDER=$!
   sleep 8
-  to_the_lighthouse 4
-  sleep 5
+  xdotool key 3
+  sleep 25
   xdotool key Return
   wait "$RECORDER"
   close

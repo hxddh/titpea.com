@@ -1,4 +1,4 @@
-// Capture Easier Bookmarks 6.1.0's side panel (the extension's release zip, unpacked into EXT_DIR).
+// Capture Easier Bookmarks 6.2.0's side panel (the extension's release zip, unpacked into EXT_DIR).
 // Fresh profile; sample bookmarks created through chrome.bookmarks; favicons cached by
 // visiting local demo sites (repo's store/tools/demo-server.mjs). No API stubs, no font swaps.
 import fs from "node:fs";

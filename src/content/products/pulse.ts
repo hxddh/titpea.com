@@ -17,10 +17,10 @@ export default defineProduct({
   en: {
     title: "Pulse",
     description:
-      "A macOS menu-bar lamp for eight coding agents: see which has finished, failed or is waiting for you, read its reply and diff, answer Claude Code, or jump to the terminal.",
+      "A macOS menu-bar lamp for eight coding agents: see which has finished, failed or is waiting for you, read its reply and exactly what it changed, then jump to the terminal.",
     eyebrow: "Menu-bar lamp for coding agents",
     headline: "See which agents are done, and which need you.",
-    lead: "One lamp in the menu bar for eight coding agents. Read what each one said and changed, answer Claude Code’s requests, or go to the terminal with one key.",
+    lead: "One lamp in the menu bar for eight coding agents. Read what each one said and what it changed, then go to its terminal with one key.",
     summary: "Shows which coding agents finished, failed or wait for you.",
     primaryCta: {
       label: "Download",
@@ -35,15 +35,15 @@ export default defineProduct({
       networkNote:
         "No network connection: hooks talk to Pulse on this Mac and Git runs locally; no update check, no telemetry.",
       stays:
-        "Prompts, replies and diffs sit in a database on this Mac that only you can read; results you marked seen are kept for 14 days.",
+        "Prompts, replies and diffs sit in a database on this Mac that only you can read; results are kept for 14 days.",
     },
     releaseHighlights: {
-      version: "v49.0.0",
-      written: "2026-12-26",
+      version: "v50.0.0",
+      written: "2026-12-29",
       items: [
-        "Pulse can now act, not only watch: answer Claude Code’s permission requests, send or queue a prompt, stage or revert a file.",
-        "These controls are on from the start, also after an update; turn them off in Settings → General.",
-        "A window of its own, the Workbench, holds the reply, the diff and live terminal output, with 14 days of history to search.",
+        "Pulse only watches again. Answering requests, sending prompts, staging and reverting are gone, and no longer in the settings.",
+        "A diff now holds what this turn changed and nothing else. When Pulse cannot tell, it says so.",
+        "A result you have not seen stays for 14 days, through restarts. Pi and OpenCode 2 report again.",
       ],
     },
     visual: {
@@ -71,7 +71,7 @@ export default defineProduct({
           ],
         },
       ],
-      footnotes: ["Space Workbench", "↩ Jump", "⌘D Seen"],
+      footnotes: ["Space Review", "↩ Jump", "⌘D Seen"],
       lampSentence: "1 result ready to review",
       scenes: [
         {
@@ -118,7 +118,7 @@ export default defineProduct({
               state: "waiting",
               chip: "now",
               quote: "git push origin fix/flaky-test",
-              actions: ["Approve", "Deny"],
+              actions: ["Go to Terminal ↩", "Dismiss ⌘D"],
             },
             {
               title: "Upgrade Vite",
@@ -144,15 +144,15 @@ export default defineProduct({
           },
           {
             title: "Review in its own window",
-            body: "`Space` opens the Workbench with the full reply; `⌘Y` opens the diff. It comes from Git and counts only what this turn changed.",
+            body: "`Space` opens the full reply, with the tests it ran and what it committed; `⌘Y` opens the diff. Click a line number to open it in your editor.",
           },
           {
-            title: "Answer Claude Code",
-            body: "Approve or deny its permission requests in Pulse or from the notification. Unanswered, a request goes back to the terminal after 45 seconds.",
+            title: "Only this turn’s changes",
+            body: "Edits from before or after the turn are left out. If another agent works in the same folder, the diff says it may hold that one’s changes.",
           },
           {
-            title: "Send the next prompt",
-            body: "In tmux, WezTerm, kitty and iTerm2, send a follow-up, stop a run, or queue a prompt for when the turn ends.",
+            title: "Nothing goes missing",
+            body: "A result you have not seen stays when the agent quits, the terminal closes or the Mac restarts. Results are kept for 14 days, and you can search them.",
           },
           {
             title: "Eight agents, honest about limits",
@@ -171,13 +171,12 @@ export default defineProduct({
         items: [
           {
             title: "Can Pulse answer for me or change my code?",
-            body: "Only when you press a button or queue a prompt. The three controls that do it are on from the start; turn them off in Settings → General.",
+            body: "No. It only watches: it approves nothing, types nothing into a terminal and leaves your repository alone.",
             steps: [
-              "Interactive Approval answers Claude Code’s permission requests. After changing it, or after an update, click Update for Claude Code in Settings → Agents.",
-              "Terminal Control Bridge types your prompts into the agent’s terminal and sends Ctrl-C.",
-              "Stage & Safe Revert changes the repository. A revert undoes every uncommitted edit in that file, yours too, and first makes a backup.",
+              "When an agent waits, press `↩` and answer in its own terminal.",
+              "Version 49 could answer Claude Code and send prompts. Version 50 cannot, and takes out what 49 had written into Claude’s settings the first time it starts.",
             ],
-            asOf: "v49.0.0",
+            asOf: "v50.0.0",
           },
           {
             title: "Why is an agent not turning red?",
@@ -187,7 +186,7 @@ export default defineProduct({
               "If an agent says “Needs update”, click Update; hooks from an older Pulse may need it.",
               "Test Connection, in the same place, checks that events reach Pulse.",
             ],
-            asOf: "v49.0.0",
+            asOf: "v50.0.0",
           },
           {
             title: "How do I remove Pulse?",
@@ -198,7 +197,7 @@ export default defineProduct({
               "Drag `Pulse.app` to the Trash and delete `~/Library/Application Support/Pulse`.",
               "If Launch at Login was on, remove Pulse in System Settings → General → Login Items.",
             ],
-            asOf: "v49.0.0",
+            asOf: "v50.0.0",
           },
         ],
       },
@@ -207,10 +206,10 @@ export default defineProduct({
   zh: {
     title: "Pulse",
     description:
-      "支持八个编码 Agent 的 macOS 菜单栏状态灯：哪个做完了、出错了、在等你，一眼看清；读它的回复和改动，回应 Claude Code 的请求，或一键回到终端。",
+      "支持八个编码 Agent 的 macOS 菜单栏状态灯：哪个做完了、出错了、在等你，一眼看清；读它的回复，看它这一轮改了什么，再一键回到终端。",
     eyebrow: "编码 Agent 菜单栏状态灯",
     headline: "哪个 Agent 做完了，哪个在等你",
-    lead: "菜单栏里一枚灯，看住八个编码 Agent。读回复，看改动，回应 Claude Code 的请求，或一键回到终端。",
+    lead: "菜单栏里一枚灯，看住八个编码 Agent。读回复，看它改了什么，再一键回到终端。",
     summary: "八个编码 Agent 的菜单栏状态灯：谁做完了、谁出错了、谁在等你。",
     primaryCta: {
       label: "下载",
@@ -223,14 +222,14 @@ export default defineProduct({
     privacy: {
       network: "none",
       networkNote: "不连网络：hook 只和这台 Mac 上的 Pulse 通信，Git 只在本机运行；不检查更新，没有遥测。",
-      stays: "提示词、回复和代码改动存在这台 Mac 上只有你能读的数据库里；验收过的结果保留 14 天。",
+      stays: "提示词、回复和代码改动存在这台 Mac 上只有你能读的数据库里；结果保留 14 天。",
     },
     releaseHighlights: {
-      version: "v49.0.0",
+      version: "v50.0.0",
       items: [
-        "不再只是观察：能回应 Claude Code 的权限请求，发送或排队指令，暂存或回滚文件。",
-        "这些功能一开始就开着，升级后也一样；不想用的到“设置 → 通用”里关掉。",
-        "新增独立的“工作台”窗口，回复、改动和终端实时输出都在里面，还能搜索 14 天的历史。",
+        "Pulse 重新只看不动手：批准请求、发指令、暂存和还原都去掉了，相关设置也没了。",
+        "改动只算这一轮自己的；分不清的时候，会直接说明。",
+        "没看过的结果保留 14 天，重启也还在。Pi 和 OpenCode 2 又能报告了。",
       ],
     },
     visual: {
@@ -258,7 +257,7 @@ export default defineProduct({
           ],
         },
       ],
-      footnotes: ["Space 工作台", "↩ 跳转", "⌘D 验收"],
+      footnotes: ["Space 审阅", "↩ 跳转", "⌘D 验收"],
       lampSentence: "1 个结果待验收",
       scenes: [
         {
@@ -305,7 +304,7 @@ export default defineProduct({
               state: "waiting",
               chip: "刚刚",
               quote: "git push origin fix/flaky-test",
-              actions: ["批准", "拒绝"],
+              actions: ["去终端 ↩", "忽略 ⌘D"],
             },
             { title: "升级 Vite", meta: "OpenCode · Vite 已升级，214 个测试全部通过。", state: "done", chip: "3分钟" },
             { title: "查看失败的 CI", meta: "Codex · Bash · gh run view", state: "running", chip: "2分钟" },
@@ -326,15 +325,15 @@ export default defineProduct({
           },
           {
             title: "在单独的窗口里审",
-            body: "按 `Space` 打开工作台看完整回复，按 `⌘Y` 逐行看改动。改动以 Git 为准，只算这一轮的。",
+            body: "按 `Space` 看完整回复、测试过没过、提交了什么；按 `⌘Y` 逐行看改动，点行号就在编辑器里打开。",
           },
           {
-            title: "直接回应 Claude Code",
-            body: "它请求权限时，在 Pulse 或通知里批准或拒绝。45 秒没理会，就交还给终端。",
+            title: "只算这一轮的改动",
+            body: "之前改的、之后改的都不算。同一个目录里还有别的 Agent 在干活时，会写明“可能含它的改动”。",
           },
           {
-            title: "发出下一条指令",
-            body: "在 tmux、WezTerm、kitty 和 iTerm2 里，可以追问、中止，或排好下一条，等这轮做完自动发送。",
+            title: "结果不会丢",
+            body: "没看过的结果，退出 Agent、关掉终端、重启电脑都还在。结果保留 14 天，可以搜索。",
           },
           {
             title: "八个 Agent，不伪造红灯",
@@ -353,13 +352,12 @@ export default defineProduct({
         items: [
           {
             title: "它会替我回应，或改我的代码吗？",
-            body: "只有你按下按钮，或排好了下一条指令时才会。做这些事的三个开关一开始就开着，可以在“设置 → 通用”里关掉。",
+            body: "不会。它只看不动手：不替你批准，不往终端里打字，也不碰你的仓库。",
             steps: [
-              "“同步权限审批”用来回应 Claude Code 的权限请求。改过这个开关或升级之后，到“设置 → Agent”里给 Claude Code 点一次“更新”。",
-              "“终端控制桥”把你写的指令输入到 Agent 的终端，也用来发送 Ctrl-C。",
-              "“暂存与安全回滚”会改动仓库。回滚会撤掉这个文件里所有未提交的改动，包括你自己的，撤之前先备份。",
+              "有 Agent 在等你时，按 `↩` 去它的终端里回应。",
+              "49 版能回应 Claude Code、发送指令，50 版不能了；第一次启动时，会清掉 49 版写进 Claude 配置里的内容。",
             ],
-            asOf: "v49.0.0",
+            asOf: "v50.0.0",
           },
           {
             title: "Agent 为什么没亮红灯？",
@@ -369,7 +367,7 @@ export default defineProduct({
               "若某个 Agent 提示“需要更新”，点一次“更新”；旧版 Pulse 装的 hook 可能需要更新。",
               "同一处的“测试连接”可以检查事件能不能送到 Pulse。",
             ],
-            asOf: "v49.0.0",
+            asOf: "v50.0.0",
           },
           {
             title: "怎样卸载 Pulse？",
@@ -380,7 +378,7 @@ export default defineProduct({
               "把 `Pulse.app` 拖进废纸篓，再删除 `~/Library/Application Support/Pulse`。",
               "开过“登录时自动打开”的话，再到“系统设置 → 通用 → 登录项”里移除 Pulse。",
             ],
-            asOf: "v49.0.0",
+            asOf: "v50.0.0",
           },
         ],
       },

@@ -40,12 +40,12 @@ export default defineProduct({
         "Account state is saved per project folder (readable only by you) and offered on next launch; IAM and session exports go only where you choose.",
     },
     releaseHighlights: {
-      version: "v28.0.0",
-      written: "2026-12-28",
+      version: "v29.0.0",
+      written: "2026-12-29",
       items: [
-        "When right code still fails because of what an earlier run left, it says which command left it and when.",
-        "One click goes back to before that command and runs yours again.",
-        "A new icon. The Mac app now needs Apple silicon.",
+        "A command that never ends: it says what it keeps asking for, and why that does not come, while it still runs.",
+        "It explains an empty queue: the message went to a topic nothing is subscribed to, or to a queue with a similar name.",
+        "A table that is in another Region is reported as that, with the Region’s name.",
       ],
     },
     visual: {
@@ -58,14 +58,14 @@ export default defineProduct({
         height: 1676,
       },
       caption: "Two tests end in the same KeyError, for two different reasons.",
-      asOf: "v28.0.0",
+      asOf: "v29.0.0",
     },
     showcases: [
       {
         src: "/assets/lenslet-line-en.webp",
         width: 2636,
         height: 1676,
-        asOf: "v28.0.0",
+        asOf: "v29.0.0",
         alt: "The same tests run again: “Fixed: test_photo_is_resized”, and one card left. Beside it orders.py is open with line 19 marked; the total function looks up orders-, while save writes order-.",
         title: "Down to the line of your code",
         body: "Press the line to read it beside the run. Run again, and it says which tests are fixed and which are new.",
@@ -94,7 +94,7 @@ export default defineProduct({
         items: [
           {
             title: "Every command is a run",
-            body: "How each command ended, what it called, what failed first, what it changed and the permissions it needed.",
+            body: "How each command ended, what it called, what failed first and what it changed. If one never ends, what it is waiting for.",
           },
           {
             title: "What AWS did because of it",
@@ -131,7 +131,7 @@ export default defineProduct({
               "It starts in `us-east-1` and follows any other region your code calls.",
               "The account is kept on disk as it changes. Starting a new empty account throws it away, unless you save it first with File → Save Account.",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
           {
             title: "Which AWS services are there?",
@@ -143,7 +143,7 @@ export default defineProduct({
               "Identity and secrets: IAM, STS, KMS, Cognito user pools, Secrets Manager, SSM Parameter Store.",
               "Monitoring: CloudWatch metrics and alarms, CloudWatch Logs.",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
           {
             title: "Does my code need changes?",
@@ -152,7 +152,7 @@ export default defineProduct({
               "The AWS CLI v1 sends SQS commands to AWS whatever the endpoint says; the terminal’s placeholder keys keep those away from your account.",
               "Runs come from the terminal’s bash, zsh or fish; calls from other shells and programs appear under All Activity.",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
         ],
       },
@@ -174,11 +174,11 @@ export default defineProduct({
       stays: "每个项目的账户各存一个只有你能读的文件，下次启动时问你要不要打开。导出的内容只存到你选的地方。",
     },
     releaseHighlights: {
-      version: "v28.0.0",
+      version: "v29.0.0",
       items: [
-        "代码改对了却还是失败？要是上次运行留下的东西在作怪，它会说出是哪条命令、什么时候留下的。",
-        "点一下，账户就回到那条命令之前，再跑一遍你的命令。",
-        "换了新图标；Mac 版从这一版起只支持 Apple 芯片。",
+        "命令一直不结束时，不用等它停，就能看到它在反复等什么、为什么等不到。",
+        "队列一直是空的？它会说明原因：消息发到了没人订阅的主题，或是名字相近的另一个队列。",
+        "表建在别的区域时，会直接说出它在哪个区域。",
       ],
     },
     visual: {
@@ -191,14 +191,14 @@ export default defineProduct({
         height: 1676,
       },
       caption: "两个测试报同一句 KeyError，原因却不一样。",
-      asOf: "v28.0.0",
+      asOf: "v29.0.0",
     },
     showcases: [
       {
         src: "/assets/lenslet-line-zh.webp",
         width: 2636,
         height: 1676,
-        asOf: "v28.0.0",
+        asOf: "v29.0.0",
         alt: "再跑一次同样的测试，标着“已修好：test_photo_is_resized”，只剩一张卡片。旁边打开了 orders.py，标出第 19 行；total 函数查的是 orders-，save 写入的却是 order-。",
         title: "一直指到你的那行代码",
         body: "点行号，旁边就显示那行代码。再跑一次，它会说哪些测试修好了，哪些是新坏的。",
@@ -227,7 +227,7 @@ export default defineProduct({
         items: [
           {
             title: "每条命令都是一次运行",
-            body: "每条命令怎么结束、调用了什么、先在哪里失败、改了哪些资源、需要哪些权限，都记在一起。",
+            body: "每条命令怎么结束、调用了什么、先在哪里失败、改了哪些资源，都记在一起。一直不结束的，会说它在等什么。",
           },
           {
             title: "AWS 因此做了什么",
@@ -264,7 +264,7 @@ export default defineProduct({
               "默认区域是 `us-east-1`，代码调用别的区域时会自动跟上。",
               "账户随改动存在磁盘上。新建空账户会丢掉它，除非先用“文件 → 保存账户”存下来。",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
           {
             title: "有哪些 AWS 服务？",
@@ -276,7 +276,7 @@ export default defineProduct({
               "身份与密钥：IAM、STS、KMS、Cognito 用户池、Secrets Manager、SSM Parameter Store。",
               "监控：CloudWatch 指标与告警、CloudWatch Logs。",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
           {
             title: "代码要改吗？",
@@ -285,7 +285,7 @@ export default defineProduct({
               "AWS CLI v1 不管端点怎么设，SQS 命令都发往 AWS；终端里的占位密钥让这些请求碰不到你的账户。",
               "运行来自终端里的 bash、zsh 或 fish；其他 shell 和程序的调用归在“全部活动”下。",
             ],
-            asOf: "v28.0.0",
+            asOf: "v29.0.0",
           },
         ],
       },

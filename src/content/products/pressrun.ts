@@ -38,12 +38,12 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v1.0.0",
-      written: "2026-12-25",
+      version: "v1.1.0",
+      written: "2026-12-29",
       items: [
-        "`pressrun` on its own now writes `today.md` and keeps it fresh; it used to print the help.",
-        "On macOS, `service install-launchd` starts the daemon, or restarts it after an upgrade.",
-        "Every earlier command, flag and config key still works.",
+        "Boxes in earlier editions, under `archive/`, work like today’s; they used to be ignored.",
+        "`today.md` links to the previous edition at the top.",
+        "A misspelt setting in the config file is reported instead of ignored.",
       ],
     },
     commands: {
@@ -117,7 +117,7 @@ export default defineProduct({
           {
             title: "What language is the briefing in?",
             body: "Chinese: each story shows Zeli’s Chinese title and summary, with the original English title under it. A story with no Chinese version falls back to English.",
-            asOf: "v1.0.0",
+            asOf: "v1.1.0",
           },
           {
             title: "Which tools does the MCP server have, and do they work offline?",
@@ -126,7 +126,7 @@ export default defineProduct({
               "`hn_skeptic_audit` queries a library, service, URL or CVE (180 days by default).",
               "`hn_recent_radar` lists `all`, `show`, `papers` or `ratioed` threads (14 days by default).",
             ],
-            asOf: "v1.0.0",
+            asOf: "v1.1.0",
           },
           {
             title: "Can I read it in Obsidian?",
@@ -160,11 +160,11 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v1.0.0",
+      version: "v1.1.0",
       items: [
-        "直接运行 `pressrun`，就会写好 `today.md` 并持续刷新；以前只打印帮助。",
-        "macOS 上 `service install-launchd` 会直接启动守护进程，升级后再运行一次就换到新版。",
-        "以前的命令、参数和配置项都照常可用。",
+        "往期晨报（`archive/`）里的方框也能勾了，和当天的一样；以前勾了没反应。",
+        "`today.md` 顶上多了一个链接，可以翻到上一期。",
+        "配置项写错名字时会提醒，不再悄悄忽略。",
       ],
     },
     commands: {
@@ -238,7 +238,7 @@ export default defineProduct({
           {
             title: "晨报是什么语言？",
             body: "中文：每篇帖子显示 Zeli 的中文标题和摘要，下方附英文原标题；没有中文版本的帖子显示英文。",
-            asOf: "v1.0.0",
+            asOf: "v1.1.0",
           },
           {
             title: "MCP 服务有哪些工具？离线能用吗？",
@@ -247,7 +247,7 @@ export default defineProduct({
               "`hn_skeptic_audit` 查询库、服务、URL 或 CVE（默认回溯 180 天）。",
               "`hn_recent_radar` 列出 `all`、`show`、`papers` 或 `ratioed` 讨论（默认 14 天）。",
             ],
-            asOf: "v1.0.0",
+            asOf: "v1.1.0",
           },
           {
             title: "能在 Obsidian 里读吗？",

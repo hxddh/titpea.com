@@ -14,55 +14,55 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v58.5.0",
-    "published": "2026-12-28",
+    "version": "v60.0.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v60.0.0", "published": "2026-12-29", "title": "v60.0.0" },
+      { "version": "v59.0.0", "published": "2026-12-29", "title": "v59.0.0" },
       { "version": "v58.5.0", "published": "2026-12-28", "title": "v58.5.0" },
       { "version": "v58.4.0", "published": "2026-12-28", "title": "v58.4.0" },
-      { "version": "v58.3.0", "published": "2026-12-28", "title": "v58.3.0" },
-      { "version": "v58.2.0", "published": "2026-12-27", "title": "v58.2.0" },
-      { "version": "v58.1.0", "published": "2026-12-27", "title": "v58.1.0" }
+      { "version": "v58.3.0", "published": "2026-12-28", "title": "v58.3.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v58.5.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v60.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v51.0.0",
+    "version": "v51.1.0",
     "published": "2026-12-29",
     "history": [
+      { "version": "v51.1.0", "published": "2026-12-29", "title": "sonde 51.1.0" },
       { "version": "v51.0.0", "published": "2026-12-29", "title": "sonde 51.0.0" },
       { "version": "v50.0.0", "published": "2026-12-28", "title": "sonde 50.0.0" },
       { "version": "v49.0.0", "published": "2026-12-27", "title": "sonde 49.0.0" },
-      { "version": "v48.0.0", "published": "2026-12-27", "title": "sonde 48.0.0" },
-      { "version": "v47.0.0", "published": "2026-12-25", "title": "sonde 47.0.0" }
+      { "version": "v48.0.0", "published": "2026-12-27", "title": "sonde 48.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v51.0.0" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v51.1.0" }
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
-    "version": "v18.0.0",
-    "published": "2026-12-28",
+    "version": "v18.1.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v18.1.0", "published": "2026-12-29", "title": "oprobe 18.1.0" },
       { "version": "v18.0.0", "published": "2026-12-28", "title": "oprobe 18.0.0" },
       { "version": "v17.0.0", "published": "2026-12-27", "title": "oprobe 17.0.0" },
       { "version": "v16.0.0", "published": "2026-12-26", "title": "oprobe 16.0.0" },
-      { "version": "v15.0.0", "published": "2026-12-25", "title": "oprobe 15.0.0" },
-      { "version": "v14.0.0", "published": "2026-12-25", "title": "oprobe 14.0.0" }
+      { "version": "v15.0.0", "published": "2026-12-25", "title": "oprobe 15.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v18.0.0" }
+    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v18.1.0" }
   },
   "corecut": {
     "repo": "hxddh/corecut",
     "history": [
+      { "version": "v13.1.0", "published": "2026-12-29", "title": "Corecut 13.1.0" },
       { "version": "v13.0.0", "published": "2026-12-27", "title": "Corecut 13.0.0" },
       { "version": "v12.0.0", "published": "2026-12-26", "title": "Corecut 12.0.0" },
       { "version": "v11.0.0", "published": "2026-12-26", "title": "Corecut 11.0.0" },
-      { "version": "v10.0.0", "published": "2026-12-25", "title": "Corecut 10.0.0" },
-      { "version": "v9.0.0", "published": "2026-12-24", "title": "Corecut 9.0.0" }
+      { "version": "v10.0.0", "published": "2026-12-25", "title": "Corecut 10.0.0" }
     ],
-    "version": "v13.0.0",
-    "published": "2026-12-27",
-    "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v13.0.0" }
+    "version": "v13.1.0",
+    "published": "2026-12-29",
+    "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v13.1.0" }
   },
   "storageops": {
     "pypi": "storageops",
@@ -92,16 +92,16 @@
   "lenslet": {
     "repo": "hxddh/lenslet",
     "tagPrefix": "lenslet-",
-    "version": "v28.0.0",
-    "published": "2026-12-28",
+    "version": "v29.0.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v29.0.0", "published": "2026-12-29", "title": "Lenslet 29.0.0" },
       { "version": "v28.0.0", "published": "2026-12-28", "title": "Lenslet 28.0.0" },
       { "version": "v27.0.0", "published": "2026-12-28", "title": "Lenslet 27.0.0" },
       { "version": "v26.0.0", "published": "2026-12-26", "title": "Lenslet 26.0.0" },
-      { "version": "v25.0.0", "published": "2026-12-25", "title": "Lenslet 25.0.0" },
-      { "version": "v24.0.0", "published": "2026-12-24", "title": "Lenslet 24.0.0" }
+      { "version": "v25.0.0", "published": "2026-12-25", "title": "Lenslet 25.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v28.0.0" }
+    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v29.0.0" }
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
@@ -118,16 +118,16 @@
   },
   "pulse": {
     "repo": "hxddh/Pulse",
-    "version": "v49.0.0",
-    "published": "2026-12-26",
+    "version": "v50.0.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v50.0.0", "published": "2026-12-29", "title": "Pulse 50.0.0" },
       { "version": "v49.0.0", "published": "2026-12-26", "title": "Pulse 49.0.0" },
       { "version": "v48.0.0", "published": "2026-12-25", "title": "Pulse 48.0.0" },
       { "version": "v47.0.0", "published": "2026-12-25", "title": "Pulse 47.0.0" },
-      { "version": "v46.0.0", "published": "2026-12-25", "title": "Pulse 46.0.0" },
-      { "version": "v45.0.0", "published": "2026-12-24", "title": "Pulse 45.0.0" }
+      { "version": "v46.0.0", "published": "2026-12-25", "title": "Pulse 46.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v49.0.0" }
+    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v50.0.0" }
   },
   "readout": {
     "repo": "hxddh/readout",
@@ -144,16 +144,16 @@
   },
   "world-machine": {
     "repo": "hxddh/world-machine",
-    "version": "v4.0.0",
-    "published": "2026-12-28",
+    "version": "v4.1.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v4.1.0", "published": "2026-12-29", "title": "World Machine v4.1.0" },
       { "version": "v4.0.0", "published": "2026-12-28", "title": "World Machine v4.0.0" },
       { "version": "v3.4.0", "published": "2026-12-27", "title": "World Machine v3.4.0" },
       { "version": "v3.3.0", "published": "2026-12-27", "title": "World Machine v3.3.0" },
-      { "version": "v3.2.0", "published": "2026-12-27", "title": "World Machine v3.2.0" },
-      { "version": "v3.0.0", "published": "2026-12-26", "title": "World Machine v3.0.0" }
+      { "version": "v3.2.0", "published": "2026-12-27", "title": "World Machine v3.2.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/world-machine/releases/tag/v4.0.0" }
+    "notes": { "url": "https://github.com/hxddh/world-machine/releases/tag/v4.1.0" }
   },
   "agent-radar": {
     "repo": "hxddh/agent-radar",
@@ -170,55 +170,55 @@
   },
   "pressrun": {
     "repo": "hxddh/pressrun",
-    "version": "v1.0.0",
-    "published": "2026-12-25",
+    "version": "v1.1.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v1.1.0", "published": "2026-12-29", "title": "pressrun v1.1.0" },
       { "version": "v1.0.0", "published": "2026-12-25", "title": "pressrun v1.0.0" },
       { "version": "v0.5.1", "published": "2026-12-24", "title": "pressrun v0.5.1" },
       { "version": "v0.5.0", "published": "2026-12-23", "title": "pressrun v0.5.0" },
-      { "version": "v0.4.3", "published": "2026-11-28", "title": "pressrun v0.4.3" },
-      { "version": "v0.4.2", "published": "2026-11-27", "title": "pressrun v0.4.2" }
+      { "version": "v0.4.3", "published": "2026-11-28", "title": "pressrun v0.4.3" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pressrun/releases/tag/v1.0.0" }
+    "notes": { "url": "https://github.com/hxddh/pressrun/releases/tag/v1.1.0" }
   },
   "goban": {
     "repo": "hxddh/goban",
-    "version": "v17.2.0",
-    "published": "2026-12-28",
+    "version": "v17.3.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v17.3.0", "published": "2026-12-29", "title": "v17.3.0" },
       { "version": "v17.2.0", "published": "2026-12-28", "title": "v17.2.0" },
       { "version": "v17.1.0", "published": "2026-12-28", "title": "v17.1.0" },
       { "version": "v17.0.0", "published": "2026-12-27", "title": "v17.0.0" },
-      { "version": "v16.0.0", "published": "2026-12-27", "title": "v16.0.0" },
-      { "version": "v15.1.0", "published": "2026-12-27", "title": "v15.1.0" }
+      { "version": "v16.0.0", "published": "2026-12-27", "title": "v16.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v17.2.0" }
+    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v17.3.0" }
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",
-    "version": "v29.0.0",
-    "published": "2026-12-28",
+    "version": "v30.0.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v30.0.0", "published": "2026-12-29", "title": "Goban Studio v30.0.0" },
       { "version": "v29.0.0", "published": "2026-12-28", "title": "Goban Studio v29.0.0" },
       { "version": "v28.0.0", "published": "2026-12-28", "title": "Goban Studio v28.0.0" },
       { "version": "v27.0.0", "published": "2026-12-27", "title": "Goban Studio v27.0.0" },
-      { "version": "v26.0.0", "published": "2026-12-27", "title": "Goban Studio v26.0.0" },
-      { "version": "v25.0.0", "published": "2026-12-26", "title": "Goban Studio v25.0.0" }
+      { "version": "v26.0.0", "published": "2026-12-27", "title": "Goban Studio v26.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v29.0.0" }
+    "notes": { "url": "https://github.com/hxddh/goban-studio/releases/tag/v30.0.0" }
   },
   "chessboard": {
     "repo": "hxddh/chessboard",
-    "version": "v40.1.0",
-    "published": "2026-12-28",
+    "version": "v41.0.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v41.0.0", "published": "2026-12-29", "title": "v41.0.0" },
       { "version": "v40.1.0", "published": "2026-12-28", "title": "v40.1.0" },
       { "version": "v40.0.0", "published": "2026-12-28", "title": "v40.0.0" },
       { "version": "v39.0.0", "published": "2026-12-27", "title": "v39.0.0" },
-      { "version": "v38.0.0", "published": "2026-12-27", "title": "v38.0.0" },
-      { "version": "v37.0.0", "published": "2026-12-25", "title": "v37.0.0" }
+      { "version": "v38.0.0", "published": "2026-12-27", "title": "v38.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/chessboard/releases/tag/v40.1.0" }
+    "notes": { "url": "https://github.com/hxddh/chessboard/releases/tag/v41.0.0" }
   },
   "world-clock": {
     "chrome": "mghphbjnicggehnhbjbpjddfidkepnfp",

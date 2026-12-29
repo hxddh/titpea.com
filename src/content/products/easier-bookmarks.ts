@@ -38,12 +38,12 @@ export default defineProduct({
       },
     },
     releaseHighlights: {
-      version: "v6.1.0",
-      written: "2026-12-26",
+      version: "v6.2.0",
+      written: "2026-12-29",
       items: [
-        "The row in highlight is the one Enter opens, and what you open often comes first, in the panel and in the address bar.",
-        "⌘/Ctrl+Z steps back through every change you made in the panel, even after it was closed.",
-        "A saved page lands beside others by the same author or from the same part of a site, and tracking codes in its address no longer make it look new.",
+        "While you compose Chinese or Japanese, Enter, the arrows and Escape belong to the input method.",
+        "Clear the search with ✕ and keep typing: the keyboard stays in the search box.",
+        "Matches found by pinyin are highlighted too, and a result found by its address shows the address.",
       ],
     },
     visual: {
@@ -56,7 +56,7 @@ export default defineProduct({
         height: 1980,
       },
       caption: "The side panel; bookmarks and site icons are examples.",
-      asOf: "v6.1.0",
+      asOf: "v6.2.0",
     },
     showcases: [
       {
@@ -68,7 +68,7 @@ export default defineProduct({
         title: "Results as you type",
         body: "What you open often comes first. Each match shows its folder, and Enter opens the highlighted one.",
         caption: "Searching “plan”; bookmarks are examples.",
-        asOf: "v6.1.0",
+        asOf: "v6.2.0",
       },
     ],
     sections: [
@@ -152,11 +152,11 @@ export default defineProduct({
       },
     },
     releaseHighlights: {
-      version: "v6.1.0",
+      version: "v6.2.0",
       items: [
-        "高亮的就是回车会打开的那一个；常打开的书签排在前面，侧边栏和地址栏都一样。",
-        "按 ⌘/Ctrl+Z 可以逐步撤销面板里的每一次改动，关掉再打开也行。",
-        "新收藏会放到同一作者或同一栏目的书签旁边；网址里的追踪参数不同，也认得出是同一页。",
+        "打拼音选字时，回车、方向键和 Esc 都归输入法，不会再误开书签或关掉窗口。",
+        "点 ✕ 清空搜索后可以接着打字，光标还在搜索框里。",
+        "用拼音搜到的字也会高亮；靠网址搜到的书签，会把网址显示出来。",
       ],
     },
     visual: {
@@ -169,19 +169,19 @@ export default defineProduct({
         height: 1980,
       },
       caption: "侧边栏；书签和网站图标为示例。",
-      asOf: "v6.1.0",
+      asOf: "v6.2.0",
     },
     showcases: [
       {
         src: "/assets/easier-bookmarks-search-zh.webp",
-        alt: "侧边栏用全拼“jingdu”搜索，找到“京都行程规划”和“京都赏枫地图”，下面写着所在文件夹：书签栏 › 旅行",
+        alt: "侧边栏用全拼“jingdu”搜索，找到“京都行程规划”和“京都赏枫地图”，“京都”两个字高亮，下面写着所在文件夹：书签栏 › 旅行",
         width: 1900,
         height: 820,
         dark: { src: "/assets/easier-bookmarks-search-zh-dark.webp", width: 1900, height: 820 },
         title: "打全拼也能搜到",
         body: "常打开的排在前面。每个结果都写明所在文件夹，回车打开高亮的那一个。",
         caption: "搜索“jingdu”；书签为示例。",
-        asOf: "v6.1.0",
+        asOf: "v6.2.0",
       },
     ],
     sections: [
