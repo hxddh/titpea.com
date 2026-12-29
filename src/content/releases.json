@@ -27,16 +27,16 @@
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v50.0.0",
-    "published": "2026-12-28",
+    "version": "v51.0.0",
+    "published": "2026-12-29",
     "history": [
+      { "version": "v51.0.0", "published": "2026-12-29", "title": "sonde 51.0.0" },
       { "version": "v50.0.0", "published": "2026-12-28", "title": "sonde 50.0.0" },
       { "version": "v49.0.0", "published": "2026-12-27", "title": "sonde 49.0.0" },
       { "version": "v48.0.0", "published": "2026-12-27", "title": "sonde 48.0.0" },
-      { "version": "v47.0.0", "published": "2026-12-25", "title": "sonde 47.0.0" },
-      { "version": "v46.2.0", "published": "2026-12-25", "title": "sonde 46.2.0" }
+      { "version": "v47.0.0", "published": "2026-12-25", "title": "sonde 47.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v50.0.0" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v51.0.0" }
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
@@ -228,9 +228,12 @@
   },
   "easier-bookmarks": {
     "chrome": "polhblfkobplgbnklgkecpkpgollapbp",
-    "version": "v6.1.0",
-    "published": "2026-12-25",
-    "history": [{ "version": "v6.1.0", "published": "2026-12-25", "title": "v6.1.0" }]
+    "version": "v6.2.0",
+    "published": "2026-12-28",
+    "history": [
+      { "version": "v6.2.0", "published": "2026-12-28", "title": "v6.2.0" },
+      { "version": "v6.1.0", "published": "2026-12-25", "title": "v6.1.0" }
+    ]
   },
   "bilingual": {
     "chrome": "fpdeaghfidcmigonjajbmllmcleoklip",
