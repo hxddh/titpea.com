@@ -52,7 +52,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v42.0.0",
-      written: "2026-12-30",
+      written: "2026-12-29",
       items: [
         "Look at a master game in the middle of your own, and yours is still there when you come back, clock included.",
         "A finished game shows only its result, its moves, and what to do next.",
@@ -79,7 +79,7 @@ export default defineProduct({
     showcases: [
       {
         src: "/assets/chessboard-review-en.webp",
-        alt: "Chessboard after a Stockfish review of a 17-move game: a one-line summary of the turning point, six key moments one by one with the win chance before and after, then the full report with each side's accuracy",
+        alt: "Chessboard after a Stockfish review of a 17-move game: a one-line summary of the turning point, six key moments one by one with the win chance before and after, then all the numbers, with each side's accuracy",
         width: 2446,
         height: 1536,
         asOf: "v42.0.0",
@@ -219,7 +219,7 @@ export default defineProduct({
     showcases: [
       {
         src: "/assets/chessboard-review-zh.webp",
-        alt: "Chessboard 用 Stockfish 复盘完一局 17 回合的棋：一句话说出转折点，逐个翻看六个关键时刻和前后的胜率，再展开写着双方精准度的完整报告",
+        alt: "Chessboard 用 Stockfish 复盘完一局 17 回合的棋：一句话说出转折点，逐个翻看六个关键时刻和前后的胜率，再展开“全部数据”，看双方的精准度",
         width: 2446,
         height: 1536,
         asOf: "v42.0.0",

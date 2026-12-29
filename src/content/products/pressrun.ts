@@ -39,7 +39,7 @@ export default defineProduct({
     stack: ["Rust", "MCP"],
     releaseHighlights: {
       version: "v1.2.0",
-      written: "2026-12-30",
+      written: "2026-12-29",
       items: [
         "Tick a story before its comments are translated, and up to five original HN comments show until the translation comes.",
         "`status` starts with whether pressrun is running, its last sync and how many stories wait for a translation.",

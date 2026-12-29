@@ -1,5 +1,5 @@
 // World Clock demo: a small working copy of the extension's popup (World Clock
-// 10.1, popup.js: sun(), drawReel(), glide(), show(), step()), run on the
+// 10.2, popup.js: sun(), drawReel(), glide(), show(), step()), run on the
 // visitor's own clock with real IANA zones. Strings and cities come from data-
 // attributes on [data-demo-clock]; without this script the store image stays.
 (function () {
@@ -164,8 +164,8 @@
   function paintOrb(orb, c, t) {
     var s = sunOver(c, t);
     orb.style.background = "linear-gradient(" + skyColor(s.el + 4) + ", " + skyColor(s.el - 5) + ")";
-    orb.style.setProperty("--clock-orb-x", (Math.sin(s.ha) * 6).toFixed(1) + "px");
-    orb.style.setProperty("--clock-orb-y", (5 - Math.min(1, Math.max(-0.4, s.el / 45)) * 10).toFixed(1) + "px");
+    orb.style.setProperty("--clock-orb-x", (Math.sin(s.ha) * 4.6).toFixed(1) + "px");
+    orb.style.setProperty("--clock-orb-y", (3.8 - Math.min(1, Math.max(-0.4, s.el / 45)) * 7.6).toFixed(1) + "px");
     orb.classList.toggle("is-night", s.el < -5);
   }
 
@@ -263,12 +263,14 @@
     var sky = [];
     for (i = 0; i <= n; i++) sky.push(skyColor(sunOver(here, start + (i * HOUR) / 2).el) + " " + (i * PX) / 2 + "px");
     $("sky").style.background = "linear-gradient(90deg, " + sky.join(", ") + ")";
+    // Every six local hours, every three while dragging.
     var marks = [];
     for (i = 0; i <= SPAN * 2; i++) {
       var t = start + i * HOUR;
       var hour = wall(localTz, t).hour;
       if (hour % 3) continue;
       var mark = el(hour ? "span" : "b", "", hour ? String(h12 ? hour % 12 || 12 : hour) : weekdayName.format(t));
+      if (hour % 6) mark.className = "is-minor";
       mark.style.setProperty("left", i * PX + "px");
       marks.push(mark);
     }

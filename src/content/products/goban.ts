@@ -37,7 +37,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v17.4.0",
-      written: "2026-12-30",
+      written: "2026-12-29",
       items: [
         "Look at an old game, and the one you were playing waits: close the review and it is back, every move.",
         "An old game opens at its key moment instead of its last move.",
@@ -58,7 +58,7 @@ export default defineProduct({
     showcases: [
       {
         src: "/assets/goban-review-en.webp",
-        alt: "Goban reviewing a finished game, at Black’s move 17: written on the desk beside the board, Gave up the initiative and why, the score curve with both of Black’s mistakes marked, and Replay from move 17",
+        alt: "Goban reviewing a finished game, at Black’s move 15: written on the desk beside the board, Gave up the initiative and why, the score curve with both of Black’s mistakes marked, and Replay from move 15",
         width: 2446,
         height: 1536,
         asOf: "v17.4.0",

@@ -1,4 +1,4 @@
-// Capture World Clock 10.1.0 (the real extension loaded unpacked, a fresh profile, a fixed clock).
+// Capture World Clock 10.2.0 (the real extension loaded unpacked, a fresh profile, a fixed clock).
 //   APP_REPO=../world-clock [CHROME_PATH=…] OUT=… node scripts/captures/world-clock.cjs [en|zh]
 // Three pictures a language: the popup now, moved to an hour everyone shares, and an entry with a name.
 const { chromium } = require("playwright");

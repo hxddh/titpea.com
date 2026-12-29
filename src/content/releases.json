@@ -222,9 +222,12 @@
   },
   "world-clock": {
     "chrome": "mghphbjnicggehnhbjbpjddfidkepnfp",
-    "version": "v10.1.0",
-    "published": "2026-12-25",
-    "history": [{ "version": "v10.1.0", "published": "2026-12-25", "title": "v10.1.0" }]
+    "version": "v10.2.0",
+    "published": "2026-12-29",
+    "history": [
+      { "version": "v10.2.0", "published": "2026-12-29", "title": "v10.2.0" },
+      { "version": "v10.1.0", "published": "2026-12-25", "title": "v10.1.0" }
+    ]
   },
   "easier-bookmarks": {
     "chrome": "polhblfkobplgbnklgkecpkpgollapbp",
@@ -246,8 +249,11 @@
   },
   "douban-movie-rating": {
     "chrome": "alhcfchcficmeggkhcpkojoipdkkgoif",
-    "version": "v2.2",
-    "published": "2026-12-25",
-    "history": [{ "version": "v2.2", "published": "2026-12-25", "title": "v2.2" }]
+    "version": "v2.2.1",
+    "published": "2026-12-29",
+    "history": [
+      { "version": "v2.2.1", "published": "2026-12-29", "title": "v2.2.1" },
+      { "version": "v2.2", "published": "2026-12-25", "title": "v2.2" }
+    ]
   }
 }

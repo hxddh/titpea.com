@@ -48,7 +48,7 @@ export default defineProduct({
     stack: ["S3-compatible"],
     releaseHighlights: {
       version: "v52.0.0",
-      written: "2026-12-30",
+      written: "2026-12-29",
       items: [
         "Time a request spent waiting for your program is no longer blamed on the store. Record older runs again before comparing them.",
         "Requests that went to another store are named, with the client, its line and how to change it.",

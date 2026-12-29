@@ -53,7 +53,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v4.2.0",
-      written: "2026-12-30",
+      written: "2026-12-29",
       items: [
         "Faces: people are surprised, puzzled, cross or delighted, and their eyes follow what is in your hand.",
         "All 164 photographs are framed again, nearer to whoever they are about, and the album opens on the newest.",

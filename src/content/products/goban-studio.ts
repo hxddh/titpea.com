@@ -47,7 +47,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v31.0.0",
-      written: "2026-12-30",
+      written: "2026-12-29",
       items: [
         "A backup holds every game. One with several hundred reviewed games could be saved but not restored: if you keep such a backup, export a new one.",
         "After “Keep playing” the game really goes on, and Undo brings it back exactly as it was.",

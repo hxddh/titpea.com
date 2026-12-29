@@ -41,7 +41,7 @@ export default defineProduct({
     },
     releaseHighlights: {
       version: "v30.0.0",
-      written: "2026-12-30",
+      written: "2026-12-29",
       items: [
         "Several tests fail and none of their errors names a call: it now shows what went wrong inside AWS as the likely cause.",
         "With boto3, uploading an empty object no longer holds up the next upload for a minute.",
