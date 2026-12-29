@@ -237,9 +237,12 @@
   },
   "bilingual": {
     "chrome": "fpdeaghfidcmigonjajbmllmcleoklip",
-    "version": "v7.3.0",
-    "published": "2026-12-25",
-    "history": [{ "version": "v7.3.0", "published": "2026-12-25", "title": "v7.3.0" }]
+    "version": "v7.4.0",
+    "published": "2026-12-28",
+    "history": [
+      { "version": "v7.4.0", "published": "2026-12-28", "title": "v7.4.0" },
+      { "version": "v7.3.0", "published": "2026-12-25", "title": "v7.3.0" }
+    ]
   },
   "douban-movie-rating": {
     "chrome": "alhcfchcficmeggkhcpkojoipdkkgoif",
