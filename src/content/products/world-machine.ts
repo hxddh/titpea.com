@@ -81,7 +81,7 @@ export default defineProduct({
     showcases: [
       {
         src: "/assets/world-machine-scene-en.webp",
-        alt: "The first summer day. A jar of jam and a bunch of balloons are up on the roof of the tall house, and the gull has flown over to the jam. Its bubble says: For me? You shouldn’t have. A label at the top reads 3 in a row.",
+        alt: "The first summer day. The gull flies past the bakery with a jar of jam, and its bubble says: For me? You shouldn’t have. Everybody on the quay watches it go. The balloons that took the jam up are still on the roof of the tall house, and a label at the top reads 3 in a row.",
         width: 2880,
         height: 1800,
         asOf: "v4.2.0",
@@ -206,7 +206,7 @@ export default defineProduct({
     showcases: [
       {
         src: "/assets/world-machine-scene-zh.webp",
-        alt: "第一天，夏天：一罐果酱和一束气球停在高楼的屋顶上，海鸥飞到果酱旁边，说：“这是给我的吧。”顶上写着“连着动了 3 下”。",
+        alt: "第一天，夏天：海鸥抓着一罐果酱飞过面包房，说：“这是给我的吧。”岸上的人都看着它飞走。把果酱带上去的那束气球还在高楼屋顶，顶上写着“一连 3 下”。",
         width: 2880,
         height: 1800,
         asOf: "v4.2.0",
