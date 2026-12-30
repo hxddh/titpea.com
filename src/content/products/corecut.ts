@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v13.1.0",
+      version: "v13.2.0",
       written: "2026-12-29",
       items: [
-        "Files a table keeps in another bucket are now looked up there. If that cannot be done, `check` says so instead of calling the table intact.",
-        "If you ran an earlier `check` on such a table, run it again.",
-        "For a table in a cloud, `rescue` prints how to copy the new one beside it, check it and open it.",
+        "If you used `check` or `rescue` before, run `check` again: damage cut short is now seen, and a table being written to is no longer called broken.",
+        "`rescue` no longer brings back deleted or outdated rows in several Delta and Iceberg cases. Where it cannot tell, it refuses.",
+        "A check of a large Delta table takes about a fifth of the memory.",
       ],
     },
     visual: {
@@ -212,11 +212,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v13.1.0",
+      version: "v13.2.0",
       items: [
-        "表的文件放在另一个桶里时，现在会去那里核对；核对不了就直说，不再把这张表算作完好。",
-        "以前用 `check` 查过这样的表，请再查一次。",
-        "表在云上时，`rescue` 会给出命令：把新表复制到旧表旁边，检查，再打开。",
+        "以前用过 `check` 或 `rescue` 的，请重新 `check` 一次：文件被截断现在查得出，正在写入的表也不再误报为坏。",
+        "有几种 Delta 和 Iceberg 的情况，`rescue` 会把删掉或过时的行带回来，现在不会了；分不清时会拒绝。",
+        "检查大的 Delta 表，内存只用原来的五分之一左右。",
       ],
     },
     visual: {

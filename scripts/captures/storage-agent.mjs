@@ -29,16 +29,16 @@ const css = `@font-face{font-family:Inter;font-weight:100 900;src:url(data:font/
 // A home of its own, so nothing of this computer's accounts is read or shown.
 const home = mkdtempSync(join(tmpdir(), "storage-agent-"));
 const port = locale === "zh" ? "7462" : "7461";
-const agent = spawn(app, ["--port", port, "--token", "capture", "--no-open"], {
+const agent = spawn(app, ["--port", port, "--no-open"], {
   cwd: home,
-  env: { PATH: process.env.PATH, HOME: home, NO_PROXY: "127.0.0.1" },
+  env: { PATH: process.env.PATH, HOME: home, NO_PROXY: "127.0.0.1", SAGENT_TOKEN: "capture-only" },
 });
 let browser;
 try {
   const url = await new Promise((done, fail) => {
     setTimeout(() => fail(new Error("sagent did not come up")), 15000).unref();
     agent.stdout.on("data", (text) => {
-      const found = String(text).match(/http\S+token=\w+/);
+      const found = String(text).match(/http\S+token=[\w-]+/);
       if (found) done(found[0]);
     });
   });
@@ -58,16 +58,14 @@ try {
   };
 
   await tab(/^\s*(Guard|治理)\s*(⌘3)?\s*$/).click();
-  const fix = page.getByText(/^(Enable All 4 BPA Flags|开启全部 4 项 BPA 保护)$/).first();
+  const fix = page.getByText(/^(Preview Safe Fix|打开全部 4 项保护)$/).first();
   await fix.waitFor();
   await save("audit");
 
   await fix.click();
   // The fix is taken from close up: the dialog, without the window behind it.
-  const dialog = page
-    .getByText(/Safe Mutation Protocol|安全变更协议/)
-    .first()
-    .locator("xpath=ancestor::div[contains(@class,'rounded')][1]");
+  const dialog = page.getByRole("dialog");
+  await dialog.locator("summary", { hasText: "Terraform" }).click();
   await page.waitForTimeout(1200);
   // Square corners, or the window shows through them; the site rounds the picture.
   await dialog.evaluate((node) => (node.style.borderRadius = "0"));

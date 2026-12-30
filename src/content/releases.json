@@ -14,16 +14,16 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v60.0.0",
-    "published": "2026-12-29",
+    "version": "v61.0.0",
+    "published": "2026-12-30",
     "history": [
+      { "version": "v61.0.0", "published": "2026-12-30", "title": "v61.0.0" },
       { "version": "v60.0.0", "published": "2026-12-29", "title": "v60.0.0" },
       { "version": "v59.0.0", "published": "2026-12-29", "title": "v59.0.0" },
       { "version": "v58.5.0", "published": "2026-12-28", "title": "v58.5.0" },
-      { "version": "v58.4.0", "published": "2026-12-28", "title": "v58.4.0" },
-      { "version": "v58.3.0", "published": "2026-12-28", "title": "v58.3.0" }
+      { "version": "v58.4.0", "published": "2026-12-28", "title": "v58.4.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v60.0.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v61.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
@@ -40,29 +40,29 @@
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
-    "version": "v18.1.0",
+    "version": "v18.2.0",
     "published": "2026-12-29",
     "history": [
+      { "version": "v18.2.0", "published": "2026-12-29", "title": "oprobe 18.2.0" },
       { "version": "v18.1.0", "published": "2026-12-29", "title": "oprobe 18.1.0" },
       { "version": "v18.0.0", "published": "2026-12-28", "title": "oprobe 18.0.0" },
       { "version": "v17.0.0", "published": "2026-12-27", "title": "oprobe 17.0.0" },
-      { "version": "v16.0.0", "published": "2026-12-26", "title": "oprobe 16.0.0" },
-      { "version": "v15.0.0", "published": "2026-12-25", "title": "oprobe 15.0.0" }
+      { "version": "v16.0.0", "published": "2026-12-26", "title": "oprobe 16.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v18.1.0" }
+    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v18.2.0" }
   },
   "corecut": {
     "repo": "hxddh/corecut",
     "history": [
+      { "version": "v13.2.0", "published": "2026-12-29", "title": "Corecut 13.2.0" },
       { "version": "v13.1.0", "published": "2026-12-29", "title": "Corecut 13.1.0" },
       { "version": "v13.0.0", "published": "2026-12-27", "title": "Corecut 13.0.0" },
       { "version": "v12.0.0", "published": "2026-12-26", "title": "Corecut 12.0.0" },
-      { "version": "v11.0.0", "published": "2026-12-26", "title": "Corecut 11.0.0" },
-      { "version": "v10.0.0", "published": "2026-12-25", "title": "Corecut 10.0.0" }
+      { "version": "v11.0.0", "published": "2026-12-26", "title": "Corecut 11.0.0" }
     ],
-    "version": "v13.1.0",
+    "version": "v13.2.0",
     "published": "2026-12-29",
-    "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v13.1.0" }
+    "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v13.2.0" }
   },
   "storageops": {
     "pypi": "storageops",
