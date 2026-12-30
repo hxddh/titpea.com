@@ -40,12 +40,12 @@ export default defineProduct({
         "Account state is saved per project folder (readable only by you) and offered on next launch; IAM and session exports go only where you choose.",
     },
     releaseHighlights: {
-      version: "v29.0.0",
+      version: "v30.0.0",
       written: "2026-12-29",
       items: [
-        "A command that never ends: it says what it keeps asking for, and why that does not come, while it still runs.",
-        "It explains an empty queue: the message went to a topic nothing is subscribed to, or to a queue with a similar name.",
-        "A table that is in another Region is reported as that, with the Region’s name.",
+        "Several tests fail and none of their errors names a call: it now shows what went wrong inside AWS as the likely cause.",
+        "With boto3, uploading an empty object no longer holds up the next upload for a minute.",
+        "Durations and settings read as people say them: “<1 ms”, “1 min 11 s”, “4 days”.",
       ],
     },
     visual: {
@@ -58,14 +58,14 @@ export default defineProduct({
         height: 1676,
       },
       caption: "Two tests end in the same KeyError, for two different reasons.",
-      asOf: "v29.0.0",
+      asOf: "v30.0.0",
     },
     showcases: [
       {
         src: "/assets/lenslet-line-en.webp",
         width: 2636,
         height: 1676,
-        asOf: "v29.0.0",
+        asOf: "v30.0.0",
         alt: "The same tests run again: “Fixed: test_photo_is_resized”, and one card left. Beside it orders.py is open with line 19 marked; the total function looks up orders-, while save writes order-.",
         title: "Down to the line of your code",
         body: "Press the line to read it beside the run. Run again, and it says which tests are fixed and which are new.",
@@ -131,7 +131,7 @@ export default defineProduct({
               "It starts in `us-east-1` and follows any other region your code calls.",
               "The account is kept on disk as it changes. Starting a new empty account throws it away, unless you save it first with File → Save Account.",
             ],
-            asOf: "v29.0.0",
+            asOf: "v30.0.0",
           },
           {
             title: "Which AWS services are there?",
@@ -143,7 +143,7 @@ export default defineProduct({
               "Identity and secrets: IAM, STS, KMS, Cognito user pools, Secrets Manager, SSM Parameter Store.",
               "Monitoring: CloudWatch metrics and alarms, CloudWatch Logs.",
             ],
-            asOf: "v29.0.0",
+            asOf: "v30.0.0",
           },
           {
             title: "Does my code need changes?",
@@ -152,7 +152,7 @@ export default defineProduct({
               "The AWS CLI v1 sends SQS commands to AWS whatever the endpoint says; the terminal’s placeholder keys keep those away from your account.",
               "Runs come from the terminal’s bash, zsh or fish; calls from other shells and programs appear under All Activity.",
             ],
-            asOf: "v29.0.0",
+            asOf: "v30.0.0",
           },
         ],
       },
@@ -174,11 +174,11 @@ export default defineProduct({
       stays: "每个项目的账户各存一个只有你能读的文件，下次启动时问你要不要打开。导出的内容只存到你选的地方。",
     },
     releaseHighlights: {
-      version: "v29.0.0",
+      version: "v30.0.0",
       items: [
-        "命令一直不结束时，不用等它停，就能看到它在反复等什么、为什么等不到。",
-        "队列一直是空的？它会说明原因：消息发到了没人订阅的主题，或是名字相近的另一个队列。",
-        "表建在别的区域时，会直接说出它在哪个区域。",
+        "几个测试一起失败、报错里又没提到任何调用时，会把 AWS 内部出的错列为可能的原因。",
+        "用 boto3 上传空对象后，下一次上传不再卡上一分钟。",
+        "时长和设置都写成平常的说法，比如“<1 毫秒”“1 分 11 秒”“4 天”。",
       ],
     },
     visual: {
@@ -191,14 +191,14 @@ export default defineProduct({
         height: 1676,
       },
       caption: "两个测试报同一句 KeyError，原因却不一样。",
-      asOf: "v29.0.0",
+      asOf: "v30.0.0",
     },
     showcases: [
       {
         src: "/assets/lenslet-line-zh.webp",
         width: 2636,
         height: 1676,
-        asOf: "v29.0.0",
+        asOf: "v30.0.0",
         alt: "再跑一次同样的测试，标着“已修好：test_photo_is_resized”，只剩一张卡片。旁边打开了 orders.py，标出第 19 行；total 函数查的是 orders-，save 写入的却是 order-。",
         title: "一直指到你的那行代码",
         body: "点行号，旁边就显示那行代码。再跑一次，它会说哪些测试修好了，哪些是新坏的。",
@@ -264,7 +264,7 @@ export default defineProduct({
               "默认区域是 `us-east-1`，代码调用别的区域时会自动跟上。",
               "账户随改动存在磁盘上。新建空账户会丢掉它，除非先用“文件 → 保存账户”存下来。",
             ],
-            asOf: "v29.0.0",
+            asOf: "v30.0.0",
           },
           {
             title: "有哪些 AWS 服务？",
@@ -276,7 +276,7 @@ export default defineProduct({
               "身份与密钥：IAM、STS、KMS、Cognito 用户池、Secrets Manager、SSM Parameter Store。",
               "监控：CloudWatch 指标与告警、CloudWatch Logs。",
             ],
-            asOf: "v29.0.0",
+            asOf: "v30.0.0",
           },
           {
             title: "代码要改吗？",
@@ -285,7 +285,7 @@ export default defineProduct({
               "AWS CLI v1 不管端点怎么设，SQS 命令都发往 AWS；终端里的占位密钥让这些请求碰不到你的账户。",
               "运行来自终端里的 bash、zsh 或 fish；其他 shell 和程序的调用归在“全部活动”下。",
             ],
-            asOf: "v29.0.0",
+            asOf: "v30.0.0",
           },
         ],
       },

@@ -47,12 +47,12 @@ export default defineProduct({
       },
     },
     releaseHighlights: {
-      version: "v7.3.0",
-      written: "2026-12-26",
+      version: "v7.4.0",
+      written: "2026-12-29",
       items: [
-        "Translations line up with their paragraphs in the margin, and a page that is slightly too wide makes room for them.",
-        "Paragraphs are found by how the page is laid out, so far more sites work, including those built with React or Vue.",
-        "The first translation appears sooner, and formulas, inline code and numbering are left as they were.",
+        "Hold the key on a busy page that has just opened, such as a news front page, and the translation comes; before, it sometimes never did.",
+        "If the page redraws a paragraph while you hold the key, its translation comes back.",
+        "On-device Chinese translations lose the stray spaces after punctuation. Translate a page again to update old ones.",
       ],
     },
     visual: {
@@ -170,11 +170,11 @@ export default defineProduct({
       },
     },
     releaseHighlights: {
-      version: "v7.3.0",
+      version: "v7.4.0",
       items: [
-        "译文在右侧和原文一段对一段；页面差一点放不下时，会自己腾出地方。",
-        "改为按网页的排版认段落，能用的网站多了很多，用 React 或 Vue 做的也可以。",
-        "第一段译文出得更快；公式、行内代码和编号都照原样保留。",
+        "新闻首页这类内容多的网页，刚打开就按住也能出译文；以前有时一直按着也不出。",
+        "按着的时候，网页把那一段重画了，译文会重新出现。",
+        "本地译文里，中文标点后面多出来的空格去掉了；以前存下的译文，重新翻译本页就会更新。",
       ],
     },
     visual: {

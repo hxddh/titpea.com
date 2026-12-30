@@ -9,7 +9,6 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import sharp from "sharp";
 import {
-  analyseChessboard,
   assertPinned,
   CHESS_PGN,
   chessboardInit,
@@ -98,16 +97,6 @@ async function captureGoban(browser, lang) {
   await server.close();
 }
 
-/** Chessboard 9.0+: light and dark are in Settings · General, the board in Settings · Board; Play returns to the game. */
-async function chessboardDarkGreen(page) {
-  await page.click('#rail button[data-view="settings"]');
-  await page.click("#cat-general");
-  await page.click('button[data-appearance="dark"]');
-  await page.click("#cat-board");
-  await page.click('button[data-board-id="green"]');
-  await page.click('#rail button[data-view="play"]');
-}
-
 async function captureChessboard(browser, lang) {
   const server = await serveDir(assertPinned("chessboard"));
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: SCALE });
@@ -120,15 +109,6 @@ async function captureChessboard(browser, lang) {
   await openPanel(page);
   await dismissToasts(page);
   await writeWebp(page, `chessboard-game-board-${lang}.webp`);
-
-  // Dark appearance with the green board on the final position of the reviewed game.
-  await analyseChessboard(page);
-  await page.click("#rep-end").catch(() => {});
-  await chessboardDarkGreen(page);
-  await page.mouse.move(0, 0);
-  await page.waitForTimeout(600);
-  await dismissToasts(page);
-  await writeWebp(page, `chessboard-theme-${lang}.webp`);
 
   await context.close();
   await server.close();

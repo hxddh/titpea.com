@@ -14,7 +14,7 @@ export default defineProduct({
   line: "games",
   type: "game",
   platforms: [{ id: "android", min: "8.0" }],
-  version: "v15.0",
+  version: "v15.1",
   // The store listing plans a paid app; no price is set yet.
   price: "unannounced",
   icon: "/assets/icons/paper-sudoku.webp",
@@ -90,7 +90,7 @@ export default defineProduct({
         items: [
           {
             title: "Practice that gets harder",
-            body: "A stack of 9×9 practice pages steps up after you solve three without help.",
+            body: "Every practice page needs the technique it teaches. Find it yourself, solve three pages without the answer, and harder ones follow.",
           },
           {
             title: "Puzzles from a book",
@@ -192,7 +192,10 @@ export default defineProduct({
         id: "features",
         label: "今天这一页之外",
         items: [
-          { title: "越做越难的练习", body: "一叠 9×9 练习页，不看答案连做三页之后就变难一些。" },
+          {
+            title: "越做越难的练习",
+            body: "每页都要用上正在学的那一招才解得开。自己找得到，又不看答案做完三页，就换更难的。",
+          },
           { title: "书上的题", body: "把题输进来，应用会检查、评级，教练照常帮忙。" },
           { title: "回看一页", body: "按顺序重看每个数字，以及当时用的技巧和教练帮过的地方。" },
           { title: "自己留一份", body: "整本可以存成一个文件，也能加进另一台手机的本子里。加入时不会删掉任何一页。" },

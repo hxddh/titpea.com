@@ -39,12 +39,12 @@ export default defineProduct({
       },
     },
     releaseHighlights: {
-      version: "v2.2",
-      written: "2026-12-26",
+      version: "v2.2.1",
+      written: "2026-12-29",
       items: [
-        "Turn on IMDb scores in lists: Top 250, the charts and your own lists show them, sort by them and filter by them.",
-        "Sort by disagreement to find the films Douban and IMDb see differently.",
-        "Scores in lists keep working after the day’s shared lookups are used up.",
+        "Series whose second season aired in the same year as the first, such as The Office (US), now show their scores.",
+        "A film OMDb does not list no longer shows the score of another with the same name.",
+        "About 3,000 more films are matched to IMDb.",
       ],
     },
     visual: {
@@ -143,11 +143,11 @@ export default defineProduct({
       },
     },
     releaseHighlights: {
-      version: "v2.2",
+      version: "v2.2.1",
       items: [
-        "列表里可以直接显示 IMDb 评分：Top 250、排行榜和你的片单都行，还能排序和筛选。",
-        "按“分歧”排序，找出豆瓣和 IMDb 看法不同的影片。",
-        "当天共用的查询次数用完后，列表里的评分照常显示。",
+        "首播当年就播出第二季的剧，比如美版《办公室》，现在能显示评分了。",
+        "OMDb 没有收录的影片，不会再显示成另一部同名影片的评分。",
+        "能对上 IMDb 的影片又多了约 3000 部。",
       ],
     },
     visual: {

@@ -38,12 +38,12 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v1.1.0",
+      version: "v1.2.0",
       written: "2026-12-29",
       items: [
-        "Boxes in earlier editions, under `archive/`, work like today’s; they used to be ignored.",
-        "`today.md` links to the previous edition at the top.",
-        "A misspelt setting in the config file is reported instead of ignored.",
+        "Tick a story before its comments are translated, and up to five original HN comments show until the translation comes.",
+        "`status` starts with whether pressrun is running, its last sync and how many stories wait for a translation.",
+        "`radar` with a topic puts stories named after it first.",
       ],
     },
     commands: {
@@ -88,7 +88,7 @@ export default defineProduct({
           },
           {
             title: "Tick to expand comments",
-            body: "Change `[ ]` to `[x]` in any editor. pressrun fetches the best comments and saves the story to `saved.md`.",
+            body: "Change `[ ]` to `[x]` in any editor. pressrun fetches the best comments, the originals until they are translated, and saves the story to `saved.md`.",
           },
           {
             title: "Bookmarks that read offline",
@@ -117,7 +117,7 @@ export default defineProduct({
           {
             title: "What language is the briefing in?",
             body: "Chinese: each story shows Zeli’s Chinese title and summary, with the original English title under it. A story with no Chinese version falls back to English.",
-            asOf: "v1.1.0",
+            asOf: "v1.2.0",
           },
           {
             title: "Which tools does the MCP server have, and do they work offline?",
@@ -126,7 +126,7 @@ export default defineProduct({
               "`hn_skeptic_audit` queries a library, service, URL or CVE (180 days by default).",
               "`hn_recent_radar` lists `all`, `show`, `papers` or `ratioed` threads (14 days by default).",
             ],
-            asOf: "v1.1.0",
+            asOf: "v1.2.0",
           },
           {
             title: "Can I read it in Obsidian?",
@@ -160,11 +160,11 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v1.1.0",
+      version: "v1.2.0",
       items: [
-        "往期晨报（`archive/`）里的方框也能勾了，和当天的一样；以前勾了没反应。",
-        "`today.md` 顶上多了一个链接，可以翻到上一期。",
-        "配置项写错名字时会提醒，不再悄悄忽略。",
+        "勾选的帖子还没有评论译文时，先显示最多五条 HN 原文评论，等译文来了再换。",
+        "`status` 先说有没有在运行、上次什么时候同步、还有几篇在等译文。",
+        "`radar` 按主题查时，标题里点到这个主题的排在前面。",
       ],
     },
     commands: {
@@ -209,7 +209,7 @@ export default defineProduct({
           },
           {
             title: "勾选展开长评",
-            body: "在任意编辑器里把 `[ ]` 改成 `[x]`，pressrun 就取来精选评论的译文，并把帖子存进 `saved.md`。",
+            body: "在任意编辑器里把 `[ ]` 改成 `[x]`，pressrun 就取来精选评论，还没译好的先给原文，并把帖子存进 `saved.md`。",
           },
           {
             title: "收藏离线也能读",
@@ -238,7 +238,7 @@ export default defineProduct({
           {
             title: "晨报是什么语言？",
             body: "中文：每篇帖子显示 Zeli 的中文标题和摘要，下方附英文原标题；没有中文版本的帖子显示英文。",
-            asOf: "v1.1.0",
+            asOf: "v1.2.0",
           },
           {
             title: "MCP 服务有哪些工具？离线能用吗？",
@@ -247,7 +247,7 @@ export default defineProduct({
               "`hn_skeptic_audit` 查询库、服务、URL 或 CVE（默认回溯 180 天）。",
               "`hn_recent_radar` 列出 `all`、`show`、`papers` 或 `ratioed` 讨论（默认 14 天）。",
             ],
-            asOf: "v1.1.0",
+            asOf: "v1.2.0",
           },
           {
             title: "能在 Obsidian 里读吗？",
