@@ -21,90 +21,20 @@
     text-overflow: ellipsis;
   }
 
-  /* Pulse 44: a wait and the first result are cards on a neutral ground;
-   colour stays on the lamp and the main button. The list keeps its height
-   from one scene to the next. */
-  .pulse-menubar-visual.is-animated .pulse-menubar-section {
-    min-height: 324px;
-  }
-
   .pulse-row-body {
     min-width: 0;
-  }
-
-  .pulse-row.is-card {
-    padding: 13px 12px 14px;
-    margin-bottom: 4px;
-    background: var(--code-bg);
-  }
-
-  .pulse-row-quote,
-  .pulse-row-facts {
-    display: block;
-    margin-top: 8px;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .pulse-row-quote {
-    color: var(--ink);
-    text-wrap: pretty;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
-
-  /* A request is quoted as the command it is. */
-  .pulse-row-waiting .pulse-row-quote {
-    font-family: var(--mono);
-  }
-
-  .pulse-row-facts {
-    margin-top: 4px;
-    color: var(--muted);
-    word-break: keep-all;
-    text-wrap: balance;
-  }
-
-  .pulse-row-quote[hidden],
-  .pulse-row-facts[hidden],
-  .pulse-row-actions[hidden] {
-    display: none;
-  }
-
-  .pulse-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-  }
-
-  .pulse-action-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 9px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--soft-line);
-    background: var(--paper);
-    color: var(--ink-2);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.35;
-  }
-
-  .pulse-action-chip.is-primary {
-    border-color: var(--app-accent);
-    background: var(--app-accent);
-    color: var(--app-on-accent);
   }
 
   .pulse-menubar-glance .pulse-lamp {
     margin-top: 0;
   }
 
-  /* Every scene keeps each row to its lines: long text truncates, as the tray does. */
+  /* Every scene keeps each row to its lines: long text truncates, as the popover
+   does, so the panel never changes height. */
   .pulse-menubar-visual.is-animated .pulse-menubar-header strong,
   .pulse-menubar-visual.is-animated .pulse-row strong,
-  .pulse-menubar-visual.is-animated .pulse-row p {
+  .pulse-menubar-visual.is-animated .pulse-row-headline,
+  .pulse-menubar-visual.is-animated .pulse-row-facts [data-meta] {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;

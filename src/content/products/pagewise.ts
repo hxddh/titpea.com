@@ -1,8 +1,8 @@
 import { defineProduct } from "../schema";
 
-// Pictures: the app's UI harness at 55.0.0 (scripts/captures/pagewise.mjs).
-// The hero closes the assistant panel, asks from the margin bar, and shows the
-// scripted answer's notes beside page 1; the showcase is a search. The chart's
+// Pictures: the app's UI harness at 58.0.0 (scripts/captures/pagewise.mjs).
+// The hero asks from the bar, and shows the scripted answer beside page 1 with
+// one citation pointed at; the showcase is a search. The chart's
 // numbers are the 200 MB scenario of the app's own probe (scripts/perf-probe.mjs)
 // at 55.0.0: medians of five runs, beside the same build made to read whole
 // files; memory is the renderer process's own (RssAnon).
@@ -20,12 +20,12 @@ export default defineProduct({
     image: {
       en: {
         src: "/assets/pagewise-answer-en.webp",
-        width: 2280,
-        height: 1770,
-        asOf: "v57.0.0",
+        width: 2400,
+        height: 1862,
+        asOf: "v58.0.0",
         caption: "Illustration",
       },
-      zh: { src: "/assets/pagewise-answer-zh.webp", width: 2280, height: 1770, asOf: "v57.0.0", caption: "示意图" },
+      zh: { src: "/assets/pagewise-answer-zh.webp", width: 2400, height: 1862, asOf: "v58.0.0", caption: "示意图" },
     },
   },
   icon: "/assets/icons/pagewise.webp",
@@ -56,12 +56,12 @@ export default defineProduct({
       stays: "Files, chats, marks, recognised text and API keys stay on your computer. No telemetry.",
     },
     releaseHighlights: {
-      version: "v57.0.0",
+      version: "v58.0.0",
       written: "2026-12-29",
       items: [
-        "A right answer is no longer marked wrong because its passage also says something about another thing.",
-        "What you typed and did not send is still there after you quit or open another document.",
-        "A document whose text cannot be read stays open, and its text is recognised from the picture.",
+        "The answer stands beside the page. Point at a citation, and its words light up in the text.",
+        "Chinese, Japanese and Korean PDFs whose text came out as � can be searched, copied and asked about.",
+        "Renaming a file while it is open no longer loses your last mark or note, and an answer that broke off now says so.",
       ],
     },
     visual: {
@@ -69,12 +69,12 @@ export default defineProduct({
       label: "PageWise",
       image: {
         src: "/assets/pagewise-analysis.webp",
-        alt: "PageWise reading a two-page equipment agreement with the assistant panel closed: two answers as notes in the margin, one beside the scope and one beside the $320,000 total, each marked Verified, and the small bar for questions at the foot of the page.",
+        alt: "PageWise with a two-page equipment agreement on the left and the answer to “What are we buying, and for how much?” beside it. A card on the second citation says “Verified — Wording found on page 1”, and $320,000 is highlighted in the page’s table",
         width: 2560,
         height: 1600,
       },
       caption: "Illustration: a sample agreement and a scripted answer, checked against the page.",
-      asOf: "v57.0.0",
+      asOf: "v58.0.0",
     },
     showcases: [
       {
@@ -85,7 +85,7 @@ export default defineProduct({
         title: "Search the whole document",
         body: "Every match names its page; search runs on your computer, with no model.",
         caption: "The sample agreement that comes with PageWise.",
-        asOf: "v57.0.0",
+        asOf: "v58.0.0",
       },
       {
         kind: "chart",
@@ -168,7 +168,7 @@ export default defineProduct({
               "Or use Ollama on your machine.",
               "A key goes only to the service it was entered for. It is kept in the system’s credential store, or on macOS in a file only you can read.",
             ],
-            asOf: "v57.0.0",
+            asOf: "v58.0.0",
           },
           {
             title: "Can it miss something?",
@@ -177,7 +177,7 @@ export default defineProduct({
               "In the background, PageWise reads at most 50 pages that have no text; the rest are read when needed, or all at once with “Read pages with no text”.",
               "A single question recognises up to 10 scanned pages by default, and a sentence stating something is absent ends with a “not in the document” mark.",
             ],
-            asOf: "v57.0.0",
+            asOf: "v58.0.0",
           },
           {
             title: "Can a found citation still be wrong?",
@@ -185,10 +185,10 @@ export default defineProduct({
             steps: [
               "The Quick tasks model then reads up to 40 cited sentences again. In its test with Qwen 2.5 7B, 20 of 240 wrong ones got through and 12 of 248 right ones were marked.",
               "When a quote does not hold, the assistant gets one extra step in the same answer to re-read the page and correct the sentence.",
-              "A prohibition with an exception, such as “without consent”, is intentionally left unjudged to avoid false alarms, so leaving out a condition can still pass.",
+              "It also checks for conditions left out, such as “in every case” where the page says “only if”. It does not catch every one.",
               "Text read from a scan can be misread, so a citation on a scanned page may say “check the page”.",
             ],
-            asOf: "v57.0.0",
+            asOf: "v58.0.0",
           },
         ],
       },
@@ -215,11 +215,11 @@ export default defineProduct({
       stays: "文件、对话、批注、识别出的文字和 API 密钥都在你的电脑上。没有遥测。",
     },
     releaseHighlights: {
-      version: "v57.0.0",
+      version: "v58.0.0",
       items: [
-        "引文里顺带说了别的事时，正确的回答不再被误标成错的。",
-        "打了字还没发出去，退出或换一份文档再回来，都还在。",
-        "读不出文字的文档不再打不开，会改从画面上识别文字。",
+        "回答和页面并排显示。鼠标移到引用上，原文里的那几个字就会亮起来。",
+        "以前读出来全是 � 的中日韩 PDF，现在能搜索、复制和提问了。",
+        "文件开着时改名或挪走，不再丢掉最后一处批注；回答中途断了，也会说明。",
       ],
     },
     visual: {
@@ -227,12 +227,12 @@ export default defineProduct({
       label: "PageWise",
       image: {
         src: "/assets/pagewise-analysis-zh.webp",
-        alt: "PageWise 打开一份两页的设备采购与服务协议，助手面板已收起：两条回答写在页边，分别对着供货范围和 2,240,000 元总价，均标为已核对；页面底部是提问的小输入条。",
+        alt: "PageWise 左边是一份两页的设备采购与服务协议，右边是“买了什么，一共多少钱？”的回答。第二条引用上的卡片写着“已核对 — 原文在第 1 页找到”，左边表格里的 2,240,000 元同时亮起",
         width: 2560,
         height: 1600,
       },
       caption: "示意图：示例协议与预设的回答，引用已与原文核对。",
-      asOf: "v57.0.0",
+      asOf: "v58.0.0",
     },
     showcases: [
       {
@@ -243,7 +243,7 @@ export default defineProduct({
         title: "整份文档都能搜",
         body: "每处匹配都标明页码；搜索在本机进行，不需要模型。",
         caption: "示例协议，内容为虚构。",
-        asOf: "v57.0.0",
+        asOf: "v58.0.0",
       },
       {
         kind: "chart",
@@ -326,7 +326,7 @@ export default defineProduct({
               "也可以直接使用本机的 Ollama。",
               "密钥只用于它对应的服务地址，存在 Windows 凭据管理器或 Linux Secret Service 里，macOS 上是一个只有你能读的文件。系统不让存时，只留到应用关闭。",
             ],
-            asOf: "v57.0.0",
+            asOf: "v58.0.0",
           },
           {
             title: "会漏掉内容吗？",
@@ -335,7 +335,7 @@ export default defineProduct({
               "后台最多识别 50 页没有文字的扫描页，其余用到时再识别，也可以点“识别无文字页面”一次做完。",
               "一次提问默认最多识别 10 页。说文档里没有某件事的句子，末尾会标“文档未提及”。",
             ],
-            asOf: "v57.0.0",
+            asOf: "v58.0.0",
           },
           {
             title: "找到原文的引用还会错吗？",
@@ -343,10 +343,10 @@ export default defineProduct({
             steps: [
               "回答写完后，快速任务模型把带引用的句子对照原文再读一遍，最多 40 句。用 Qwen 2.5 7B 自测时，240 句错的漏掉 20 句，248 句对的误标 12 句。",
               "引文对不上时，助手会在同一条回答里多走一步，重读那一页后改写这句话。",
-              "带例外条件的禁令（如“未经同意不得转让”）不自动判断，免得误报；回答漏掉前提条件时，可能发现不了。",
+              "回答漏掉前提条件时也会查，比如原文是“仅在某种情况下”，回答说成“一律”；但不是每一处都查得出来。",
               "扫描页识别出来的文字可能有误读，这类引用会标为“请看原页”。",
             ],
-            asOf: "v57.0.0",
+            asOf: "v58.0.0",
           },
         ],
       },

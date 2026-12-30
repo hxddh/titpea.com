@@ -36,12 +36,12 @@ export default defineProduct({
     },
     stack: ["Python", "GitHub Actions"],
     releaseHighlights: {
-      version: "v0.26.3",
-      written: "2026-11-12",
+      version: "v0.27.0",
+      written: "2026-12-29",
       items: [
-        "A wrong model key now stops the run at once, instead of trying every other model with it.",
-        "A model that is not available is still skipped for the next one.",
-        "`validate` now warns when a day publishes in English only because its Chinese half failed.",
+        "The daily is now written from pages it has read, not from their titles. A fact stays only if its quote is on the page.",
+        "A quiet day makes a short report. Links it could not open are listed as not read.",
+        "A link covered in the last 14 days is not reported again.",
       ],
     },
     commands: {
@@ -99,7 +99,7 @@ export default defineProduct({
             body: "No. It collects from free public sources and calls no paid search service; you choose the AI model service.",
             steps: [
               "The setup pinned in the workflow uses GPT-5 Mini to screen sources and draft reports.",
-              "That costs about $2.60 a month, against a $4 budget.",
+              "Its first run in version 0.27 works out to about $5 a month; it has since been set to use less, which is not measured yet.",
               "Its fallback models are free ones.",
             ],
           },
@@ -108,8 +108,9 @@ export default defineProduct({
             body: "On GitHub Actions, daily, weekly and monthly, with reports in English and Chinese. You can also run it on your own computer.",
           },
           {
-            title: "What if a check fails?",
-            body: "The report is still saved, with the missing part repaired or marked. You see the failure in the run’s records, in `validate` and as a GitHub issue.",
+            title: "Can the daily report be wrong?",
+            body: "Yes, but each fact must quote a page it read, and each number must be in that quote; what fails is dropped. The checks do not notice what was left out.",
+            asOf: "v0.27.0",
           },
         ],
       },
@@ -137,11 +138,11 @@ export default defineProduct({
     },
     stack: ["Python", "GitHub Actions"],
     releaseHighlights: {
-      version: "v0.26.3",
+      version: "v0.27.0",
       items: [
-        "AI Gateway 返回密钥无效（HTTP 401）时立即停止，不再空试备用模型。",
-        "模型不可用（HTTP 403/404）仍自动切换下一个备用模型。",
-        "中文部分缺失、仅发布英文的日期，`validate` 会给出警告提示。",
+        "日报现在读过网页才写，不再只凭标题。引文在原网页里找不到的，就删掉。",
+        "没什么新闻的日子，日报就短；打不开的链接会单独列出，注明没读过。",
+        "14 天内报道过的链接，不再重复出现。",
       ],
     },
     commands: {
@@ -196,7 +197,7 @@ export default defineProduct({
             body: "不需要。它只从免费公开来源收集，不调用付费搜索服务；AI 模型服务由你选择。",
             steps: [
               "工作流里固定的配置用 GPT-5 Mini 筛选来源、起草报告。",
-              "每月约 2.60 美元，预算为 4 美元。",
+              "0.27 版首次运行折合每月约 5 美元；之后调低了用量，省下多少还没测。",
               "备用模型都是免费模型。",
             ],
           },
@@ -205,8 +206,9 @@ export default defineProduct({
             body: "在 GitHub Actions 上。日报、周报和月报都是中英双语，中文写得太少时会重写或注明；也可以在本地运行。",
           },
           {
-            title: "校验失败会怎样？",
-            body: "多数情况下会补上或注明缺口，照常提交。失败记录在遥测、`validate` 的警告和 GitHub issue 里。",
+            title: "日报会写错吗？",
+            body: "会，但每条事实都要引用它读过的网页，数字也要在引文里，对不上的就删掉。漏掉了什么，它查不出来。",
+            asOf: "v0.27.0",
           },
         ],
       },

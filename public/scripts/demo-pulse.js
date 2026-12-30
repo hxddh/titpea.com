@@ -1,14 +1,13 @@
 // Pulse demo: the menu-bar lamp and the tray step through a few scenes and
-// loop, as Pulse 44 shows them (EXPERIENCE.md §3–4):
+// loop, as Pulse 51 shows them (EXPERIENCE.md, InboxView.swift):
 // - one lamp everywhere, shape and colour together: solid red needs you,
-//   solid blue with a tick has a result, green ring running,
-//   hollow grey recent, dashed grey detected;
+//   solid blue with a tick has a result, green ring running;
 // - the menu-bar title only while something waits (the count) or while more
 //   than one result is new;
 // - a new wait dims the lamp once, never a running animation (and not at
 //   all under reduced motion);
-// - each scene is the tray opened anew: the most pressing row is first, and
-//   a wait or the first result is a card with its words and its buttons.
+// - each scene is the popover opened anew: the most pressing row is first and
+//   selected. A row is its title, what it came to, then the facts.
 // Scenes come from data-demo-pulse; the still in the HTML is one of them
 // (data-start). It starts once on screen, pauses off screen, and never starts
 // by itself under reduced motion; Pause / Play is always there.
@@ -29,22 +28,20 @@
       li: li,
       lamp: li.querySelector("[data-lamp]"),
       title: li.querySelector("[data-title]"),
-      meta: li.querySelector("[data-meta]"),
-      chip: li.querySelector("[data-chip]"),
-      quote: li.querySelector("[data-quote]"),
-      facts: li.querySelector("[data-facts]"),
-      actions: li.querySelector("[data-actions]"),
+      lines: ["chip", "headline", "wait", "meta", "changes"].map(function (key) {
+        return { key: key, el: li.querySelector("[data-" + key + "]") };
+      }),
     };
   });
-  var STATES = ["waiting", "done", "running", "stalled", "recent", "process"];
+  var STATES = ["waiting", "done", "running", "idle"];
   function setState(el, prefix, state) {
     STATES.forEach(function (s) {
       el.classList.toggle(prefix + s, s === state);
     });
   }
-  // Each scene's time on screen, in milliseconds: a card stays longer.
+  // Each scene's time on screen, in milliseconds: one with more to read stays longer.
   var hold = function (scene) {
-    return scene.rows[0].actions ? 4200 : 2600;
+    return scene.lamp === "running" ? 2600 : 4200;
   };
 
   function show(i) {
@@ -60,33 +57,12 @@
     scene.rows.forEach(function (row, r) {
       var el = rows[r];
       if (!el) return;
-      var hasActions = Array.isArray(row.actions) && row.actions.length > 0;
       setState(el.li, "pulse-row-", row.state);
       setState(el.lamp, "pulse-lamp-", row.state);
-      el.li.classList.toggle("is-card", hasActions);
       el.title.textContent = row.title;
-      if (el.meta) el.meta.textContent = row.meta || "";
-      if (el.chip) el.chip.textContent = row.chip || "";
-      [
-        [el.quote, row.quote],
-        [el.facts, row.facts],
-      ].forEach(function (line) {
-        if (!line[0]) return;
-        line[0].textContent = line[1] || "";
-        line[0].hidden = !line[1];
+      el.lines.forEach(function (line) {
+        if (line.el) line.el.textContent = row[line.key] || "";
       });
-      if (el.actions) {
-        el.actions.hidden = !hasActions;
-        if (hasActions) {
-          el.actions.textContent = "";
-          row.actions.forEach(function (label, idx) {
-            var span = document.createElement("span");
-            span.className = "pulse-action-chip" + (idx === 0 ? " is-primary" : "");
-            span.textContent = label;
-            el.actions.appendChild(span);
-          });
-        }
-      }
     });
     // A new wait: the lamp dims once.
     if (scene.lamp === "waiting" && before.lamp !== "waiting" && !reduce.matches) {
