@@ -41,9 +41,9 @@
   "oprobe": {
     "repo": "hxddh/oprobe",
     "version": "v18.2.0",
-    "published": "2026-12-29",
+    "published": "2026-12-30",
     "history": [
-      { "version": "v18.2.0", "published": "2026-12-29", "title": "oprobe 18.2.0" },
+      { "version": "v18.2.0", "published": "2026-12-30", "title": "oprobe 18.2.0" },
       { "version": "v18.1.0", "published": "2026-12-29", "title": "oprobe 18.1.0" },
       { "version": "v18.0.0", "published": "2026-12-28", "title": "oprobe 18.0.0" },
       { "version": "v17.0.0", "published": "2026-12-27", "title": "oprobe 17.0.0" },
@@ -54,14 +54,14 @@
   "corecut": {
     "repo": "hxddh/corecut",
     "history": [
-      { "version": "v13.2.0", "published": "2026-12-29", "title": "Corecut 13.2.0" },
+      { "version": "v13.2.0", "published": "2026-12-30", "title": "Corecut 13.2.0" },
       { "version": "v13.1.0", "published": "2026-12-29", "title": "Corecut 13.1.0" },
       { "version": "v13.0.0", "published": "2026-12-27", "title": "Corecut 13.0.0" },
       { "version": "v12.0.0", "published": "2026-12-26", "title": "Corecut 12.0.0" },
       { "version": "v11.0.0", "published": "2026-12-26", "title": "Corecut 11.0.0" }
     ],
     "version": "v13.2.0",
-    "published": "2026-12-29",
+    "published": "2026-12-30",
     "notes": { "url": "https://github.com/hxddh/corecut/releases/tag/v13.2.0" }
   },
   "storageops": {
@@ -78,16 +78,16 @@
   },
   "httpmon": {
     "repo": "hxddh/https-traffic-inspector",
-    "version": "v5.2.0",
-    "published": "2026-12-15",
+    "version": "v5.3.0",
+    "published": "2026-12-30",
     "history": [
+      { "version": "v5.3.0", "published": "2026-12-30", "title": "v5.3.0" },
       { "version": "v5.2.0", "published": "2026-12-15", "title": "v5.2.0" },
       { "version": "v5.1.0", "published": "2026-12-02", "title": "v5.1.0" },
       { "version": "v5.0.2", "published": "2026-12-02", "title": "v5.0.2" },
-      { "version": "v5.0.1", "published": "2026-12-02", "title": "v5.0.1" },
-      { "version": "v5.0.0", "published": "2026-11-20", "title": "v5.0.0" }
+      { "version": "v5.0.1", "published": "2026-12-02", "title": "v5.0.1" }
     ],
-    "notes": { "url": "https://github.com/hxddh/https-traffic-inspector/releases/tag/v5.2.0" }
+    "notes": { "url": "https://github.com/hxddh/https-traffic-inspector/releases/tag/v5.3.0" }
   },
   "lenslet": {
     "repo": "hxddh/lenslet",
@@ -157,16 +157,16 @@
   },
   "agent-radar": {
     "repo": "hxddh/agent-radar",
-    "version": "v0.26.3",
-    "published": "2026-10-07",
+    "version": "v0.27.0",
+    "published": "2026-12-30",
     "history": [
+      { "version": "v0.27.0", "published": "2026-12-30", "title": "Agent Radar v0.27.0" },
       { "version": "v0.26.3", "published": "2026-10-07", "title": "Agent Radar v0.26.3" },
       { "version": "v0.26.2", "published": "2026-10-07", "title": "Agent Radar v0.26.2" },
       { "version": "v0.26.1", "published": "2026-10-02", "title": "Agent Radar v0.26.1" },
-      { "version": "v0.26.0", "published": "2026-09-30", "title": "Agent Radar v0.26.0" },
-      { "version": "v0.25.1", "published": "2026-09-30", "title": "Agent Radar v0.25.1" }
+      { "version": "v0.26.0", "published": "2026-09-30", "title": "Agent Radar v0.26.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/agent-radar/releases/tag/v0.26.3" }
+    "notes": { "url": "https://github.com/hxddh/agent-radar/releases/tag/v0.27.0" }
   },
   "pressrun": {
     "repo": "hxddh/pressrun",
