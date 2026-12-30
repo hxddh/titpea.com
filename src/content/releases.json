@@ -14,16 +14,16 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v62.0.0",
+    "version": "v64.0.0",
     "published": "2026-12-30",
     "history": [
+      { "version": "v64.0.0", "published": "2026-12-30", "title": "v64.0.0" },
+      { "version": "v63.0.0", "published": "2026-12-30", "title": "v63.0.0" },
       { "version": "v62.0.0", "published": "2026-12-30", "title": "v62.0.0" },
       { "version": "v61.0.0", "published": "2026-12-30", "title": "v61.0.0" },
-      { "version": "v60.0.0", "published": "2026-12-29", "title": "v60.0.0" },
-      { "version": "v59.0.0", "published": "2026-12-29", "title": "v59.0.0" },
-      { "version": "v58.5.0", "published": "2026-12-28", "title": "v58.5.0" }
+      { "version": "v60.0.0", "published": "2026-12-29", "title": "v60.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v62.0.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v64.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
@@ -118,16 +118,16 @@
   },
   "pulse": {
     "repo": "hxddh/Pulse",
-    "version": "v51.0.0",
+    "version": "v52.0.0",
     "published": "2026-12-30",
     "history": [
+      { "version": "v52.0.0", "published": "2026-12-30", "title": "Pulse 52.0.0" },
       { "version": "v51.0.0", "published": "2026-12-30", "title": "Pulse 51.0.0" },
       { "version": "v50.0.0", "published": "2026-12-29", "title": "Pulse 50.0.0" },
       { "version": "v49.0.0", "published": "2026-12-26", "title": "Pulse 49.0.0" },
-      { "version": "v48.0.0", "published": "2026-12-25", "title": "Pulse 48.0.0" },
-      { "version": "v47.0.0", "published": "2026-12-25", "title": "Pulse 47.0.0" }
+      { "version": "v48.0.0", "published": "2026-12-25", "title": "Pulse 48.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v51.0.0" }
+    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v52.0.0" }
   },
   "readout": {
     "repo": "hxddh/readout",
@@ -170,16 +170,16 @@
   },
   "pressrun": {
     "repo": "hxddh/pressrun",
-    "version": "v1.2.1",
+    "version": "v1.2.2",
     "published": "2026-12-30",
     "history": [
+      { "version": "v1.2.2", "published": "2026-12-30", "title": "pressrun v1.2.2" },
       { "version": "v1.2.1", "published": "2026-12-30", "title": "pressrun v1.2.1" },
       { "version": "v1.2.0", "published": "2026-12-29", "title": "pressrun v1.2.0" },
       { "version": "v1.1.0", "published": "2026-12-29", "title": "pressrun v1.1.0" },
-      { "version": "v1.0.0", "published": "2026-12-25", "title": "pressrun v1.0.0" },
-      { "version": "v0.5.1", "published": "2026-12-24", "title": "pressrun v0.5.1" }
+      { "version": "v1.0.0", "published": "2026-12-25", "title": "pressrun v1.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pressrun/releases/tag/v1.2.1" }
+    "notes": { "url": "https://github.com/hxddh/pressrun/releases/tag/v1.2.2" }
   },
   "goban": {
     "repo": "hxddh/goban",
