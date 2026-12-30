@@ -38,12 +38,12 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v1.2.0",
+      version: "v1.2.1",
       written: "2026-12-29",
       items: [
-        "Tick a story before its comments are translated, and up to five original HN comments show until the translation comes.",
-        "`status` starts with whether pressrun is running, its last sync and how many stories wait for a translation.",
-        "`radar` with a topic puts stories named after it first.",
+        "`audit` prefers comments that spell a name with the capitals you typed, so `Linear` no longer returns linear algebra.",
+        "A story that Zeli never translates is no longer checked after two weeks, and its block says so.",
+        "Two rare ways to lose a tick, or a bookmark you removed, are closed.",
       ],
     },
     commands: {
@@ -117,7 +117,7 @@ export default defineProduct({
           {
             title: "What language is the briefing in?",
             body: "Chinese: each story shows Zeli’s Chinese title and summary, with the original English title under it. A story with no Chinese version falls back to English.",
-            asOf: "v1.2.0",
+            asOf: "v1.2.1",
           },
           {
             title: "Which tools does the MCP server have, and do they work offline?",
@@ -126,7 +126,7 @@ export default defineProduct({
               "`hn_skeptic_audit` queries a library, service, URL or CVE (180 days by default).",
               "`hn_recent_radar` lists `all`, `show`, `papers` or `ratioed` threads (14 days by default).",
             ],
-            asOf: "v1.2.0",
+            asOf: "v1.2.1",
           },
           {
             title: "Can I read it in Obsidian?",
@@ -160,11 +160,11 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v1.2.0",
+      version: "v1.2.1",
       items: [
-        "勾选的帖子还没有评论译文时，先显示最多五条 HN 原文评论，等译文来了再换。",
-        "`status` 先说有没有在运行、上次什么时候同步、还有几篇在等译文。",
-        "`radar` 按主题查时，标题里点到这个主题的排在前面。",
+        "`audit` 会优先找大小写和你输入的一致的评论，查 `Linear` 不再搜出线性代数。",
+        "Zeli 一直没翻译的帖子，两周后不再反复查，并会在那里写明。",
+        "补上了两处少见的漏洞：勾选没被发现，或移出的收藏又回来。",
       ],
     },
     commands: {
@@ -238,7 +238,7 @@ export default defineProduct({
           {
             title: "晨报是什么语言？",
             body: "中文：每篇帖子显示 Zeli 的中文标题和摘要，下方附英文原标题；没有中文版本的帖子显示英文。",
-            asOf: "v1.2.0",
+            asOf: "v1.2.1",
           },
           {
             title: "MCP 服务有哪些工具？离线能用吗？",
@@ -247,7 +247,7 @@ export default defineProduct({
               "`hn_skeptic_audit` 查询库、服务、URL 或 CVE（默认回溯 180 天）。",
               "`hn_recent_radar` 列出 `all`、`show`、`papers` 或 `ratioed` 讨论（默认 14 天）。",
             ],
-            asOf: "v1.2.0",
+            asOf: "v1.2.1",
           },
           {
             title: "能在 Obsidian 里读吗？",

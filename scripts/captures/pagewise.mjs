@@ -1,5 +1,5 @@
 // PageWise: its own UI harness on the sample document it ships
-// (src-tauri/resources/sample.pdf), with a scripted answer in the margin.
+// (src-tauri/resources/sample.pdf), with a scripted answer beside the page.
 //
 //   (pagewise checkout at a release tag) npm ci && npm run dev
 //   APP_REPO=../pagewise node scripts/captures/pagewise.mjs      # English
@@ -128,11 +128,11 @@ const answer =
   chunk({}, "stop") +
   done;
 
-// SCENE=1 takes only Home's picture: the same answer in a window small enough
-// that the page, the answer and the question bar fill half a row.
+// SCENE=1 takes only Home's picture: the same answer in the smallest window
+// where it still stands beside the page (58.0), the page at 100%.
 const scene = process.env.SCENE === "1";
-const size = scene ? { width: 760, height: 590 } : { width: 1280, height: 800 };
-const page = await browser.newPage({ viewport: size, deviceScaleFactor: scene ? 3 : 2 });
+const size = scene ? { width: 1000, height: 776 } : { width: 1280, height: 800 };
+const page = await browser.newPage({ viewport: size, deviceScaleFactor: scene ? 2.4 : 2 });
 await page.addInitScript(installTauriMock, {
   pdfB64: bytes.toString("base64"),
   doc,
@@ -166,17 +166,20 @@ await page.route("**/chat/completions", (route) => {
     body: turn === 1 ? read : answer,
   });
 });
-// Two steps out, so the table's total and the margin's cards share the window.
-for (let step = 0; step < 2; step += 1) await page.keyboard.press("Control+Minus");
+// Steps out, so the table's total and the answer share the window.
+for (let step = 0; step < (scene ? 4 : 2); step += 1) await page.keyboard.press("Control+Minus");
 await page.waitForTimeout(800);
+// The question bar rests as one word; / opens it.
+await page.keyboard.press("/");
 const composer = page.getByRole("textbox", { name: text.ask });
 await composer.click();
 await composer.fill(text.question);
 await page.keyboard.press("Enter");
 await page.waitForTimeout(5000);
 await page.evaluate(() => document.activeElement?.blur());
-await page.mouse.move(5, size.height - 5);
-await page.waitForTimeout(400);
+// Pointing at the total's citation shows its card and lights its words on the page.
+await page.locator("sup button, button sup, [class*=cite]").last().hover();
+await page.waitForTimeout(1200);
 await save(text.names[scene ? 2 : 0]);
 if (scene) {
   await browser.close();

@@ -38,12 +38,12 @@ export default defineProduct({
         "Traffic shows in your terminal and is saved only to a session you start; a run’s temporary CA key never touches disk.",
     },
     releaseHighlights: {
-      version: "v5.2.0",
-      written: "2026-12-19",
+      version: "v5.3.0",
+      written: "2026-12-29",
       items: [
-        "A failed request says where it stopped, from the DNS lookup to reading the answer, and how long each step took.",
-        "When an answer is cut short, it says who hung up and how much had arrived; `--diagnose` lists them.",
-        "`query --id` puts the server’s own timings beside httpmon’s, so you can tell a slow server from a slow network.",
+        "A download the server cuts short now fails for the command too. Before, `curl` could report success on half a file.",
+        "Model calls are spelled out: tool calls with their arguments, reasoning, tokens and speed, for OpenAI, Anthropic, Gemini and Ollama formats.",
+        "`--diagnose` groups requests by endpoint. Two places where a credential could be recorded unmasked are closed.",
       ],
     },
     commands: {
@@ -108,6 +108,10 @@ export default defineProduct({
           {
             title: "Output for agents",
             body: "Outside a terminal each exchange is one line, and `httpmon mcp` lets a coding agent read your sessions.",
+          },
+          {
+            title: "Model calls, spelled out",
+            body: "For OpenAI, Anthropic, Gemini and Ollama formats it puts the streamed answer together, with its tool calls, tokens and speed.",
           },
         ],
       },
@@ -174,11 +178,11 @@ export default defineProduct({
       stays: "流量显示在终端，只有你开了会话才保存；每次运行的临时 CA 私钥从不写入磁盘。",
     },
     releaseHighlights: {
-      version: "v5.2.0",
+      version: "v5.3.0",
       items: [
-        "请求失败时，写明停在哪一步（DNS、建连、TLS、发送、等待或读取），以及走到那里用了多久。",
-        "响应没收完整时，写明是哪一方断开、收到了多少字节；`--diagnose` 可以单独列出。",
-        "`query --id` 把服务器自己报的计时和 httpmon 的并排显示；导出的 HAR 保留 TLS 信息。",
+        "服务器中途断开的下载，现在命令这边也会失败。以前 `curl` 可能只拿到半个文件，却报告成功。",
+        "大模型的调用列得更清楚：调了什么工具、传了什么参数、推理过程、token 数和速度，支持 OpenAI、Anthropic、Gemini 和 Ollama 的格式。",
+        "`--diagnose` 按接口汇总请求。另修好两处可能把凭据原样记下的地方。",
       ],
     },
     commands: {
@@ -240,6 +244,10 @@ export default defineProduct({
           {
             title: "给 Agent 的输出",
             body: "输出不在终端里显示时，每次请求只占一行；`httpmon mcp` 让编码 Agent 直接查会话。",
+          },
+          {
+            title: "看懂大模型的调用",
+            body: "OpenAI、Anthropic、Gemini 和 Ollama 格式的流式回答会拼成整段，并列出工具调用、token 数和速度。",
           },
         ],
       },

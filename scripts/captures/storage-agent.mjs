@@ -1,5 +1,5 @@
 // Storage Agent's own window on the storage it brings along to try (its Sandbox
-// connection): the check with its fixes, one fix before it is applied, a
+// connection): the check with its fixes, the plan for all of them before it runs, a
 // Parquet file opened in place, and an SQL query on it. No cloud account and no AI model are needed.
 //   SAGENT=./sagent OUT=/tmp/sa node scripts/captures/storage-agent.mjs [en|zh]
 // `sagent` is the release's own program, unpacked (sagent-linux-x64.tar.gz).
@@ -62,10 +62,13 @@ try {
   await fix.waitFor();
   await save("audit");
 
-  await fix.click();
-  // The fix is taken from close up: the dialog, without the window behind it.
+  // All four at once: the plan is taken from close up, the dialog without the
+  // window behind it, with its first step open and its last one folded.
+  await page.getByText(/^(Fix all 4|一次修复 4 项)$/).click();
   const dialog = page.getByRole("dialog");
-  await dialog.locator("summary", { hasText: "Terraform" }).click();
+  const changes = dialog.locator("summary", { hasText: /^(What changes|改动内容)$/ });
+  await changes.last().click();
+  await changes.first().click();
   await page.waitForTimeout(1200);
   // Square corners, or the window shows through them; the site rounds the picture.
   await dialog.evaluate((node) => (node.style.borderRadius = "0"));
@@ -74,6 +77,8 @@ try {
   await page.reload();
   await page.addStyleTag({ content: css });
 
+  // The window opens again where it was: back to the files.
+  await tab(/^\s*(Files|文件)\s*(⌘1)?\s*$/).click();
   for (const name of ["warehouse", "orders_delta", "part-00000.parquet"]) {
     await page.getByText(name, { exact: true }).last().click();
     await page.waitForTimeout(900);

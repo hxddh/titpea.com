@@ -5,7 +5,7 @@ import { defineProduct } from "../schema";
 // Facts: the repo's README at the tag and the source (src/engine/ for the checks,
 // fixes and restoring, src/drivers/ for the clouds, src/change/ for approval),
 // tried with the release's own Linux build on its Sandbox: check, fix, undo and the
-// record of changes in the window, all at v61.0.0. Since v61 every write is a change
+// record of changes in the window, all at v62.0.0. Since v61 every write is a change
 // that is shown, checked again and recorded (src/change/); the Agent has no shell.
 export default defineProduct({
   slug: "storage-agent-workbench",
@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v61.0.0",
+      version: "v62.0.0",
       written: "2026-12-29",
       items: [
-        "Every change takes one path: you see it, confirm it, and it is recorded. It stops if someone changed the data meanwhile.",
-        "It starts empty, so connect your storage again. Roll back v60 snapshots with v60 before you upgrade.",
-        "Its writes were tested on simulated clouds only, so try them on a test bucket first.",
+        "Fix every finding of a bucket at once: one plan, approved once. It stops at the first failure, then checks the result again.",
+        "With v61 and Tencent COS, check your connection: an address that names a bucket sent every request there, deletes included. If you switched AI provider, replace the old key.",
+        "The size and trend of a whole AWS, OSS or COS bucket come from the cloud’s own monitoring. Baidu BOS is experimental.",
       ],
     },
     visual: {
@@ -59,29 +59,29 @@ export default defineProduct({
       label: "Storage Agent",
       image: {
         src: "/assets/storage-agent-audit-en.webp",
-        alt: "Storage Agent’s window on its sample store: the bucket prod-datalake scores 41 out of 100, with two critical, two high and one medium finding. Four have a Preview Safe Fix button, and it would score 97 after them; Files, Insights and Guard are on the left",
+        alt: "Storage Agent’s window on its sample store: the bucket prod-datalake scores 49 out of 100, with two critical, two high and one medium finding. Four have a Preview Safe Fix button, one button fixes all four, and it would score 97 after them; Files, Insights and Guard are on the left",
         width: 2560,
         height: 1600,
       },
       caption: "The check on the sample store that comes with it.",
-      asOf: "v61.0.0",
+      asOf: "v62.0.0",
     },
     showcases: [
       {
         src: "/assets/storage-agent-fix-en.webp",
-        alt: "A dialog titled “Turn on all four Block Public Access settings in prod-datalake”, marked Waiting: two settings about to change from false to true, as a coloured difference; the same change as Terraform; and the buttons Cancel and Apply",
+        alt: "A plan titled “Fix 4 audit findings”, marked Waiting: three steps, each with a tick box. The first is open and shows two settings changing from false to true; the third is outlined in red because it removes data. Below are Cancel and Run 3 steps",
         width: 1092,
-        height: 1092,
-        asOf: "v61.0.0",
-        title: "See the change before it is made",
-        body: "Every fix shows the difference and the same change as Terraform. The old setting is kept, so you can undo it.",
+        height: 1248,
+        asOf: "v62.0.0",
+        title: "See the whole plan before it runs",
+        body: "Each step shows its difference and the same change as Terraform; untick what you do not want. Afterwards it checks again, and you can undo the plan.",
       },
       {
         src: "/assets/storage-agent-sql-en.webp",
         alt: "The SQL Query tab beside a folder of four Parquet files: a query that adds up the paid orders of part-00000.parquet by region, and its result, four regions with 12 orders each and totals from 3078 down to 2778",
         width: 2560,
         height: 1600,
-        asOf: "v61.0.0",
+        asOf: "v62.0.0",
         title: "Query a Parquet file where it lies",
         body: "Look at its rows, or ask in SQL, without downloading it first; say it in plain words, and it writes the SQL. CSV, JSON lines and gzipped logs work too; a query reads one file, up to 5,000 rows.",
       },
@@ -116,7 +116,7 @@ export default defineProduct({
         items: [
           {
             title: "Where the money goes",
-            body: "A map of your folders by size, with old versions, unfinished uploads and the small files a cheaper class bills as larger ones.",
+            body: "The size and trend of the whole bucket, then a map of its folders, with old versions, unfinished uploads and small files billed as larger ones.",
           },
           {
             title: "Lakehouse tables",
@@ -150,16 +150,16 @@ export default defineProduct({
             title: "Can it change or delete my data?",
             body: "Yes, whatever your cloud login can, but you see each risky change before it happens. Settings can be put back; deleted files only if the bucket keeps versions.",
             steps: [
-              "A check only reads: up to 100 buckets at a time, and the first 1,000 files in each.",
+              "A check only reads: up to 100 buckets at a time, with their settings and the first 1,000 files in each.",
               "The Agent cannot run commands or write files. It proposes a change, and only you can apply it; nothing switches this off.",
               "Its writes have been tested on simulated clouds only so far. Try a test bucket first, and where nothing may change, use a read-only login.",
             ],
-            asOf: "v61.0.0",
+            asOf: "v62.0.0",
           },
           {
             title: "Do I need an AI model?",
             body: "No, everything in the window works without one. To ask the Agent questions, connect Anthropic, OpenAI, Gemini, DeepSeek, any OpenAI-compatible service, or a local Ollama model, which keeps it all on your computer.",
-            asOf: "v61.0.0",
+            asOf: "v62.0.0",
           },
           {
             title: "Is there a desktop app?",
@@ -168,7 +168,7 @@ export default defineProduct({
               "It is not notarized by Apple. If macOS blocks the first launch, allow it in System Settings → Privacy & Security.",
               "It keeps its files in `~/.storage-agent` too, so it shares connections and saved keys with the command.",
             ],
-            asOf: "v61.0.0",
+            asOf: "v62.0.0",
           },
         ],
       },
@@ -198,11 +198,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v61.0.0",
+      version: "v62.0.0",
       items: [
-        "所有改动走同一条路：先给你看，确认后才做，并留下记录。中途数据被别人改过，就停下来。",
-        "升级后是空的，要重新连接存储。v60 的快照请先用 v60 回滚，再升级。",
-        "写操作只在模拟的云上测过，请先拿测试用的桶试。",
+        "一个桶查出的问题可以一次修完：列成一份计划，只确认一次。哪步失败就停在哪步，做完再复查。",
+        "在 61 版里用过腾讯云 COS 的，请检查连接：地址里写了桶名的话，所有请求都会发到那个桶，包括删除。换过 AI 服务商的，请更换旧密钥。",
+        "AWS、OSS、COS 整个桶的大小和走势，直接取自云上的监控数据。百度云 BOS 可以试用。",
       ],
     },
     visual: {
@@ -210,29 +210,29 @@ export default defineProduct({
       label: "Storage Agent",
       image: {
         src: "/assets/storage-agent-audit-zh.webp",
-        alt: "Storage Agent 打开自带的示例存储：prod-datalake 得 41 分（满分 100），有两个严重、两个高风险和一个中等问题，修复后预计 97 分。其中四个右边有修复按钮，比如“打开全部 4 项保护”。左侧是文件、洞察和治理",
+        alt: "Storage Agent 打开自带的示例存储：prod-datalake 得 49 分（满分 100），有两个严重、两个高风险和一个中等问题，修复后预计 97 分。其中四个右边有修复按钮，上方还有“一次修复 4 项”。左侧是文件、洞察和治理",
         width: 2560,
         height: 1600,
       },
       caption: "给自带的示例存储体检。",
-      asOf: "v61.0.0",
+      asOf: "v62.0.0",
     },
     showcases: [
       {
         src: "/assets/storage-agent-fix-zh.webp",
-        alt: "“修改公共访问阻止”对话框，标着“待确认”：两项设置将从 false 改为 true，以彩色差异列出，下面是同一改动的 Terraform，底部有“取消”和“确认执行”两个按钮",
+        alt: "“修复体检发现的 4 项问题”计划，标着“待确认”：共三步，每步前有勾选框。第一步展开，列出两项设置从 false 改为 true；第三步会删除数据，用红框标出。底部有“取消”和“执行 3 步”两个按钮",
         width: 1092,
-        height: 1092,
-        asOf: "v61.0.0",
-        title: "改动之前，先看清楚",
-        body: "每次修复都先列出差异，以及对应的 Terraform。原来的设置会留底，可以撤销。",
+        height: 1196,
+        asOf: "v62.0.0",
+        title: "改动之前，先看完整份计划",
+        body: "每一步都列出差异和对应的 Terraform，不想做的取消勾选。做完会再查一遍，也可以整份撤销。",
       },
       {
         src: "/assets/storage-agent-sql-zh.webp",
         alt: "左边是四个 Parquet 文件，右边是“SQL 查询”页，用一条查询按地区汇总已付款的订单。结果列在下面：四个地区各 12 单，总额从 3078 到 2778",
         width: 2560,
         height: 1600,
-        asOf: "v61.0.0",
+        asOf: "v62.0.0",
         title: "Parquet 文件原地查询",
         body: "不用下载就能看里面的行，或写 SQL 查询；说一句想查什么，它也能替你写。CSV、JSONL 和压缩过的日志也可以；一次查一个文件，最多读 5,000 行。",
       },
@@ -267,7 +267,7 @@ export default defineProduct({
         items: [
           {
             title: "钱花在哪里",
-            body: "按大小把文件夹画成一张图，标出旧版本、没传完的上传，以及换到低价类别后反而按更大尺寸计费的小文件。",
+            body: "先看整个桶多大、涨得多快，再按大小把文件夹画成一张图，标出旧版本、没传完的上传，以及按更大尺寸计费的小文件。",
           },
           {
             title: "湖仓表",
@@ -301,16 +301,16 @@ export default defineProduct({
             title: "它会改动或删掉我的数据吗？",
             body: "会，你的云账号能做的，它都能做，但有风险的改动会先给你看。设置改了能撤销；删掉的文件，桶开了版本控制才找得回来。",
             steps: [
-              "体检只读取，不改动；一次最多查 100 个桶，每个桶看前 1,000 个文件。",
+              "体检只读取，不改动；一次最多查 100 个桶，看它们的设置和前 1,000 个文件。",
               "Agent 不能运行命令，也不能写本地文件。它只能提出改动，由你确认才执行，这一点关不掉。",
               "写操作目前只在模拟的云上测过，请先拿测试用的桶试。不容改动的地方，请用只读的登录。",
             ],
-            asOf: "v61.0.0",
+            asOf: "v62.0.0",
           },
           {
             title: "一定要接 AI 模型吗？",
             body: "不用，窗口里的功能没有模型也都能用。想问 Agent，可以接 Anthropic、OpenAI、Gemini、DeepSeek、任何兼容 OpenAI 的服务，或本机的 Ollama 模型；用本机模型，内容不会离开你的电脑。",
-            asOf: "v61.0.0",
+            asOf: "v62.0.0",
           },
           {
             title: "有桌面应用吗？",
@@ -319,7 +319,7 @@ export default defineProduct({
               "它没有经过 Apple 公证。第一次打开被拦下时，在“系统设置 → 隐私与安全性”里允许。",
               "它的文件同样放在 `~/.storage-agent`，和命令行共用连接和保存的密钥。",
             ],
-            asOf: "v61.0.0",
+            asOf: "v62.0.0",
           },
         ],
       },

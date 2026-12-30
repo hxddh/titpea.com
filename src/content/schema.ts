@@ -271,16 +271,17 @@ export type Visual = VisualBase &
         sections: Array<{
           /** Omit for one ungrouped list, as the tray shows since Pulse 26. */
           title?: string;
-          /** Lamp shape: waiting solid, done solid with a tick, running ring, recent hollow, process dashed. */
+          /** The first row is the one selected; an `idle` one is the fold the idle sessions sit in. */
           rows: MenuBarRow[];
         }>;
+        /** The popover's own foot: the keys it answers to. */
         footnotes: string[];
         /**
          * Optional animation (public/scripts/demo-pulse.js): the menu bar and
          * the tray step through these scenes in order and loop. The fields
          * above are the still shown without JS and under reduced motion. Each
-         * scene is the tray opened anew, so its most pressing row comes first;
-         * all have the same number of rows, and the first one may be a card.
+         * scene is the popover opened anew, so its most pressing row comes first;
+         * all have the same number of rows.
          */
         scenes?: Array<{
           lamp: MenuBarRow["state"];
@@ -303,19 +304,20 @@ export type Visual = VisualBase &
       }
   );
 
+/** A session in Pulse's popover: its title, what it came to, then the facts. The lamp alone says the state. */
 export type MenuBarRow = {
   title: string;
-  /** Second line: project and last step; on a card, the agent and project. */
+  /** What it asks, what it concluded, or the step it is on. */
+  headline?: string;
+  /** The facts: the agent, its project and branch. */
   meta?: string;
-  state: "waiting" | "done" | "running" | "stalled" | "recent" | "process";
-  /** Trailing time: wait length, turn length, or how long ago it ended. */
+  /** Leads the facts in red while it waits ("Asked permission"). */
+  wait?: string;
+  /** Ends the facts once a turn is over: lines added and removed. */
+  changes?: string;
+  state: "waiting" | "done" | "running" | "idle";
+  /** How long ago it last did something. */
   chip?: string;
-  /** A card's quote: the agent's own request, or the last thing it said. */
-  quote?: string;
-  /** A result card's line of facts ("Took 8m · 3 files changed"). */
-  facts?: string;
-  /** A card's buttons, the first one filled, e.g. ["Go to terminal ↩", "Looked at ⌘D"]. */
-  actions?: string[];
 };
 
 export type VisualKind = Visual["kind"];
