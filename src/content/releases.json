@@ -14,42 +14,42 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v64.0.0",
-    "published": "2026-12-30",
+    "version": "v66.0.0",
+    "published": "2026-12-31",
     "history": [
+      { "version": "v66.0.0", "published": "2026-12-31", "title": "v66.0.0" },
+      { "version": "v65.0.0", "published": "2026-12-31", "title": "v65.0.0" },
       { "version": "v64.0.0", "published": "2026-12-30", "title": "v64.0.0" },
       { "version": "v63.0.0", "published": "2026-12-30", "title": "v63.0.0" },
-      { "version": "v62.0.0", "published": "2026-12-30", "title": "v62.0.0" },
-      { "version": "v61.0.0", "published": "2026-12-30", "title": "v61.0.0" },
-      { "version": "v60.0.0", "published": "2026-12-29", "title": "v60.0.0" }
+      { "version": "v62.0.0", "published": "2026-12-30", "title": "v62.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v64.0.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v66.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
-    "version": "v52.0.0",
-    "published": "2026-12-29",
+    "version": "v54.0.0",
+    "published": "2026-12-31",
     "history": [
+      { "version": "v54.0.0", "published": "2026-12-31", "title": "sonde 54.0.0" },
+      { "version": "v53.0.0", "published": "2026-12-31", "title": "sonde 53.0.0" },
       { "version": "v52.0.0", "published": "2026-12-29", "title": "sonde 52.0.0" },
       { "version": "v51.1.0", "published": "2026-12-29", "title": "sonde 51.1.0" },
-      { "version": "v51.0.0", "published": "2026-12-29", "title": "sonde 51.0.0" },
-      { "version": "v50.0.0", "published": "2026-12-28", "title": "sonde 50.0.0" },
-      { "version": "v49.0.0", "published": "2026-12-27", "title": "sonde 49.0.0" }
+      { "version": "v51.0.0", "published": "2026-12-29", "title": "sonde 51.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v52.0.0" }
+    "notes": { "url": "https://github.com/hxddh/sonde/releases/tag/v54.0.0" }
   },
   "oprobe": {
     "repo": "hxddh/oprobe",
-    "version": "v18.2.0",
-    "published": "2026-12-30",
+    "version": "v18.4.0",
+    "published": "2026-12-31",
     "history": [
+      { "version": "v18.4.0", "published": "2026-12-31", "title": "oprobe 18.4.0" },
+      { "version": "v18.3.0", "published": "2026-12-31", "title": "oprobe 18.3.0" },
       { "version": "v18.2.0", "published": "2026-12-30", "title": "oprobe 18.2.0" },
       { "version": "v18.1.0", "published": "2026-12-29", "title": "oprobe 18.1.0" },
-      { "version": "v18.0.0", "published": "2026-12-28", "title": "oprobe 18.0.0" },
-      { "version": "v17.0.0", "published": "2026-12-27", "title": "oprobe 17.0.0" },
-      { "version": "v16.0.0", "published": "2026-12-26", "title": "oprobe 16.0.0" }
+      { "version": "v18.0.0", "published": "2026-12-28", "title": "oprobe 18.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v18.2.0" }
+    "notes": { "url": "https://github.com/hxddh/oprobe/releases/tag/v18.4.0" }
   },
   "corecut": {
     "repo": "hxddh/corecut",
@@ -92,29 +92,29 @@
   "lenslet": {
     "repo": "hxddh/lenslet",
     "tagPrefix": "lenslet-",
-    "version": "v30.0.0",
-    "published": "2026-12-29",
+    "version": "v31.0.0",
+    "published": "2026-12-31",
     "history": [
+      { "version": "v31.0.0", "published": "2026-12-31", "title": "Lenslet 31.0.0" },
       { "version": "v30.0.0", "published": "2026-12-29", "title": "Lenslet 30.0.0" },
       { "version": "v29.0.0", "published": "2026-12-29", "title": "Lenslet 29.0.0" },
       { "version": "v28.0.0", "published": "2026-12-28", "title": "Lenslet 28.0.0" },
-      { "version": "v27.0.0", "published": "2026-12-28", "title": "Lenslet 27.0.0" },
-      { "version": "v26.0.0", "published": "2026-12-26", "title": "Lenslet 26.0.0" }
+      { "version": "v27.0.0", "published": "2026-12-28", "title": "Lenslet 27.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v30.0.0" }
+    "notes": { "url": "https://github.com/hxddh/lenslet/releases/tag/lenslet-v31.0.0" }
   },
   "pagewise": {
     "repo": "hxddh/pagewise",
-    "version": "v58.0.0",
-    "published": "2026-12-30",
+    "version": "v59.0.0",
+    "published": "2026-12-31",
     "history": [
+      { "version": "v59.0.0", "published": "2026-12-31", "title": "v59.0.0" },
       { "version": "v58.0.0", "published": "2026-12-30", "title": "v58.0.0" },
       { "version": "v57.0.0", "published": "2026-12-29", "title": "v57.0.0" },
       { "version": "v56.0.0", "published": "2026-12-28", "title": "v56.0.0" },
-      { "version": "v55.0.0", "published": "2026-12-27", "title": "v55.0.0" },
-      { "version": "v54.0.0", "published": "2026-12-26", "title": "v54.0.0" }
+      { "version": "v55.0.0", "published": "2026-12-27", "title": "v55.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v58.0.0" }
+    "notes": { "url": "https://github.com/hxddh/pagewise/releases/tag/v59.0.0" }
   },
   "pulse": {
     "repo": "hxddh/Pulse",
@@ -183,16 +183,16 @@
   },
   "goban": {
     "repo": "hxddh/goban",
-    "version": "v17.4.0",
-    "published": "2026-12-29",
+    "version": "v17.6.0",
+    "published": "2026-12-31",
     "history": [
+      { "version": "v17.6.0", "published": "2026-12-31", "title": "v17.6.0" },
+      { "version": "v17.5.0", "published": "2026-12-31", "title": "v17.5.0" },
       { "version": "v17.4.0", "published": "2026-12-29", "title": "v17.4.0" },
       { "version": "v17.3.0", "published": "2026-12-29", "title": "v17.3.0" },
-      { "version": "v17.2.0", "published": "2026-12-28", "title": "v17.2.0" },
-      { "version": "v17.1.0", "published": "2026-12-28", "title": "v17.1.0" },
-      { "version": "v17.0.0", "published": "2026-12-27", "title": "v17.0.0" }
+      { "version": "v17.2.0", "published": "2026-12-28", "title": "v17.2.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v17.4.0" }
+    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v17.6.0" }
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",
