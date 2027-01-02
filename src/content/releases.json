@@ -14,16 +14,16 @@
   },
   "storage-agent-workbench": {
     "repo": "hxddh/storage-agent-workbench",
-    "version": "v67.0.0",
+    "version": "v68.0.0",
     "published": "2027-01-01",
     "history": [
+      { "version": "v68.0.0", "published": "2027-01-01", "title": "v68.0.0" },
       { "version": "v67.0.0", "published": "2027-01-01", "title": "v67.0.0" },
       { "version": "v66.0.0", "published": "2026-12-31", "title": "v66.0.0" },
       { "version": "v65.0.0", "published": "2026-12-31", "title": "v65.0.0" },
-      { "version": "v64.0.0", "published": "2026-12-30", "title": "v64.0.0" },
-      { "version": "v63.0.0", "published": "2026-12-30", "title": "v63.0.0" }
+      { "version": "v64.0.0", "published": "2026-12-30", "title": "v64.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v67.0.0" }
+    "notes": { "url": "https://github.com/hxddh/storage-agent-workbench/releases/tag/v68.0.0" }
   },
   "sonde": {
     "repo": "hxddh/sonde",
@@ -118,16 +118,16 @@
   },
   "pulse": {
     "repo": "hxddh/Pulse",
-    "version": "v52.0.0",
-    "published": "2026-12-30",
+    "version": "v53.0.0",
+    "published": "2027-01-02",
     "history": [
+      { "version": "v53.0.0", "published": "2027-01-02", "title": "Pulse 53.0.0" },
       { "version": "v52.0.0", "published": "2026-12-30", "title": "Pulse 52.0.0" },
       { "version": "v51.0.0", "published": "2026-12-30", "title": "Pulse 51.0.0" },
       { "version": "v50.0.0", "published": "2026-12-29", "title": "Pulse 50.0.0" },
-      { "version": "v49.0.0", "published": "2026-12-26", "title": "Pulse 49.0.0" },
-      { "version": "v48.0.0", "published": "2026-12-25", "title": "Pulse 48.0.0" }
+      { "version": "v49.0.0", "published": "2026-12-26", "title": "Pulse 49.0.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v52.0.0" }
+    "notes": { "url": "https://github.com/hxddh/Pulse/releases/tag/v53.0.0" }
   },
   "readout": {
     "repo": "hxddh/readout",
@@ -183,16 +183,16 @@
   },
   "goban": {
     "repo": "hxddh/goban",
-    "version": "v17.6.0",
-    "published": "2026-12-31",
+    "version": "v17.7.0",
+    "published": "2027-01-02",
     "history": [
+      { "version": "v17.7.0", "published": "2027-01-02", "title": "v17.7.0" },
       { "version": "v17.6.0", "published": "2026-12-31", "title": "v17.6.0" },
       { "version": "v17.5.0", "published": "2026-12-31", "title": "v17.5.0" },
       { "version": "v17.4.0", "published": "2026-12-29", "title": "v17.4.0" },
-      { "version": "v17.3.0", "published": "2026-12-29", "title": "v17.3.0" },
-      { "version": "v17.2.0", "published": "2026-12-28", "title": "v17.2.0" }
+      { "version": "v17.3.0", "published": "2026-12-29", "title": "v17.3.0" }
     ],
-    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v17.6.0" }
+    "notes": { "url": "https://github.com/hxddh/goban/releases/tag/v17.7.0" }
   },
   "goban-studio": {
     "repo": "hxddh/goban-studio",

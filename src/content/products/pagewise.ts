@@ -22,10 +22,10 @@ export default defineProduct({
         src: "/assets/pagewise-answer-en.webp",
         width: 2400,
         height: 1862,
-        asOf: "v58.0.0",
+        asOf: "v60.0.0",
         caption: "Illustration",
       },
-      zh: { src: "/assets/pagewise-answer-zh.webp", width: 2400, height: 1862, asOf: "v58.0.0", caption: "示意图" },
+      zh: { src: "/assets/pagewise-answer-zh.webp", width: 2400, height: 1862, asOf: "v60.0.0", caption: "示意图" },
     },
   },
   icon: "/assets/icons/pagewise.webp",
@@ -56,12 +56,12 @@ export default defineProduct({
       stays: "Files, chats, marks, recognised text and API keys stay on your computer. No telemetry.",
     },
     releaseHighlights: {
-      version: "v58.0.0",
-      written: "2026-12-29",
+      version: "v60.0.0",
+      written: "2027-01-01",
       items: [
-        "The answer stands beside the page. Point at a citation, and its words light up in the text.",
-        "Chinese, Japanese and Korean PDFs whose text came out as � can be searched, copied and asked about.",
-        "Renaming a file while it is open no longer loses your last mark or note, and an answer that broke off now says so.",
+        "At the window’s usual size the page moves over when an answer opens, so the two stand side by side. Close the answer, and the page is back.",
+        "Click a mark for its colours, note, Ask, Copy and Delete. Deleting has an Undo.",
+        "Open a copy while the original’s drive is away, and your marks, record, conversation and place are all there.",
       ],
     },
     visual: {
@@ -74,7 +74,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "Illustration: a sample agreement and a scripted answer, checked against the page.",
-      asOf: "v58.0.0",
+      asOf: "v60.0.0",
     },
     showcases: [
       {
@@ -85,7 +85,7 @@ export default defineProduct({
         title: "Search the whole document",
         body: "Every match names its page; search runs on your computer, with no model.",
         caption: "The sample agreement that comes with PageWise.",
-        asOf: "v58.0.0",
+        asOf: "v60.0.0",
       },
       {
         kind: "chart",
@@ -168,7 +168,7 @@ export default defineProduct({
               "Or use Ollama on your machine.",
               "A key goes only to the service it was entered for. It is kept in the system’s credential store, or on macOS in a file only you can read.",
             ],
-            asOf: "v58.0.0",
+            asOf: "v60.0.0",
           },
           {
             title: "Can it miss something?",
@@ -177,7 +177,7 @@ export default defineProduct({
               "In the background, PageWise reads at most 50 pages that have no text; the rest are read when needed, or all at once with “Read pages with no text”.",
               "A single question recognises up to 10 scanned pages by default, and a sentence stating something is absent ends with a “not in the document” mark.",
             ],
-            asOf: "v58.0.0",
+            asOf: "v60.0.0",
           },
           {
             title: "Can a found citation still be wrong?",
@@ -188,7 +188,7 @@ export default defineProduct({
               "It also checks for conditions left out, such as “in every case” where the page says “only if”. It does not catch every one.",
               "Text read from a scan can be misread, so a citation on a scanned page may say “check the page”.",
             ],
-            asOf: "v58.0.0",
+            asOf: "v60.0.0",
           },
         ],
       },
@@ -215,11 +215,11 @@ export default defineProduct({
       stays: "文件、对话、批注、识别出的文字和 API 密钥都在你的电脑上。没有遥测。",
     },
     releaseHighlights: {
-      version: "v58.0.0",
+      version: "v60.0.0",
       items: [
-        "回答和页面并排显示。鼠标移到引用上，原文里的那几个字就会亮起来。",
-        "以前读出来全是 � 的中日韩 PDF，现在能搜索、复制和提问了。",
-        "文件开着时改名或挪走，不再丢掉最后一处批注；回答中途断了，也会说明。",
+        "窗口是平常大小时，打开回答，页面会自己让出位置，两边并排看；关掉回答，页面回到原样。",
+        "点一下批注，就能换颜色、写笔记、提问、复制或删除；删错了可以撤销。",
+        "原文件所在的硬盘没接上时，打开一份副本，批注、记录、对话和读到的位置都在。",
       ],
     },
     visual: {
@@ -232,7 +232,7 @@ export default defineProduct({
         height: 1600,
       },
       caption: "示意图：示例协议与预设的回答，引用已与原文核对。",
-      asOf: "v58.0.0",
+      asOf: "v60.0.0",
     },
     showcases: [
       {
@@ -243,7 +243,7 @@ export default defineProduct({
         title: "整份文档都能搜",
         body: "每处匹配都标明页码；搜索在本机进行，不需要模型。",
         caption: "示例协议，内容为虚构。",
-        asOf: "v58.0.0",
+        asOf: "v60.0.0",
       },
       {
         kind: "chart",
@@ -326,7 +326,7 @@ export default defineProduct({
               "也可以直接使用本机的 Ollama。",
               "密钥只用于它对应的服务地址，存在 Windows 凭据管理器或 Linux Secret Service 里，macOS 上是一个只有你能读的文件。系统不让存时，只留到应用关闭。",
             ],
-            asOf: "v58.0.0",
+            asOf: "v60.0.0",
           },
           {
             title: "会漏掉内容吗？",
@@ -335,7 +335,7 @@ export default defineProduct({
               "后台最多识别 50 页没有文字的扫描页，其余用到时再识别，也可以点“识别无文字页面”一次做完。",
               "一次提问默认最多识别 10 页。说文档里没有某件事的句子，末尾会标“文档未提及”。",
             ],
-            asOf: "v58.0.0",
+            asOf: "v60.0.0",
           },
           {
             title: "找到原文的引用还会错吗？",
@@ -346,7 +346,7 @@ export default defineProduct({
               "回答漏掉前提条件时也会查，比如原文是“仅在某种情况下”，回答说成“一律”；但不是每一处都查得出来。",
               "扫描页识别出来的文字可能有误读，这类引用会标为“请看原页”。",
             ],
-            asOf: "v58.0.0",
+            asOf: "v60.0.0",
           },
         ],
       },

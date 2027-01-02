@@ -47,12 +47,12 @@ export default defineProduct({
     },
     stack: ["S3-compatible"],
     releaseHighlights: {
-      version: "v52.0.0",
-      written: "2026-12-29",
+      version: "v56.0.0",
+      written: "2027-01-01",
       items: [
-        "Time a request spent waiting for your program is no longer blamed on the store. Record older runs again before comparing them.",
-        "Requests that went to another store are named, with the client, its line and how to change it.",
-        "`sonde review` now takes in the whole program, following its imports, or a folder you name.",
+        "A write refused for good, or a read never answered, is now a finding even if your program went on, and `sonde check` fails on it.",
+        "Two days of production logs side by side say which service stopped, began, failed or slowed, and since when.",
+        "Since v53, latency counts only the store’s own time. Record your baselines again before you compare.",
       ],
     },
     visual: {
@@ -115,7 +115,7 @@ export default defineProduct({
         items: [
           {
             title: "Operations, not requests",
-            body: "It recognises multipart uploads, retries, listings, and commits of Iceberg, Delta Lake, Hudi, Paimon, SlateDB and Lance.",
+            body: "It recognises multipart uploads, retries, listings, and commits of Iceberg, Delta Lake, Hudi, Paimon, SlateDB, Lance, Icechunk and DuckLake.",
           },
           {
             title: "Code that gets data wrong",
@@ -154,7 +154,7 @@ export default defineProduct({
               "When nothing reaches it, it says how to point that program’s client at it.",
               "For general HTTP/HTTPS traffic use httpmon; for profiling Apache OpenDAL operators with A/B tests use oprobe.",
             ],
-            asOf: "v52.0.0",
+            asOf: "v56.0.0",
           },
           {
             title: "Which stores does it work with?",
@@ -164,12 +164,12 @@ export default defineProduct({
               "A replay ends with what the program relies on, such as checksums, conditional writes and ranges, and how that store answers each.",
               "`sonde endpoints test --probes` runs the compatibility probes on an endpoint and sets each verdict beside AWS’s.",
             ],
-            asOf: "v52.0.0",
+            asOf: "v56.0.0",
           },
           {
             title: "Can it read production traffic?",
             body: "Yes, without running it through sonde: `sonde import` reads S3 access logs, CloudTrail, HAR files and OpenTelemetry traces as operations, with the same findings (CloudTrail has no timings). That is how to read a job on Kubernetes or serverless.",
-            asOf: "v52.0.0",
+            asOf: "v56.0.0",
           },
         ],
       },
@@ -198,11 +198,11 @@ export default defineProduct({
     },
     stack: ["S3 兼容"],
     releaseHighlights: {
-      version: "v52.0.0",
+      version: "v56.0.0",
       items: [
-        "请求在等你的程序时，不再算到存储头上。要和旧记录对比，请先重录一次。",
-        "请求发去了别的存储时会直说：是哪个客户端、在哪一行、怎么改。",
-        "`sonde review` 会顺着 import 读整个程序，也可以指定一个文件夹。",
+        "写入被彻底拒绝，或读取一直没有应答，即使程序照常往下走，也会列为问题，`sonde check` 也不通过。",
+        "两天的线上日志并排看，会说出哪个服务停了、新来了、在失败或变慢，从什么时候开始。",
+        "53 版起，延迟只算存储自己的时间。要和以前对比，请先重录基线。",
       ],
     },
     visual: {
@@ -265,7 +265,7 @@ export default defineProduct({
         items: [
           {
             title: "按操作看，而不是按请求",
-            body: "它能认出分段上传、重试、列举，以及 Iceberg、Delta Lake、Hudi、Paimon、SlateDB 和 Lance 的提交。",
+            body: "它能认出分段上传、重试、列举，以及 Iceberg、Delta Lake、Hudi、Paimon、SlateDB、Lance、Icechunk 和 DuckLake 的提交。",
           },
           {
             title: "会弄错数据的写法",
@@ -301,7 +301,7 @@ export default defineProduct({
               "如果没有请求到达，它会说明怎样让这个程序的客户端指向它。",
               "若要看通用 HTTP/HTTPS 原始流量，用 httpmon；若要剖析 Apache OpenDAL 的 operator 并做 A/B 验证，用 oprobe。",
             ],
-            asOf: "v52.0.0",
+            asOf: "v56.0.0",
           },
           {
             title: "支持哪些存储？",
@@ -311,12 +311,12 @@ export default defineProduct({
               "重放结束时会列出程序依赖的功能（比如校验和、条件写入和范围读取），以及那个存储对每项的应答。",
               "`sonde endpoints test --probes` 会在一个端点上运行兼容性探测，并把每项结果和 AWS 的并列。",
             ],
-            asOf: "v52.0.0",
+            asOf: "v56.0.0",
           },
           {
             title: "能看生产环境的流量吗？",
             body: "能，而且不用让它经过 sonde。`sonde import` 把 S3 访问日志、CloudTrail、HAR 文件和 OpenTelemetry 链路读成操作，给出同样的发现（CloudTrail 没有耗时）。跑在 Kubernetes 或无服务器平台上的任务就这样看。",
-            asOf: "v52.0.0",
+            asOf: "v56.0.0",
           },
         ],
       },

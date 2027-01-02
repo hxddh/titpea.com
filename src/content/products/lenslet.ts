@@ -40,12 +40,12 @@ export default defineProduct({
         "Account state is saved per project folder (readable only by you) and offered on next launch; IAM and session exports go only where you choose.",
     },
     releaseHighlights: {
-      version: "v30.0.0",
-      written: "2026-12-29",
+      version: "v32.0.0",
+      written: "2027-01-01",
       items: [
-        "Several tests fail and none of their errors names a call: it now shows what went wrong inside AWS as the likely cause.",
-        "With boto3, uploading an empty object no longer holds up the next upload for a minute.",
-        "Durations and settings read as people say them: “<1 ms”, “1 min 11 s”, “4 days”.",
+        "When AWS refuses a request, it says what is wrong with it: the key the table has and the one you gave, or the condition that was not met and what was there.",
+        "When a search finds nothing, it says what may be why, such as `USER#1` written as `user#1`.",
+        "Your mistake is no longer blamed on the emulator, and failures in Java, Ruby and PHP point to your line too.",
       ],
     },
     visual: {
@@ -131,7 +131,7 @@ export default defineProduct({
               "It starts in `us-east-1` and follows any other region your code calls.",
               "The account is kept on disk as it changes. Starting a new empty account throws it away, unless you save it first with File → Save Account.",
             ],
-            asOf: "v30.0.0",
+            asOf: "v32.0.0",
           },
           {
             title: "Which AWS services are there?",
@@ -143,7 +143,7 @@ export default defineProduct({
               "Identity and secrets: IAM, STS, KMS, Cognito user pools, Secrets Manager, SSM Parameter Store.",
               "Monitoring: CloudWatch metrics and alarms, CloudWatch Logs.",
             ],
-            asOf: "v30.0.0",
+            asOf: "v32.0.0",
           },
           {
             title: "Does my code need changes?",
@@ -152,7 +152,7 @@ export default defineProduct({
               "The AWS CLI v1 sends SQS commands to AWS whatever the endpoint says; the terminal’s placeholder keys keep those away from your account.",
               "Runs come from the terminal’s bash, zsh or fish; calls from other shells and programs appear under All Activity.",
             ],
-            asOf: "v30.0.0",
+            asOf: "v32.0.0",
           },
         ],
       },
@@ -174,11 +174,11 @@ export default defineProduct({
       stays: "每个项目的账户各存一个只有你能读的文件，下次启动时问你要不要打开。导出的内容只存到你选的地方。",
     },
     releaseHighlights: {
-      version: "v30.0.0",
+      version: "v32.0.0",
       items: [
-        "几个测试一起失败、报错里又没提到任何调用时，会把 AWS 内部出的错列为可能的原因。",
-        "用 boto3 上传空对象后，下一次上传不再卡上一分钟。",
-        "时长和设置都写成平常的说法，比如“<1 毫秒”“1 分 11 秒”“4 天”。",
+        "请求被 AWS 拒绝时，会说清错在哪里：表的键是什么、你给的是什么，或者哪个条件没满足、当时的值是多少。",
+        "查询什么都没找到时，会说可能的原因，比如写入的是 `user#1`，查的是 `USER#1`。",
+        "你代码里的错不再怪到模拟器头上；Java、Ruby 和 PHP 的失败也能指到你的那一行。",
       ],
     },
     visual: {
@@ -264,7 +264,7 @@ export default defineProduct({
               "默认区域是 `us-east-1`，代码调用别的区域时会自动跟上。",
               "账户随改动存在磁盘上。新建空账户会丢掉它，除非先用“文件 → 保存账户”存下来。",
             ],
-            asOf: "v30.0.0",
+            asOf: "v32.0.0",
           },
           {
             title: "有哪些 AWS 服务？",
@@ -276,7 +276,7 @@ export default defineProduct({
               "身份与密钥：IAM、STS、KMS、Cognito 用户池、Secrets Manager、SSM Parameter Store。",
               "监控：CloudWatch 指标与告警、CloudWatch Logs。",
             ],
-            asOf: "v30.0.0",
+            asOf: "v32.0.0",
           },
           {
             title: "代码要改吗？",
@@ -285,7 +285,7 @@ export default defineProduct({
               "AWS CLI v1 不管端点怎么设，SQS 命令都发往 AWS；终端里的占位密钥让这些请求碰不到你的账户。",
               "运行来自终端里的 bash、zsh 或 fish；其他 shell 和程序的调用归在“全部活动”下。",
             ],
-            asOf: "v30.0.0",
+            asOf: "v32.0.0",
           },
         ],
       },

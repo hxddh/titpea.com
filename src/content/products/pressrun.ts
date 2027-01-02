@@ -4,7 +4,7 @@ export default defineProduct({
   slug: "pressrun",
   line: "agents",
   type: "cli",
-  platforms: [{ id: "macos" }, { id: "linux" }],
+  platforms: [{ id: "macos", intel: "v1.2.1" }, { id: "linux" }],
   license: "MIT",
   repo: "hxddh/pressrun",
   icon: "/assets/icons/pressrun.webp",
@@ -38,12 +38,12 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v1.2.1",
-      written: "2026-12-29",
+      version: "v1.2.2",
+      written: "2027-01-01",
       items: [
-        "`audit` prefers comments that spell a name with the capitals you typed, so `Linear` no longer returns linear algebra.",
-        "A story that Zeli never translates is no longer checked after two weeks, and its block says so.",
-        "Two rare ways to lose a tick, or a bookmark you removed, are closed.",
+        "A ticked story is saved at once, before its comments arrive, so ticking several no longer looks stuck.",
+        "Comments of up to four stories are fetched together.",
+        "There is no prebuilt binary for Intel Macs any more; build it there with `cargo install`.",
       ],
     },
     commands: {
@@ -160,11 +160,11 @@ export default defineProduct({
     },
     stack: ["Rust", "MCP"],
     releaseHighlights: {
-      version: "v1.2.1",
+      version: "v1.2.2",
       items: [
-        "`audit` 会优先找大小写和你输入的一致的评论，查 `Linear` 不再搜出线性代数。",
-        "Zeli 一直没翻译的帖子，两周后不再反复查，并会在那里写明。",
-        "补上了两处少见的漏洞：勾选没被发现，或移出的收藏又回来。",
+        "勾选的文章马上存下，不用等评论下载完；一连勾几篇，也不会像卡住了一样。",
+        "评论最多同时下载四篇的。",
+        "不再提供 Intel Mac 的现成程序，在那里请用 `cargo install` 自己构建。",
       ],
     },
     commands: {
