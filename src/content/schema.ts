@@ -274,8 +274,6 @@ export type Visual = VisualBase &
           /** The first row is the one selected; an `idle` one is the fold the idle sessions sit in. */
           rows: MenuBarRow[];
         }>;
-        /** The popover's own foot: the keys it answers to. */
-        footnotes: string[];
         /**
          * Optional animation (public/scripts/demo-pulse.js): the menu bar and
          * the tray step through these scenes in order and loop. The fields
@@ -304,17 +302,20 @@ export type Visual = VisualBase &
       }
   );
 
-/** A session in Pulse's popover: its title, what it came to, then the facts. The lamp alone says the state. */
+/** A session in Pulse's popover: whose it is and how it stands in one mark, its title, what it came to, then the facts. */
 export type MenuBarRow = {
   title: string;
   /** What it asks, what it concluded, or the step it is on. */
   headline?: string;
-  /** The facts: the agent, its project and branch. */
+  /** Whose session it is; its mark comes from /assets/pulse-agents.webp, the app's own. */
+  agent?: "Claude" | "Codex" | "OpenCode";
+  /** The facts: its project and branch. */
   meta?: string;
   /** Leads the facts in red while it waits ("Asked permission"). */
   wait?: string;
-  /** Ends the facts once a turn is over: lines added and removed. */
-  changes?: string;
+  /** End the facts once a turn is over: lines added and removed. */
+  added?: string;
+  removed?: string;
   state: "waiting" | "done" | "running" | "idle";
   /** How long ago it last did something. */
   chip?: string;

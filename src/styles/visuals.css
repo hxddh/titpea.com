@@ -258,28 +258,50 @@
     box-shadow: var(--shadow-shot);
   }
 
+  /* No lines in the popover: space divides it. */
   .pulse-menubar-header {
     display: flex;
-    flex-direction: column;
-    gap: 1px;
-    padding: 14px 20px 12px;
-    border-bottom: 1px solid var(--soft-line);
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px 8px;
+  }
+
+  .pulse-menubar-header > div {
+    min-width: 0;
+  }
+
+  .pulse-menubar-tools {
+    flex: none;
+    width: 84px;
+    height: 20px;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pulse-menubar-tools .is-dots {
+    stroke-width: 2.5;
   }
 
   .pulse-menubar-header strong {
-    font-size: 15px;
+    display: block;
+    font-size: 17px;
     font-weight: 600;
     line-height: 1.3;
   }
 
   .pulse-menubar-header span {
+    display: block;
     min-height: 1.4em;
     color: var(--muted);
     font-size: 13px;
   }
 
   .pulse-menubar-section {
-    padding: 8px;
+    padding: 0 8px 10px;
   }
 
   .pulse-menubar-title {
@@ -301,10 +323,56 @@
   .pulse-row {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 10px;
+    gap: 12px;
     align-items: start;
     padding: 10px 12px;
     border-radius: 12px;
+  }
+
+  /* Whose session it is, and in the corner how it stands: the badge stands clear of the tile. */
+  .pulse-tile {
+    position: relative;
+    display: block;
+    width: 32px;
+    height: 32px;
+    margin-top: 2px;
+  }
+
+  .pulse-tile::before,
+  .pulse-tile::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .pulse-tile::before {
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .pulse-tile::after {
+    inset: 7px;
+    background: var(--ink);
+    mask: url("/assets/pulse-agents.webp") 0 0 / 54px 18px no-repeat;
+  }
+
+  .pulse-tile[data-agent="Codex"]::after {
+    mask-position: -18px 0;
+  }
+
+  .pulse-tile[data-agent="OpenCode"]::after {
+    mask-position: -36px 0;
+  }
+
+  .pulse-tile .pulse-lamp {
+    position: absolute;
+    z-index: 1;
+    right: -3px;
+    bottom: -3px;
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    outline: 2px solid var(--surface);
   }
 
   .pulse-row strong {
@@ -386,13 +454,26 @@
     color: var(--data-alert);
   }
 
-  .pulse-row-changes {
+  .pulse-row-added,
+  .pulse-row-removed {
     font-variant-numeric: tabular-nums;
+  }
+
+  .pulse-row-added {
+    color: var(--data-ref);
+  }
+
+  .pulse-row-removed {
+    color: var(--data-alert);
   }
 
   /* The one the keys act on. */
   .pulse-row:first-child {
-    background: color-mix(in srgb, var(--app-accent) 12%, transparent);
+    background: color-mix(in srgb, var(--ink) 6%, var(--surface));
+  }
+
+  .pulse-row:first-child .pulse-lamp {
+    outline-color: color-mix(in srgb, var(--ink) 6%, var(--surface));
   }
 
   /* The idle sessions, folded into one quiet line. */
@@ -414,17 +495,6 @@
     border-radius: 0;
     color: var(--muted);
     transform: rotate(45deg);
-  }
-
-  .pulse-menubar-keys {
-    display: flex;
-    gap: 16px;
-    margin: 0;
-    padding: 10px 20px 11px;
-    border-top: 1px solid var(--soft-line);
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.4;
   }
 
   /* What the picture is, and its Pause, on the page under it. */

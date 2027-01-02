@@ -1,5 +1,5 @@
 // Pulse demo: the menu-bar lamp and the tray step through a few scenes and
-// loop, as Pulse 51 shows them (EXPERIENCE.md, InboxView.swift):
+// loop, as Pulse 53 shows them (EXPERIENCE.md, InboxView.swift):
 // - one lamp everywhere, shape and colour together: solid red needs you,
 //   solid blue with a tick has a result, green ring running;
 // - the menu-bar title only while something waits (the count) or while more
@@ -7,7 +7,8 @@
 // - a new wait dims the lamp once, never a running animation (and not at
 //   all under reduced motion);
 // - each scene is the popover opened anew: the most pressing row is first and
-//   selected. A row is its title, what it came to, then the facts.
+//   selected. A row is its agent's mark with the lamp in its corner, its title,
+//   what it came to, then the facts.
 // Scenes come from data-demo-pulse; the still in the HTML is one of them
 // (data-start). It starts once on screen, pauses off screen, and never starts
 // by itself under reduced motion; Pause / Play is always there.
@@ -27,8 +28,9 @@
     return {
       li: li,
       lamp: li.querySelector("[data-lamp]"),
+      tile: li.querySelector("[data-tile]"),
       title: li.querySelector("[data-title]"),
-      lines: ["chip", "headline", "wait", "meta", "changes"].map(function (key) {
+      lines: ["chip", "headline", "wait", "meta", "added", "removed"].map(function (key) {
         return { key: key, el: li.querySelector("[data-" + key + "]") };
       }),
     };
@@ -52,13 +54,16 @@
     glanceTitle.textContent = scene.glanceTitle || "";
     if (sentence) sentence.textContent = scene.lampSentence;
     header.textContent = scene.headerStatus;
-    setState(header, "is-", scene.lamp);
     if (counts) counts.textContent = scene.headerAgents || "";
     scene.rows.forEach(function (row, r) {
       var el = rows[r];
       if (!el) return;
       setState(el.li, "pulse-row-", row.state);
-      setState(el.lamp, "pulse-lamp-", row.state);
+      if (el.lamp) setState(el.lamp, "pulse-lamp-", row.state);
+      if (el.tile) {
+        el.tile.dataset.agent = row.agent || "";
+        el.tile.setAttribute("aria-label", row.agent || "");
+      }
       el.title.textContent = row.title;
       el.lines.forEach(function (line) {
         if (line.el) line.el.textContent = row[line.key] || "";

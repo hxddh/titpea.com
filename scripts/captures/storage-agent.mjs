@@ -24,7 +24,7 @@ const inter = readFileSync(
     readdirSync(fonts).find((name) => name.startsWith("inter-")),
   ),
 ).toString("base64");
-const css = `@font-face{font-family:Inter;font-weight:100 900;src:url(data:font/woff2;base64,${inter})}body{font-family:Inter,"Noto Sans CJK SC",sans-serif!important}`;
+const css = `@font-face{font-family:Inter;font-weight:100 900;src:url(data:font/woff2;base64,${inter})}body,body *:not(pre,code,textarea,.font-mono,pre *,code *,.font-mono *){font-family:Inter,"Noto Sans CJK SC",sans-serif!important}`;
 
 // A home of its own, so nothing of this computer's accounts is read or shown.
 const home = mkdtempSync(join(tmpdir(), "storage-agent-"));
@@ -47,8 +47,16 @@ try {
   await page.goto(url);
   await page.addStyleTag({ content: css });
   const tab = (name) => page.locator("button", { hasText: name }).first();
-  // The window opens in Chinese; the button that says 中 turns it to English, and it remembers.
-  if (locale === "en") await tab(/^\s*中\s*$/).click();
+  page.setDefaultTimeout(8000);
+  const button = (name, from = page) => from.getByRole("button", { name }).first();
+  const dialog = page.getByRole("dialog");
+  // The window opens in Chinese; Settings turns it to English, and it remembers.
+  if (locale === "en") {
+    await page.getByText("设置", { exact: true }).first().click();
+    await dialog.getByText("English", { exact: true }).click();
+    await page.waitForTimeout(500);
+    await page.keyboard.press("Escape");
+  }
   const save = async (name, clip) => {
     await page.evaluate(() => document.activeElement?.blur());
     await page.mouse.move(1279, 799);
@@ -57,33 +65,49 @@ try {
     console.log(join(out, `${name}-${locale}.png`));
   };
 
-  await tab(/^\s*(Guard|治理)\s*(⌘3)?\s*$/).click();
-  const fix = page.getByText(/^(Preview Safe Fix|打开全部 4 项保护)$/).first();
-  await fix.waitFor();
-  await save("audit");
+  // Three goals, each confirmed in the form: nothing public, logs for 30 days, no leftovers.
+  const goals = [
+    { kind: /^(Not public|不公开)$/, fill: [] },
+    { kind: /^(How long to keep|保留多久)$/, fill: ["30"], folder: "logs/" },
+    { kind: /^(Clean up leftovers|清理残留)$/, fill: ["7", "30"] },
+  ];
+  for (const goal of goals) {
+    await button(/^(Add a goal|添加目标)$/).click();
+    await dialog.getByText(goal.kind).first().click();
+    const days = dialog.locator("input:not([type=checkbox])");
+    for (const [at, value] of goal.fill.entries()) await days.nth(at).fill(value);
+    if (goal.folder) await dialog.getByPlaceholder(/logs\//).fill(goal.folder);
+    await page.waitForTimeout(700);
+    await page.getByTestId("goal-save").click();
+    await dialog.waitFor({ state: "detached" });
+  }
+  // The first goal opened: which bucket, and why.
+  await page
+    .getByText(/^(Not public|不公开)[:：]/)
+    .first()
+    .click();
+  // The notes of what was just done go by themselves.
+  await page.waitForTimeout(9000);
+  await save("goals");
 
-  // All four at once: the plan is taken from close up, the dialog without the
-  // window behind it, with its first step open and its last one folded.
-  await page.getByText(/^(Fix all 4|一次修复 4 项)$/).click();
-  const dialog = page.getByRole("dialog");
-  const changes = dialog.locator("summary", { hasText: /^(What changes|改动内容)$/ });
-  await changes.last().click();
-  await changes.first().click();
-  await page.waitForTimeout(1200);
+  // What one goal needs, before it runs: the plan close up, without the window behind it.
+  await button(/^(Fix 3 buckets|处理 3 个桶)$/).click();
+  await page.waitForTimeout(2500);
+  // Every step folded, so all three are in the picture.
+  await dialog.locator("details[open] > summary").evaluateAll((all) => all.forEach((node) => node.click()));
+  await page.waitForTimeout(600);
   // Square corners, or the window shows through them; the site rounds the picture.
   await dialog.evaluate((node) => (node.style.borderRadius = "0"));
   await save("fix", await dialog.boundingBox());
   await page.keyboard.press("Escape");
-  await page.reload();
-  await page.addStyleTag({ content: css });
 
-  // The window opens again where it was: back to the files.
-  await tab(/^\s*(Files|文件)\s*(⌘1)?\s*$/).click();
-  for (const name of ["warehouse", "orders_delta", "part-00000.parquet"]) {
-    await page.getByText(name, { exact: true }).last().click();
+  await page.getByText("prod-datalake", { exact: true }).first().click();
+  for (const name of ["warehouse", "orders_delta"]) {
+    await page.getByText(name, { exact: true }).last().dblclick();
     await page.waitForTimeout(900);
   }
-  await page.waitForTimeout(1500);
+  await page.getByText("part-00000.parquet", { exact: true }).last().click();
+  await page.waitForTimeout(2500);
   await save("parquet");
 
   // The same file, asked a question in SQL.
@@ -93,7 +117,7 @@ try {
     .first()
     .fill(process.env.SQL ?? query);
   await page.keyboard.press("Control+Enter");
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(1500);
   await save("sql");
 } finally {
   await browser?.close();

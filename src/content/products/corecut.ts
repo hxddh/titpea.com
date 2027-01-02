@@ -46,12 +46,12 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v13.2.0",
-      written: "2026-12-29",
+      version: "v13.3.0",
+      written: "2027-01-01",
       items: [
-        "If you used `check` or `rescue` before, run `check` again: damage cut short is now seen, and a table being written to is no longer called broken.",
-        "`rescue` no longer brings back deleted or outdated rows in several Delta and Iceberg cases. Where it cannot tell, it refuses.",
-        "A check of a large Delta table takes about a fifth of the memory.",
+        "`check` no longer calls a table broken while it is being written to. With Iceberg, about 1 check in 28 did.",
+        "When a Lance table has lost its deletion files, `rescue` also writes a script that deletes the same rows again, or none.",
+        "Where a lost Delta commit cannot be proven, it still refuses, but lists the files no commit names as clues.",
       ],
     },
     visual: {
@@ -212,11 +212,11 @@ export default defineProduct({
     },
     stack: ["Rust", "Parquet", "Apache Iceberg", "Delta Lake", "Lance"],
     releaseHighlights: {
-      version: "v13.2.0",
+      version: "v13.3.0",
       items: [
-        "以前用过 `check` 或 `rescue` 的，请重新 `check` 一次：文件被截断现在查得出，正在写入的表也不再误报为坏。",
-        "有几种 Delta 和 Iceberg 的情况，`rescue` 会把删掉或过时的行带回来，现在不会了；分不清时会拒绝。",
-        "检查大的 Delta 表，内存只用原来的五分之一左右。",
+        "正在写入的表，`check` 不再误报为坏；以前查 Iceberg，大约每 28 次误报一次。",
+        "Lance 表丢了删除文件时，`rescue` 会另写一个脚本，把同样的行再删一遍；对不上就一行也不删。",
+        "Delta 丢了的提交证明不了时，仍然拒绝修，但会列出没有提交认领的文件，当作线索。",
       ],
     },
     visual: {
