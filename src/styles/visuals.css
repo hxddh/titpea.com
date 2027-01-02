@@ -460,7 +460,7 @@
   }
 
   .pulse-row-added {
-    color: var(--data-ref);
+    color: var(--data-ref-ink);
   }
 
   .pulse-row-removed {
